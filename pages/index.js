@@ -1,16 +1,19 @@
 import Head from 'next/head'
 import Image from 'next/image'
 import styles from '../styles/Home.module.css'
+import LpWelcome from "../components/LpWelcome"
+import LpUpcoming from "../components/LpUpcoming"
+import LpStayUpdated from "../components/LpStayUpdated"
 
 export default function Home() {
   return (
     <div className={styles.container}>
-      <Head>
-        <title>Vault721</title>
-        <meta name="description" content="A live NFT auction where guests will be immersed in art, metaverse experiences and special performances." />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-      <h1>Return to underconstruction</h1>
+      <div className="lp-cont">
+            {/* <LpHeader /> */}
+            <LpWelcome />
+            <LpUpcoming />
+            <LpStayUpdated />
+        </div>
     </div>
   )
 }
