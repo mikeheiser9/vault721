@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react'
 
 export default function LpHeader() {
     return (
-        <div>
-            <h1>Vault721</h1>
+        <div className='lp-head'>
+            <h1>Vault<span>721</span></h1>
         </div>
     )
 }

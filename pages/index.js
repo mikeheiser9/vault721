@@ -10,10 +10,7 @@ export default function Home() {
         <meta name="description" content="A live NFT auction where guests will be immersed in art, metaverse experiences and special performances." />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div className='lp-container'>
-
-      </div>
-
+      <h1>Return to underconstruction</h1>
     </div>
   )
 }
