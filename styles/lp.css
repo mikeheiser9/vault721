@@ -145,7 +145,8 @@
 
 .lp-form-cont {
     position: relative;
-    width: 100%;    
+    width: 100%;
+    margin-bottom: 50px;
 }
 
 .lp-form-cont form {
@@ -209,6 +210,7 @@
     transition: .2s ease-in-out 0s;
     width: 60%;
     margin-top: 20px;
+    border: none;
 }
 
 .lp-primary-btn:hover {
@@ -234,20 +236,27 @@
 
 
 .lp-inactive {
-    cursor: not-allowed;
+    cursor: pointer;
     position: relative;
-    text-align: center;
-    border-radius: 12px;
+    color: #454545;
     background: rgba(161, 177, 185, 0.6);
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.6);
-    font-weight: 700;
-    border: 2px solid rgba(161, 177, 185, 0.6);
-    background-clip: padding-box;
+    font-size: 22px;
+    font-weight: 300;
+    border-radius: 2px;
+    text-align: center;
+    -webkit-transition: .2s ease-in-out 0s;
+    -o-transition: .2s ease-in-out 0s;
+    transition: .2s ease-in-out 0s;
+    width: 60%;
+    margin-top: 20px;
+    border: none;
 }
 
 .lp-inactive:hover {
     cursor: not-allowed;
+    background: rgba(161, 177, 185, 0.6);
+    border: none;
+    outline: none;
 }
 
 .error-field {
