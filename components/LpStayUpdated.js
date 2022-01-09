@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap'
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 
 export default function LpStayUpdated() {
+
+  gsap.registerPlugin(ScrollTrigger);
 
   const [ statusText, setStatusText ] = useState("")
 
@@ -31,8 +35,20 @@ export default function LpStayUpdated() {
     setValidLastName(nameRegex.test(lastNameInput))
   }, [emailInput, firstNameInput, lastNameInput])
 
+  useEffect(() => {
+    gsap.fromTo('#polo',
+      {opacity: 0}, {opacity: 1,
+       scrollTrigger: {
+          trigger: '.lp-update-cont',
+          start: "top center",
+          end: "bottom center",
+       }
+      }
+    );
+ }, []);
+
     return (
-        <div className='lp-upcoming-cont' style={{"marginTop": 80}}>
+        <div className='lp-upcoming-cont lp-update-cont' style={{"marginTop": 80}} id={'polo'}>
             <div className='lp-upcoming-wrap'>
                 <div className='lp-upcoming-head'>
                     <h3>Stay <span>Updated</span></h3>
@@ -128,7 +144,7 @@ export default function LpStayUpdated() {
                     <button disabled={!validEmail || !validFirstName || !validLastName} type="submit" className={`lp-primary-btn ${!validEmail || !validFirstName || !validLastName ? 'lp-inactive' : ''}`}>
                     <p>Submit</p>
                     </button>
-                    
+
                  </form>
                 </div>
             </div>

@@ -82,7 +82,7 @@
 
 .lp-arrow-dwn span:first-child {
     width: 1px;
-    background-color: #fff;
+    background: #fff;
     height: 30px;
     -webkit-transform: rotate(45deg);
     -moz-transform: rotate(45deg);
@@ -92,7 +92,7 @@
 
 .lp-arrow-dwn span:last-child {
     width: 1px;
-    background-color: #fff;
+    background: #fff;
     height: 30px;
     -webkit-transform: rotate(45deg);
     -moz-transform: rotate(45deg);

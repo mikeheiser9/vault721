@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 const featuredData = 
 [
@@ -26,8 +28,23 @@ const featuredData =
 ];
 
 export default function LpFeatured() {
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    useEffect(() => {
+        gsap.fromTo('#thugger',
+          {opacity: 0}, {opacity: 1,
+           scrollTrigger: {
+              trigger: '.lp-feat-head',
+              start: "top center",
+              end: "bottom center",
+           }
+          }
+        );
+     }, []);
+
     return (
-        <div className='lp-feat-head'>
+        <div className='lp-feat-head' id={'thugger'}>
             <div className='lp-feat-head-wrap'>
             <h4>Featured Art</h4>
             <div className='lp-feat-art-cont'>
