@@ -4,6 +4,7 @@ import styles from '../styles/Home.module.css'
 import LpWelcome from "../components/LpWelcome"
 import LpUpcoming from "../components/LpUpcoming"
 import LpStayUpdated from "../components/LpStayUpdated"
+import LpFeatured from '../components/LpFeatured'
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
             {/* <LpHeader /> */}
             <LpWelcome />
             <LpUpcoming />
+            <LpFeatured />
             <LpStayUpdated />
         </div>
     </div>

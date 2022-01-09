@@ -1,0 +1,64 @@
+import { useState, useEffect } from 'react'
+
+const featuredData = 
+[
+    {
+        url: '/imgs/petey.png',
+        alt: 'BAYC8731',
+        listPrice: "NFS",
+        dollars: null,
+        collection: 'BAYC8731'
+    },
+    {
+        url: '/imgs/rock15.png',
+        alt: 'Genesis Rock 15',
+        listPrice: "300eth",
+        dollars: "$945,216",
+        collection: "Gensis Rock 15"
+    },
+    {
+        url: '/imgs/mutant-petey.png',
+        alt: 'MAYC23824',
+        listPrice: "11.48eth",
+        dollars: '$35,543',
+        collection: 'MAYC23824'
+    }
+];
+
+export default function LpFeatured() {
+    return (
+        <div className='lp-feat-head'>
+            <div className='lp-feat-head-wrap'>
+            <h4>Featured Art</h4>
+            <div className='lp-feat-art-cont'>
+                {
+                    featuredData.map(feat =>
+                        <div className='lp-feat-card-cont' key={feat.alt}>
+                            <div className='lp-feat-card-top-data'>
+                                <div className='ftl'>
+                                    <span>List Price:</span> 
+                                    <span>{feat.listPrice}</span>
+                                </div>
+                                <div className='ftr'>
+                                    {
+                                        feat.dollars === null ? "(Not For Sale)" : feat.dollars
+                                    }
+                                </div>
+                            </div>
+                            <div className='lp-feat-card'>
+                                <div className='lp-img-cont'>
+                                    <img src={feat.url} alt={feat.alt} />
+                                </div>
+                                <div className='lp-collection-info'>
+                                    <h5>{feat.collection}</h5>
+                                </div>
+                            </div>
+                        </div>
+                    )
+                }
+            </div>
+         </div>
+    
+        </div>
+    )
+}

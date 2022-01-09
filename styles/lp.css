@@ -107,12 +107,11 @@
     flex-flow: column;
     justify-content: center;
     align-items: center;
-    margin-bottom: 200px;
 }
 
 .lp-upcoming-wrap {
     position: relative;
-    max-width: 800px;
+    max-width: 1000px;
     width: 100%;
 }
 
@@ -253,6 +252,110 @@
 
 .error-field {
     border-bottom: 1px solid #FE4949 !important;
+}
+
+.lp-feat-head {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.lp-feat-head-wrap {
+    position: relative;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.lp-feat-head-wrap h4 {
+    font-weight: 300;
+    font-size: 30px;
+}
+
+.lp-feat-art-cont {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-flow: row wrap;
+}
+
+.lp-feat-card-cont {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    width: 300px;
+    margin-bottom: 50px;
+}
+
+.lp-feat-card-top-data {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-flow: row;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 300;
+    color: #6b6b6b;
+}
+
+.ftl {
+    position: relative;
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-flow: row nowrap;
+    border-bottom: 1px solid #1f1f1f;
+    border-right: 1px solid #1f1f1f;
+    padding: 4px;
+}
+
+.ftr {
+    position: relative;
+    width: 50%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px;
+    border-bottom: 1px solid #1f1f1f;
+}
+
+.lp-feat-card {
+    position: relative;
+    border: 1px solid #1f1f1f;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.lp-img-cont {
+    position: relative;
+    width: 100%;
+}
+
+.lp-img-cont img {
+    max-width: 100%;
+}
+
+.lp-collection-info {
+    position: relative;
+    font-size: 20px;
+    color: #6b6b6b;
+}
+
+.lp-collection-info h5 {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+@media screen and (max-width: 1014px) {
+    .lp-feat-art-cont {
+        justify-content: space-around;
+    }
 }
 
 @media screen and (max-width: 767px) {
