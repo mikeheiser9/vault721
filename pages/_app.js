@@ -1,5 +1,6 @@
 import '../styles/globals.css'
 import "../styles/lp.css"
+import "../styles/vOneHomePage.css"
 import Head from 'next/head'
 
 function MyApp({ Component, pageProps }) {
