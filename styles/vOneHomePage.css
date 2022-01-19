@@ -449,6 +449,35 @@
     margin-bottom: 0;
 }
 
+.vOne-past {
+    position: relative;
+    padding: 100px 60px;
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-flow: column;
+}
+
+.vOne-past-text-cont {
+    position: relative;
+    max-width: 450px;
+
+}
+
+.vOne-past-text-cont h3 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.vOne-past-vid-cont {
+    position: relative;
+    width: 100%;
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 @media screen and (max-width: 1014px) {
     .vOne-feat-art-cont {
         justify-content: space-around;

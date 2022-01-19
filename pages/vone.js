@@ -4,6 +4,7 @@ import styles from '../styles/Home.module.css'
 import VoneHeader from '../components/VoneHeader'
 import VoneWelcome from "../components/VoneWelcome"
 import VoneUpcoming from "../components/VoneUpcoming"
+import VonePastEvents from "../components/VonePastEvents"
 import LpStayUpdated from "../components/LpStayUpdated"
 import LpFeatured from '../components/LpFeatured'
 
@@ -32,6 +33,7 @@ export default function Home(props) {
             <VoneHeader {...props} />
             <VoneWelcome />
             <VoneUpcoming />
+            <VonePastEvents />
           </div>
 </div>
   )
