@@ -1,12 +1,13 @@
 import Head from 'next/head'
 import Image from 'next/image'
 import styles from '../styles/Home.module.css'
+import VoneHeader from '../components/VoneHeader'
 import VoneWelcome from "../components/VoneWelcome"
 import VoneUpcoming from "../components/VoneUpcoming"
 import LpStayUpdated from "../components/LpStayUpdated"
 import LpFeatured from '../components/LpFeatured'
 
-export default function Home() {
+export default function Home(props) {
   return (
     <div className={styles.container}>
         <Head>
@@ -28,7 +29,7 @@ export default function Home() {
 
         </Head>
       <div className="vOne-cont">
-            {/* <LpHeader /> */}
+            <VoneHeader {...props} />
             <VoneWelcome />
             <VoneUpcoming />
           </div>

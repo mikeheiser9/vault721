@@ -1,0 +1,111 @@
+import { useState, useEffect, useRef  } from "react";
+import web3 from '../ethereum/web3';
+import Web3 from "web3";
+import { ENV } from '../constants'
+
+export default function ButtonMetaMask(props) {
+    const statusRef = useRef(null);
+
+    async function handleWalletConnect () {
+        if (typeof window !== "undefined" && typeof window.web3 !== 'undefined') {
+            try {
+                await window.ethereum.enable()
+                const accounts = await web3.eth.getAccounts()
+                props.setAddress(accounts[0])
+                props.setWalletStatus("Connected")
+
+            }
+            catch (err) {
+                console.log(err)
+            }
+        }
+    }
+
+    const handleConnectWallet = () => {
+        handleWalletConnect();
+    };
+
+    useEffect(()=>{
+        let testWeb3;
+        if (window.ethereum) {
+          testWeb3 = new Web3(window.ethereum);
+        } else if (window.web3) {
+          testWeb3 = new Web3(window.web3.currentProvider);
+        };
+    
+        if(testWeb3){
+            async function getId(){
+                let id = await web3.eth.getChainId()
+                props.setChainId(id)
+                const accounts = await testWeb3.eth.getAccounts()
+                if(accounts[0] && id === ENV.ETH_NETWORK_CODE){
+                    handleWalletConnect()
+                    props.setAddress(accounts[0])
+                }
+                else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE){
+                    await window.ethereum.request({
+                        method: 'wallet_switchEthereumChain',
+                        params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+                    });
+                    props.setAddress(accounts[0])
+                }
+                else {
+                    await window.ethereum.request({
+                        method: 'wallet_switchEthereumChain',
+                        params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+                    });
+                }
+            }
+            getId()
+            props.setHasProvider(true)
+        }
+    }, [])
+
+    useEffect(()=>{
+        if(props.hasProvider){
+            window.ethereum.on('chainChanged', async (chainId) => {
+                let testWeb3;
+                if (window.ethereum) {
+                  testWeb3 = new Web3(window.ethereum);
+                } else if (window.web3) {
+                  testWeb3 = new Web3(window.web3.currentProvider);
+                };
+                props.setChainId(web3.utils.hexToNumber(chainId))
+                const accounts = await testWeb3.eth.getAccounts()
+                if(accounts[0] && web3.utils.hexToNumber(chainId) === ENV.ETH_NETWORK_CODE){
+                    handleWalletConnect()
+                    props.setAddress(accounts[0])
+                }
+                else if (accounts[0] && web3.utils.hexToNumber(chainId) !== ENV.ETH_NETWORK_CODE){
+                    props.setAddress("")
+                    props.setWalletStatus("Connect Wallet")
+                }
+            });
+
+            window.ethereum.on('accountsChanged', (accounts) => {
+                props.setAddress("")
+                props.setWalletStatus("Connect Wallet")
+            });
+        }
+    },[props.hasProvider])
+
+    useEffect(()=>{
+        if(props.address === "" || web3.utils.hexToNumber(props.chainId) !== 1){
+            props.setWalletStatus("Connect Wallet")
+        }
+        else {
+            props.setWalletStatus("Connected")
+
+        }
+    },[props.chainId])
+
+    return (
+        <>
+            <div 
+                onClick={handleConnectWallet}
+                className={'primary-button'}>
+                <span ref={statusRef}>{props.walletStatus === "Connected" ? `${props.address.substring(0,6)}....${props.address.substr(-4)}` : props.walletStatus}</span>
+            </div>
+        </>
+    )
+}
