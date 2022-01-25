@@ -5,21 +5,21 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 const featuredData = 
 [
     {
-        url: '/imgs/petey.png',
+        url: '/imgs/nft-art/petey.png',
         alt: 'BAYC8731',
         listPrice: "NFS",
         dollars: null,
         collection: 'BAYC8731'
     },
     {
-        url: '/imgs/rock15.png',
+        url: '/imgs/nft-art/rock15.png',
         alt: 'Genesis Rock 15',
         listPrice: "300eth",
         dollars: "$945,216",
         collection: "Gensis Rock 15"
     },
     {
-        url: '/imgs/mutant-petey.png',
+        url: '/imgs/nft-art/mutant-petey.png',
         alt: 'MAYC23824',
         listPrice: "11.48eth",
         dollars: '$35,543',

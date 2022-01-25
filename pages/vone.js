@@ -1,12 +1,10 @@
 import Head from 'next/head'
-import Image from 'next/image'
 import styles from '../styles/Home.module.css'
 import VoneHeader from '../components/VoneHeader'
 import VoneWelcome from "../components/VoneWelcome"
 import VoneUpcoming from "../components/VoneUpcoming"
 import VonePastEvents from "../components/VonePastEvents"
-import LpStayUpdated from "../components/LpStayUpdated"
-import LpFeatured from '../components/LpFeatured'
+import VonePartners from '../components/VonePartners'
 
 export default function Home(props) {
   return (
@@ -34,6 +32,7 @@ export default function Home(props) {
             <VoneWelcome />
             <VoneUpcoming />
             <VonePastEvents />
+            <VonePartners />
           </div>
 </div>
   )

@@ -1,17 +1,46 @@
 @font-face {
   font-family: "Bakerville";
-  src: url("../public/fonts/Baskerville.ttc");
-  font-style: normal;
-  font-weight: 5 00;
+  src: url("../public/fonts/Baskerville-SemiBold-05.ttf");
+  font-style: bold;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bakerville";
+  src: url("../public/fonts/Baskerville-01.ttf");
+  font-style: medium;
+  font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Avenir";
-  src: url("../public/fonts/Avenir.ttc");
-  font-style: medium;
+  src: url("../public/fonts/Avenir-Light-07.ttf");
+  font-style: thin;
   font-weight: 200;
   font-display: swap;
 }
+@font-face {
+  font-family: "Avenir";
+  src: url("../public/fonts/Avenir-Book-01.ttf");
+  font-style: medium;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Avenir";
+  src: url("../public/fonts/Avenir-Medium-09.ttf");
+  font-style: medium;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Avenir";
+  src: url("../public/fonts/Avenir-Heavy-05.ttf");
+  font-style: bold;
+  font-weight: 700;
+  font-display: swap;
+}
+
 
 html,
 body {

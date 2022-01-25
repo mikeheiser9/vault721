@@ -40,7 +40,7 @@ export default function vOneWelcome() {
                 <h1 ref={vOneHeadTwo} style={{fontWeight:100}}></h1>
             </div>
             <div className='vOne-subhead'>
-                <h2 ref={vOneSubHead}>Call me Capalotti. Bet.</h2>
+                <h2 ref={vOneSubHead}>Subheaing Here</h2>
             </div>
             <div className='vOne-about-hero'>
                 <p ref={vOnePara}>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tellus lectus, gravida in ipsum eu, ornare euismod mauris. Morbi quis sodales mi. Quisque non hendrerit libero.</p>
@@ -89,7 +89,7 @@ export default function vOneWelcome() {
             </div>
             </div>
             <div className='vOne-welcome-half vOne-welcome-half-right'>
-                <img src={'../../imgs/placeholder.png'} alt={'placeholder'} />
+                <img src={'../../imgs/vone-hompage-assets/placeholder.png'} alt={'placeholder'} />
             </div>
         </div>
     )
