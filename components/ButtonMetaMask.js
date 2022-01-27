@@ -1,111 +1,154 @@
-import { useState, useEffect, useRef  } from "react";
+import { useState, useEffect, useRef } from 'react';
 import web3 from '../ethereum/web3';
-import Web3 from "web3";
-import { ENV } from '../constants'
+import Web3 from 'web3';
+import { ENV } from '../constants';
+import { Modal, Button } from 'antd';
 
 export default function ButtonMetaMask(props) {
-    const statusRef = useRef(null);
+  const [connectWalletModalVisible, setConnectWalletModalVisible] =
+    useState(false);
+  const [wrongWalletModalVisible, setWrongWalletModalVisible] = useState(false);
+  const statusRef = useRef(null);
 
-    async function handleWalletConnect () {
-        if (typeof window !== "undefined" && typeof window.web3 !== 'undefined') {
-            try {
-                await window.ethereum.enable()
-                const accounts = await web3.eth.getAccounts()
-                props.setAddress(accounts[0])
-                props.setWalletStatus("Connected")
-
-            }
-            catch (err) {
-                console.log(err)
-            }
-        }
+  async function handleWalletConnect() {
+    let testWeb3;
+    if (window.ethereum) {
+      testWeb3 = new Web3(window.ethereum);
+    } else if (window.web3) {
+      testWeb3 = new Web3(window.web3.currentProvider);
     }
+    if (testWeb3) {
+      let id = await web3.eth.getChainId();
+      props.setChainId(id);
+      const accounts = await testWeb3.eth.getAccounts();
+      if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
+        setWalletAndStatus();
+      } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
+        setWrongWalletModalVisible(true);
+        setConnectWalletModalVisible(false);
+        await window.ethereum.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+        });
+        setWalletAndStatus();
+      } else {
+        await window.ethereum.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+        });
+        setWalletAndStatus();
+      }
+      props.setHasProvider(true);
+    }
+  }
 
-    const handleConnectWallet = () => {
-        handleWalletConnect();
-    };
+  const setWalletAndStatus = async () => {
+    setWrongWalletModalVisible(false);
+    if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
+      try {
+        await window.ethereum.enable();
+        const accounts = await web3.eth.getAccounts();
+        props.setAddress(accounts[0]);
+        props.setWalletStatus('Connected');
+      } catch (err) {
+        console.log(err);
+      }
+    }
+  };
 
-    useEffect(()=>{
+  const handleConnectWalletModal = () => {
+    if (props.walletStatus !== 'Connected') {
+      setConnectWalletModalVisible(true);
+    }
+  };
+
+  useEffect(() => {
+    if (props.hasProvider) {
+      window.ethereum.on('chainChanged', async (chainId) => {
         let testWeb3;
         if (window.ethereum) {
           testWeb3 = new Web3(window.ethereum);
         } else if (window.web3) {
           testWeb3 = new Web3(window.web3.currentProvider);
-        };
-    
-        if(testWeb3){
-            async function getId(){
-                let id = await web3.eth.getChainId()
-                props.setChainId(id)
-                const accounts = await testWeb3.eth.getAccounts()
-                if(accounts[0] && id === ENV.ETH_NETWORK_CODE){
-                    handleWalletConnect()
-                    props.setAddress(accounts[0])
-                }
-                else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE){
-                    await window.ethereum.request({
-                        method: 'wallet_switchEthereumChain',
-                        params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
-                    });
-                    props.setAddress(accounts[0])
-                }
-                else {
-                    await window.ethereum.request({
-                        method: 'wallet_switchEthereumChain',
-                        params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
-                    });
-                }
-            }
-            getId()
-            props.setHasProvider(true)
         }
-    }, [])
-
-    useEffect(()=>{
-        if(props.hasProvider){
-            window.ethereum.on('chainChanged', async (chainId) => {
-                let testWeb3;
-                if (window.ethereum) {
-                  testWeb3 = new Web3(window.ethereum);
-                } else if (window.web3) {
-                  testWeb3 = new Web3(window.web3.currentProvider);
-                };
-                props.setChainId(web3.utils.hexToNumber(chainId))
-                const accounts = await testWeb3.eth.getAccounts()
-                if(accounts[0] && web3.utils.hexToNumber(chainId) === ENV.ETH_NETWORK_CODE){
-                    handleWalletConnect()
-                    props.setAddress(accounts[0])
-                }
-                else if (accounts[0] && web3.utils.hexToNumber(chainId) !== ENV.ETH_NETWORK_CODE){
-                    props.setAddress("")
-                    props.setWalletStatus("Connect Wallet")
-                }
-            });
-
-            window.ethereum.on('accountsChanged', (accounts) => {
-                props.setAddress("")
-                props.setWalletStatus("Connect Wallet")
-            });
+        props.setChainId(web3.utils.hexToNumber(chainId));
+        const accounts = await testWeb3.eth.getAccounts();
+        if (
+          accounts[0] &&
+          web3.utils.hexToNumber(chainId) === ENV.ETH_NETWORK_CODE
+        ) {
+          setWalletAndStatus();
+        } else if (
+          accounts[0] &&
+          web3.utils.hexToNumber(chainId) !== ENV.ETH_NETWORK_CODE
+        ) {
+          setWrongWalletModalVisible(true);
+          setConnectWalletModalVisible(false);
+          props.setAddress('');
+          props.setWalletStatus('Connect Wallet');
         }
-    },[props.hasProvider])
+      });
 
-    useEffect(()=>{
-        if(props.address === "" || web3.utils.hexToNumber(props.chainId) !== 1){
-            props.setWalletStatus("Connect Wallet")
-        }
-        else {
-            props.setWalletStatus("Connected")
+      window.ethereum.on('accountsChanged', (accounts) => {
+        props.setAddress('');
+        props.setWalletStatus('Connect Wallet');
+      });
+    }
+  }, [props.hasProvider]);
 
-        }
-    },[props.chainId])
+  useEffect(() => {
+    if (props.address === '' || web3.utils.hexToNumber(props.chainId) !== 1) {
+      props.setWalletStatus('Connect Wallet');
+    } else {
+      props.setWalletStatus('Connected');
+    }
+  }, [props.chainId]);
 
-    return (
-        <>
-            <div 
-                onClick={handleConnectWallet}
-                className={'primary-button'}>
-                <span ref={statusRef}>{props.walletStatus === "Connected" ? `${props.address.substring(0,6)}....${props.address.substr(-4)}` : props.walletStatus}</span>
-            </div>
-        </>
-    )
+  return (
+    <>
+      <div
+        onClick={() => handleConnectWalletModal()}
+        className={'primary-button'}
+      >
+        <span ref={statusRef}>
+          {props.walletStatus === 'Connected'
+            ? `${props.address.substring(0, 6)}....${props.address.substr(-4)}`
+            : props.walletStatus}
+        </span>
+      </div>
+      <Modal
+        visible={connectWalletModalVisible}
+        onCancel={() => {
+          setConnectWalletModalVisible(false);
+        }}
+        closable={false}
+        footer={null}
+      >
+        <div>
+          <h2>Connect your wallet</h2>
+          <p>
+            Connect your wallet to use this product. New to Ethereum? Learn more
+            about wallets.
+          </p>
+          <Button onClick={() => handleWalletConnect()}>METAMASK</Button>
+        </div>
+      </Modal>
+      <Modal
+        visible={wrongWalletModalVisible}
+        onCancel={() => {
+          setWrongWalletModalVisible(false);
+        }}
+        closable={false}
+        footer={null}
+      >
+        <div>
+          <h2>Wrong network</h2>
+          <p>
+            Your wallet is connected to the wrong network. Please change it to
+            the Ethereum mainnet to continue.
+          </p>
+        </div>
+      </Modal>
+    </>
+  );
 }
