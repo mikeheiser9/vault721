@@ -14,7 +14,7 @@ export default function Home(props) {
             <title>Vault721</title>
             <meta name="viewport" content="initial-scale=1.0, width=device-width" />
             <meta property="og:title" content="Vault721" key="title" />
-            <link
+            {/* <link
             rel="preload"
             href="../public/fonts/Baskerville.ttc"
             as="font"
@@ -25,7 +25,7 @@ export default function Home(props) {
             href="../public/fonts/Avenir.ttc"
             as="font"
             crossOrigin=""
-          />
+          /> */}
 
         </Head>
       <div className="vOne-cont">
