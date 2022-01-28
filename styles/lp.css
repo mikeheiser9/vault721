@@ -301,38 +301,6 @@
     margin-bottom: 50px;
 }
 
-.lp-feat-card-top-data {
-    position: relative;
-    width: 100%;
-    display: flex;
-    flex-flow: row;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 300;
-    color: #6b6b6b;
-}
-
-.ftl {
-    position: relative;
-    width: 50%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-flow: row nowrap;
-    border-bottom: 1px solid #1f1f1f;
-    border-right: 1px solid #1f1f1f;
-    padding: 4px;
-}
-
-.ftr {
-    position: relative;
-    width: 50%;
-    display: flex;
-    justify-content: flex-end;
-    padding: 4px;
-    border-bottom: 1px solid #1f1f1f;
-}
-
 .lp-feat-card {
     position: relative;
     border: 1px solid #1f1f1f;

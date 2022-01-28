@@ -5,6 +5,7 @@ import VoneWelcome from "../components/VoneWelcome"
 import VoneUpcoming from "../components/VoneUpcoming"
 import VonePastEvents from "../components/VonePastEvents"
 import VonePartners from '../components/VonePartners'
+import VoneFooter from '../components/VoneFooter'
 
 export default function Home(props) {
   return (
@@ -28,11 +29,12 @@ export default function Home(props) {
 
         </Head>
       <div className="vOne-cont">
-            <VoneHeader {...props} />
+            {/* <VoneHeader {...props} /> */}
             <VoneWelcome />
             <VoneUpcoming />
-            <VonePastEvents />
+            <VonePastEvents {...props} />
             <VonePartners />
+            <VoneFooter />
           </div>
 </div>
   )

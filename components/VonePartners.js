@@ -5,7 +5,7 @@ export default function VonePartners() {
     const partners = [
         {
             url: '/imgs/vone-hompage-assets/partners/jordan-white.png',
-            alt: 'e11even residences',
+            alt: 'jordan-winery',
             width: '190px'
         },
         {
@@ -15,7 +15,7 @@ export default function VonePartners() {
         },
         {
             url: '/imgs/vone-hompage-assets/partners/eleven-residences.png',
-            alt: 'e11even residences',
+            alt: 'e11even-residences',
             width: '190px'
         }
     ]

@@ -1,6 +1,6 @@
-import YoutubeEmbed from "./YoutubeEmbed"
+import BaseSoldNftCardComponent from "./BaseNftCardComponent"
 
-export default function VonePasEvents() {
+export default function VonePastEvents(props) {
     return (
         <div className='vOne-past'>
             <div className='vOne-past-text-cont'>
@@ -10,7 +10,29 @@ export default function VonePasEvents() {
                 </p>
             </div>
             <div className='vOne-past-vid-cont'>
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/hwykDw0OwMY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY?modestbranding=1&autohide=1&showinfo=0&controls=0" frameborder="0"></iframe>
+            </div>
+            <div className="vOne-art-sold">
+                <div>
+                    <h3>Pieces Sold</h3>
+                </div>
+                <div className="vOne-art-sold-card-cont">
+                    {
+                    props.featuredDummyData.map(nft => {
+                        return (
+                            <BaseSoldNftCardComponent
+                                url={nft.url}
+                                alt={nft.alt}
+                                listPrice={nft.listPrice}
+                                dollars={nft.dollars}
+                                collection={nft.collection}
+                                floor={nft.floor}
+                                key={nft.alt}
+                            />
+                        )
+                    })
+                    }
+                </div>
             </div>
         </div>
     )

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef  } from "react";
 import web3 from '../ethereum/web3';
 import Web3 from "web3";
-import { ENV } from '../constants'
+import { ENV } from '../constants';
 
 export default function ButtonMetaMask(props) {
     const statusRef = useRef(null);
@@ -13,7 +13,6 @@ export default function ButtonMetaMask(props) {
                 const accounts = await web3.eth.getAccounts()
                 props.setAddress(accounts[0])
                 props.setWalletStatus("Connected")
-
             }
             catch (err) {
                 console.log(err)
@@ -60,7 +59,7 @@ export default function ButtonMetaMask(props) {
             props.setHasProvider(true)
         }
     }, [])
-
+ 
     useEffect(()=>{
         if(props.hasProvider){
             window.ethereum.on('chainChanged', async (chainId) => {

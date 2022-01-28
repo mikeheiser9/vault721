@@ -21,13 +21,14 @@ export default function VoneUpcoming() {
     return (
         <div className='vOne-upcoming-cont' id={'wunna'}>
             <div className='vOne-upcoming-inner vOne-upcoming-inner-left'>
-                <h2>Vault721 Gallery at<br />Miami Yacht Week</h2>
+                <h2>Vault 721 presents Bored Ape's Yacht Rock Revue</h2>
+                <h4>@ Miami Yacht Week</h4>
                 <h4>Feb 19, 2022</h4>
             </div>
             <div className='vOne-upcoming-inner vOne-upcoming-inner-right'>
-                <h2>View NFTs</h2>
-                <p>We partner with top artists, athletes, brands, & creators to bring ultra-exclusive works to the digital future.</p>
-                <button className={'vOne-upcoming-btn-primary'}><p>View Art</p></button>
+                <h2>Get Event Updates</h2>
+                <p>Join our mailing list for the latest Vault721 event schedule and stay in the know about the best and most exclusive IRL NFT events all over the world.</p>
+                <button className={'vOne-upcoming-btn-primary'}><p>Join mailing list</p></button>
             </div>
         </div>
     )

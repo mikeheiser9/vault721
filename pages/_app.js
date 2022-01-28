@@ -12,6 +12,34 @@ function MyApp({ Component, pageProps }) {
   const [ chainId, setChainId ] = useState(1)
   const [ address, setAddress ] = useState("")
 
+  const featuredDummyData =
+  [
+  {
+        url: 'https://lh3.googleusercontent.com/8_qNMjKGvCsXVI-JNp_8RgrSeCUc4iXcDltVjfMJQQjRebswELCB2D2_0OjJCli-Ylr5lD4TcBkpMfYbUeFWSF0JkJzD54HQD_xH-g=w600',
+        alt: 'BAYC8731',
+        listPrice: "20ETH",
+        dollars: "$66,572.60",
+        collection: 'MAYC485',
+        floor: '19.19ETH'
+    },
+    {
+        url: 'https://lh3.googleusercontent.com/8eo7ESvs-rrR45GaCsL4pfKZlLuJaqf3UegiankINmti_DtODyHyqiLY4YLy3cJKGQUXGh09vr0P-cPkGaaxBYBiSeuzYHATtrZJ4eM',
+        alt: 'B-Block #905',
+        listPrice: "7ETH",
+        dollars: "$23,611",
+        collection: "BrokeBoyz",
+        floor: '0.06ETH'
+    },
+    {
+        url: '/imgs/nft-art/mutant-petey.png',
+        alt: 'MAYC23824',
+        listPrice: "11.48ETH",
+        dollars: '$35,543',
+        collection: 'MAYC23824',
+        floor: '19.19ETH'
+    }
+  ];
+
   return (
     <>
       <Head>
@@ -26,6 +54,7 @@ function MyApp({ Component, pageProps }) {
         setChainId={setChainId}
         address={address}
         setAddress={setAddress}
+        featuredDummyData={featuredDummyData}
       />
     </>
   )  

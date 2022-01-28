@@ -8,15 +8,15 @@ export default function VoneHeader(props) {
                 <div className='vOne-head-menu-item'>
                     <a href={'#'}><span>Home</span></a>
                 </div>
-                <div className='vOne-head-menu-item'>
+                {/* <div className='vOne-head-menu-item'>
                     <a href={'#'}><span>About</span></a>
-                </div>
-                <div className='vOne-head-menu-item'>
+                </div> */}
+                {/* <div className='vOne-head-menu-item'>
                     <a href={'#'}><span>Events</span></a>
-                </div>
-                <div className='vOne-head-menu-item'>
+                </div> */}
+                {/* <div className='vOne-head-menu-item'>
                     <a href={'#'}><span>How it works</span></a>
-                </div>
+                </div> */}
                 <div className='vOne-head-menu-item'>
                     <a href={'#'}><span>Live Auction</span></a>
                 </div>
