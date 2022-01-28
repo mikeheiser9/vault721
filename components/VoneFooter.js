@@ -5,29 +5,29 @@ export default function VoneFooter() {
         <div className='vOne-footer'>
             <div className="vOne-footer-social">
                     <div className="vOne-f-social-icon">
-                        <a href={'#'} target={'_blank'}>
+                        <a href={'#'} target={'_blank'} rel={"noreferrer"} >
                             <img src={'../imgs/footer-icons/discord.png'} alt={'discord'} />
                         </a>
                     </div>
                     <div className="vOne-f-social-icon">
-                        <a href={'#'} target={'_blank'}>
+                        <a href={'#'} target={'_blank'} rel={"noreferrer"}>
                             <img src={'../imgs/footer-icons/ig.png'} alt={'ig'} />
                         </a>
                     </div>
                     <div className="vOne-f-social-icon">
-                        <a href={'#'} target={'_blank'}>
+                        <a href={'#'} target={'_blank'} rel={"noreferrer"}>
                             <img src={'../imgs/footer-icons/twitter.png'} alt={'twitter'} />
                         </a>
                     </div>
             </div>
             <div className="vOne-footer-links">
                <div className="vOne-f-links-inner">
-                <a href={'#'} target={"_blank"}>
+                <a href={'#'} target={"_blank"} rel={"noreferrer"}>
                     <span>Terms</span>
                 </a>
                </div>
                <div className="vOne-f-links-inner">
-                <a href={'#'} target={"_blank"}>
+                <a href={'#'} target={"_blank"} rel={"noreferrer"}>
                     <span>Privacy</span>
                 </a>
                </div>

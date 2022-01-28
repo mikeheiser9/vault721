@@ -43,9 +43,7 @@ export default function vOneWelcome() {
     let iconOneArr = iconOne.current.getElementsByTagName('img');
         for (let i = 0; i < iconOneArr.length; i++) {
             let canvasHeight = iconOne.current.clientHeight;
-            // console.log("canvas height ", canvasHeight)
             let y = Math.floor(Math.random() * (canvasHeight + 1)) + 1;
-            console.log("y ", y)
             let eachIcon = iconOneArr[i];
             eachIcon.style.marginTop = y+"px";
         };
