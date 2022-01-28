@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react'
 export default function BaseSoldNftCardComponent(props) {
     return (
         <div className='vOne-feat-card-cont'>
-            {console.log(props)}
             <div className='vOne-feat-card-top-data'>
                 <div className='ftl'>
                     <span>Winning Bid:</span>

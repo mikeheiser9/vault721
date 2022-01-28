@@ -10,7 +10,7 @@ export default function VonePastEvents(props) {
                 </p>
             </div>
             <div className='vOne-past-vid-cont'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY?modestbranding=1&autohide=1&showinfo=0&controls=0" frameborder="0"></iframe>
+                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY" frameborder="0" conrols="0"></iframe>
             </div>
             <div className="vOne-art-sold">
                 <div>
