@@ -4,7 +4,7 @@ import { ScrambleTextPlugin } from "gsap/dist/ScrambleTextPlugin";
 
 gsap.registerPlugin(ScrambleTextPlugin);
 
-export default function vOneWelcome() {
+export default function VoneWelcome() {
     
     const [ statusText, setStatusText ] = useState("")
     const [ emailError, setEmailError ] = useState("")
