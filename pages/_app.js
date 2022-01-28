@@ -5,7 +5,7 @@ import Head from 'next/head'
 import { useState } from 'react';
 
 
-function App({ Component, pageProps }) {
+function MyApp({ Component, pageProps }) {
 
   const [ walletStatus, setWalletStatus ] = useState("Connect Wallet")
   const [ hasProvider, setHasProvider ] = useState(false)
@@ -60,4 +60,4 @@ function App({ Component, pageProps }) {
   )  
 }
 
-export default App
+export default MyApp
