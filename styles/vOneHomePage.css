@@ -721,8 +721,8 @@
 
 .icon-wrapper img {
     position: relative;
-    width: 60px;
-    max-height: 65px;
+    width: 250px;
+    /* max-height: 65px; */
 }
 
 .icon-wrapper-2 {
@@ -742,8 +742,8 @@
 
 .icon-wrapper-2 img {
     position: relative;
-    width: 50px;
-    max-height: 50px;
+    width: 200px;
+    /* max-height: 50px; */
 }
 
 .icon-wrapper-3 {
@@ -763,8 +763,8 @@
 
 .icon-wrapper-3 img {
     position: relative;
-    width: 40px;
-    max-height: 40px;
+    width: 150px;
+    /* max-height: 40px; */
 }
 
 .icon-wrapper-4 {
@@ -784,8 +784,8 @@
 
 .icon-wrapper-4 img {
     position: relative;
-    width: 30px;
-    max-height: 30px;
+    width: 100px;
+    /* max-height: 30px; */
 }
 
 .icon-wrapper-5 {
@@ -805,8 +805,8 @@
 
 .icon-wrapper-5 img {
     position: relative;
-    width: 20px;
-    max-height: 20px;
+    width: 120px;
+    /* max-height: 20px; */
 }
 
 
