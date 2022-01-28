@@ -11,7 +11,7 @@ export default function BaseSoldNftCardComponent(props) {
                 <span>{props.listPrice}</span>
                 <span>
                     {
-                        props.dollars === null ? "(Not For Sale)" : props.dollars
+                     props.dollars === null ? "(Not For Sale)" : props.dollars
                     }
                 </span>
                 </div>
