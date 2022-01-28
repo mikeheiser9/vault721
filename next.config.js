@@ -1,7 +1,7 @@
 const withImages = require('next-images');
 module.exports =   withImages()
 module.exports = {
-  reactStrictMode: true,
+  reactStrictMode: false,
   build: {
     transpile: ['gsap']
   },
