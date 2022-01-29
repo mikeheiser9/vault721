@@ -1,6 +1,24 @@
 import { useState, useEffect } from 'react'
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger"
 
 export default function VonePartners() {
+
+    gsap.registerPlugin(ScrollTrigger);
+    
+    useEffect(() => {
+        gsap.fromTo('#partners',
+          {opacity: 0}, {opacity: 1,
+           scrollTrigger: {
+              trigger: '.vOne-partners',
+              start: "top center",
+              end: "center top",
+              scrub: "true"
+           }
+          }
+        );
+
+     }, []);
     
     const partners = [
         {
@@ -21,7 +39,7 @@ export default function VonePartners() {
     ]
     
     return (
-        <div className='vOne-partners'>
+        <div className='vOne-partners' id='partners'>
             <div className='vOne-partner-header'>
                 <h3>Our Partners</h3>
             </div>

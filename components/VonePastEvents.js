@@ -1,8 +1,40 @@
+import { useEffect, useRef } from "react"
 import BaseSoldNftCardComponent from "./BaseNftCardComponent"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger"
+
 
 export default function VonePastEvents(props) {
+
+    gsap.registerPlugin(ScrollTrigger);
+    
+    useEffect(() => {
+        gsap.fromTo('#past',
+          {opacity: 0}, {opacity: 1,
+           scrollTrigger: {
+              trigger: '.vOne-past',
+              start: "top center",
+              end: "center top",
+              scrub: "true"
+           }
+          }
+        );
+
+        gsap.fromTo('#sold',
+          {opacity: 0}, {opacity: 1,
+           scrollTrigger: {
+              trigger: '.vOne-art-sold',
+              start: "top center",
+              end: "center top",
+              scrub: "true"
+           }
+          }
+        );
+
+     }, []);
+
     return (
-        <div className='vOne-past'>
+        <div className='vOne-past' id="past">
             <div className='vOne-past-text-cont'>
                 <h3>ECHT.ART</h3>
                 <p>
@@ -14,14 +46,13 @@ export default function VonePastEvents(props) {
                     <iframe src="https://www.youtube.com/embed/hwykDw0OwMY?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
                 </div>
             </div>
-            <div className="vOne-art-sold">
+            <div className="vOne-art-sold" id="sold">
                 <div>
                     <h3>Pieces Sold</h3>
                 </div>
                 <div className="vOne-art-sold-card-cont">
                     {
                     props.featuredDummyData.map(nft => {
-                        {console.log(nft.url)} 
 
                         return (
                             <BaseSoldNftCardComponent

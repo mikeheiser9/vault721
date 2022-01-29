@@ -108,7 +108,6 @@ export default function VoneWelcome() {
                 <div className={"icon-wrapper"}>
                 <div className={"icon-cont-1"} ref={iconOne}>
                     <img src={'https://lh3.googleusercontent.com/cEpUaNBsoNFE6MwGid4Ygd_FXsimC8ao22F-npkt8XoHdtnanxc58mo15ydQ3Jj774A4GbYHVu2Apn4blk8S-C-aaqw15H9fhVnzfg=w600'} alt={'bayc8731'} />
-                    <img src={'https://lh3.googleusercontent.com/R98dZYxLKHCiiQiwaani2ylXQU3N7teGXk1FLeHsf3YSzrBWlsNsnwx6p-_IySk21o4VwHfqdMHPKErMoxJ21mC3B1a9bE6cjprF3A=w600'} alt={'b-block2862'} />
                     <img src={'https://lh3.googleusercontent.com/J3z3NPniZneCMjckO_eks_yC9iP4NYXgVj5HCNCLN1a-oOmf7isctcZoIOmtymlImvotcSJFxbULd8OK4DEqqTocyCQnd3oTTc_6wjU=w600'} alt={'bakc8731'} />
                     <img src={'https://lh3.googleusercontent.com/c6ittNY7195H7fy2y3i1XpdW7TeKe3bEgdobq5ciwF1_B9GKOYdm65diLmwL94RYayByHZDUwS1FXvjNQ0QAwxEI3u4Bz98BO37zRw=w600'} alt={'doodle300'} />
                     <img src={'https://lh3.googleusercontent.com/hjya34TP6lnVtO817ZIhLQK3ekNNrNbAypwrLzyyKoV6d8p8rWa2iXXR4JK8KPfOco5vGAC2mzIwDNeM1klKE_O3Nuo1GGDYtdT9L_E=w600'} alt={'mayc2463'} />
