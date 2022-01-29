@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import mime from 'mime';
+
 
 export default function BaseSoldNftCardComponent(props) {
     return (
@@ -17,9 +19,16 @@ export default function BaseSoldNftCardComponent(props) {
                 </div>
             </div>
             <div className='vOne-feat-card'>
-                <div className='vOne-img-cont'>
-                    <img src={props.url} alt={props.alt} />
-                </div>
+                {
+                    mime.getType(props.url) === 'video/mp4' || mime.getType(props.url) === 'video/mov' ? 
+                    <div className='vOne-vid-cont'>
+                        <video src={props.url} type={'video/mp4'} autoPlay muted loop />
+                    </div>
+                    :  
+                    <div className='vOne-img-cont'>
+                        <img src={props.url} alt={props.alt} />
+                    </div>
+                }
                 <div className='vOne-collection-info'>
                  <h5>{props.collection}</h5>
                 </div>

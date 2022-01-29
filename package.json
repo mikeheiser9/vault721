@@ -11,6 +11,7 @@
   "dependencies": {
     "firebase": "^9.6.3",
     "gsap": "file:gsap-bonus.tgz",
+    "mime": "^3.0.0",
     "next": "12.0.7",
     "next-images": "^1.8.4",
     "react": "17.0.2",

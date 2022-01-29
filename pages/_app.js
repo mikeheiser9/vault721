@@ -23,7 +23,7 @@ function MyApp({ Component, pageProps }) {
         floor: '19.19ETH'
     },
     {
-        url: 'https://lh3.googleusercontent.com/8eo7ESvs-rrR45GaCsL4pfKZlLuJaqf3UegiankINmti_DtODyHyqiLY4YLy3cJKGQUXGh09vr0P-cPkGaaxBYBiSeuzYHATtrZJ4eM',
+        url: 'https://storage.opensea.io/files/08bf714688f0d284632a1d46943e9589.mp4',
         alt: 'B-Block #905',
         listPrice: "7ETH",
         dollars: "$23,611",
