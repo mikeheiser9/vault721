@@ -21,6 +21,8 @@ export default function VonePastEvents(props) {
                 <div className="vOne-art-sold-card-cont">
                     {
                     props.featuredDummyData.map(nft => {
+                        {console.log(nft.url)} 
+
                         return (
                             <BaseSoldNftCardComponent
                                 url={nft.url}
