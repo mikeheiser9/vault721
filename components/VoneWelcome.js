@@ -20,16 +20,11 @@ export default function VoneWelcome() {
 
     const vOneHead = useRef(null)
     const vOneHeadTwo = useRef(null)
-    const vOneSubHead = useRef(null)
-    const vOnePara = useRef(null)
 
     const iconOne = useRef(null)
 
     useEffect(() => {
-        gsap.from(vOneHead.current, {color: '#000', duration: 10});
-        gsap.from(vOneHeadTwo.current, {color: '#000', duration: 10});
-        gsap.from(vOneSubHead.current, {color: '#000', duration: 10});
-        gsap.from(vOnePara.current, {color: '#000', duration: 10});
+        // header scramble
         gsap.to(vOneHead.current, {duration: 5, scrambleText:{text:"VAULT", chars:"lowerCase", revealDelay:0.5, tweenLength:false, chars:"0x7a356aDEc"}})
         gsap.to(vOneHeadTwo.current, {duration: 5, scrambleText:{text:"721", chars:"lowerCase", revealDelay:0.5, tweenLength:false, chars:"0123456789"}})
     },[]);
@@ -44,13 +39,11 @@ export default function VoneWelcome() {
         let adjustJank = 5;
         let t = d/r;
 
-        gsap.to( 
-        iconOne.current.parentNode, 
-        t,  // our calculated time
-        {
-            x: "-"+(d+adjustJank), 
-            ease: Linear.easeNone,
-            repeat: -1,
+        gsap.to(iconOne.current.parentNode, t,
+            {
+                x: "-"+(d+adjustJank), 
+                ease: Linear.easeNone,
+                repeat: -1,
             }
         );
      },[])
@@ -63,10 +56,10 @@ export default function VoneWelcome() {
                 <h1 ref={vOneHeadTwo} style={{fontWeight:100}}></h1>
             </div>
             <div className='vOne-subhead'>
-                <h2 ref={vOneSubHead}>Subheaing Here</h2>
+                <h2>Subheaing Here</h2>
             </div>
             <div className='vOne-about-hero'>
-                <p ref={vOnePara}>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tellus lectus, gravida in ipsum eu, ornare euismod mauris. Morbi quis sodales mi. Quisque non hendrerit libero.</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tellus lectus, gravida in ipsum eu, ornare euismod mauris. Morbi quis sodales mi. Quisque non hendrerit libero.</p>
             </div>
             <div className='vOne-welcome-signup'>
             <h3>Get Event Updates!</h3>

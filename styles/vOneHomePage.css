@@ -540,12 +540,22 @@
     margin-bottom: 20px;
 }
 
+.vOne-vid-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .vOne-past-vid-cont {
    position: relative;
    height: 0;
    padding-bottom: 55%;
    overflow: hidden;
    margin-top: 60px;
+   width: 80%;
+
 }
 
 .vOne-past-vid-cont iframe {
