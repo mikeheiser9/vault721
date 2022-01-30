@@ -36,9 +36,10 @@ export default function VonePastEvents(props) {
     return (
         <div className='vOne-past' id="past">
             <div className='vOne-past-text-cont'>
-                <h3>ECHT.ART</h3>
+                <h3>Past Events</h3>
                 <p>
-                Together Vault-721 and E11EVEN Hotel and Residences brought together  a one of a kind NFT gallery valued at +$25M. Guests were be immersed in art, metaverse experiences, special performances and a live auction.
+                <b>ECHT.ART: </b>
+                 Together Vault-721 and E11EVEN Hotel and Residences brought together  a one of a kind NFT gallery valued at +$25M. Guests were be immersed in art, metaverse experiences, special performances and a live auction.
                 </p>
             </div>
             <div className="vOne-vid-wrap">
