@@ -7,6 +7,7 @@ export default function VonePartners() {
     gsap.registerPlugin(ScrollTrigger);
     
     useEffect(() => {
+        if (window.innerWidth > 820) {
         gsap.fromTo('#partners',
           {opacity: 0}, {opacity: 1,
            scrollTrigger: {
@@ -17,7 +18,20 @@ export default function VonePartners() {
            }
           }
         );
-
+        } else {
+            gsap.fromTo('#partners',
+            {opacity: 0}, {opacity: 1,
+           scrollTrigger: {
+              trigger: '.vOne-partners',
+              autoAlpha: 0,
+              y: 5,
+              duration: 0.75,
+              stagger: 0.25,
+              scrub: "true",
+           }
+          }
+        );
+        }
      }, []);
     
     const partners = [

@@ -43,8 +43,24 @@ function MyApp({ Component, pageProps }) {
   return (
     <>
       <Head>
-        <title>Vault721</title>
-      </Head>
+            <title>Vault721</title>
+            <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+            <meta property="og:title" content="Vault721" />
+            <meta property="og:type" content="website" />
+            <meta property="og:image" content="../imgs/logos/721lock.png" />
+            <meta property="og:url" content="https://vault721.io" />
+            <meta name="twitter:card" content="summary_large_image" />
+
+            {/* <!--  Non-Essential, But Recommended --> */}
+            <meta property="og:description" content="Vault721 delivers a new type of accessibility to the NFT space. With unrivaled experiences and careful curation we be bring together industry elites." />
+            <meta property="og:site_name" content="Vault721" />
+            <meta name="twitter:image:alt" content="Vault721" />
+
+            {/* <!--  Non-Essential, But Required for Analytics --> */}
+            <meta name="twitter:site" content="@vault721" />
+
+            <link rel="shortcut icon" href="../imgs/logos/721favicon.png" />
+        </Head>
       <Component {...pageProps}
         walletStatus={walletStatus}
         setWalletStatus={setWalletStatus}

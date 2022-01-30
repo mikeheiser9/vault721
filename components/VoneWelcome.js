@@ -50,16 +50,16 @@ export default function VoneWelcome() {
 
     return (
         <div className='vOne-welcome-cont'>
-            <div className='vOne-welcome-half'>
+            <div className='vOne-welcome-half vOne-welcome-half-left'>
             <div className='vOne-welcome-text-wrap'>
                 <h1 ref={vOneHead}></h1>
                 <h1 ref={vOneHeadTwo} style={{fontWeight:100}}></h1>
             </div>
             <div className='vOne-subhead'>
-                <h2>Subheaing Here</h2>
+                <h2>Web3. IRL.</h2>
             </div>
             <div className='vOne-about-hero'>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus tellus lectus, gravida in ipsum eu, ornare euismod mauris. Morbi quis sodales mi. Quisque non hendrerit libero.</p>
+                <p>Vault721 delivers a new type of accessibility to the NFT space. With unrivaled experiences and careful curation we be bring together industry elites.</p>
             </div>
             <div className='vOne-welcome-signup'>
             <h3>Get Event Updates!</h3>
