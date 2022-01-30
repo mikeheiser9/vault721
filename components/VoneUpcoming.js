@@ -7,6 +7,7 @@ export default function VoneUpcoming() {
     gsap.registerPlugin(ScrollTrigger);
     
     useEffect(() => {
+        if (window.innerWidth >= 820) {
         gsap.fromTo('#upcoming',
           {opacity: 0}, {opacity: 1,
            scrollTrigger: {
@@ -17,6 +18,21 @@ export default function VoneUpcoming() {
            }
           }
         );
+        } else {
+            gsap.fromTo('#upcoming',
+          {opacity: 0}, {opacity: 1,
+           scrollTrigger: {
+              trigger: '.vOne-upcoming-cont',
+              autoAlpha: 0,
+              y: 25,
+              duration: 0.75,
+              stagger: 0.25,
+              scrub: "true"
+           }
+          }
+        );
+        }
+
      }, []);
     
     return (
