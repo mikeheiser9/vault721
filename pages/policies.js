@@ -1,4 +1,5 @@
 import { useState } from "react"
+import Link from "next/link"
 
 
 export default function Policies() {
@@ -9,9 +10,11 @@ export default function Policies() {
     return (
         <div className="policies-cont">
                 <div className="policies-home">
-                    <a href="/">
+                    <Link href={'/'}>
+                        <a>
                         <h1>VAULT</h1><h1 style={{fontWeight:100}}>721</h1>
-                    </a>
+                        </a>
+                    </Link>
                 </div>
                 <div className="policies-top">
                     <button className="vOne-primary-btn" onClick={()=>setTerms(true) && setPrivacy(false)}><p>Terms of Use</p></button>

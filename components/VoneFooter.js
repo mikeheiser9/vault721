@@ -22,12 +22,12 @@ export default function VoneFooter() {
             </div>
             <div className="vOne-footer-links">
                <div className="vOne-f-links-inner">
-                <a href={'/policies'} target={"_blank"} rel={"noreferrer"}>
+                <a href={'/policies'}>
                     <span>Terms</span>
                 </a>
                </div>
                <div className="vOne-f-links-inner">
-                <a href={'/policies'} target={"_blank"} rel={"noreferrer"}>
+                <a href={'/policies'}>
                     <span>Privacy</span>
                 </a>
                </div>
