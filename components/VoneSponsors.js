@@ -63,15 +63,15 @@ export default function VoneSponsors() {
                 <h3>SPONSORS</h3>
             </div>
             <div className="vOne-sponsor-wrap">
-            {
-                sponsors.map(spon => {
-                    return (
-                        <div className='vOne-sponsor-img-cont' key={spon.alt}>
-                            <img src={spon.url} alt={spon.alt} style={{width: spon.width}}/>
-                        </div>
-                    )
-                })
-            }
+                {
+                    sponsors.map(spon => {
+                        return (
+                            <div className='vOne-sponsor-img-cont' key={spon.alt}>
+                                <img src={spon.url} alt={spon.alt} style={{width: spon.width}}/>
+                            </div>
+                        )
+                    })
+                }
             </div>
         </div>
     )
