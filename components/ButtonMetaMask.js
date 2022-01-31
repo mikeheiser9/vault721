@@ -50,6 +50,7 @@ export default function ButtonMetaMask(props) {
         const accounts = await web3.eth.getAccounts();
         props.setAddress(accounts[0]);
         props.setWalletStatus('Connected');
+        setConnectWalletModalVisible(false);
       } catch (err) {
         console.log(err);
       }

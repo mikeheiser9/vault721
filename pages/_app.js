@@ -1,34 +1,83 @@
-import '../styles/globals.css'
-import "../styles/lp.css"
-import "../styles/vOneHomePage.css"
-import Head from 'next/head'
-import { useState } from 'react';
-
+import '../styles/globals.css';
+import '../styles/lp.css';
+import '../styles/vOneHomePage.css';
+import Head from 'next/head';
+import { useState, useRef, useEffect } from 'react';
+import RouteGuard from '../src/utils/routeGuard';
 
 function MyApp({ Component, pageProps }) {
+  const [walletStatus, setWalletStatus] = useState('Connect Wallet');
+  const [hasProvider, setHasProvider] = useState(false);
+  const [chainId, setChainId] = useState(1);
+  const [address, setAddress] = useState('');
 
-  const [ walletStatus, setWalletStatus ] = useState("Connect Wallet")
-  const [ hasProvider, setHasProvider ] = useState(false)
-  const [ chainId, setChainId ] = useState(1)
-  const [ address, setAddress ] = useState("")
+  const featuredDummyData = [
+    {
+      url: 'https://lh3.googleusercontent.com/8_qNMjKGvCsXVI-JNp_8RgrSeCUc4iXcDltVjfMJQQjRebswELCB2D2_0OjJCli-Ylr5lD4TcBkpMfYbUeFWSF0JkJzD54HQD_xH-g=w600',
+      alt: 'BAYC8731',
+      listPrice: '20ETH',
+      dollars: '$66,572.60',
+      collection: 'MAYC485',
+      floor: '19.19ETH',
+    },
+    {
+      url: 'https://storage.opensea.io/files/08bf714688f0d284632a1d46943e9589.mp4',
+      alt: 'B-Block #905',
+      listPrice: '7ETH',
+      dollars: '$23,611',
+      collection: 'BrokeBoyz',
+      floor: '0.06ETH',
+    },
+    {
+      url: '/imgs/nft-art/mutant-petey.png',
+      alt: 'MAYC23824',
+      listPrice: '11.48ETH',
+      dollars: '$35,543',
+      collection: 'MAYC23824',
+      floor: '19.19ETH',
+    },
+  ];
 
   return (
     <>
       <Head>
         <title>Vault721</title>
+        <meta name='viewport' content='initial-scale=1.0, width=device-width' />
+        <meta property='og:title' content='Vault721' />
+        <meta property='og:type' content='website' />
+        <meta property='og:image' content='../imgs/logos/721lock.png' />
+        <meta property='og:url' content='https://vault721.io' />
+        <meta name='twitter:card' content='summary_large_image' />
+
+        {/* <!--  Non-Essential, But Recommended --> */}
+        <meta
+          property='og:description'
+          content='Vault721 delivers a new type of accessibility to the NFT space. With unrivaled experiences and careful curation we be bring together industry elites.'
+        />
+        <meta property='og:site_name' content='Vault721' />
+        <meta name='twitter:image:alt' content='Vault721' />
+
+        {/* <!--  Non-Essential, But Required for Analytics --> */}
+        <meta name='twitter:site' content='@vault721' />
+
+        <link rel='shortcut icon' href='../imgs/logos/721favicon.png' />
       </Head>
-      <Component {...pageProps}
-        walletStatus={walletStatus}
-        setWalletStatus={setWalletStatus}
-        hasProvider={hasProvider}
-        setHasProvider={setHasProvider}
-        chainId={chainId}
-        setChainId={setChainId}
-        address={address}
-        setAddress={setAddress}
-      />
+      <RouteGuard>
+        <Component
+          {...pageProps}
+          walletStatus={walletStatus}
+          setWalletStatus={setWalletStatus}
+          hasProvider={hasProvider}
+          setHasProvider={setHasProvider}
+          chainId={chainId}
+          setChainId={setChainId}
+          address={address}
+          setAddress={setAddress}
+          featuredDummyData={featuredDummyData}
+        />
+      </RouteGuard>
     </>
-  )  
+  );
 }
 
-export default MyApp
+export default MyApp;

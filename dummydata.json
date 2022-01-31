@@ -1,0 +1,40 @@
+// NFT data structure
+
+{
+    "contract_address": "",
+    "token_id": "",
+    "collection_name": "",
+    "artist_name": "",
+    "collection_description": "",
+    "vault_collections": {}, // this is where i envision the event data to be so we can use the auction start and end time here if that makes sense to you guys
+    "owner_wallet": "",
+    "starting_bid": "",
+    "auction_start": "",
+    "auction_end": "",
+    "active_bids": {
+        "bid_amount": "",
+        "bidder_wallet": "",
+        "timestamp":""
+    },
+    "winning_bid": {
+        "bid_amount": "",
+        "bidder_wallet": "",
+        "timestamp":""
+    }
+}
+
+// Event data structure
+
+{
+    "event_name": "",
+    "event_date": "",
+    "event_auction_start": "",
+    "event_auction_end": "",
+    "event_description": "",
+    "event_location": {
+        "venue_name": "",
+        "venue_address": "",
+        "event_start_time": "",
+        "event_end_time": "",
+    }
+}
