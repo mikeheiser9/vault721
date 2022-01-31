@@ -52,7 +52,7 @@ export default function VoneUpcoming() {
                 <p>Join our mailing list for the latest Vault721 event schedule and stay in the know about the best and most exclusive IRL NFT events all over the world.</p>
                 <button className={"vOne-upcoming-btn-primary"} onClick={scrollToEmail}><p>Join mailing list</p></button>
             </div>
-        </div>
+        </div>  
     )
 }
 
