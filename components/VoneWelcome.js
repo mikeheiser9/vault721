@@ -12,6 +12,10 @@ export default function VoneWelcome() {
     const [ validEmail, setValidEmail ] = useState(false)
     const emailMsg = useRef(null)
 
+    // const scrollToEmail = ()=> {
+    //     emailScroll.current.scrollIntoView({block: 'center', inline: 'center', behavior: 'smooth'});
+    // }
+
     const emailRegex = /(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
 
     useEffect(()=>{
@@ -66,7 +70,7 @@ export default function VoneWelcome() {
              <form action="https://vault721.us20.list-manage.com/subscribe/post" method='POST'>
              <input type="hidden" name="u" value="3d36402b48706ce28b9fc8d89" />
             <input type="hidden" name="id" value="253c887209" />
-              <div className='vOne-form-inner-cont'>
+              <div className='vOne-form-inner-cont' id={'email'}>
                <div className={'vOne-contact-input'}>
                     <input onChange={(e)=>{
                         setStatusText("")

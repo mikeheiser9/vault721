@@ -1,10 +1,14 @@
-import { useEffect, useRef } from "react"
+import { useEffect } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 
 export default function VoneUpcoming() {
     gsap.registerPlugin(ScrollTrigger);
+
+    const scrollToEmail = () => {
+        document.getElementById('email').scrollIntoView({block: 'center', inline: 'center', behavior: 'smooth'});
+    }
     
     useEffect(() => {
         if (window.innerWidth >= 820) {
@@ -46,8 +50,9 @@ export default function VoneUpcoming() {
             <div className="vOne-upcoming-inner vOne-upcoming-inner-right">
                 <h2>Get Event Updates</h2>
                 <p>Join our mailing list for the latest Vault721 event schedule and stay in the know about the best and most exclusive IRL NFT events all over the world.</p>
-                <button className={"vOne-upcoming-btn-primary"} onClick={()=>window.scrollBy(0,-300)}><p>Join mailing list</p></button>
+                <button className={"vOne-upcoming-btn-primary"} onClick={scrollToEmail}><p>Join mailing list</p></button>
             </div>
         </div>
     )
 }
+

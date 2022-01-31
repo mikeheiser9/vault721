@@ -39,7 +39,7 @@ export default function VonePastSold(props) {
     return (
             <div className="vOne-art-sold" id="sold">
                 <div>
-                    <h3>Pieces Sold</h3>
+                    <h3>PREVIOUS SALES</h3>
                 </div>
                 <div className="vOne-art-sold-card-cont">
                     {
