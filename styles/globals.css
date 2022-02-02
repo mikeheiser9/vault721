@@ -1,4 +1,8 @@
 @import '~antd/dist/antd.css';
+@import './adminHeader.css';
+@import './hamburgerMenu.css';
+@import './adminGlobal.css';
+@import './login.css';
 @font-face {
   font-family: 'Bakerville';
   src: url('../public/fonts/Baskerville-SemiBold-05.ttf');
@@ -52,6 +56,9 @@ body {
   color: #fafafa;
   font-family: 'Avenir';
   scroll-behavior: smooth;
+}
+body.light {
+  background-color: #f6fafe;
 }
 
 * {

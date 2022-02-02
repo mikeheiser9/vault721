@@ -1,0 +1,197 @@
+.header__container {
+  display: flex;
+  flex-direction: row;
+  height: 70px;
+  justify-content: flex-end;
+}
+@media (max-width: 1199px) {
+  .header__container {
+    position: fixed;
+    width: 100%;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    background: #fff;
+    padding: 0 30px;
+  }
+}
+@media (max-width: 640px) {
+  .header__container {
+    padding: 0 15px;
+  }
+}
+@media (min-width: 1200px) {
+  .header__container {
+    margin-left: 0px;
+  }
+}
+.header__container .header__title-container {
+  flex-basis: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 767.98px) {
+  .header__container .header__title-container {
+    flex-basis: 40%;
+  }
+}
+@media (min-width: 768px) {
+  .header__container .header__title-container {
+    flex-basis: 70%;
+    justify-content: left;
+  }
+}
+.header__container .header__title-container .page-name__title {
+  flex-basis: 5%;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: 0.3px;
+  color: #252733;
+}
+@media (max-width: 575.98px) {
+  .header__container .header__title-container .page-name__title {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .header__container .header__title-container .page-name__title {
+    margin-left: 70px;
+  }
+}
+@media (min-width: 1200px) {
+  .header__container .header__title-container .page-name__title {
+    margin-left: 20px;
+  }
+}
+.header__container .header__icon-group-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 20px;
+}
+@media (max-width: 640px) {
+  .header__container .header__icon-group-container {
+    display: none;
+  }
+}
+.header__container .header__icon-group-container .notification-icon__container {
+  flex-basis: 20px;
+}
+.header__container .header__icon-group-container svg {
+  height: 25px;
+  width: 25px;
+}
+.header__container .header__icon-group-container svg:hover {
+  transition: 0.9s;
+  transform: rotateY(180deg);
+  cursor: pointer;
+}
+.header__container .header__icon-group-container .calendar_icon {
+  fill: #3df2b0 !important;
+}
+.header__container
+  .header__icon-group-container
+  .notification__icon__container
+  svg
+  path:hover {
+  fill: #3df2b0;
+}
+.header__container .header__user-info-group-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+@media (max-width: 640px) {
+  .header__container .header__user-info-group-container {
+    padding-left: 10px;
+  }
+}
+.header__container .header__user-info-group-container .verticalLine {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 40%;
+  background: #ccd2d5;
+}
+@media (max-width: 640px) {
+  .header__container .header__user-info-group-container .verticalLine {
+    display: none;
+  }
+}
+.header__container .header__user-info-group-container .user-name {
+  font-family: 'Mulish-SemiBold', sans-serif;
+  font-size: 14px;
+  color: #252733;
+  padding: 0 15px;
+}
+@media (max-width: 640px) {
+  .header__container .header__user-info-group-container .user-name {
+    display: none;
+  }
+}
+.header__container .header__user-info-group-container .sb-avatar {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50px !important;
+  border: 2px solid #ccd2d5;
+}
+.header__container .header__user-info-group-container .sb-avatar:hover {
+  box-shadow: 0 0 10px #ccd2d5;
+}
+.header__container
+  .header__user-info-group-container
+  .sb-avatar
+  .sb-avatar__image {
+  width: 40px;
+  height: 40px;
+  vertical-align: 'middle';
+  border-radius: 20px;
+  margin-top: 3px;
+}
+.header__container .header__user-info-group-container .sb-avatar > span {
+  margin: 3px !important;
+}
+.user-cta__btn--my-account,
+.user-cta__btn--logout {
+  text-align: center;
+  width: 100px !important;
+  margin: 5px !important;
+}
+.user-cta__btn--my-account:hover,
+.user-cta__btn--logout:hover {
+  color: #fff !important;
+  background-color: red !important;
+  border-color: red !important;
+}
+.user-cta__btn--my-account:hover {
+  color: #fff !important;
+  background-color: blue !important;
+  border-color: blue !important;
+}
+.user-cta__btn--logout:hover {
+  color: #fff !important;
+  background-color: red !important;
+  border-color: red !important;
+}
+/*--responsive--*/
+body[dir='rtl'] .header__user-info-group-container .verticalLine {
+  left: unset;
+  right: 0;
+}
+body[dir='rtl']
+  .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+  right: 0;
+}
+body[dir='rtl']
+  .settings-page-container
+  .settings-change-btn
+  .ant-radio-button-wrapper-checked::before {
+  right: 0;
+}
+
+.dashboard-section__wrapper {
+  flex-basis: 100%;
+}

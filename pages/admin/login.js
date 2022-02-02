@@ -2,11 +2,10 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Input, Button, Form, Row, Col } from 'antd';
 import { openNotificationWithIcon } from '../../src/utils/helper';
-import { auth } from '../_app';
+import { auth } from '../../firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 function Login() {
   // fetch data
-
   useEffect(() => {}, []);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -28,6 +27,7 @@ function Login() {
           setLoading(false);
           const user = userCredential.user;
           localStorage.setItem('uid', user.uid);
+          localStorage.setItem('user', user.email);
           let returnUrl = router.query.returnUrl || '/admin/nft';
           if (returnUrl.startsWith('/admin')) {
             returnUrl = router.query.returnUrl;
@@ -108,6 +108,34 @@ function Login() {
               </div>
             </div>
           </Form>
+        </Col>
+        <Col
+          className='login-right-section__wrapper '
+          sm={12}
+          md={12}
+          lg={14}
+          xl={14}
+          xs={24}
+        >
+          <div className='login-paragraph__wrapper'>
+            <div className='login-paragraph__title col-sm-7'>
+              <span>Welcome to Vault721</span>
+            </div>
+            <div className='login-paragraph__body col-sm-7'>
+              <span>
+                Lorem Ipsum is simply dummy text of the printing and typesetting
+                industry. Lorem Ipsum has been the industrys standard dummy text
+                ever since the 1500s, when an unknown printer took a galley of
+                type and scrambled it to make a type specimen book. It has
+                survived not only five centuries, but also the leap into
+                electronic typesetting, remaining essentially unchanged. It was
+                popularised in the 1960s with the release of Letraset sheets
+                containing Lorem Ipsum passages, and more recently with desktop
+                publishing software like Aldus PageMaker including versions of
+                Lorem Ipsum.
+              </span>
+            </div>
+          </div>
         </Col>
       </Row>
     </div>

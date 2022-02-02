@@ -1,7 +1,7 @@
-import { Table, Space, Pagination } from 'antd';
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { Table, Space, Pagination, Button } from 'antd';
+import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/router';
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { openNotificationWithIcon } from '../../../src/utils/helper';
 import Modal from 'antd/lib/modal/Modal';
 import {
@@ -12,8 +12,11 @@ import {
   startAt,
   limitToFirst,
   remove,
+  endAt,
+  limitToLast,
 } from 'firebase/database';
 import { db } from '../../../firebase';
+import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
 const Nft = () => {
   const router = useRouter();
   //loader
@@ -29,9 +32,9 @@ const Nft = () => {
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
-
   const nftDataKeyRef = useRef();
   nftDataKeyRef.current = nftsDataKeyState;
+
   const columns = [
     {
       title: 'No',
@@ -47,6 +50,11 @@ const Nft = () => {
     {
       title: 'Artist Name',
       dataIndex: 'artist_name',
+      key: 'collection_name',
+    },
+    {
+      title: 'Starting Bid',
+      dataIndex: 'starting_bid',
       key: 'collection_name',
     },
     {
@@ -94,57 +102,72 @@ const Nft = () => {
 
   //get all NFT data count
   const getAllNftCount = () => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        setLoading(true);
-        const nftDataRef = ref(db, 'nft-data');
-        onValue(nftDataRef, (snapshot) => {
+    try {
+      setLoading(true);
+      const nftDataRef = ref(db, 'nft-data');
+      onValue(
+        nftDataRef,
+        (snapshot) => {
           const size = snapshot.size;
+          size === 0 && setLoading(false);
           size && setTotalNftDataCountState(size);
           let tempArray = [];
           snapshot.forEach(function (childSnapshot) {
             tempArray.push(childSnapshot.key);
           });
-          setNftsDataKeyState(tempArray);
+          setNftsDataKeyState(tempArray.reverse());
           tempArray.length > 0 && getNfts();
-        });
-        resolve();
-      } catch (err) {
-        console.log('err', err.message);
-        reject(err.message);
-        openNotificationWithIcon('error', 'server error!');
-      }
-    });
+        },
+        {
+          onlyOnce: true,
+        }
+      );
+    } catch (err) {
+      console.log('err', err.message);
+      setLoading(false);
+      openNotificationWithIcon('error', 'server error!');
+    }
   };
-  const getNfts = useCallback(
-    (currentPage = currentPageState, pageDataSize = pageDataSizeState) => {
-      try {
-        setLoading(true);
-        const start = nftDataKeyRef.current[(currentPage - 1) * pageDataSize];
-        const recentPostsRef = query(
-          ref(db, 'nft-data'),
-          orderByKey(),
-          startAt(start),
-          limitToFirst(pageDataSize)
-        );
-        onValue(recentPostsRef, (snapshot) => {
-          const data = snapshot.val();
-          let nftDataArray = Object.keys(data).map((key) => ({
-            ...data[key],
-            key: key,
-          }));
-          console.log({ nftDataArray });
-          setNftsDataState(nftDataArray);
-        });
-        setLoading(false);
-      } catch (err) {
-        setLoading(false);
-        console.log('err', err.message);
-        openNotificationWithIcon('error', 'server error!');
+
+  const getNfts = (
+    currentPage = currentPageState,
+    pageDataSize = pageDataSizeState,
+    nftsDataKeys
+  ) => {
+    try {
+      if (!nftsDataKeys) {
+        nftsDataKeys = nftDataKeyRef.current;
       }
-    },
-    [currentPageState, pageDataSizeState]
-  );
+      setLoading(true);
+      const start = nftsDataKeys[(currentPage - 1) * pageDataSize];
+      const nftRef = query(
+        ref(db, 'nft-data'),
+        orderByKey(),
+        endAt(start),
+        limitToLast(pageDataSize)
+      );
+      // const nftRef = query(
+      //   ref(db, 'nft-data'),
+      //   orderByKey(),
+      //   startAt(start),
+      //   limitToFirst(pageDataSize)
+      // );
+      onValue(nftRef, (snapshot) => {
+        const data = snapshot.val();
+        let nftDataArray = Object.keys(data).map((key) => ({
+          ...data[key],
+          key: key,
+        }));
+        setNftsDataState(nftDataArray);
+      });
+      setLoading(false);
+    } catch (err) {
+      setLoading(false);
+      console.log('err', err.message);
+      openNotificationWithIcon('error', 'server error!');
+    }
+  };
+
   const onChangePage = async (page, pageSize) => {
     try {
       await getNfts(page, pageSize);
@@ -156,12 +179,18 @@ const Nft = () => {
     setPageDataSizeState(pageSize);
     setCurrentPageState(page);
   };
+
   //for delete NFT
   const handleDeleteNft = async () => {
     if (nftIdToBeDeleted) {
       try {
         setDeleteLoader(true);
         await remove(ref(db, `nft-data/${nftIdToBeDeleted}`));
+        let tempNftsDataKeys = nftsDataKeyState.filter(
+          (key) => key !== nftIdToBeDeleted
+        );
+        setNftsDataKeyState(tempNftsDataKeys);
+        getNfts(undefined, undefined, tempNftsDataKeys);
         setDeleteLoader(false);
         setDeleteConfirmModalVisible(false);
       } catch (err) {
@@ -174,28 +203,40 @@ const Nft = () => {
   };
 
   return (
-    <>
+    <DashBoardWrapper>
+      <Button
+        type='primary'
+        shape='round'
+        icon={<PlusOutlined />}
+        size='large'
+        className='row'
+        onClick={() => router.push('/admin/nft/add')}
+      >
+        Add new
+      </Button>
       <Table
         className=''
         columns={columns}
-        dataSource={nftsDataState}
+        dataSource={nftsDataState.reverse()}
         loading={loading}
         pagination={false}
         locale={{
           emptyText: 'No data found!',
         }}
       />
-      <Pagination
-        showSizeChanger
-        onChange={onChangePage}
-        current={currentPageState}
-        total={totalNftDataCountState}
-        pageSizeOptions={['10', '20', '50']}
-        responsive={true}
-        showTotal={(totalNftDataCountState, range) =>
-          `${range[0]}-${range[1]} of  ${totalNftDataCountState} items`
-        }
-      />
+      {nftsDataState.length > 0 && (
+        <Pagination
+          showSizeChanger
+          onChange={onChangePage}
+          current={currentPageState}
+          total={totalNftDataCountState}
+          pageSizeOptions={['10', '20', '50']}
+          responsive={true}
+          showTotal={(totalNftDataCountState, range) =>
+            `${range[0]}-${range[1]} of  ${totalNftDataCountState} items`
+          }
+        />
+      )}
       <Modal
         title='Are you sure you want to delete this NFT ?'
         visible={deleteConfirmModalVisible}
@@ -210,7 +251,7 @@ const Nft = () => {
           disabled: deleteLoader,
         }}
       ></Modal>
-    </>
+    </DashBoardWrapper>
   );
 };
 

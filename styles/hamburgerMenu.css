@@ -1,0 +1,189 @@
+.hamburgermenu-container .sidebar__container {
+  background-color: #2c3a3b;
+  text-align: center;
+  flex-basis: 20%;
+}
+.hamburgermenu-container .sidebar__container .sidebar-logo__wrapper {
+  padding: 50px 0 0 0;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-logo__wrapper
+  .sidebar-logo__icon,
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-logo__wrapper
+  .sidebar-logo__writting {
+  margin: 0 5px 0 5px;
+}
+.hamburgermenu-container .sidebar__container .sidebar-icon-group__wrapper {
+  margin: 5px 0 0 0;
+  padding: 0 0 0 0;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .link {
+  text-decoration: none !important;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .sidebar-icon__wrapper {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-start;
+  border-left: 2px solid #2c3a3b;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .sidebar-icon__wrapper:hover {
+  background-color: #3c494b;
+  cursor: pointer;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .sidebar-icon__wrapper
+  .sidebar__icon {
+  width: 10px;
+  text-align: center;
+  flex-basis: 40%;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .sidebar-icon__wrapper
+  .sidebar__text {
+  color: #a4a6b3;
+  /* font-family: 'Rubik-Regular', sans-serif; */
+  font-size: 14px;
+  line-height: 18.96px;
+  letter-spacing: 0.2px;
+  text-align: left;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .active {
+  border-left: 2px solid #3df2b0;
+  cursor: pointer;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .active
+  span {
+  color: #3df2b0 !important;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .active
+  .calendar_icon {
+  fill: #3df2b0 !important;
+}
+.hamburgermenu-container
+  .sidebar__container
+  .sidebar-icon-group__wrapper
+  .active
+  svg
+  path {
+  stroke: #3df2b0;
+  fill: #3df2b0;
+  /* Position and sizing of burger button */
+}
+.hamburgermenu-container .bm-burger-button {
+  position: fixed;
+  width: 36px;
+  height: 30px;
+  left: 30px;
+  top: 20px;
+}
+@media (max-width: 640px) {
+  .hamburgermenu-container .bm-burger-button {
+    left: 15px;
+  }
+}
+@media (min-width: 1200px) {
+  .hamburgermenu-container .bm-burger-button {
+    display: none;
+  }
+}
+.hamburgermenu-container .bm-burger-button span:nth-child(2) {
+  left: 5px !important;
+}
+.hamburgermenu-container .bm-burger-button span:nth-child(3) {
+  left: 10px !important;
+}
+/* Color/shape of burger icon bars */
+.bm-burger-bars {
+  background: #252733;
+  border-radius: 40px;
+}
+/* Color/shape of burger icon bars on hover*/
+.bm-burger-bars-hover {
+  background: #a90000;
+}
+/* Position and sizing of clickable cross button */
+.bm-cross-button {
+  height: 24px;
+  width: 24px;
+}
+@media (min-width: 1200px) {
+  .bm-cross-button {
+    display: none !important;
+  }
+}
+/* Color/shape of close button cross */
+.bm-cross {
+  background: #bdc3c7;
+}
+/*
+   Sidebar wrapper styles
+   Note: Beware of modifying this element as it can break the animations - you should not need to touch it in most cases
+   */
+@media (min-width: 1200px) {
+  .bm-menu-wrap {
+    display: block !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/* General sidebar styles */
+.bm-menu {
+  background: #2c3a3b;
+  font-size: 1.15em;
+}
+/* Morph shape necessary with bubble or elastic */
+.bm-morph-shape {
+  fill: #2c3a3b;
+}
+/* Wrapper for item list */
+.bm-item-list {
+  color: #2c3a3b;
+}
+/* Individual item */
+.bm-item {
+  display: inline-block;
+}
+/* Styling of overlay */
+.bm-overlay {
+  background: #2c3a3b;
+}
+@media (min-width: 1200px) {
+  .bm-overlay {
+    display: none !important;
+  }
+}
+.sidebar-icon__wrapper .anticon svg {
+  color: #a4a6b3;
+}
+
+/* temp css */
+.sidebar-logo__wrapper {
+  color: white;
+}

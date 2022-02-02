@@ -2,7 +2,7 @@ import '../styles/globals.css';
 import '../styles/lp.css';
 import '../styles/vOneHomePage.css';
 import Head from 'next/head';
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
 
 function MyApp({ Component, pageProps }) {
