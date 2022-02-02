@@ -40,6 +40,19 @@ function MyApp({ Component, pageProps }) {
     }
   ];
 
+const eventDummy = 
+  {
+    "event_name": "Miami Boat Week",
+    "event_date": "2/19/2021",
+    "event_description": "On february 19th we will do some crazy dope shit at this awesome house and 2 yachts and you can buy art and drink booze and do other cool shit and see cool performances and play with baby goats and look at mermaids and mermen who arent actually mermaids and mermen but just people dressed that way. And Petey and Jimmy are hosting and they arent real either their NFTs and weird people named them cause theyre weird",
+    "event_location": {
+        "venue_name": "House",
+        "venue_address": "123 abc street, Miami FL",
+        "event_start_time": "Noon",
+        "event_end_time": "Midnight",
+    }
+  };
+
   return (
     <>
       <Head>
@@ -71,6 +84,7 @@ function MyApp({ Component, pageProps }) {
         address={address}
         setAddress={setAddress}
         featuredDummyData={featuredDummyData}
+        eventDummy={eventDummy}
       />
     </>
   )  
