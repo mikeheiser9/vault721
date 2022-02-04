@@ -7,6 +7,7 @@ import {
   serverTimestamp,
   orderByChild,
   equalTo,
+  update,
 } from 'firebase/database';
 import axios from 'axios';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
@@ -66,9 +67,14 @@ const AddNFT = () => {
         db,
         'nft-data/' + newNftRef.key + '/vault_collections'
       );
-      vault_collections.forEach((collection) => {
-        push(vaultCollectionsRef, collection);
-      });
+      vault_collections &&
+        vault_collections?.length > 0 &&
+        vault_collections.forEach((collection) => {
+          update(vaultCollectionsRef, {
+            [collection.vault_collection_name]: collection,
+          });
+          // push(vaultCollectionsRef, collection);
+        });
       router.push('/admin/nft');
       openNotificationWithIcon('success', 'Nft added successfully!');
       setSubmitLoader(false);
@@ -82,15 +88,14 @@ const AddNFT = () => {
     const { tokenId, contractAddress } = values;
     try {
       setLoadingDataFromOpensea(true);
-
-      const recentPostsRef = query(
+      const nftRef = query(
         ref(db, 'nft-data'),
         orderByChild('token_id'),
         equalTo(tokenId)
       );
 
       onValue(
-        recentPostsRef,
+        nftRef,
         async (snapshot) => {
           const data = snapshot.exists();
           if (data) {

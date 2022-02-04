@@ -1,5 +1,14 @@
 import { db } from '../../../../firebase';
-import { ref, push, serverTimestamp } from 'firebase/database';
+import {
+  ref,
+  push,
+  serverTimestamp,
+  update,
+  orderByChild,
+  equalTo,
+  query,
+  onValue,
+} from 'firebase/database';
 import { Button, Card, Col, Form, Row } from 'antd';
 import { useState } from 'react/cjs/react.development';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
@@ -13,46 +22,74 @@ const AddEvent = () => {
 
   //submit nft
   const handleSubmitForm = async (values) => {
-    let { venue_name, event_name, event_description, venue_address } = values;
-    let event_auction_start = moment(values.event_auction_start).format(
-      'YYYY-MM-YY'
-    );
-    let event_auction_end = moment(values.event_auction_end).format(
-      'YYYY-MM-YY'
-    );
-    let event_start_time = moment(values.event_start_time).format('HH:mm:ss:a');
-    let event_end_time = moment(values.event_end_time).format('HH:mm:ss:a');
-    let event_date = moment(values.event_date).format('YYYY-MM-YY');
-    let vault_collections = values.vault_collections;
-    let created = serverTimestamp();
-    setSubmitLoader(true);
-    if (!event_description) {
-      event_description = '';
-    }
     try {
-      const eventRef = await ref(db, 'events');
-      const newEventRef = await push(eventRef, {
-        event_auction_start,
-        event_auction_end,
-        event_start_time,
-        event_end_time,
-        event_date,
-        venue_name,
-        event_name,
-        event_description,
-        venue_address,
-        created,
-      });
-      const vaultCollectionsRef = await ref(
-        db,
-        'events/' + newEventRef.key + '/vault_collections'
+      let { venue_name, event_name, event_description, venue_address } = values;
+      let event_auction_start = moment(values.event_auction_start).format(
+        'YYYY-MM-YY'
       );
-      vault_collections.forEach((collection) => {
-        push(vaultCollectionsRef, collection);
-      });
-      openNotificationWithIcon('success', 'Event added successfully!');
-      router.push('/admin/event');
-      setSubmitLoader(false);
+      let event_auction_end = moment(values.event_auction_end).format(
+        'YYYY-MM-YY'
+      );
+      let event_start_time = moment(values.event_start_time).format(
+        'HH:mm:ss:a'
+      );
+      let event_end_time = moment(values.event_end_time).format('HH:mm:ss:a');
+      let event_date = moment(values.event_date).format('YYYY-MM-YY');
+      let vault_collections = values.vault_collections;
+      let created = serverTimestamp();
+      setSubmitLoader(true);
+      const eventCheckRef = query(
+        ref(db, 'events'),
+        orderByChild('event_name'),
+        equalTo(event_name)
+      );
+      onValue(
+        eventCheckRef,
+        async (snapshot) => {
+          const data = snapshot.exists();
+          if (data) {
+            openNotificationWithIcon('error', 'This event already exist');
+            setSubmitLoader(false);
+            false;
+            return;
+          } else {
+            if (!event_description) {
+              event_description = '';
+            }
+            const eventRef = await ref(db, 'events');
+            const newEventRef = await push(eventRef, {
+              event_auction_start,
+              event_auction_end,
+              event_start_time,
+              event_end_time,
+              event_date,
+              venue_name,
+              event_name,
+              event_description,
+              venue_address,
+              created,
+            });
+            const vaultCollectionsRef = await ref(
+              db,
+              'events/' + newEventRef.key + '/vault_collections'
+            );
+            vault_collections &&
+              vault_collections?.length > 0 &&
+              vault_collections.forEach((collection) => {
+                update(vaultCollectionsRef, {
+                  [collection.vault_collection_name]: collection,
+                });
+                // push(vaultCollectionsRef, collection);
+              });
+            openNotificationWithIcon('success', 'Event added successfully!');
+            router.push('/admin/event');
+            setSubmitLoader(false);
+          }
+        },
+        {
+          onlyOnce: true,
+        }
+      );
     } catch (err) {
       setSubmitLoader(false);
       console.log(err.message);

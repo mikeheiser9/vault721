@@ -132,6 +132,11 @@ const Event = () => {
       }
       setLoading(true);
       const start = eventsDataKeys[(currentPage - 1) * pageDataSize];
+      if (!start) {
+        setEventsDataState([]);
+        setLoading(false);
+        return;
+      }
       const eventRef = query(
         ref(db, 'events'),
         orderByKey(),

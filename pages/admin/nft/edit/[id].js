@@ -59,9 +59,14 @@ const EditNFT = () => {
         db,
         'nft-data/' + id + '/vault_collections'
       );
-      vault_collections.forEach((collection) => {
-        push(vaultCollectionsRef, collection);
-      });
+      vault_collections &&
+        vault_collections?.length > 0 &&
+        vault_collections.forEach((collection) => {
+          update(vaultCollectionsRef, {
+            [collection.vault_collection_name]: collection,
+          });
+          // push(vaultCollectionsRef, collection);
+        });
       router.push('/admin/nft');
       setSubmitLoader(false);
     } catch (err) {
@@ -74,13 +79,19 @@ const EditNFT = () => {
     try {
       setLoadingData(true);
       const recentPostsRef = ref(db, `nft-data/${id}`);
-      onValue(recentPostsRef, (snapshot) => {
-        const data = snapshot.val();
-        if (data) {
-          setFormDataFunc(data);
-          setLoadingData(false);
+      onValue(
+        recentPostsRef,
+        (snapshot) => {
+          const data = snapshot.val();
+          if (data) {
+            setFormDataFunc(data);
+            setLoadingData(false);
+          }
+        },
+        {
+          onlyOnce: true,
         }
-      });
+      );
     } catch (err) {
       setLoadingData(false);
       openNotificationWithIcon('error', err.message);
@@ -121,6 +132,7 @@ const EditNFT = () => {
         tempInitialValue['vault_collections'] = tempVaultCollections;
       }
     }
+    tempInitialValue['vault_collections'] = tempVaultCollections;
     setInitialValue(tempInitialValue);
   };
 

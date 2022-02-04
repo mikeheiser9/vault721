@@ -17,6 +17,11 @@ import {
 } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
+import {
+  fetchEventByEventName,
+  fetchNFTByID,
+} from '../../../src/services/event';
+
 const Nft = () => {
   const router = useRouter();
   //loader
@@ -140,6 +145,11 @@ const Nft = () => {
       }
       setLoading(true);
       const start = nftsDataKeys[(currentPage - 1) * pageDataSize];
+      if (!start) {
+        setNftsDataState([]);
+        setLoading(false);
+        return;
+      }
       const nftRef = query(
         ref(db, 'nft-data'),
         orderByKey(),
@@ -152,14 +162,20 @@ const Nft = () => {
       //   startAt(start),
       //   limitToFirst(pageDataSize)
       // );
-      onValue(nftRef, (snapshot) => {
-        const data = snapshot.val();
-        let nftDataArray = Object.keys(data).map((key) => ({
-          ...data[key],
-          key: key,
-        }));
-        setNftsDataState(nftDataArray);
-      });
+      onValue(
+        nftRef,
+        (snapshot) => {
+          const data = snapshot.val();
+          let nftDataArray = Object.keys(data).map((key) => ({
+            ...data[key],
+            key: key,
+          }));
+          setNftsDataState(nftDataArray);
+        },
+        {
+          onlyOnce: true,
+        }
+      );
       setLoading(false);
     } catch (err) {
       setLoading(false);

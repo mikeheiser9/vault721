@@ -59,7 +59,10 @@ const EditEvent = () => {
         'events/' + id + '/vault_collections'
       );
       vault_collections.forEach((collection) => {
-        push(vaultCollectionsRef, collection);
+        update(vaultCollectionsRef, {
+          [collection.vault_collection_name]: collection,
+        });
+        // push(vaultCollectionsRef, collection);
       });
       openNotificationWithIcon('success', 'Event updated successfully!');
       router.push('/admin/event');
