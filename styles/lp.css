@@ -1,352 +1,351 @@
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Tenor+Sans&display=swap');
 
 .lp-cont {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    overflow-x: hidden;
-    overflow-y: scroll;
-    min-height: 100vh;
-    padding: 2% 5%;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  min-height: 100vh;
+  padding: 2% 5%;
 }
 
 .lp-head {
-    position: relative;
-    width: 100%;
-    height: 90px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-bottom: 1px solid #1f1f1f;
+  position: relative;
+  width: 100%;
+  height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #1f1f1f;
 }
 
 .lp-head h1 {
-    position: relative;
-    font-weight: 300;
-    font-size: 40px;
+  position: relative;
+  font-weight: 300;
+  font-size: 40px;
 }
 
 .lp-head h1 span {
-    font-weight: 100;
+  font-weight: 100;
 }
 
 .lp-welcome-cont {
-    position: relative;
-    display: flex;
-    flex-flow: column;
-    width: 100%;
-    height: 100vh;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  width: 100%;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
 }
 
 .lp-welcome-text-wrap {
-    position: relative;
-    width: 100%;
-    text-align: center;
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: center;
+  position: relative;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
 }
 
 .lp-welcome-text-wrap h1 {
-    font-size: 10vw;
-    font-weight: 300;
-    letter-spacing: 5px;
-    margin-bottom: 0;
-    margin-top: 0;
+  font-size: 10vw;
+  font-weight: 300;
+  letter-spacing: 5px;
+  margin-bottom: 0;
+  margin-top: 0;
 }
 
 .lp-subhead {
-    position: relative;
-    width: 100%;
-    text-align: center;
+  position: relative;
+  width: 100%;
+  text-align: center;
 }
 
 .lp-subhead h2 {
-    font-weight: 100;
-    text-transform: uppercase;
-    letter-spacing: 4px;
+  font-weight: 100;
+  text-transform: uppercase;
+  letter-spacing: 4px;
 }
 
 .lp-arrow-dwn {
-    position: relative;
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: center;
-    align-items: center;
-    padding-top: 50px;
+  position: relative;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
 }
 
 .lp-arrow-dwn span:first-child {
-    width: 1px;
-    background: #fff;
-    height: 30px;
-    -webkit-transform: rotate(45deg);
-    -moz-transform: rotate(45deg);
-    transform: rotate(-45deg);
-    margin-right: 20px;
+  width: 1px;
+  background: #fff;
+  height: 30px;
+  -webkit-transform: rotate(45deg);
+  -moz-transform: rotate(45deg);
+  transform: rotate(-45deg);
+  margin-right: 20px;
 }
 
 .lp-arrow-dwn span:last-child {
-    width: 1px;
-    background: #fff;
-    height: 30px;
-    -webkit-transform: rotate(45deg);
-    -moz-transform: rotate(45deg);
-    transform: rotate(45deg);
+  width: 1px;
+  background: #fff;
+  height: 30px;
+  -webkit-transform: rotate(45deg);
+  -moz-transform: rotate(45deg);
+  transform: rotate(45deg);
 }
 
 .lp-upcoming-cont {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-flow: column;
-    justify-content: center;
-    align-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .lp-upcoming-wrap {
-    position: relative;
-    max-width: 1000px;
-    width: 100%;
+  position: relative;
+  max-width: 1000px;
+  width: 100%;
 }
 
 .lp-upcoming-head {
-    position: relative;
-    width: 100%;
-    border-bottom: 1px solid #454545
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid #454545;
 }
 
 .lp-upcoming-head h3 {
-    font-size: 48px;
-    font-weight: 300;
-    color: #fff;
-    margin-top: 0;
-    margin-bottom: 10px;
+  font-size: 48px;
+  font-weight: 300;
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 10px;
 }
 
 .lp-upcoming-head h3 span {
-    font-weight: 100;
+  font-weight: 100;
 }
 
 .lp-upcoming-subhead h4 {
-    font-weight: 300;
-    font-size: 30px;
+  font-weight: 300;
+  font-size: 30px;
 }
 
 .lp-upcoming-subhead h5 {
-    font-weight: 100;
-    font-size: 22px;
+  font-weight: 100;
+  font-size: 22px;
 }
 
 .lp-form-cont {
-    position: relative;
-    width: 100%;
-    margin-bottom: 50px;
+  position: relative;
+  width: 100%;
+  margin-bottom: 50px;
 }
 
 .lp-form-cont form {
-    position: relative;
-    max-width: 50%;
+  position: relative;
+  max-width: 50%;
 }
 
 .lp-contact-input {
-    position: relative;
-    width: 100%;
+  position: relative;
+  width: 100%;
 }
 
 .lp-contact-input input {
-    position: relative;
-    width: 100%;
-    -webkit-appearance: none;
-    margin: 20px 0;
-    background: black;
-    border: none;
-    border-bottom: 1px solid #454545;
-    height: 40px;
-    font-family: 'Lato', sans-serif;
-    color: #fff;
-    font-size: 22px;
-    font-weight: 100;
+  position: relative;
+  width: 100%;
+  -webkit-appearance: none;
+  margin: 20px 0;
+  background: black;
+  border: none;
+  border-bottom: 1px solid #454545;
+  height: 40px;
+  font-family: 'Lato', sans-serif;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 100;
 }
 
 .lp-contact-input input::placeholder {
-    margin-bottom: 2px;
-    font-size: 22px;
-    font-weight: 100;
-    color: #6b6b6b
+  margin-bottom: 2px;
+  font-size: 22px;
+  font-weight: 100;
+  color: #6b6b6b;
 }
 
 .lp-contact-input input:focus {
-    outline: none;
+  outline: none;
 }
 
 .lp-contact-input span {
-    font-size: 18px;
-    font-style: normal;
-    font-weight: 100;
-    line-height: 16px;
-    letter-spacing: 0px;
-    text-align: left;
-    margin-top: 2px;
-    color: #FE4949;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 100;
+  line-height: 16px;
+  letter-spacing: 0px;
+  text-align: left;
+  margin-top: 2px;
+  color: #fe4949;
 }
 
 .lp-primary-btn {
-    cursor: pointer;
-    position: relative;
-    background: #454545;
-    color: #fff;
-    font-size: 22px;
-    font-weight: 300;
-    border-radius: 2px;
-    text-align: center;
-    -webkit-transition: .2s ease-in-out 0s;
-    -o-transition: .2s ease-in-out 0s;
-    transition: .2s ease-in-out 0s;
-    width: 60%;
-    margin-top: 20px;
-    border: none;
+  cursor: pointer;
+  position: relative;
+  background: #454545;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 300;
+  border-radius: 2px;
+  text-align: center;
+  -webkit-transition: 0.2s ease-in-out 0s;
+  -o-transition: 0.2s ease-in-out 0s;
+  transition: 0.2s ease-in-out 0s;
+  width: 60%;
+  margin-top: 20px;
+  border: none;
 }
 
 .lp-primary-btn:hover {
-    cursor: pointer;
-    background-color: #ff0000;
+  cursor: pointer;
+  background-color: #ff0000;
 }
 
 .lp-primary-btn p {
-    min-width: 100%;
-    height: 100%;
-    display: -moz-box;
-    display: flex;
-    -moz-box-pack: center;
-    justify-content: center;
-    -moz-box-orient: vertical;
-    -moz-box-direction: normal;
-    flex-direction: column;
-    color: #000;
-    margin: 3px 0;
-    font-family: 'Lato', sans-serif;
-    text-transform: uppercase;
+  min-width: 100%;
+  height: 100%;
+  display: -moz-box;
+  display: flex;
+  -moz-box-pack: center;
+  justify-content: center;
+  -moz-box-orient: vertical;
+  -moz-box-direction: normal;
+  flex-direction: column;
+  color: #000;
+  margin: 3px 0;
+  font-family: 'Lato', sans-serif;
+  text-transform: uppercase;
 }
 
-
 .lp-inactive {
-    cursor: pointer;
-    position: relative;
-    color: #454545;
-    background: rgba(161, 177, 185, 0.6);
-    font-size: 22px;
-    font-weight: 300;
-    border-radius: 2px;
-    text-align: center;
-    -webkit-transition: .2s ease-in-out 0s;
-    -o-transition: .2s ease-in-out 0s;
-    transition: .2s ease-in-out 0s;
-    width: 60%;
-    margin-top: 20px;
-    border: none;
+  cursor: pointer;
+  position: relative;
+  color: #454545;
+  background: rgba(161, 177, 185, 0.6);
+  font-size: 22px;
+  font-weight: 300;
+  border-radius: 2px;
+  text-align: center;
+  -webkit-transition: 0.2s ease-in-out 0s;
+  -o-transition: 0.2s ease-in-out 0s;
+  transition: 0.2s ease-in-out 0s;
+  width: 60%;
+  margin-top: 20px;
+  border: none;
 }
 
 .lp-inactive:hover {
-    cursor: not-allowed;
-    background: rgba(161, 177, 185, 0.6);
-    border: none;
-    outline: none;
+  cursor: not-allowed;
+  background: rgba(161, 177, 185, 0.6);
+  border: none;
+  outline: none;
 }
 
 .error-field {
-    border-bottom: 1px solid #FE4949 !important;
+  border-bottom: 1px solid #fe4949 !important;
 }
 
 .lp-feat-head {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-flow: column;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 50px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 50px;
 }
 
 .lp-feat-head-wrap {
-    position: relative;
-    max-width: 1000px;
-    width: 100%;
+  position: relative;
+  max-width: 1000px;
+  width: 100%;
 }
 
 .lp-feat-head-wrap h4 {
-    font-weight: 300;
-    font-size: 30px;
+  font-weight: 300;
+  font-size: 30px;
 }
 
 .lp-feat-art-cont {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-flow: row wrap;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-flow: row wrap;
 }
 
 .lp-feat-card-cont {
-    position: relative;
-    display: flex;
-    flex-flow: column;
-    width: 300px;
-    margin-bottom: 50px;
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  width: 300px;
+  margin-bottom: 50px;
 }
 
 .lp-feat-card {
-    position: relative;
-    border: 1px solid #1f1f1f;
-    border-radius: 8px;
-    padding: 12px;
-    margin-top: 8px;
+  position: relative;
+  border: 1px solid #1f1f1f;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
 }
 
 .lp-img-cont {
-    position: relative;
-    width: 100%;
+  position: relative;
+  width: 100%;
 }
 
 .lp-img-cont img {
-    max-width: 100%;
+  max-width: 100%;
 }
 
 .lp-collection-info {
-    position: relative;
-    font-size: 20px;
-    color: #6b6b6b;
+  position: relative;
+  font-size: 20px;
+  color: #6b6b6b;
 }
 
 .lp-collection-info h5 {
-    margin-top: 10px;
-    margin-bottom: 0;
+  margin-top: 10px;
+  margin-bottom: 0;
 }
 
 @media screen and (max-width: 1014px) {
-    .lp-feat-art-cont {
-        justify-content: space-around;
-    }
+  .lp-feat-art-cont {
+    justify-content: space-around;
+  }
 }
 
 @media screen and (max-width: 767px) {
-    .lp-welcome-text-wrap h1 {
-        font-size: 16vw;
-    }
-    .lp-subhead h2 {
-        font-size: 3vw;
-        letter-spacing: 2px;
-    }
-    .lp-upcoming-head h3 {
-        font-size: 40px;
-    }
-    .lp-form-cont form {
-        max-width: 100%;
-    }
+  .lp-welcome-text-wrap h1 {
+    font-size: 16vw;
+  }
+  .lp-subhead h2 {
+    font-size: 3vw;
+    letter-spacing: 2px;
+  }
+  .lp-upcoming-head h3 {
+    font-size: 40px;
+  }
+  .lp-form-cont form {
+    max-width: 100%;
+  }
 }
