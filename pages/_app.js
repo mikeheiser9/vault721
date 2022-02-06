@@ -1,6 +1,7 @@
 import '../styles/globals.css'
 import "../styles/lp.css"
 import "../styles/vOneHomePage.css"
+import "../styles/vOneEvents.css"
 import Head from 'next/head'
 import { useState, useRef, useEffect } from 'react';
 

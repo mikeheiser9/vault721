@@ -7,23 +7,18 @@ const Events = (props) => {
   return (
       <div className={'vOne-events-cont'}>
         <div className={'vOne-events-top-banner'}>
-
+            {console.log(props)}
         </div>
         <div className={'vOne-events-info-cont'}>
-            <div>
                 <h1>{props.eventDummy.event_name}</h1>
-            </div>
-            <div>
                 <h4>// About the event</h4>
-            </div>
-            <div>
                 <img src={'../imgs/vone-hompage-assets/jimmy.png'} alt={'profile'} />
-            </div>
-            <div>
                 <p>{props.eventDummy.event_description}</p>
-            </div>
         </div>
+        <div className='vOne-events-cards'>
+            
 
+        </div>
       </div>
   ) 
 }
