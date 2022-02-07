@@ -6,7 +6,7 @@
     "collection_name": "",
     "artist_name": "",
     "collection_description": "",
-    "vault_collections": {}, // this is where i envision the event data to be so we can use the auction start and end time here if that makes sense to you guys
+    "vault_collections": {"miami-yacht-week"}, // this is where i envision the event data to be so we can use the auction start and end time here if that makes sense to you guys
     "owner_wallet": "",
     "starting_bid": "",
     "auction_start": "",
@@ -26,10 +26,8 @@
 // Event data structure
 
 {
-    "event_name": "",
+    "event_name": "miami yacht week",
     "event_date": "",
-    "event_auction_start": "",
-    "event_auction_end": "",
     "event_description": "",
     "event_location": {
         "venue_name": "",

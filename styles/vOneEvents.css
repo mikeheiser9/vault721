@@ -1,0 +1,189 @@
+.vOne-events-cont {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.vOne-events-top-banner {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background-color: red;
+    margin-top: 90px;
+}
+
+.vOne-events-info-cont {
+    position: relative;
+    padding: 100px 60px;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.vOne-events-info-cont h1 {
+    margin-top: 40px;
+    font-size: 48px;
+    margin-bottom: 60px;
+}
+
+.vOne-events-info-cont h4 {
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+
+.vOne-events-info-cont img {
+    position: relative;
+    border-radius: 50%;
+    max-width: 215px;
+    margin-bottom: 40px;
+}
+
+.vOne-events-info-cont p {
+    position: relative;
+    max-width: 60%;
+    text-align: center;
+}
+
+.events-feat-card-cont {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
+    width: 320px;
+    margin-bottom: 50px;
+    background: #202020;
+    border-radius: 20px;
+}
+
+.events-feat-card-top-data {
+    position: relative;
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row;
+            flex-flow: row;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    font-size: 12px;
+    font-weight: 300;
+    padding: 5px 15px;
+    height: 55px;
+
+}
+
+.ftl {
+    position: relative;
+    width: 40%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row nowrap;
+            flex-flow: row nowrap;
+}
+
+.ftl span {
+    font-size: 18px;
+    color: #e5e5e5;
+}
+
+.ftr {
+    position: relative;
+    width: 60%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+    padding: 4px;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+
+.ftr span:first-child {
+    font-size: 16px;
+    color: #e5e5e5;
+    font-weight: 700;
+    padding-right: 5px;
+    border-right: 1px solid #fff;
+}
+
+.ftr span:last-child {
+    font-size: 12px;
+    color: #e5e5e5;
+    padding-left: 5px;
+}
+
+
+.events-feat-card {
+    position: relative;
+    margin-top: 8px;
+}
+
+.events-collection-info {
+    position: relative;
+    font-size: 20px;
+    border-bottom: 1px solid #999;
+    height: 60px;
+    padding: 20px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+
+}
+
+.events-collection-info h5 {
+    margin:0;
+    color: #fff;
+}
+
+.events-collection-floor {
+    position: relative;
+    height: 50px;
+    padding: 20px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+
+.events-collection-floor h6 {
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.events-collection-floor h6:last-child {
+    font-weight: 700;
+}
