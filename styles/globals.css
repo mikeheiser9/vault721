@@ -70,6 +70,7 @@ h2,
 h3 {
   font-family: 'Bakerville';
   margin: 0;
+  color: #fff;
 }
 
 h4,
@@ -79,4 +80,5 @@ p,
 span {
   font-family: 'Avenir';
   margin: 0;
+  color: #fff;
 }
