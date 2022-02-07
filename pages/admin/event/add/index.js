@@ -20,21 +20,16 @@ const AddEvent = () => {
   const router = useRouter();
   const [submitLoader, setSubmitLoader] = useState(false);
 
-  //submit nft
+  //submit event
   const handleSubmitForm = async (values) => {
     try {
+      let event_auction_start = values.event_time_range[0].format();
+      let event_auction_end = values.event_time_range[1].format();
       let { venue_name, event_name, event_description, venue_address } = values;
-      let event_auction_start = moment(values.event_auction_start).format(
-        'YYYY-MM-YY'
-      );
-      let event_auction_end = moment(values.event_auction_end).format(
-        'YYYY-MM-YY'
-      );
-      let event_start_time = moment(values.event_start_time).format(
-        'HH:mm:ss:a'
-      );
-      let event_end_time = moment(values.event_end_time).format('HH:mm:ss:a');
-      let event_date = moment(values.event_date).format('YYYY-MM-YY');
+      let event_auction_end_time_stamp = moment(
+        values.event_time_range[1]
+      ).valueOf();
+      let event_date = values.event_date.format('DD-MM-YYYY');
       let vault_collections = values.vault_collections;
       let created = serverTimestamp();
       setSubmitLoader(true);
@@ -60,14 +55,13 @@ const AddEvent = () => {
             const newEventRef = await push(eventRef, {
               event_auction_start,
               event_auction_end,
-              event_start_time,
-              event_end_time,
               event_date,
               venue_name,
               event_name,
               event_description,
               venue_address,
               created,
+              event_auction_end_time_stamp,
             });
             const vaultCollectionsRef = await ref(
               db,
@@ -79,7 +73,6 @@ const AddEvent = () => {
                 update(vaultCollectionsRef, {
                   [collection.vault_collection_name]: collection,
                 });
-                // push(vaultCollectionsRef, collection);
               });
             openNotificationWithIcon('success', 'Event added successfully!');
             router.push('/admin/event');

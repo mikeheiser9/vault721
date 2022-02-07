@@ -30,12 +30,8 @@ const AddNFT = () => {
   const handleSubmitForm = async (values) => {
     setSubmitLoader(true);
     let created = serverTimestamp();
-    let auction_start = moment(values.auction_range[0]).format(
-      'YYYY-MM-YY HH:mm:ss:a'
-    );
-    let auction_end = moment(values.auction_range[1]).format(
-      'YYYY-MM-YY HH:mm:ss:a'
-    );
+    let auction_start = values.auction_range[0].format('DD-MM-YYYY HH:mm:ss:a');
+    let auction_end = values.auction_range[1].format('DD-MM-YYYY HH:mm:ss:a');
     const {
       artist_name,
       collection_name,
@@ -63,6 +59,7 @@ const AddNFT = () => {
         auction_end,
         created,
       });
+
       const vaultCollectionsRef = await ref(
         db,
         'nft-data/' + newNftRef.key + '/vault_collections'
@@ -73,7 +70,6 @@ const AddNFT = () => {
           update(vaultCollectionsRef, {
             [collection.vault_collection_name]: collection,
           });
-          // push(vaultCollectionsRef, collection);
         });
       router.push('/admin/nft');
       openNotificationWithIcon('success', 'Nft added successfully!');
@@ -127,15 +123,7 @@ const AddNFT = () => {
   };
 
   const setFormDataFunc = (data) => {
-    console.log({ data });
     let tempInitialValue = {};
-    // let {
-    //   // creator: {
-    //   //   user: { username },
-    //   // },
-    //   // collection: { name, description },
-    //   top_ownerships,
-    // } = data;
     let username = data?.creator?.user?.username;
     let description = data?.collection?.description;
     let name = data?.collection?.name;
@@ -152,10 +140,27 @@ const AddNFT = () => {
     // tempInitialValue['vault_collections'] = [{ vault_collection_name: '' }];
     setInitialValue(tempInitialValue);
   };
+  // const addBids = async () => {
+  //   let activeBidsArray = [
+  //     {
+  //       bid_amount: 30,
+  //       bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+  //       timestamp: '1643639704682',
+  //     },
+  //   ];
+  //   const nftActiveBidsRef = await ref(
+  //     db,
+  //     'nft-data/' + '-MvJGj2BD8A-64t_24LJ' + '/active_bids'
+  //   );
+  //   activeBidsArray.forEach((bid) => {
+  //     push(nftActiveBidsRef, bid);
+  //   });
+  // };
   return (
     <DashBoardWrapper>
       <Card>
         <Row>
+          {/* <button onClick={() => addBids()}>Click</button> */}
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={getNftDataFromOpensea} className='reportForm'>
               <Form.Item

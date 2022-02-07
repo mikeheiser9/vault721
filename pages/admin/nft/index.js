@@ -9,18 +9,12 @@ import {
   orderByKey,
   query,
   ref,
-  startAt,
-  limitToFirst,
   remove,
   endAt,
   limitToLast,
 } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
-import {
-  fetchEventByEventName,
-  fetchNFTByID,
-} from '../../../src/services/event';
 
 const Nft = () => {
   const router = useRouter();

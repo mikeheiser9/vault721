@@ -89,7 +89,7 @@ const NftForm = () => {
         ]}
       >
         <DatePicker.RangePicker
-          showTime={{ format: 'HH:mm:ss' }}
+          showTime={{ format: 'HH:mm:ss:aa' }}
           format='YYYY-MM-DD HH:mm:ss'
           allowClear={true}
         />

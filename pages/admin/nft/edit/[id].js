@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect } from 'react';
 import { db } from '../../../../firebase';
-import { ref, onValue, push, serverTimestamp, update } from 'firebase/database';
+import { ref, onValue, serverTimestamp, update } from 'firebase/database';
 import { Button, Card, Col, Form, Input, Row, Spin } from 'antd';
 import { useState } from 'react/cjs/react.development';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
@@ -20,16 +20,14 @@ const EditNFT = () => {
   const [submitLoader, setSubmitLoader] = useState(false);
   const [loadingData, setLoadingData] = useState(false);
   const [initialValue, setInitialValue] = useState({});
+  const [nftData, setNftData] = useState(false);
 
   const handleSubmitForm = async (values) => {
     setSubmitLoader(true);
     let created = serverTimestamp();
-    let auction_start = moment(values.auction_range[0]).format(
-      'YYYY-MM-YY HH:mm:ss:a'
-    );
-    let auction_end = moment(values.auction_range[1]).format(
-      'YYYY-MM-YY HH:mm:ss:a'
-    );
+    let auction_start = values.auction_range[0].format();
+    let auction_end = values.auction_range[1].format();
+
     const {
       artist_name,
       collection_name,
@@ -40,6 +38,7 @@ const EditNFT = () => {
       contractAddress,
       tokenId,
     } = values;
+    const active_bids = nftData?.active_bids;
     const updates = {};
     updates['/nft-data/' + id] = {
       contract_address: contractAddress,
@@ -52,6 +51,7 @@ const EditNFT = () => {
       auction_start,
       auction_end,
       created,
+      ...(active_bids && { active_bids }),
     };
     try {
       await update(ref(db), updates);
@@ -65,7 +65,6 @@ const EditNFT = () => {
           update(vaultCollectionsRef, {
             [collection.vault_collection_name]: collection,
           });
-          // push(vaultCollectionsRef, collection);
         });
       router.push('/admin/nft');
       setSubmitLoader(false);
@@ -85,6 +84,7 @@ const EditNFT = () => {
           const data = snapshot.val();
           if (data) {
             setFormDataFunc(data);
+            setNftData(data);
             setLoadingData(false);
           }
         },
@@ -118,8 +118,8 @@ const EditNFT = () => {
     tempInitialValue['collection_description'] = collection_description;
     tempInitialValue['starting_bid'] = starting_bid;
     tempInitialValue['auction_range'] = [
-      moment(auction_start, 'YYYY-MM-DD HH:mm:ss'),
-      moment(auction_end, 'YYYY/MM/DD HH:mm:ss'),
+      moment(auction_start, 'YYYY-MM-DD hh:mm:ss'),
+      moment(auction_end, 'YYYY-MM-DD hh:mm:ss'),
     ];
     if (owner_wallet) {
       tempInitialValue['owner_wallet'] = owner_wallet;
