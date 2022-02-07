@@ -127,14 +127,20 @@ const AddNFT = () => {
   };
 
   const setFormDataFunc = (data) => {
+    console.log({ data });
     let tempInitialValue = {};
-    let {
-      creator: {
-        user: { username },
-      },
-      collection: { name, description },
-      top_ownerships,
-    } = data;
+    // let {
+    //   // creator: {
+    //   //   user: { username },
+    //   // },
+    //   // collection: { name, description },
+    //   top_ownerships,
+    // } = data;
+    let username = data?.creator?.user?.username;
+    let description = data?.collection?.description;
+    let name = data?.collection?.name;
+    let top_ownerships = data?.top_ownerships;
+
     tempInitialValue['artist_name'] = username;
     tempInitialValue['collection_name'] = name;
     tempInitialValue['collection_description'] = description;
