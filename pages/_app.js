@@ -1,9 +1,11 @@
-import '../styles/globals.css';
-import '../styles/lp.css';
-import '../styles/vOneHomePage.css';
-import Head from 'next/head';
-import { useState } from 'react';
+import '../styles/globals.css'
+import "../styles/lp.css"
+import "../styles/vOneHomePage.css"
+import "../styles/vOneEvents.css"
+import Head from 'next/head'
+import { useState, useRef, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
+
 
 function MyApp({ Component, pageProps }) {
   const [walletStatus, setWalletStatus] = useState('Connect Wallet');
@@ -38,6 +40,19 @@ function MyApp({ Component, pageProps }) {
     },
   ];
 
+const eventDummy = 
+  {
+    "event_name": "Miami Boat Week",
+    "event_date": "2/19/2021",
+    "event_description": "On february 19th we will do some crazy dope shit at this awesome house and 2 yachts and you can buy art and drink booze and do other cool shit and see cool performances and play with baby goats and look at mermaids and mermen who arent actually mermaids and mermen but just people dressed that way. And Petey and Jimmy are hosting and they arent real either their NFTs and weird people named them cause theyre weird",
+    "event_location": {
+        "venue_name": "House",
+        "venue_address": "123 abc street, Miami FL",
+        "event_start_time": "Noon",
+        "event_end_time": "Midnight",
+    }
+  };
+
   return (
     <>
       <Head>
@@ -59,22 +74,22 @@ function MyApp({ Component, pageProps }) {
 
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
+            <link rel="shortcut icon" href="../imgs/logos/721favicon.png" />
+        </Head>
 
-        <link rel='shortcut icon' href='../imgs/logos/721favicon.png' />
-      </Head>
       <RouteGuard>
-        <Component
-          {...pageProps}
-          walletStatus={walletStatus}
-          setWalletStatus={setWalletStatus}
-          hasProvider={hasProvider}
-          setHasProvider={setHasProvider}
-          chainId={chainId}
-          setChainId={setChainId}
-          address={address}
-          setAddress={setAddress}
-          featuredDummyData={featuredDummyData}
-        />
+      <Component {...pageProps}
+        walletStatus={walletStatus}
+        setWalletStatus={setWalletStatus}
+        hasProvider={hasProvider}
+        setHasProvider={setHasProvider}
+        chainId={chainId}
+        setChainId={setChainId}
+        address={address}
+        setAddress={setAddress}
+        featuredDummyData={featuredDummyData}
+        eventDummy={eventDummy}
+      />
       </RouteGuard>
     </>
   );
