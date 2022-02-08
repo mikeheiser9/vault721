@@ -60,7 +60,7 @@ const EventForm = () => {
         ]}
       >
         <DatePicker.RangePicker
-          showTime={{ format: 'HH:mm:ss:aa' }}
+          showTime={{ format: 'HH:mm:ss' }}
           format='YYYY-MM-DD HH:mm:ss'
           allowClear={true}
         />

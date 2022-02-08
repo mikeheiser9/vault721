@@ -36,6 +36,35 @@ export const fetchNFTByID = (ID) => {
   });
 };
 
+//fetch single nft by Id
+export const fetchNFTByTokenID = (ID) => {
+  return new Promise((res, rej) => {
+    try {
+      if (ID) {
+        const nftRef = query(
+          ref(db, 'nft-data'),
+          orderByChild('token_id'),
+          equalTo(ID.trim())
+        );
+        onValue(
+          nftRef,
+          (snapshot) => {
+            const data = snapshot.val();
+            res(data);
+          },
+          {
+            onlyOnce: true,
+          }
+        );
+      } else {
+        return rej('please send ID');
+      }
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
 //fetch nfts by event name
 export const fetchNftByEventName = (event_name) => {
   const nftRef = query(

@@ -80,6 +80,29 @@ const NftForm = () => {
         <Input allowClear />
       </Form.Item>
       <Form.Item
+        label='Reserve Price'
+        name={'reserve_price'}
+        rules={[
+          {
+            required: true,
+            message: false,
+          },
+          {
+            validator(e, v) {
+              if (v && !/^[0-9]\d*$/.test(v)) {
+                return Promise.reject('Invalid input');
+              } else if (!v || v == '' || v == null) {
+                return Promise.reject('PinCode required');
+              } else {
+                return Promise.resolve();
+              }
+            },
+          },
+        ]}
+      >
+        <Input allowClear />
+      </Form.Item>
+      <Form.Item
         name='auction_range'
         label='Auction Range'
         rules={[
@@ -89,7 +112,7 @@ const NftForm = () => {
         ]}
       >
         <DatePicker.RangePicker
-          showTime={{ format: 'HH:mm:ss:aa' }}
+          showTime={{ format: 'HH:mm:ss' }}
           format='YYYY-MM-DD HH:mm:ss'
           allowClear={true}
         />

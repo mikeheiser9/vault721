@@ -37,21 +37,29 @@ const EditNFT = () => {
       vault_collections,
       contractAddress,
       tokenId,
+      reserve_price,
     } = values;
     const active_bids = nftData?.active_bids;
+    const type = nftData?.type;
+    const url = nftData?.url;
     const updates = {};
     updates['/nft-data/' + id] = {
       contract_address: contractAddress,
       token_id: tokenId,
       collection_name,
-      artist_name,
-      collection_description,
+      ...(artist_name ? { artist_name } : { artist_name: '' }),
+      ...(collection_description
+        ? { collection_description }
+        : { collection_description: '' }),
       owner_wallet,
       starting_bid,
+      reserve_price,
       auction_start,
       auction_end,
       created,
       ...(active_bids && { active_bids }),
+      type,
+      url,
     };
     try {
       await update(ref(db), updates);
@@ -108,6 +116,7 @@ const EditNFT = () => {
       collection_name,
       owner_wallet,
       starting_bid,
+      reserve_price,
       auction_start,
       auction_end,
     } = data;
@@ -117,6 +126,7 @@ const EditNFT = () => {
     tempInitialValue['collection_name'] = collection_name;
     tempInitialValue['collection_description'] = collection_description;
     tempInitialValue['starting_bid'] = starting_bid;
+    tempInitialValue['reserve_price'] = reserve_price;
     tempInitialValue['auction_range'] = [
       moment(auction_start, 'YYYY-MM-DD hh:mm:ss'),
       moment(auction_end, 'YYYY-MM-DD hh:mm:ss'),

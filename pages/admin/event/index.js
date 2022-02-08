@@ -149,14 +149,20 @@ const Event = () => {
       //   startAt(start),
       //   limitToFirst(pageDataSize)
       // );
-      onValue(eventRef, (snapshot) => {
-        const data = snapshot.val();
-        let eventDataArray = Object.keys(data).map((key) => ({
-          ...data[key],
-          key: key,
-        }));
-        setEventsDataState(eventDataArray);
-      });
+      onValue(
+        eventRef,
+        (snapshot) => {
+          const data = snapshot.val();
+          let eventDataArray = Object.keys(data).map((key) => ({
+            ...data[key],
+            key: key,
+          }));
+          setEventsDataState(eventDataArray);
+        },
+        {
+          onlyOnce: true,
+        }
+      );
       setLoading(false);
     } catch (err) {
       setLoading(false);

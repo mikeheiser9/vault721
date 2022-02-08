@@ -14,7 +14,6 @@ import { Button, Card, Col, Form, Input, Row } from 'antd';
 import { useState } from 'react/cjs/react.development';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import { isEmpty } from 'lodash';
-import moment from 'moment';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
 import NftForm from '../../../../components/admin/nft/NftForm';
@@ -27,23 +26,81 @@ const AddNFT = () => {
   const [nftDataFromOpensea, setNftDataFromOpensea] = useState({});
   const [initialValue, setInitialValue] = useState({});
 
+  const getNftDataFromOpensea = async (values) => {
+    const { tokenId, contractAddress } = values;
+    try {
+      setLoadingDataFromOpensea(true);
+      const nftRef = query(
+        ref(db, 'nft-data'),
+        orderByChild('token_id'),
+        equalTo(tokenId)
+      );
+
+      onValue(
+        nftRef,
+        async (snapshot) => {
+          const data = snapshot.exists();
+          if (data) {
+            openNotificationWithIcon('error', 'This nft already exist');
+            setLoadingDataFromOpensea(false);
+            return;
+          } else {
+            //****** Testing
+            const data = await axios.get(
+              `https://testnets-api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`
+            );
+            //****** Live
+            // const data = await axios.get(
+            //   `https://api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`,
+            //   {
+            //     headers: {
+            //       'X-API-KEY': 'e7c9a8f253e9406d879c17077f3f6dff',
+            //     },
+            //   }
+            // );
+            if (data?.data) {
+              setNftDataFromOpensea(data.data);
+              setFormDataFunc(data.data);
+            }
+            setLoadingDataFromOpensea(false);
+          }
+        },
+        {
+          onlyOnce: true,
+        }
+      );
+    } catch (err) {
+      setLoadingDataFromOpensea(false);
+      openNotificationWithIcon('error', err.message);
+    }
+  };
+
   const handleSubmitForm = async (values) => {
     setSubmitLoader(true);
     let created = serverTimestamp();
-    let auction_start = values.auction_range[0].format('DD-MM-YYYY HH:mm:ss:a');
-    let auction_end = values.auction_range[1].format('DD-MM-YYYY HH:mm:ss:a');
+    let auction_start = values.auction_range[0].format();
+    let auction_end = values.auction_range[1].format();
     const {
       artist_name,
       collection_name,
       collection_description,
       owner_wallet,
       starting_bid,
+      reserve_price,
       vault_collections,
     } = values;
     const {
       token_id,
       asset_contract: { address: contract_address },
     } = nftDataFromOpensea;
+    const type = await getImageType(
+      nftDataFromOpensea?.animation_original_url
+        ? nftDataFromOpensea.animation_original_url
+        : nftDataFromOpensea.image_thumbnail_url
+    );
+    const url = nftDataFromOpensea?.animation_original_url
+      ? nftDataFromOpensea.animation_original_url
+      : nftDataFromOpensea.image_thumbnail_url;
 
     try {
       const nftRef = await ref(db, 'nft-data');
@@ -55,9 +112,12 @@ const AddNFT = () => {
         collection_description,
         owner_wallet,
         starting_bid,
+        reserve_price,
         auction_start,
         auction_end,
         created,
+        type,
+        url,
       });
 
       const vaultCollectionsRef = await ref(
@@ -80,47 +140,17 @@ const AddNFT = () => {
     }
   };
 
-  const getNftDataFromOpensea = async (values) => {
-    const { tokenId, contractAddress } = values;
+  async function getImageType(url) {
     try {
-      setLoadingDataFromOpensea(true);
-      const nftRef = query(
-        ref(db, 'nft-data'),
-        orderByChild('token_id'),
-        equalTo(tokenId)
-      );
-
-      onValue(
-        nftRef,
-        async (snapshot) => {
-          const data = snapshot.exists();
-          if (data) {
-            openNotificationWithIcon('error', 'This nft already exist');
-            setLoadingDataFromOpensea(false);
-            return;
-          } else {
-            const data = await axios.get(
-              `https://testnets-api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`
-            );
-            // const data = await axios.get(
-            //   `https://api.opensea.io/api/v1/asset/0xb47e3cd837ddf8e4c57f05d70ab865de6e193bbb/1/`
-            // );
-            if (data?.data) {
-              setNftDataFromOpensea(data.data);
-              setFormDataFunc(data.data);
-            }
-            setLoadingDataFromOpensea(false);
-          }
-        },
-        {
-          onlyOnce: true,
-        }
-      );
+      let resp = await axios.get(url, {
+        responseType: 'stream',
+      });
+      const contentType = resp.headers['content-type'];
+      return contentType;
     } catch (err) {
-      setLoadingDataFromOpensea(false);
-      openNotificationWithIcon('error', err.message);
+      return;
     }
-  };
+  }
 
   const setFormDataFunc = (data) => {
     let tempInitialValue = {};
@@ -140,27 +170,42 @@ const AddNFT = () => {
     // tempInitialValue['vault_collections'] = [{ vault_collection_name: '' }];
     setInitialValue(tempInitialValue);
   };
-  // const addBids = async () => {
-  //   let activeBidsArray = [
-  //     {
-  //       bid_amount: 30,
-  //       bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
-  //       timestamp: '1643639704682',
-  //     },
-  //   ];
-  //   const nftActiveBidsRef = await ref(
-  //     db,
-  //     'nft-data/' + '-MvJGj2BD8A-64t_24LJ' + '/active_bids'
-  //   );
-  //   activeBidsArray.forEach((bid) => {
-  //     push(nftActiveBidsRef, bid);
-  //   });
-  // };
+  const addBids = async () => {
+    let activeBidsArray = [
+      {
+        bid_amount: 30,
+        bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+        timestamp: '1643639704682',
+      },
+      {
+        bid_amount: 10,
+        bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+        timestamp: '1643639704682',
+      },
+      {
+        bid_amount: 5,
+        bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+        timestamp: '1643639704682',
+      },
+      {
+        bid_amount: 40,
+        bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+        timestamp: '1643639704682',
+      },
+    ];
+    const nftActiveBidsRef = await ref(
+      db,
+      'nft-data/' + '-MvNWB90aX8fPKan0Mnn' + '/active_bids'
+    );
+    activeBidsArray.forEach((bid) => {
+      push(nftActiveBidsRef, bid);
+    });
+  };
   return (
     <DashBoardWrapper>
       <Card>
         <Row>
-          {/* <button onClick={() => addBids()}>Click</button> */}
+          <button onClick={() => addBids()}>Click</button>
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={getNftDataFromOpensea} className='reportForm'>
               <Form.Item
