@@ -29,28 +29,6 @@ const EventForm = () => {
         <Input.TextArea allowClear />
       </Form.Item>
       <Form.Item
-        name='event_auction_start'
-        label='Event Auction Start'
-        rules={[
-          {
-            required: true,
-          },
-        ]}
-      >
-        <DatePicker />
-      </Form.Item>
-      <Form.Item
-        name='event_auction_end'
-        label='Event Auction End'
-        rules={[
-          {
-            required: true,
-          },
-        ]}
-      >
-        <DatePicker />
-      </Form.Item>
-      <Form.Item
         label='Venue Name'
         name='venue_name'
         rules={[
@@ -73,27 +51,21 @@ const EventForm = () => {
         <Input.TextArea allowClear />
       </Form.Item>
       <Form.Item
-        label='Event Start time'
-        name='event_start_time'
+        name='event_time_range'
+        label='Event Time Range'
         rules={[
           {
             required: true,
           },
         ]}
       >
-        <TimePicker allowClear />
+        <DatePicker.RangePicker
+          showTime={{ format: 'HH:mm:ss' }}
+          format='YYYY-MM-DD HH:mm:ss'
+          allowClear={true}
+        />
       </Form.Item>
-      <Form.Item
-        label='Event End Time'
-        name='event_end_time'
-        rules={[
-          {
-            required: true,
-          },
-        ]}
-      >
-        <TimePicker allowClear />
-      </Form.Item>
+
       <h2>Vault Collections</h2>
       <Form.List name='vault_collections'>
         {(fields, { add, remove }) => (

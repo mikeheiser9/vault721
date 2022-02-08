@@ -1,29 +1,108 @@
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
+import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
+import { isObject } from 'lodash';
+import { fetchNftByEventName } from '../../src/services/nft';
+import { fetchEventByEventName } from '../../src/services/event';
+import { useState } from 'react/cjs/react.development';
+import { Spin } from 'antd';
+import moment from 'moment';
+import AuctionTimer from '../../components/AuctionTimer';
+
+//spinner
+let spinner = (
+  <div className='spinner'>
+    <Spin size='large' />
+  </div>
+);
 
 const Events = (props) => {
-//   const router = useRouter()
-//   const {  } = router.query
+  const router = useRouter();
+  const { id } = router.query;
+  const [nftDataObj, setNftDataObj] = useState({});
+  const [eventDetail, setEventDetail] = useState(false);
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    setLoading(true);
+    id &&
+      Promise.all([fetchNftByEventNameFunc(id), fetchEventByEventNameFunc(id)])
+        .then(() => {
+          setLoading(false);
+        })
+        .catch(() => {
+          setLoading(false);
+        });
+  }, [id]);
+
+  //for fetch nft by event name
+  const fetchNftByEventNameFunc = async (id) => {
+    return new Promise(async (res, rej) => {
+      try {
+        const data = await fetchNftByEventName(id);
+        data && isObject(data) && setNftDataObj(data);
+        res();
+      } catch (err) {
+        rej(err);
+      }
+    });
+  };
+
+  //fetch event details
+  const fetchEventByEventNameFunc = async (id) => {
+    return new Promise(async (res, rej) => {
+      try {
+        const data = await fetchEventByEventName(id);
+        data && isObject(data) && setEventDetail(Object.values(data)[0]);
+        res();
+      } catch (err) {
+        rej(err);
+      }
+    });
+  };
 
   return (
-      <div className={'vOne-events-cont'}>
-        <div className={'vOne-events-top-banner'}>
-            {console.log(props)}
+    <>
+      {loading ? (
+        spinner
+      ) : (
+        <div className={'vOne-events-cont'}>
+          {/* <div className={'vOne-events-top-banner'}>{console.log(props)}</div> */}
+          <div className={'vOne-events-info-cont'}>
+            <h1>{eventDetail.event_name}</h1>
+            <h4>About the event</h4>
+            <img
+              src={'../imgs/vone-hompage-assets/jimmy.png'}
+              alt={'profile'}
+            />
+            <p>{eventDetail.event_description}</p>
+          </div>
+          <AuctionTimer
+            eventAuctionStart={eventDetail.event_auction_start}
+            eventAuctionEnd={eventDetail.event_auction_end}
+          />
+          <div className='vOne-events-cards'>
+            {Object.values(nftDataObj).map((value, index) => (
+              <BaseSoldNftCardAuction
+                listPrice={value.starting_bid}
+                dollars={'$12'}
+                floor={value.reserve_price}
+                collection={value.collection_name}
+                url={value.url}
+                extension={value.type}
+                key={index}
+                tokenId={value.token_id}
+                contractAddress={value.contract_address}
+                data={value}
+              />
+            ))}
+          </div>
         </div>
-        <div className={'vOne-events-info-cont'}>
-                <h1>{props.eventDummy.event_name}</h1>
-                <h4>// About the event</h4>
-                <img src={'../imgs/vone-hompage-assets/jimmy.png'} alt={'profile'} />
-                <p>{props.eventDummy.event_description}</p>
-        </div>
-        <div className='vOne-events-cards'>
-            
+      )}
+    </>
+  );
+};
 
-        </div>
-      </div>
-  ) 
-}
-
-export default Events
+export default Events;
 
 // export async function getServerSideProps(props) {
 //   // Fetch data from external API
