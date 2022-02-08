@@ -112,16 +112,22 @@ export default function VoneWelcome() {
                 <div className={"icon-wrapper"}>
                 <div className={"icon-cont-1"} ref={iconOne}>
                     <img src={'https://lh3.googleusercontent.com/cEpUaNBsoNFE6MwGid4Ygd_FXsimC8ao22F-npkt8XoHdtnanxc58mo15ydQ3Jj774A4GbYHVu2Apn4blk8S-C-aaqw15H9fhVnzfg=w600'} alt={'bayc8731'} />
+                    <img src={'https://lh3.googleusercontent.com/ldFWbACOPh7qk9KL_XdefWOLf3J5pyxzTCLtUkuHb79apsc_TkXZynYHPPRjKn2WPzYxrix6fVfwJlxjW70zcfsQfh4kgD094bg_=w600'} alt={'ganglandskull-345'} />
                     <img src={'https://lh3.googleusercontent.com/J3z3NPniZneCMjckO_eks_yC9iP4NYXgVj5HCNCLN1a-oOmf7isctcZoIOmtymlImvotcSJFxbULd8OK4DEqqTocyCQnd3oTTc_6wjU=w600'} alt={'bakc8731'} />
+                    <img src={'https://lh3.googleusercontent.com/I5s_jmIDcuZAHayQUtVwnzYRKS0ADEiXsaxgvaSjxhmJzJKrFx9s_uo0s_b0manEIj6cmxtacpM_e-yMPXih_zbPLoq2T89-P_B9=w600'} alt={'wow5548'} />
                     <img src={'https://lh3.googleusercontent.com/c6ittNY7195H7fy2y3i1XpdW7TeKe3bEgdobq5ciwF1_B9GKOYdm65diLmwL94RYayByHZDUwS1FXvjNQ0QAwxEI3u4Bz98BO37zRw=w600'} alt={'doodle300'} />
                     <img src={'https://lh3.googleusercontent.com/hjya34TP6lnVtO817ZIhLQK3ekNNrNbAypwrLzyyKoV6d8p8rWa2iXXR4JK8KPfOco5vGAC2mzIwDNeM1klKE_O3Nuo1GGDYtdT9L_E=w600'} alt={'mayc2463'} />
                     <img src={'https://lh3.googleusercontent.com/9O9kXE6ZGHHlrOB0spKjQ7gMuN3x_YcyIVccA5ROng54tIw7I2IEk0dNxi7akhcloIzf9C8u_p7U5AuzEEZYHaT5QABsp48aSfLm=w600'} alt={'cryptomories8824'} />
                     <img src={'https://lh3.googleusercontent.com/207jlT1CwruksK4i6Z4pFVi62sK4QN4Iu9heJMsQq9eROz0-CtDH-yhy7-WkjYYTK52x0R6OLyZnAwfi7fIxXyH59FlE8gQQOsBahA=w600'} alt={'b-block1818'} />
                     <img src={'https://lh3.googleusercontent.com/H39IT0ekDV0ZeDyRs8dRUyqdCnWiHGEmg0PXcP0jAskG5k-wNQVlEEH9Mft6clyn_kfR71G1Ou6FetzhsY0YNG3ggyYw5Jobp3P_jA=w600'} alt={'bayc9797'} />
+                    <img src={'https://lh3.googleusercontent.com/-C9w98In4QHlV6kNIs3frYSj31pMb4nyoifwCAlILN8q3C5iJiFYHJs0aTJTRRknIxiiu2K_tCRUYRCKkfcJc2PXrg0GP9ln-H0bBg=w600'} alt={'gangland818'} />
                     <img src={'https://lh3.googleusercontent.com/b-eoYwF_Efuye3TXmcfvy788ZOujESIH189lfq1X7P4gWaopM3PqvH5SZaz9837-2fYs5TpKt8izYFvESUL2cs9cQR-AfWW60y3x2w=w600'} alt={'mayc29595'} />
                     <img src={'https://lh3.googleusercontent.com/gS-OaDkth7OdoCaybkJIBFJ122l2HOUhR73GEnWkTZsi2pr8RiVeu_R6S9xH1XHs6bg_l_vRL5I-Naontwmh3JQ06zyb4suujRKH5g=w600'} alt={'coolcat8714'} />
                     <img src={'https://lh3.googleusercontent.com/bfVWO5uGeKWjBo3r7zjmUclja91-IUNjtzJ0FUbOn6Wxgrh_icW1bO5_ET5mhT1t71Hl6p1g6sZCxQBPqNoh8MlMJz7MdF7FD-gBmyA=w600'} alt={'bakc5565'} />
+                    <img src={'https://lh3.googleusercontent.com/ruI6MSlzLXpsJBUqEwrbBHcCeiDPPtAxovcrhCOyrBv-d_dlstG8biCj9j9y-ynDvOPtHrXW3DCL9NuugJvLkbyUCPYG8bocJHh9vQ=w600'} alt={'gangland252'} />
                     <img src={'https://lh3.googleusercontent.com/y4Mm4l3dsePVVDSZGWX_avG9CMiL7szy_dGioyXOq1p__U9NT705S3ZEJc2WtSUuUXmCu56MjpRgc8wrRcsGUetOGVrrEAgt_zfMcA=w600'} alt={'mayc27462'} />
+                    <img src={'https://lh3.googleusercontent.com/YnCx270xUoIv54OnpfjeG1iWquLDvnt2dLzLtEwYL369Y6Xw4GlLy_JvaDkWyuzffrvhWgT2Y5YU7_sd3JhYL-yd8A=w600'} alt={'cryptoskull-3815'} />
+                    
                 </div>
                 </div>
             </div>

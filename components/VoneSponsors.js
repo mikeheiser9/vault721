@@ -41,18 +41,28 @@ export default function VoneSponsors() {
             width: '140px'
         },
         {
-            url: '/imgs/vone-hompage-assets/partners/nft-white.png',
-            alt: '@nft',
-            width: '140px'
-        },
-        {
             url: '/imgs/vone-hompage-assets/sponsors/e11even-white.png',
             alt: 'e11even-vodka',
+            width: '170px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/azimut.png',
+            alt: 'azimut',
             width: '190px'
         },
         {
             url: '/imgs/vone-hompage-assets/sponsors/egt.png',
             alt: 'elon-goat-token',
+            width: '120px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/blackdove.png',
+            alt: 'blackdove',
+            width: '140px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/brokeboyz.png',
+            alt: 'brokeboyz',
             width: '140px'
         }
     ]
