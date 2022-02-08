@@ -1123,11 +1123,6 @@
      text-decoration: underline;
  }
 
- .vOne-events-cont {
-    
- }
-
-
 @media screen and (max-width: 1023px) {
     .vOne-welcome-cont {
         -webkit-box-orient: vertical;
