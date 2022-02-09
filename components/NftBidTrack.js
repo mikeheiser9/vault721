@@ -1,85 +1,53 @@
-import { isObject } from 'lodash';
-import moment from 'moment';
-import { useState } from 'react';
-import { useEffect } from 'react/cjs/react.development';
-import { fetchNFTByTokenID } from '../src/services/nft';
+import { useState, useEffect } from 'react';
+import {
+  bidTrackerFunc,
+  fetchNftByTokenIdAndContractAddress,
+  onlyNftBidTitleByStage,
+} from '../src/utils/helper';
 
 const NftBidTrack = ({ nftDataObj }) => {
-  const [nftBid, setNftBid] = useState(false);
+  const [bidState, setBidState] = useState(false);
 
   useEffect(() => {
     if (nftDataObj) {
-      const eventEndTime = nftDataObj.auction_end;
-      const eventStartTime = nftDataObj.auction_start;
-      var currentTime = moment(moment(new Date()).format());
-      const auctionOnGoing = currentTime.isBetween(
-        eventStartTime,
-        eventEndTime
+      const bid = bidTrackerFunc(
+        nftDataObj.auction_start,
+        nftDataObj.auction_end,
+        nftDataObj
       );
-      if (auctionOnGoing) {
-        findMaxBid();
-      } else if (moment(eventEndTime).isBefore(moment(new Date()).format())) {
-        findMaxBid();
-      } else if (moment(eventStartTime).isAfter(moment(new Date()).format())) {
-        setNftBid({ title: 'Starting Bid', value: nftDataObj.starting_bid });
+
+      if (bid.stage === 5) {
+        getNftData(bid);
       }
+      bid.stage = onlyNftBidTitleByStage[bid.stage];
+      setBidState(bid);
     }
   }, [nftDataObj]);
 
-  const findMaxBid = (auctionEnded) => {
-    let max;
-    if (isObject(nftDataObj)) {
-      if (nftDataObj?.active_bids) {
-        max = Object.values(nftDataObj.active_bids).reduce((prev, current) =>
-          prev.bid_amount > current.bid_amount ? prev : current
-        );
-      }
-    }
-    if (auctionEnded) {
-      if (max && max < nftDataObj.reserve_price) {
-        setNftBid({
-          value: nftDataObj.starting_bid,
-          title: 'Reserve price not met!',
-        });
-      } else {
-        if (max) {
-          setNftBid({
-            title: 'sold',
-            value: max.bid_amount,
-          });
-        } else {
-          setNftBid({
-            title: 'Reserve price not met!',
-            value: nftDataObj.starting_bid,
-          });
+  //check on chain nft is sold or not
+  const getNftData = async (bid) => {
+    try {
+      const data = await fetchNftByTokenIdAndContractAddress(
+        nftDataObj.contract_address,
+        nftDataObj.token_id
+      );
+      if (data?.data) {
+        if (bid.value !== data.data.owner.address) {
+          setBidState({ ...bid, stage: 'Highest Bid' });
         }
       }
-    } else {
-      if (max && max < nftDataObj.reserve_price) {
-        setNftBid({
-          value: nftDataObj.starting_bid,
-          title: 'Reserve price not met!',
-        });
-      } else {
-        if (max) {
-          setNftBid({
-            title: 'Reserve price met!',
-            value: max.bid_amount,
-          });
-        } else {
-          setNftBid({
-            title: 'Reserve price not met!',
-            value: nftDataObj.starting_bid,
-          });
-        }
-      }
+    } catch (err) {
+      console.log(err?.message);
     }
   };
-
   return (
     <>
-      <span>{nftBid.title}</span>
-      <div>{nftBid.value}</div>
+      {bidState && (
+        <>
+          <span>{bidState.stage}</span>
+          <div>{bidState.value}</div>
+        </>
+      )}
     </>
   );
 };

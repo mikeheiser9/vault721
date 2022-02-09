@@ -11,6 +11,7 @@ import { fetchNFTByTokenID } from '../../../src/services/nft';
 const NftDetail = () => {
   const [nftDataObj, setNftDataObj] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [nftId, setNftId] = useState(false);
   const router = useRouter();
   const { id } = router.query;
 
@@ -23,7 +24,10 @@ const NftDetail = () => {
     try {
       setLoading(true);
       const data = await fetchNFTByTokenID(id);
-      data && isObject(data) && setNftDataObj(Object.values(data)[0]);
+      if (data && isObject(data)) {
+        setNftId(Object.keys(data)[0]);
+        setNftDataObj(Object.values(data)[0]);
+      }
       setLoading(false);
     } catch (err) {
       setLoading(false);
@@ -35,6 +39,7 @@ const NftDetail = () => {
       <Spin size='large' />
     </div>
   );
+
   return (
     <>
       {loading ? (
@@ -85,7 +90,7 @@ const NftDetail = () => {
               eventAuctionStart={nftDataObj.auction_start}
               eventAuctionEnd={nftDataObj.auction_end}
             />
-            <AuctionBidFeed activeBids={nftDataObj.active_bids} />
+            <AuctionBidFeed nftDataObj={nftDataObj} nftId={nftId} />
           </div>
         </div>
       )}

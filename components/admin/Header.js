@@ -10,11 +10,9 @@ function Header() {
   const user = localStorage.getItem('user');
   const router = useRouter();
   const logOut = () => {
-    console.log({ logOut });
     try {
       signOut(auth)
         .then(() => {
-          console.log({ auth });
           router.push('/admin/login');
           // Sign-out successful.
         })

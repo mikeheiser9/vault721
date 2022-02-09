@@ -6,7 +6,6 @@ import { fetchNftByEventName } from '../../src/services/nft';
 import { fetchEventByEventName } from '../../src/services/event';
 import { useState } from 'react/cjs/react.development';
 import { Spin } from 'antd';
-import moment from 'moment';
 import AuctionTimer from '../../components/AuctionTimer';
 
 //spinner
@@ -92,7 +91,8 @@ const Events = (props) => {
                 key={index}
                 tokenId={value.token_id}
                 contractAddress={value.contract_address}
-                data={value}
+                nftData={value}
+                eventDetail={eventDetail}
               />
             ))}
           </div>
