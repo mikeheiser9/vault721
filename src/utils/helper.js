@@ -113,3 +113,15 @@ export const fetchNftByTokenIdAndContractAddress = async (
     return false;
   }
 };
+
+export const getEthToDollarPrice = async () => {
+  try {
+    const data = await axios.get(
+      'https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=USD'
+    );
+    return data;
+  } catch (err) {
+    console.log('error', err.message);
+    return false;
+  }
+};

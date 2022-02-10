@@ -7,6 +7,8 @@ import { fetchEventByEventName } from '../../src/services/event';
 import { useState } from 'react/cjs/react.development';
 import { Spin } from 'antd';
 import AuctionTimer from '../../components/AuctionTimer';
+import axios from 'axios';
+import { getEthToDollarPrice } from '../../src/utils/helper';
 
 //spinner
 let spinner = (
@@ -21,6 +23,20 @@ const Events = (props) => {
   const [nftDataObj, setNftDataObj] = useState({});
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      convertEthToDollar();
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const convertEthToDollar = async () => {
+    const data = await getEthToDollarPrice();
+    data?.data && data?.data?.USD && setLiveEthPriceInDollar(data?.data?.USD);
+  };
+
   useEffect(() => {
     setLoading(true);
     id &&
@@ -83,7 +99,7 @@ const Events = (props) => {
             {Object.values(nftDataObj).map((value, index) => (
               <BaseSoldNftCardAuction
                 listPrice={value.starting_bid}
-                dollars={'$12'}
+                dollars={liveEthPriceInDollar}
                 floor={value.reserve_price}
                 collection={value.collection_name}
                 url={value.url}

@@ -5,7 +5,7 @@ import {
   onlyNftBidTitleByStage,
 } from '../src/utils/helper';
 
-const NftBidTrack = ({ nftDataObj }) => {
+const NftBidTrack = ({ nftDataObj, liveEthPriceInDollar }) => {
   const [bidState, setBidState] = useState(false);
 
   useEffect(() => {
@@ -45,7 +45,11 @@ const NftBidTrack = ({ nftDataObj }) => {
       {bidState && (
         <>
           <span>{bidState.stage}</span>
-          <div>{bidState.value}</div>
+          <h2>{bidState.value}</h2>
+          <span>
+            {liveEthPriceInDollar &&
+              `${(liveEthPriceInDollar * bidState.value).toFixed()}$`}
+          </span>
         </>
       )}
     </>

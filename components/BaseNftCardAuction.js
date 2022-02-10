@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react/cjs/react.development';
-import {
-  bidTrackerFunc,
-  eventNftBidTitleByStage,
-  fetchNftByTokenIdAndContractAddress,
-} from '../src/utils/helper';
+import { bidTrackerFunc, eventNftBidTitleByStage } from '../src/utils/helper';
 import Link from 'next/link';
-import axios from 'axios';
 export default function BaseSoldNftCardAuction(props) {
   const [bidState, setBidState] = useState(false);
 
@@ -21,7 +16,10 @@ export default function BaseSoldNftCardAuction(props) {
   }, [props.nftData, props.eventDetail]);
 
   return (
-    <Link passHref href={`/nft/${props.contractAddress}/${props.tokenId}`}>
+    <Link
+      passHref
+      href={`/nft/${props.contractAddress}/${props.tokenId}?event=${props.eventDetail.event_name}`}
+    >
       <div className='events-feat-card-cont'>
         <div>
           <div className='events-feat-card-top-data'>
@@ -31,9 +29,12 @@ export default function BaseSoldNftCardAuction(props) {
               )}
             </div>
             <div className='events-ftr'>
-              {bidState && <span>{bidState.value}</span>}
+              {bidState && <span>{bidState.value}</span>}|
               <span>
-                {props.dollars === null ? '(Not For Sale)' : props.dollars}
+                {props.dollars
+                  ? `${(props.dollars * bidState.value).toFixed()}$`
+                  : '(Not For Sale)'}
+                {/* {props.dollars === null ? '(Not For Sale)' : props.dollars} */}
               </span>
             </div>
           </div>

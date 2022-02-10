@@ -5,7 +5,7 @@ import { db } from '../firebase';
 import moment from 'moment';
 import { checkIsWinningBidder } from '../src/utils/helper';
 
-const AuctionBidFeed = ({ nftDataObj, nftId }) => {
+const AuctionBidFeed = ({ nftDataObj, nftId, liveEthPriceInDollar }) => {
   const [bidData, setBidData] = useState(false);
   const [auctionNotStarted, setAuctionNotStarted] = useState(false);
   const currentUserWallet = localStorage.getItem('userWallet');
@@ -23,7 +23,7 @@ const AuctionBidFeed = ({ nftDataObj, nftId }) => {
       const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
-        setBidData(data);
+        data && setBidData(data);
       });
     } catch (err) {
       console.log(err.message);
@@ -63,7 +63,10 @@ const AuctionBidFeed = ({ nftDataObj, nftId }) => {
                   <div>
                     {moment(value.timestamp).format('MMMM Do, YYYY [at] h:mma')}
                   </div>
-                  <div>$200</div>
+                  <div>
+                    {liveEthPriceInDollar &&
+                      `${(liveEthPriceInDollar * value.bid_amount).toFixed()}$`}
+                  </div>
                 </div>
               </Fragment>
             );

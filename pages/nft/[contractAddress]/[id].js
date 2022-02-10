@@ -1,4 +1,5 @@
 import { Spin } from 'antd';
+import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
 import { isObject } from 'lodash';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -6,14 +7,30 @@ import AuctionBidFeed from '../../../components/AuctionBidFeed';
 import AuctionTimer from '../../../components/AuctionTimer';
 import NftBidTrack from '../../../components/NftBidTrack';
 import PlaceBidButton from '../../../components/PlaceBidButton';
+import { db } from '../../../firebase';
 import { fetchNFTByTokenID } from '../../../src/services/nft';
+import { getEthToDollarPrice } from '../../../src/utils/helper';
 
 const NftDetail = () => {
   const [nftDataObj, setNftDataObj] = useState(false);
+  const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(true);
   const [nftId, setNftId] = useState(false);
+  const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
   const router = useRouter();
-  const { id } = router.query;
+  const { id, event } = router.query;
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      convertEthToDollar();
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const convertEthToDollar = async () => {
+    const data = await getEthToDollarPrice();
+    data?.data && data?.data?.USD && setLiveEthPriceInDollar(data?.data?.USD);
+  };
 
   useEffect(() => {
     id && fetchNftByEventNameFunc(id);
@@ -28,11 +45,24 @@ const NftDetail = () => {
         setNftId(Object.keys(data)[0]);
         setNftDataObj(Object.values(data)[0]);
       }
-      setLoading(false);
+      const eventRef = query(
+        ref(db, 'events'),
+        orderByChild(`event_name`),
+        equalTo(event.trim())
+      );
+      onValue(eventRef, (snapshot) => {
+        const data = snapshot.val();
+        if (isObject(data)) {
+          setEventDetail(Object.values(data)[0]);
+        }
+        setLoading(false);
+      });
     } catch (err) {
+      console.log('error', err.message);
       setLoading(false);
     }
   };
+
   //spinner
   let spinner = (
     <div className='spinner'>
@@ -81,16 +111,29 @@ const NftDetail = () => {
             </a>
             <span>Collection</span>
             <h5>{nftDataObj.collection_name}</h5>
-            {nftDataObj && <NftBidTrack nftDataObj={nftDataObj} />}
-            <AuctionTimer
-              eventAuctionStart={nftDataObj.auction_start}
-              eventAuctionEnd={nftDataObj.auction_end}
+            {nftDataObj && (
+              <NftBidTrack
+                nftDataObj={nftDataObj}
+                liveEthPriceInDollar={liveEthPriceInDollar}
+              />
+            )}
+            {eventDetail && (
+              <>
+                <AuctionTimer
+                  eventAuctionStart={eventDetail?.event_auction_start}
+                  eventAuctionEnd={eventDetail?.event_auction_end}
+                />
+                <PlaceBidButton
+                  eventAuctionStart={eventDetail?.event_auction_start}
+                  eventAuctionEnd={eventDetail?.event_auction_end}
+                />
+              </>
+            )}
+            <AuctionBidFeed
+              nftDataObj={nftDataObj}
+              nftId={nftId}
+              liveEthPriceInDollar={liveEthPriceInDollar}
             />
-            <PlaceBidButton
-              eventAuctionStart={nftDataObj.auction_start}
-              eventAuctionEnd={nftDataObj.auction_end}
-            />
-            <AuctionBidFeed nftDataObj={nftDataObj} nftId={nftId} />
           </div>
         </div>
       )}
