@@ -78,8 +78,7 @@ const NftDetail = () => {
         <div>
           <div>
             <div>
-              {nftDataObj.type === 'video/mp4' ||
-              nftDataObj.type === 'video/mov' ? (
+              {nftDataObj.type === 'video/mp4' || nftDataObj.type === 'video/mov' ? (
                 <div className='events-vid-cont'>
                   <video
                     src={nftDataObj.url}
@@ -91,8 +90,9 @@ const NftDetail = () => {
                 </div>
               ) : (
                 <div className='events-img-cont'>
-                  <img src={nftDataObj.url} alt={''} />
+                  <img className='events-img-cont-img' src={nftDataObj.url} alt={''} />
                 </div>
+
               )}
             </div>
             <div>
