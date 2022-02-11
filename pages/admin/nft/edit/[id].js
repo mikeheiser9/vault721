@@ -42,6 +42,7 @@ const EditNFT = () => {
     const active_bids = nftData?.active_bids;
     const type = nftData?.type;
     const url = nftData?.url;
+    const contractType = nftData?.contractType;
     const updates = {};
     updates['/nft-data/' + id] = {
       contract_address: contractAddress,
@@ -60,6 +61,7 @@ const EditNFT = () => {
       ...(active_bids && { active_bids }),
       type,
       url,
+      ...(contractType && { contractType }),
     };
     try {
       await update(ref(db), updates);

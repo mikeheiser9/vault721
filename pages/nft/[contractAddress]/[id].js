@@ -76,7 +76,7 @@ const NftDetail = () => {
         spinner
       ) : (
         <>
-          <section className="auction-asset-details-sec">
+          <section className="auction-asset-details-sec d-none">
             <div className="container">
               <div className="row">
                 <div className="col col-6">
@@ -94,6 +94,11 @@ const NftDetail = () => {
                       <label className="auction-asset-part-title">Collection</label>
                       <p>Bored Ape Yacht Club</p>
                     </div>
+                    <div className="auction-asset-main-price">
+                      <label className="auction-asset-part-title">Current bid -- Reserve price met!</label>
+                      <h2 className="asset-main-price">1.23 ETH</h2>
+                      <p>Bored Ape Yacht Club</p>
+                    </div>
                     <div className="btn-wrapper">
                       <button>PACE A BID</button>
                     </div>
@@ -102,6 +107,8 @@ const NftDetail = () => {
               </div>
             </div>
           </section>
+
+
           <div>
             <div>
               <div>
