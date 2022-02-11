@@ -78,12 +78,26 @@ export const fetchNftByEventName = (event_name) => {
         nftRef,
         (snapshot) => {
           const data = snapshot.val();
-          res(data);
+          return res(data);
         },
         {
           onlyOnce: true,
         }
       );
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+//fetch active bis by event id
+export const fetchActiveBidsByNftId = (nftId) => {
+  const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
+  return new Promise((res, rej) => {
+    try {
+      onValue(nftRef, (snapshot) => {
+        const data = snapshot.val();
+        res(data);
+      });
     } catch (err) {
       rej(err.message);
     }

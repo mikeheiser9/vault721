@@ -49,6 +49,7 @@ export default function ButtonMetaMask(props) {
         await window.ethereum.enable();
         const accounts = await web3.eth.getAccounts();
         props.setAddress(accounts[0]);
+        localStorage.setItem('userWallet', accounts[0]);
         props.setWalletStatus('Connected');
         setConnectWalletModalVisible(false);
       } catch (err) {

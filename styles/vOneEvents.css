@@ -1,17 +1,39 @@
+@font-face {
+    font-family: 'Gilroy';
+    src: url('../public/fonts/Gilroy-Light.woff2') format('woff2'),
+        url('../public/fonts/Gilroy-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('../public/fonts/Gilroy-ExtraBold.woff2') format('woff2'),
+        url('../public/fonts/Gilroy-ExtraBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+
 .vOne-events-cont {
     position: relative;
     display: flex;
     flex-flow: column;
     justify-content: center;
     align-items: center;
+    font-family: 'Gilroy';
 }
 
 .vOne-events-top-banner {
     position: relative;
     width: 100%;
     height: 350px;
-    background-color: red;
+    background-color: rgb(104, 104, 104);
     margin-top: 90px;
+    background-size: cover;
+    background-position: center;
 }
 
 .vOne-events-info-cont {
@@ -48,15 +70,25 @@
     text-align: center;
 }
 
+.vOne-events-cards {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -16px;
+}
+
 .events-feat-card-cont {
+    padding: 0 16px;
+}
+
+.events-feat-card-cont>div {
     position: relative;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
-        -ms-flex-flow: column;
-            flex-flow: column;
+    -ms-flex-flow: column;
+    flex-flow: column;
     width: 320px;
     margin-bottom: 50px;
     background: #202020;
@@ -71,14 +103,14 @@
     display: flex;
     -webkit-box-orient: horizontal;
     -webkit-box-direction: normal;
-        -ms-flex-flow: row;
-            flex-flow: row;
+    -ms-flex-flow: row;
+    flex-flow: row;
     -webkit-box-pack: justify;
-        -ms-flex-pack: justify;
-            justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
     -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
     font-size: 12px;
     font-weight: 300;
     padding: 5px 15px;
@@ -93,15 +125,15 @@
     display: -ms-flexbox;
     display: flex;
     -webkit-box-pack: justify;
-        -ms-flex-pack: justify;
-            justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
     -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
     -webkit-box-orient: horizontal;
     -webkit-box-direction: normal;
-        -ms-flex-flow: row nowrap;
-            flex-flow: row nowrap;
+    -ms-flex-flow: row nowrap;
+    flex-flow: row nowrap;
 }
 
 .ftl span {
@@ -116,12 +148,12 @@
     display: -ms-flexbox;
     display: flex;
     -webkit-box-pack: end;
-        -ms-flex-pack: end;
-            justify-content: flex-end;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
     padding: 4px;
     -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
 }
 
 .ftr span:first-child {
@@ -138,6 +170,17 @@
     padding-left: 5px;
 }
 
+.events-vid-cont,
+.events-img-cont {
+    height: 320px;
+}
+
+.events-vid-cont>*,
+.events-img-cont>* {
+    height: 320px;
+    width: 100%;
+    object-fit: contain;
+}
 
 .events-feat-card {
     position: relative;
@@ -154,14 +197,17 @@
     display: -ms-flexbox;
     display: flex;
     -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
 
 }
 
 .events-collection-info h5 {
-    margin:0;
+    margin: 0;
     color: #fff;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 800;
 }
 
 .events-collection-floor {
@@ -172,11 +218,11 @@
     display: -ms-flexbox;
     display: flex;
     -webkit-box-pack: justify;
-        -ms-flex-pack: justify;
-            justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
     -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
 }
 
 .events-collection-floor h6 {
@@ -186,4 +232,432 @@
 
 .events-collection-floor h6:last-child {
     font-weight: 700;
+}
+
+.auction_status {
+    margin-bottom: 28px;
+}
+
+.auction_status h1 {
+    font-family: 'Gilroy';
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 32px;
+}
+
+.events-ftl {
+    line-height: 24px;
+    font-size: 18px;
+    font-weight: 400;
+    font-family: 'Gilroy';
+    width: 55%;
+}
+
+.events-ftl span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.events-ftr {
+    font-size: 18px;
+    width: 45%;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.events-ftr span:first-child {
+    padding-right: 3px;
+    display: inline-block;
+    font-weight: 800;
+}
+
+.events-ftr span:last-child {
+    padding-left: 3px;
+    display: inline-block;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+/* ***************************** */
+.d-none {
+    display: none;
+}
+
+.container {
+    max-width: 1340px;
+    margin: 0px auto;
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+.container-fluid {
+    max-width: 100%;
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+.row {
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -8px;
+    margin-left: -8px;
+}
+
+.row>.col {
+    width: 100%;
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+.col-1 {
+    -ms-flex: 0 0 8.333333%;
+    -webkit-box-flex: 0;
+    flex: 0 0 8.333333%;
+    max-width: 8.333333%;
+}
+
+.col-2 {
+    -ms-flex: 0 0 16.666667%;
+    -webkit-box-flex: 0;
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+}
+
+.col-3 {
+    -ms-flex: 0 0 25%;
+    -webkit-box-flex: 0;
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+.col-4 {
+    -ms-flex: 0 0 33.333333%;
+    -webkit-box-flex: 0;
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+}
+
+.col-5 {
+    -ms-flex: 0 0 41.666667%;
+    -webkit-box-flex: 0;
+    flex: 0 0 41.666667%;
+    max-width: 41.666667%;
+}
+
+.col-6 {
+    -ms-flex: 0 0 50%;
+    -webkit-box-flex: 0;
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.col-7 {
+    -ms-flex: 0 0 58.333333%;
+    -webkit-box-flex: 0;
+    flex: 0 0 58.333333%;
+    max-width: 58.333333%;
+}
+
+.col-8 {
+    -ms-flex: 0 0 66.666667%;
+    -webkit-box-flex: 0;
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+}
+
+.col-9 {
+    -ms-flex: 0 0 75%;
+    -webkit-box-flex: 0;
+    flex: 0 0 75%;
+    max-width: 75%;
+}
+
+.col-10 {
+    -ms-flex: 0 0 83.333333%;
+    -webkit-box-flex: 0;
+    flex: 0 0 83.333333%;
+    max-width: 83.333333%;
+}
+
+.col-11 {
+    -ms-flex: 0 0 91.666667%;
+    -webkit-box-flex: 0;
+    flex: 0 0 91.666667%;
+    max-width: 91.666667%;
+}
+
+.col-12 {
+    -ms-flex: 0 0 100%;
+    -webkit-box-flex: 0;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ml-auto {
+    margin-left: auto;
+}
+
+.mr-auto {
+    margin-right: auto;
+}
+
+.auction-section-banner {
+    height: 320px;
+    background-color: #E3E3E3;
+    margin-top: 90px;
+}
+
+.auction-section {
+    position: relative;
+    padding-top: 100px;
+}
+
+.auction-section-title {
+    text-align: center;
+}
+
+.auction-section-title .title {
+    font-size: 48px;
+    line-height: 60px;
+    font-family: 'Gilroy';
+    font-weight: 800;
+    margin-bottom: 57px;
+}
+
+.auction-section-title .sub-title {
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 32px;
+    display: block;
+    margin-bottom: 32px;
+}
+
+.auction-section-title .title-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 100px;
+    -webkit-border-radius: 100px;
+    -moz-border-radius: 100px;
+    -ms-border-radius: 100px;
+    -o-border-radius: 100px;
+}
+
+.auction-section-title .desc {
+    font-size: 16px;
+    line-height: 24px;
+    max-width: 660px;
+    text-align: center;
+    margin: 60px auto;
+}
+
+.auction-card-column {
+    margin-bottom: 16px
+}
+
+.auction-card {
+    background-color: #202020;
+    border-radius: 20px;
+    -webkit-border-radius: 20px;
+    -moz-border-radius: 20px;
+    -ms-border-radius: 20px;
+    -o-border-radius: 20px;
+    overflow: hidden;
+    color: #E5E5E5;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+
+.auction-card:hover {
+    transform: scale(1.05);
+}
+
+.card-header {
+    padding: 17px 17px 7px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.auction-card-title {
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 400;
+    width: 45%;
+}
+
+.auction-card-price {
+    width: 55%;
+}
+
+.auction-card-price p {
+    font-size: 16px;
+    line-height: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.auction-card-price p span:first-child {
+    font-size: 18px;
+    font-weight: 800;
+    margin-right: 3px;
+}
+
+.auction-asset-wrapper {
+    width: 100%;
+    height: 326px;
+}
+
+.auction-asset-wrapper * {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.auction-asset-details {
+    padding: 24px 24px 36px;
+    border-bottom: 1px solid #999999;
+}
+
+.auction-asset-details p {
+    font-size: 24px;
+    line-height: 32px;
+    color: #E5E5E5;
+    font-weight: 800;
+    font-family: 'Gilroy';
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.auction-asset-colletion-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 18px;
+    line-height: 32px;
+    font-family: 'Gilroy';
+    justify-content: space-between;
+    padding: 12px 24px;
+}
+
+.auction-asset-colletion-wrap p:first-child {
+    max-width: 70%;
+}
+
+.auction-asset-colletion-wrap p:last-child {
+    font-weight: 800;
+    max-width: 30%;
+    text-align: center;
+}
+
+.auction-status-wrapper {
+    padding-top: 60px;
+    border-top: 1px solid #FFFFFF;
+    text-align: center;
+    color: #FFFFFF;
+    margin-bottom: 28px;
+
+}
+
+.auction-status-title {
+    font-family: 'Gilroy';
+    margin-bottom: 28px;
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 32px;
+}
+
+.auction-status-time {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 32px;
+}
+
+/*  */
+.auction-asset-details-sec {
+    margin-top: 90px;
+}
+
+.auction-asset-details-item-wrapper {
+    height: 660px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+}
+
+.auction-asset-details-item-wrapper * {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.auction-asset-info-wrapper {
+    padding-left: 112px;
+}
+
+.auction-asset-info-wrapper>div:not(:last-child) {
+    margin-bottom: 30px;
+}
+
+.auction-asset-info-title {
+    margin-bottom: 25px;
+}
+
+.auction-asset-info-title h1 {
+    font-size: 48px;
+    line-height: normal;
+    font-weight: 600;
+}
+
+.auction-asset-info-title .desc {
+    font-size: 16px;
+    line-height: 24px;
+    display: block;
+    cursor: pointer;
+}
+
+.auction-asset-part-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 800;
+    font-family: 'Avenir';
+    margin-bottom: 8px;
+}
+
+.auction-asset-info-wrapper .asset-main-price {
+    font-size: 48px;
+}
+
+.auction-asset-info-wrapper .btn-wrapper button {
+    padding: 18px;
+    width: 430px;
+    background-color: #fff;
+    border: 0;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #000;
+    font-weight: 700;
+    letter-spacing: 0.44px;
+    cursor: pointer;
+}
+
+.auction-asset-info-wrapper .btn-wrapper button:hover {
+    background-color: #fff;
 }

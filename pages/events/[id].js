@@ -6,8 +6,8 @@ import { fetchNftByEventName } from '../../src/services/nft';
 import { fetchEventByEventName } from '../../src/services/event';
 import { useState } from 'react/cjs/react.development';
 import { Spin } from 'antd';
-import moment from 'moment';
 import AuctionTimer from '../../components/AuctionTimer';
+import { getEthToDollarPrice } from '../../src/utils/helper';
 
 //spinner
 let spinner = (
@@ -22,6 +22,20 @@ const Events = (props) => {
   const [nftDataObj, setNftDataObj] = useState({});
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      convertEthToDollar();
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const convertEthToDollar = async () => {
+    const data = await getEthToDollarPrice();
+    data?.data && data?.data?.USD && setLiveEthPriceInDollar(data?.data?.USD);
+  };
+
   useEffect(() => {
     setLoading(true);
     id &&
@@ -65,38 +79,50 @@ const Events = (props) => {
       {loading ? (
         spinner
       ) : (
-        <div className={'vOne-events-cont'}>
-          {/* <div className={'vOne-events-top-banner'}>{console.log(props)}</div> */}
-          <div className={'vOne-events-info-cont'}>
-            <h1>{eventDetail.event_name}</h1>
-            <h4>About the event</h4>
-            <img
-              src={'../imgs/vone-hompage-assets/jimmy.png'}
-              alt={'profile'}
-            />
-            <p>{eventDetail.event_description}</p>
-          </div>
-          <AuctionTimer
-            eventAuctionStart={eventDetail.event_auction_start}
-            eventAuctionEnd={eventDetail.event_auction_end}
-          />
-          <div className='vOne-events-cards'>
-            {Object.values(nftDataObj).map((value, index) => (
-              <BaseSoldNftCardAuction
-                listPrice={value.starting_bid}
-                dollars={'$12'}
-                floor={value.reserve_price}
-                collection={value.collection_name}
-                url={value.url}
-                extension={value.type}
-                key={index}
-                tokenId={value.token_id}
-                contractAddress={value.contract_address}
-                data={value}
-              />
-            ))}
-          </div>
-        </div>
+        <>
+          <section className='auction-section-banner'></section>
+          <section className='auction-section'>
+            <div className='container'>
+              <div className='row'>
+                <div className='col col-12 mx-auto'>
+                  <div className='auction-section-title'>
+                    <h1 className='title'>{eventDetail.event_name}</h1>
+                    <label className='sub-title'>About the event</label>
+                    <img
+                      className='title-img'
+                      src={'../imgs/vone-hompage-assets/jimmy.png'}
+                      alt={'profile'}
+                    />
+                    <p className='desc'>{eventDetail.event_description}</p>
+                  </div>
+                </div>
+              </div>
+              <div className='row'>
+                {eventDetail && (
+                  <AuctionTimer
+                    eventAuctionStart={eventDetail.event_auction_start}
+                    eventAuctionEnd={eventDetail.event_auction_end}
+                  />
+                )}
+                {Object.values(nftDataObj).map((value, index) => (
+                  <BaseSoldNftCardAuction
+                    listPrice={value.starting_bid}
+                    dollars={liveEthPriceInDollar}
+                    floor={value.reserve_price}
+                    collection={value.collection_name}
+                    url={value.url}
+                    extension={value.type}
+                    key={index}
+                    tokenId={value.token_id}
+                    contractAddress={value.contract_address}
+                    nftData={value}
+                    eventDetail={eventDetail}
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
       )}
     </>
   );

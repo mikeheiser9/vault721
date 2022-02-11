@@ -1,13 +1,20 @@
-import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { checkAuctionStage } from '../src/utils/helper';
 const PlaceBidButton = ({ eventAuctionStart, eventAuctionEnd }) => {
-  var currentTime = moment(moment(new Date()).format());
-  const auctionOnGoing = currentTime.isBetween(
-    eventAuctionStart,
-    eventAuctionEnd
-  );
+  const [disabled, setDisabled] = useState(true);
+
+  useEffect(() => {
+    if (eventAuctionEnd && eventAuctionStart) {
+      const stage = checkAuctionStage(eventAuctionStart, eventAuctionEnd);
+      if (stage === 'AUCTION_ON_GOING') {
+        setDisabled(false);
+      }
+    }
+  }, [eventAuctionStart, eventAuctionEnd]);
+
   return (
     <>
-      <button disabled={!auctionOnGoing}>Place A BID</button>
+      <button disabled={disabled}>Place A BID</button>
     </>
   );
 };
