@@ -99,7 +99,7 @@ const Events = (props) => {
                 </div>
               </div>
               <div className="row">
-                <div className="col col-12">
+                <div className="col col-10 mx-auto">
                   <div className="auction-status-wrapper">
                     <h4 className="auction-status-title">Auction Starts in</h4>
                     <p className='auction-status-time'>1 hr 27 min 45 seconds</p>

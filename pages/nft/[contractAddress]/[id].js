@@ -75,67 +75,95 @@ const NftDetail = () => {
       {loading ? (
         spinner
       ) : (
-        <div>
+        <>
+          <section className="auction-asset-details-sec">
+            <div className="container">
+              <div className="row">
+                <div className="col col-6">
+                  <div className="auction-asset-details-item-wrapper">
+                    <img src="https://via.placeholder.com/490x330" alt="" />
+                  </div>
+                </div>
+                <div className="col col-6">
+                  <div className="auction-asset-info-wrapper">
+                    <div className="auction-asset-info-title">
+                      <h1>Item Name</h1>
+                      <span className="desc">View on Etherscan >></span>
+                    </div>
+                    <div className="auction-asset-collection">
+                      <label className="auction-asset-part-title">Collection</label>
+                      <p>Bored Ape Yacht Club</p>
+                    </div>
+                    <div className="btn-wrapper">
+                      <button>PACE A BID</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
           <div>
             <div>
-              {nftDataObj.type === 'video/mp4' || nftDataObj.type === 'video/mov' ? (
-                <div className='events-vid-cont'>
-                  <video
-                    src={nftDataObj.url}
-                    type={'video/mp4'}
-                    autoPlay
-                    muted
-                    loop
-                  />
-                </div>
-              ) : (
-                <div className='events-img-cont'>
-                  <img className='events-img-cont-img' src={nftDataObj.url} alt={''} />
-                </div>
+              <div>
+                {nftDataObj.type === 'video/mp4' || nftDataObj.type === 'video/mov' ? (
+                  <div className='events-vid-cont'>
+                    <video
+                      src={nftDataObj.url}
+                      type={'video/mp4'}
+                      autoPlay
+                      muted
+                      loop
+                    />
+                  </div>
+                ) : (
+                  <div className='events-img-cont'>
+                    <img className='events-img-cont-img' src={nftDataObj.url} alt={''} />
+                  </div>
 
-              )}
+                )}
+              </div>
+              <div>
+                <h4>About</h4>
+                <div>{nftDataObj.collection_description}</div>
+              </div>
             </div>
             <div>
-              <h4>About</h4>
-              <div>{nftDataObj.collection_description}</div>
-            </div>
-          </div>
-          <div>
-            <h1>{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
-            <a
-              href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
-              target={'_blank'}
-              rel='noreferrer'
-            >
-              View on Etherscan
-            </a>
-            <span>Collection</span>
-            <h5>{nftDataObj.collection_name}</h5>
-            {nftDataObj && (
-              <NftBidTrack
+              <h1>{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
+              <a
+                href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
+                target={'_blank'}
+                rel='noreferrer'
+              >
+                View on Etherscan
+              </a>
+              <span>Collection</span>
+              <h5>{nftDataObj.collection_name}</h5>
+              {nftDataObj && (
+                <NftBidTrack
+                  nftDataObj={nftDataObj}
+                  liveEthPriceInDollar={liveEthPriceInDollar}
+                />
+              )}
+              {eventDetail && (
+                <>
+                  <AuctionTimer
+                    eventAuctionStart={eventDetail?.event_auction_start}
+                    eventAuctionEnd={eventDetail?.event_auction_end}
+                  />
+                  <PlaceBidButton
+                    eventAuctionStart={eventDetail?.event_auction_start}
+                    eventAuctionEnd={eventDetail?.event_auction_end}
+                  />
+                </>
+              )}
+              <AuctionBidFeed
                 nftDataObj={nftDataObj}
+                nftId={nftId}
                 liveEthPriceInDollar={liveEthPriceInDollar}
               />
-            )}
-            {eventDetail && (
-              <>
-                <AuctionTimer
-                  eventAuctionStart={eventDetail?.event_auction_start}
-                  eventAuctionEnd={eventDetail?.event_auction_end}
-                />
-                <PlaceBidButton
-                  eventAuctionStart={eventDetail?.event_auction_start}
-                  eventAuctionEnd={eventDetail?.event_auction_end}
-                />
-              </>
-            )}
-            <AuctionBidFeed
-              nftDataObj={nftDataObj}
-              nftId={nftId}
-              liveEthPriceInDollar={liveEthPriceInDollar}
-            />
+            </div>
           </div>
-        </div>
+        </>
       )}
     </>
   );

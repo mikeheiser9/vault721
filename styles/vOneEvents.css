@@ -396,6 +396,19 @@
     max-width: 100%;
 }
 
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ml-auto {
+    margin-left: auto;
+}
+
+.mr-auto {
+    margin-right: auto;
+}
+
 .auction-section-banner {
     height: 320px;
     background-color: #E3E3E3;
@@ -454,6 +467,7 @@
     -o-border-radius: 20px;
     overflow: hidden;
     color: #E5E5E5;
+    margin-bottom: 16px;
 }
 
 .card-header {
@@ -554,4 +568,74 @@
     font-weight: 400;
     font-size: 24px;
     line-height: 32px;
+}
+
+/*  */
+.auction-asset-details-sec {
+    margin-top: 90px;
+}
+
+.auction-asset-details-item-wrapper {
+    height: 660px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+}
+
+.auction-asset-details-item-wrapper * {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.auction-asset-info-wrapper {
+    padding-left: 112px;
+}
+
+.auction-asset-info-wrapper>div:not(:last-child) {
+    margin-bottom: 30px;
+}
+
+.auction-asset-info-title {
+    margin-bottom: 25px;
+}
+
+.auction-asset-info-title h1 {
+    font-size: 48px;
+    line-height: normal;
+    font-weight: 600;
+}
+
+.auction-asset-info-title .desc {
+    font-size: 16px;
+    line-height: 24px;
+    display: block;
+    cursor: pointer;
+}
+
+.auction-asset-part-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 800;
+    font-family: 'Avenir';
+    margin-bottom: 8px;
+}
+
+.auction-asset-info-wrapper .btn-wrapper button {
+    padding: 18px;
+    width: 430px;
+    background-color: #fff;
+    border: 0;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #000;
+    font-weight: 700;
+    letter-spacing: 0.44px;
+    cursor: pointer;
+}
+
+.auction-asset-info-wrapper .btn-wrapper button:hover {
+    background-color: #fff;
 }
