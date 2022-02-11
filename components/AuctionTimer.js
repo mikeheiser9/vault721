@@ -50,16 +50,19 @@ const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd }) => {
       }
     }
   }, [eventAuctionEnd, eventAuctionStart]);
-
   return (
-    <div className='auction_status'>
-      <h1>{auctionStage}</h1>
+    <div className='col col-12'>
       {countDownState && (
-        <h1>{`${countDownState?.days && countDownState?.days != 0
-          ? countDownState?.days + ' Days'
-          : ''
-          } ${countDownState.hours} hr ${countDownState.minutes} min ${countDownState.seconds
-          } seconds`}</h1>
+        <div className='auction-status-wrapper'>
+          <h4 className='auction-status-title'>{auctionStage}</h4>
+          <p className='auction-status-time'>{`${
+            countDownState?.days && countDownState?.days != 0
+              ? countDownState?.days + ' Days'
+              : ''
+          } ${countDownState.hours} hr ${countDownState.minutes} min ${
+            countDownState.seconds
+          } seconds`}</p>
+        </div>
       )}
     </div>
   );

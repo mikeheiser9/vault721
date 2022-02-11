@@ -102,6 +102,7 @@ const AddNFT = () => {
       ? nftDataFromOpensea.animation_original_url
       : nftDataFromOpensea.image_thumbnail_url;
 
+    const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
     try {
       const nftRef = await ref(db, 'nft-data');
       const newNftRef = await push(nftRef, {
@@ -118,6 +119,7 @@ const AddNFT = () => {
         created,
         type,
         url,
+        ...(contractType && { contractType }),
       });
 
       const vaultCollectionsRef = await ref(
