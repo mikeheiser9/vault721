@@ -65,8 +65,9 @@ const NftDetail = () => {
 
   //spinner
   let spinner = (
-    <div className='spinner'>
-      <Spin size='large' />
+    <div className='site-spinner'>
+      {/* <Spin size='large' /> */}
+      <div class="spin-loader" aria-hidden="true"></div>
     </div>
   );
 
@@ -122,6 +123,14 @@ const NftDetail = () => {
                       <h3>Bidding history</h3>
                     </div>
                     <div className="bidding-history-listing">
+                      <div className="bidding-history-item active">
+                        <div className="inner">
+                          <p className='desc-title'>Bid placed by YOU</p>
+                          <p className='crypto-ex'>1.23 ETH</p>
+                          <p className='date'>March 1st, 2021 at 1:23pm</p>
+                          <p className="price">$2,000</p>
+                        </div>
+                      </div>
                       <div className="bidding-history-item">
                         <div className="inner">
                           <p className='desc-title'>Bid placed by YOU</p>
@@ -138,7 +147,7 @@ const NftDetail = () => {
           </section>
 
 
-          <div>
+          <div className='d-none'>
             <div>
               <div>
                 {nftDataObj.type === 'video/mp4' || nftDataObj.type === 'video/mov' ? (

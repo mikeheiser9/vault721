@@ -11,8 +11,9 @@ import { getEthToDollarPrice } from '../../src/utils/helper';
 
 //spinner
 let spinner = (
-  <div className='spinner'>
-    <Spin size='large' />
+  <div className='site-spinner'>
+    {/* <Spin size='large' /> */}
+    <div class="spin-loader" aria-hidden="true"></div>
   </div>
 );
 
