@@ -287,6 +287,24 @@
     display: none;
 }
 
+* {
+    overflow: auto;
+    scrollbar-color: #ccc #494949;
+    scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+    width: 5px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #494949;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #ccc;
+}
+
 .container {
     max-width: 1340px;
     margin: 0px auto;
@@ -601,6 +619,20 @@
     background-color: #fff;
 }
 
+.auction-asset-detail-about {
+    margin-top: 32px;
+}
+
+.auction-asset-detail-about h4 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.auction-asset-detail-about p {
+    font-size: 16px;
+}
+
 .auction-asset-details-item-wrapper * {
     max-width: 100%;
     max-height: 100%;
@@ -641,8 +673,16 @@
     margin-bottom: 8px;
 }
 
-.auction-asset-info-wrapper .asset-main-price {
+.auction-asset-main-price {
+    margin-top: 55px;
+}
+
+.auction-asset-info-wrapper .asset-main-price,
+.auction-asset-info-wrapper .asset-main-time-count {
     font-size: 48px;
+    font-family: 'Gilroy';
+    font-weight: 600;
+    letter-spacing: 1.74px;
 }
 
 .auction-asset-info-wrapper .btn-wrapper button {
@@ -660,4 +700,62 @@
 
 .auction-asset-info-wrapper .btn-wrapper button:hover {
     background-color: #fff;
+}
+
+.bidding-history-main-wrapper {
+    margin-top: 64px;
+    border-top: 1px solid #FFFFFF;
+    padding-top: 45px;
+}
+
+.bidding-history-listing {
+    max-height: 450px;
+    overflow: auto;
+}
+
+.bidding-history-title h3 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    font-family: serif;
+    letter-spacing: 0.4px;
+    margin-bottom: 16px;
+}
+
+.bidding-history-item {
+    background-color: #202020;
+    padding: 4px 30px;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.bidding-history-item .inner {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.bidding-history-item .inner p {
+    width: 50%;
+    margin: 4px 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+}
+
+.bidding-history-item .inner p:nth-child(even) {
+    text-align: right;
+}
+
+.bidding-history-item .inner p.desc-title {
+    font-weight: 800;
+}
+
+.bidding-history-item .inner p.crypto-ex {
+    font-style: italic;
+    color: #CCCCCC;
+    font-size: 18px;
 }

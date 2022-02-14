@@ -13,9 +13,9 @@ const PlaceBidButton = ({ eventAuctionStart, eventAuctionEnd }) => {
   }, [eventAuctionStart, eventAuctionEnd]);
 
   return (
-    <>
-      <button disabled={disabled}>Place A BID</button>
-    </>
+    <div className='btn-wrapper' disabled={disabled}>
+      <button>PACE A BID</button>
+    </div>
   );
 };
 export default PlaceBidButton;

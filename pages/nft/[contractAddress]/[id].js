@@ -7,22 +7,22 @@ import AuctionBidFeed from '../../../components/AuctionBidFeed';
 import AuctionTimer from '../../../components/AuctionTimer';
 import NftBidTrack from '../../../components/NftBidTrack';
 import PlaceBidButton from '../../../components/PlaceBidButton';
+import VoneHeader from '../../../components/VoneHeader';
 import { db } from '../../../firebase';
-import {
-  fetchNFTByTokenID,
-  fetchWinningBidByNftId,
-} from '../../../src/services/nft';
+import { fetchNFTByTokenID } from '../../../src/services/nft';
+import { standardErc721ABI } from '../../../contracts/abi/standardErc721';
 import {
   checkAuctionStage,
   getEthToDollarPrice,
 } from '../../../src/utils/helper';
 
-const NftDetail = () => {
+const NftDetail = (props) => {
   const [nftDataObj, setNftDataObj] = useState(false);
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(true);
   const [nftId, setNftId] = useState(false);
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
+  const [approveVisible, setApproveVisible] = useState(false);
   const router = useRouter();
   const { id, event } = router.query;
 
@@ -36,31 +36,35 @@ const NftDetail = () => {
   }, []);
 
   useEffect(() => {
-    console.log('gfgffffffffffffff');
     let auctionInterval;
     if (nftId && eventDetail) {
       let stage;
       auctionInterval = setInterval(() => {
-        // checkAuctionEndOrNot(nftId);
         stage = checkAuctionStage(
           eventDetail.event_auction_start,
-          eventDetail.event_auction_end:
+          eventDetail.event_auction_end
         );
-        console.log({ stage });
+
         if (stage === 'AUCTION_ENDED') {
           clearInterval(auctionInterval);
+          checkAuctionEndOrNot(nftId);
         }
       }, 1000);
     }
     return () => {
       clearInterval(auctionInterval);
     };
-  }, [nftId]);
+  }, [nftId, eventDetail]);
 
-  const checkAuctionEndOrNot = async (nftId) => {
+  const checkAuctionEndOrNot = (nftId) => {
     try {
-      // const data = await fetchWinningBidByNftId(nftId);
-      console.log({ data });
+      const nftRef = ref(db, `nft-data/${nftId}/winning_bid`);
+      onValue(nftRef, (snapshot) => {
+        const data = snapshot.val();
+        data && isObject(data)
+          ? setApproveVisible(true)
+          : setApproveVisible(false);
+      });
     } catch (err) {
       console.log('error', err.message);
     }
@@ -104,7 +108,25 @@ const NftDetail = () => {
 
   //smart contract approve for all
   const approveForAll = () => {
-    console.log('aaaaaaaaaaa');
+    const contractAddress = process.env.NEXT_PUBLIC_ERC721_CONTRACT_ADDRESS;
+    const wallet = localStorage.getItem('userWallet');
+    if (wallet) {
+    } else {
+    }
+
+    return;
+    // let account;
+    // let valut721;
+    // let web3js;
+    // let ercContractAddres = '0x257faced0901b99a3103219955ae2e7d151d3992';
+    // valut721 = new web3js.eth.Contract(standardErc721ABI, ercContractAddres);
+    // valut721.methods
+    //   .setApprovalForAll(contractAddress, true)
+    //   .send({ from: account })
+    //   .then((res) => {
+    //     console.log({ res });
+    //     // transfer();
+    //   });
   };
 
   //spinner
@@ -116,114 +138,97 @@ const NftDetail = () => {
 
   return (
     <>
+      <VoneHeader {...props} />
       {loading ? (
         spinner
       ) : (
         <>
-          <section className='auction-asset-details-sec d-none'>
+          <section className='auction-asset-details-sec'>
             <div className='container'>
               <div className='row'>
                 <div className='col col-6'>
                   <div className='auction-asset-details-item-wrapper'>
-                    <img src='https://via.placeholder.com/490x330' alt='' />
+                    {nftDataObj.type === 'video/mp4' ||
+                    nftDataObj.type === 'video/mov' ? (
+                      <video
+                        src={nftDataObj.url}
+                        type={'video/mp4'}
+                        autoPlay
+                        muted
+                        loop
+                      />
+                    ) : (
+                      <img
+                        className='events-img-cont-img'
+                        src={nftDataObj.url}
+                        alt={''}
+                      />
+                    )}
+                  </div>
+                  <div className='auction-asset-detail-about'>
+                    <h4>About</h4>
+                    <p>{nftDataObj.collection_description}</p>
                   </div>
                 </div>
                 <div className='col col-6'>
                   <div className='auction-asset-info-wrapper'>
                     <div className='auction-asset-info-title'>
-                      <h1>Item Name</h1>
-                      <span className='desc'>{`View on Etherscan >>`}</span>
+                      <h1>{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
+                      <a
+                        href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
+                        target={'_blank'}
+                        rel='noreferrer'
+                        className='desc'
+                      >{`View on Etherscan >>`}</a>
                     </div>
                     <div className='auction-asset-collection'>
                       <label className='auction-asset-part-title'>
                         Collection
                       </label>
-                      <p>Bored Ape Yacht Club</p>
+                      <p>{nftDataObj.collection_name}</p>
                     </div>
-                    <div className='auction-asset-main-price'>
-                      <label className='auction-asset-part-title'>
-                        Current bid -- Reserve price met!
-                      </label>
-                      <h2 className='asset-main-price'>1.23 ETH</h2>
-                      <p>Bored Ape Yacht Club</p>
-                    </div>
-                    <div className='btn-wrapper'>
-                      <button>PACE A BID</button>
-                    </div>
+                    {nftDataObj && (
+                      <NftBidTrack
+                        nftDataObj={nftDataObj}
+                        liveEthPriceInDollar={liveEthPriceInDollar}
+                      />
+                    )}
+                    {eventDetail && (
+                      <>
+                        <AuctionTimer
+                          eventAuctionStart={eventDetail?.event_auction_start}
+                          eventAuctionEnd={eventDetail?.event_auction_end}
+                        />
+                        {/* <div className='auction-asset-time-counter'>
+                          <label className='auction-asset-part-title'>
+                            Auction ends in
+                          </label>
+                          <h2 className='asset-main-time-count'>12 34 56</h2>
+                          <p>$2,000</p>
+                        </div> */}
+                        <PlaceBidButton
+                          eventAuctionStart={eventDetail?.event_auction_start}
+                          eventAuctionEnd={eventDetail?.event_auction_end}
+                        />
+                        {approveVisible && (
+                          <div className='btn-wrapper'>
+                            <button onClick={() => approveForAll()}>
+                              Approve For Sell NFT
+                            </button>
+                          </div>
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
-            </div>
-          </section>
-
-          <div>
-            <div>
-              <div>
-                {nftDataObj.type === 'video/mp4' ||
-                nftDataObj.type === 'video/mov' ? (
-                  <div className='events-vid-cont'>
-                    <video
-                      src={nftDataObj.url}
-                      type={'video/mp4'}
-                      autoPlay
-                      muted
-                      loop
-                    />
-                  </div>
-                ) : (
-                  <div className='events-img-cont'>
-                    <img
-                      className='events-img-cont-img'
-                      src={nftDataObj.url}
-                      alt={''}
-                    />
-                  </div>
-                )}
-              </div>
-              <div>
-                <h4>About</h4>
-                <div>{nftDataObj.collection_description}</div>
-              </div>
-            </div>
-            <div>
-              <h1>{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
-              <a
-                href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
-                target={'_blank'}
-                rel='noreferrer'
-              >
-                View on Etherscan
-              </a>
-              <span>Collection</span>
-              <h5>{nftDataObj.collection_name}</h5>
-              {nftDataObj && (
-                <NftBidTrack
-                  nftDataObj={nftDataObj}
-                  liveEthPriceInDollar={liveEthPriceInDollar}
-                />
-              )}
-              {eventDetail && (
-                <>
-                  <AuctionTimer
-                    eventAuctionStart={eventDetail?.event_auction_start}
-                    eventAuctionEnd={eventDetail?.event_auction_end}
-                  />
-                  <PlaceBidButton
-                    eventAuctionStart={eventDetail?.event_auction_start}
-                    eventAuctionEnd={eventDetail?.event_auction_end}
-                  />
-                  <button onClick={() => approveForAll()}>
-                    Approve For all
-                  </button>
-                </>
-              )}
               <AuctionBidFeed
                 nftDataObj={nftDataObj}
                 nftId={nftId}
                 liveEthPriceInDollar={liveEthPriceInDollar}
               />
             </div>
-          </div>
+          </section>
         </>
       )}
     </>

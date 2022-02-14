@@ -43,14 +43,14 @@ const NftBidTrack = ({ nftDataObj, liveEthPriceInDollar }) => {
   return (
     <>
       {bidState && (
-        <>
-          <span>{bidState.stage}</span>
-          <h2>{bidState.value}</h2>
-          <span>
+        <div className='auction-asset-main-price'>
+          <label className='auction-asset-part-title'>{bidState.stage}</label>
+          <h2 className='asset-main-price'>{bidState.value} ETH</h2>
+          <p>
             {liveEthPriceInDollar &&
-              `${(liveEthPriceInDollar * bidState.value).toFixed()}$`}
-          </span>
-        </>
+              `$${(liveEthPriceInDollar * bidState.value).toFixed()}`}
+          </p>
+        </div>
       )}
     </>
   );

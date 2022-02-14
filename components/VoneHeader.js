@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import ButtonMetaMask from './ButtonMetaMask';
 
 export default function VoneHeader(props) {

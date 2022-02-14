@@ -32,48 +32,62 @@ const AuctionBidFeed = ({ nftDataObj, nftId, liveEthPriceInDollar }) => {
 
   return (
     <>
-      <h4>Bidding history</h4>
-      {auctionNotStarted ? (
-        ''
-      ) : bidData && isObject(bidData) ? (
-        Object.values(bidData)
-          .reverse()
-          .map((value, index) => {
-            return (
-              <Fragment key={index}>
-                <div
-                  className={`${
-                    index === 0 && checkIsWinningBidder(nftDataObj, value)
-                      ? 'border'
-                      : ''
-                  }`}
-                >
-                  <div>{`${
-                    index === 0 && checkIsWinningBidder(nftDataObj, value)
-                      ? `Winning bid by`
-                      : 'Bid placed by'
-                  }  ${
-                    currentUserWallet === value.bidder_wallet
-                      ? 'You'
-                      : value.bidder_wallet
-                  }`}</div>
-                  <div>{value.bid_amount} ETH</div>
-                </div>
-                <div>
-                  <div>
-                    {moment(value.timestamp).format('MMMM Do, YYYY [at] h:mma')}
-                  </div>
-                  <div>
-                    {liveEthPriceInDollar &&
-                      `${(liveEthPriceInDollar * value.bid_amount).toFixed()}$`}
-                  </div>
-                </div>
-              </Fragment>
-            );
-          })
-      ) : (
-        <span>No bids yet...</span>
-      )}
+      <div className='row bidding-history-row'>
+        <div className='col col-10 mx-auto'>
+          <div className='bidding-history-main-wrapper'>
+            <div className='bidding-history-title'>
+              <h3>Bidding history</h3>
+            </div>
+            <div className='bidding-history-listing'>
+              {auctionNotStarted ? (
+                ''
+              ) : bidData && isObject(bidData) ? (
+                Object.values(bidData)
+                  .reverse()
+                  .map((value, index) => {
+                    return (
+                      <div
+                        key={index}
+                        className={`bidding-history-item ${
+                          index === 0 && checkIsWinningBidder(nftDataObj, value)
+                            ? 'border'
+                            : ''
+                        }`}
+                      >
+                        <div className='inner'>
+                          <p className='desc-title'>{`${
+                            index === 0 &&
+                            checkIsWinningBidder(nftDataObj, value)
+                              ? `Winning bid by`
+                              : 'Bid placed by'
+                          }  ${
+                            currentUserWallet === value.bidder_wallet
+                              ? 'YOU'
+                              : value.bidder_wallet
+                          }`}</p>
+                          <p className='crypto-ex'>{value.bid_amount} ETH</p>
+                          <p className='date'>
+                            {moment(value.timestamp).format(
+                              'MMMM Do, YYYY [at] h:mma'
+                            )}
+                          </p>
+                          <p className='price'>
+                            {liveEthPriceInDollar &&
+                              `$${(
+                                liveEthPriceInDollar * value.bid_amount
+                              ).toFixed()}`}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })
+              ) : (
+                <span>No bids yet...</span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
     </>
   );
 };
