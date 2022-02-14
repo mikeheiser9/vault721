@@ -76,12 +76,16 @@ const NftDetail = () => {
         spinner
       ) : (
         <>
-          <section className="auction-asset-details-sec d-none">
+          <section className="auction-asset-details-sec">
             <div className="container">
               <div className="row">
                 <div className="col col-6">
                   <div className="auction-asset-details-item-wrapper">
                     <img src="https://via.placeholder.com/490x330" alt="" />
+                  </div>
+                  <div className="auction-asset-detail-about">
+                    <h4>About</h4>
+                    <p>I'm a paragraph. Click here to add your own text and edit me. It’s easy. Just click “Edit Text” or double click me to add your own content and make changes to the font. Feel free to drag and drop me anywhere you like on your page.</p>
                   </div>
                 </div>
                 <div className="col col-6">
@@ -97,10 +101,35 @@ const NftDetail = () => {
                     <div className="auction-asset-main-price">
                       <label className="auction-asset-part-title">Current bid -- Reserve price met!</label>
                       <h2 className="asset-main-price">1.23 ETH</h2>
-                      <p>Bored Ape Yacht Club</p>
+                      <p>$2,000</p>
+                    </div>
+                    <div className="auction-asset-time-counter">
+                      <label className="auction-asset-part-title">Auction ends in</label>
+                      <h2 className="asset-main-time-count">12 34 56</h2>
+                      <p>$2,000</p>
                     </div>
                     <div className="btn-wrapper">
                       <button>PACE A BID</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="row bidding-history-row">
+                <div className="col col-10 mx-auto">
+                  <div className="bidding-history-main-wrapper">
+                    <div className="bidding-history-title">
+                      <h3>Bidding history</h3>
+                    </div>
+                    <div className="bidding-history-listing">
+                      <div className="bidding-history-item">
+                        <div className="inner">
+                          <p className='desc-title'>Bid placed by YOU</p>
+                          <p className='crypto-ex'>1.23 ETH</p>
+                          <p className='date'>March 1st, 2021 at 1:23pm</p>
+                          <p className="price">$2,000</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
