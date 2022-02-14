@@ -17,6 +17,7 @@ import { isEmpty } from 'lodash';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
 import NftForm from '../../../../components/admin/nft/NftForm';
+import { setWinningBidByNftId } from '../../../../src/services/nft';
 
 const AddNFT = () => {
   const router = useRouter();
@@ -172,47 +173,49 @@ const AddNFT = () => {
     // tempInitialValue['vault_collections'] = [{ vault_collection_name: '' }];
     setInitialValue(tempInitialValue);
   };
-  // const addBids = async () => {
-  //   try {
-  //     let created = serverTimestamp();
-  //     let activeBidsArray = [
-  //       {
-  //         bid_amount: 80,
-  //         bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
-  //         timestamp: created,
-  //       },
-  //       {
-  //         bid_amount: 10,
-  //         bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
-  //         timestamp: created,
-  //       },
-  //       {
-  //         bid_amount: 52,
-  //         bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
-  //         timestamp: created,
-  //       },
-  //       {
-  //         bid_amount: 100,
-  //         bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
-  //         timestamp: created,
-  //       },
-  //     ];
-  //     const nftActiveBidsRef = await ref(
-  //       db,
-  //       'nft-data/' + '-MvNWGvCi-vsUTydRVB4' + '/active_bids'
-  //     );
-  //     activeBidsArray.forEach((bid) => {
-  //       push(nftActiveBidsRef, bid);
-  //     });
-  //   } catch (err) {
-  //     console.log('error', err.message);
-  //   }
-  // };
+  const addBids = async () => {
+    try {
+      setWinningBidByNftId();
+      return;
+      let created = serverTimestamp();
+      let activeBidsArray = [
+        {
+          bid_amount: 80,
+          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
+          timestamp: created,
+        },
+        {
+          bid_amount: 10,
+          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+          timestamp: created,
+        },
+        {
+          bid_amount: 52,
+          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+          timestamp: created,
+        },
+        {
+          bid_amount: 100,
+          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
+          timestamp: created,
+        },
+      ];
+      const nftActiveBidsRef = await ref(
+        db,
+        'nft-data/' + '-MvNWGvCi-vsUTydRVB4' + '/active_bids'
+      );
+      activeBidsArray.forEach((bid) => {
+        push(nftActiveBidsRef, bid);
+      });
+    } catch (err) {
+      console.log('error', err.message);
+    }
+  };
   return (
     <DashBoardWrapper>
       <Card>
         <Row>
-          {/* <button onClick={() => addBids()}>Click</button> */}
+          <button onClick={() => addBids()}>Click</button>
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={getNftDataFromOpensea} className='reportForm'>
               <Form.Item

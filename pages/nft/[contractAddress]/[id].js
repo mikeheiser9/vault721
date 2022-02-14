@@ -8,8 +8,14 @@ import AuctionTimer from '../../../components/AuctionTimer';
 import NftBidTrack from '../../../components/NftBidTrack';
 import PlaceBidButton from '../../../components/PlaceBidButton';
 import { db } from '../../../firebase';
-import { fetchNFTByTokenID } from '../../../src/services/nft';
-import { getEthToDollarPrice } from '../../../src/utils/helper';
+import {
+  fetchNFTByTokenID,
+  fetchWinningBidByNftId,
+} from '../../../src/services/nft';
+import {
+  checkAuctionStage,
+  getEthToDollarPrice,
+} from '../../../src/utils/helper';
 
 const NftDetail = () => {
   const [nftDataObj, setNftDataObj] = useState(false);
@@ -24,8 +30,41 @@ const NftDetail = () => {
     const interval = setInterval(() => {
       convertEthToDollar();
     }, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+    };
   }, []);
+
+  useEffect(() => {
+    console.log('gfgffffffffffffff');
+    let auctionInterval;
+    if (nftId && eventDetail) {
+      let stage;
+      auctionInterval = setInterval(() => {
+        // checkAuctionEndOrNot(nftId);
+        stage = checkAuctionStage(
+          eventDetail.event_auction_start,
+          eventDetail.event_auction_end:
+        );
+        console.log({ stage });
+        if (stage === 'AUCTION_ENDED') {
+          clearInterval(auctionInterval);
+        }
+      }, 1000);
+    }
+    return () => {
+      clearInterval(auctionInterval);
+    };
+  }, [nftId]);
+
+  const checkAuctionEndOrNot = async (nftId) => {
+    try {
+      // const data = await fetchWinningBidByNftId(nftId);
+      console.log({ data });
+    } catch (err) {
+      console.log('error', err.message);
+    }
+  };
 
   const convertEthToDollar = async () => {
     const data = await getEthToDollarPrice();
@@ -63,6 +102,11 @@ const NftDetail = () => {
     }
   };
 
+  //smart contract approve for all
+  const approveForAll = () => {
+    console.log('aaaaaaaaaaa');
+  };
+
   //spinner
   let spinner = (
     <div className='spinner'>
@@ -76,30 +120,34 @@ const NftDetail = () => {
         spinner
       ) : (
         <>
-          <section className="auction-asset-details-sec d-none">
-            <div className="container">
-              <div className="row">
-                <div className="col col-6">
-                  <div className="auction-asset-details-item-wrapper">
-                    <img src="https://via.placeholder.com/490x330" alt="" />
+          <section className='auction-asset-details-sec d-none'>
+            <div className='container'>
+              <div className='row'>
+                <div className='col col-6'>
+                  <div className='auction-asset-details-item-wrapper'>
+                    <img src='https://via.placeholder.com/490x330' alt='' />
                   </div>
                 </div>
-                <div className="col col-6">
-                  <div className="auction-asset-info-wrapper">
-                    <div className="auction-asset-info-title">
+                <div className='col col-6'>
+                  <div className='auction-asset-info-wrapper'>
+                    <div className='auction-asset-info-title'>
                       <h1>Item Name</h1>
-                      <span className="desc">View on Etherscan >></span>
+                      <span className='desc'>{`View on Etherscan >>`}</span>
                     </div>
-                    <div className="auction-asset-collection">
-                      <label className="auction-asset-part-title">Collection</label>
+                    <div className='auction-asset-collection'>
+                      <label className='auction-asset-part-title'>
+                        Collection
+                      </label>
                       <p>Bored Ape Yacht Club</p>
                     </div>
-                    <div className="auction-asset-main-price">
-                      <label className="auction-asset-part-title">Current bid -- Reserve price met!</label>
-                      <h2 className="asset-main-price">1.23 ETH</h2>
+                    <div className='auction-asset-main-price'>
+                      <label className='auction-asset-part-title'>
+                        Current bid -- Reserve price met!
+                      </label>
+                      <h2 className='asset-main-price'>1.23 ETH</h2>
                       <p>Bored Ape Yacht Club</p>
                     </div>
-                    <div className="btn-wrapper">
+                    <div className='btn-wrapper'>
                       <button>PACE A BID</button>
                     </div>
                   </div>
@@ -108,11 +156,11 @@ const NftDetail = () => {
             </div>
           </section>
 
-
           <div>
             <div>
               <div>
-                {nftDataObj.type === 'video/mp4' || nftDataObj.type === 'video/mov' ? (
+                {nftDataObj.type === 'video/mp4' ||
+                nftDataObj.type === 'video/mov' ? (
                   <div className='events-vid-cont'>
                     <video
                       src={nftDataObj.url}
@@ -124,9 +172,12 @@ const NftDetail = () => {
                   </div>
                 ) : (
                   <div className='events-img-cont'>
-                    <img className='events-img-cont-img' src={nftDataObj.url} alt={''} />
+                    <img
+                      className='events-img-cont-img'
+                      src={nftDataObj.url}
+                      alt={''}
+                    />
                   </div>
-
                 )}
               </div>
               <div>
@@ -161,6 +212,9 @@ const NftDetail = () => {
                     eventAuctionStart={eventDetail?.event_auction_start}
                     eventAuctionEnd={eventDetail?.event_auction_end}
                   />
+                  <button onClick={() => approveForAll()}>
+                    Approve For all
+                  </button>
                 </>
               )}
               <AuctionBidFeed

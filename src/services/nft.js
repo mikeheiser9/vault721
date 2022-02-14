@@ -5,6 +5,7 @@ import {
   equalTo,
   query,
   orderByKey,
+  set,
 } from 'firebase/database';
 import { db } from '../../firebase';
 //fetch single nft by Id
@@ -89,7 +90,7 @@ export const fetchNftByEventName = (event_name) => {
     }
   });
 };
-//fetch active bis by event id
+//fetch active bids by event id
 export const fetchActiveBidsByNftId = (nftId) => {
   const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
   return new Promise((res, rej) => {
@@ -98,6 +99,44 @@ export const fetchActiveBidsByNftId = (nftId) => {
         const data = snapshot.val();
         res(data);
       });
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+//fetch highest bid by event id
+export const fetchWinningBidByNftId = (nftId) => {
+  const nftRef = ref(db, `nft-data/${nftId}/winning_bid`);
+  return new Promise((res, rej) => {
+    try {
+      onValue(nftRef, (snapshot) => {
+        const data = snapshot.val();
+        res(data);
+      });
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+//dummy set Winning bid by event id
+export const setWinningBidByNftId = () => {
+  const nftRef = ref(db, `nft-data/${'-MvNWGvCi-vsUTydRVB4'}/winning_bid`);
+  return new Promise((res, rej) => {
+    try {
+      set(nftRef, {
+        bid_amount: 10,
+        bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
+        timestamp: 1644415894663,
+      })
+        .then((response) => {
+          res();
+        })
+        .catch((err) => {
+          rej();
+          console.log(err.message);
+        });
     } catch (err) {
       rej(err.message);
     }
