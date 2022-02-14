@@ -11,8 +11,9 @@ import { getEthToDollarPrice } from '../../src/utils/helper';
 
 //spinner
 let spinner = (
-  <div className='spinner'>
-    <Spin size='large' />
+  <div className='site-spinner'>
+    {/* <Spin size='large' /> */}
+    <div className='spin-loader' aria-hidden='true'></div>
   </div>
 );
 
@@ -102,6 +103,7 @@ const Events = (props) => {
                   <AuctionTimer
                     eventAuctionStart={eventDetail.event_auction_start}
                     eventAuctionEnd={eventDetail.event_auction_end}
+                    page='event'
                   />
                 )}
                 {Object.values(nftDataObj).map((value, index) => (

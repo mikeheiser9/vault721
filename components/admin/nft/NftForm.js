@@ -66,10 +66,10 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && !/^[0-9]\d*$/.test(v)) {
+              if (v && isNaN(parseInt(v))) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
-                return Promise.reject('PinCode required');
+                return Promise.reject('Starting bid required!');
               } else {
                 return Promise.resolve();
               }
@@ -89,10 +89,10 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && !/^[0-9]\d*$/.test(v)) {
+              if (v && isNaN(parseInt(v))) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
-                return Promise.reject('PinCode required');
+                return Promise.reject('Reverse price required!');
               } else {
                 return Promise.resolve();
               }

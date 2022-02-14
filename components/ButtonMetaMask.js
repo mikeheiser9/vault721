@@ -106,6 +106,17 @@ export default function ButtonMetaMask(props) {
     }
   }, [props.chainId]);
 
+  // metamask disconnect remove wallet from local storage
+  useEffect(() => {
+    window.ethereum &&
+      window.ethereum.on('accountsChanged', (accounts) => {
+        accounts?.length > 0 && localStorage.setItem('userWallet', accounts[0]);
+        if (!accounts.length > 0) {
+          localStorage.removeItem('userWallet');
+        }
+      });
+  }, []);
+
   return (
     <>
       <div

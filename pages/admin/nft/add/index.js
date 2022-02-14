@@ -180,7 +180,7 @@ const AddNFT = () => {
       let created = serverTimestamp();
       let activeBidsArray = [
         {
-          bid_amount: 80,
+          bid_amount: 110,
           bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
           timestamp: created,
         },
@@ -202,7 +202,7 @@ const AddNFT = () => {
       ];
       const nftActiveBidsRef = await ref(
         db,
-        'nft-data/' + '-MvNWGvCi-vsUTydRVB4' + '/active_bids'
+        'nft-data/' + '-Mvrf5yHyd5dyaoJRR4K' + '/active_bids'
       );
       activeBidsArray.forEach((bid) => {
         push(nftActiveBidsRef, bid);
@@ -215,7 +215,7 @@ const AddNFT = () => {
     <DashBoardWrapper>
       <Card>
         <Row>
-          <button onClick={() => addBids()}>Click</button>
+          {/* <button onClick={() => addBids()}>Click</button> */}
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={getNftDataFromOpensea} className='reportForm'>
               <Form.Item

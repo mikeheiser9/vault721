@@ -1,6 +1,6 @@
 import moment from 'moment';
 import { useEffect, useState } from 'react';
-const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd }) => {
+const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd, page }) => {
   const [countDownState, setCountDownState] = useState(false);
   const [auctionStage, setAuctionStage] = useState(false);
 
@@ -51,20 +51,37 @@ const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd }) => {
     }
   }, [eventAuctionEnd, eventAuctionStart]);
   return (
-    <div className='col col-10 mx-auto'>
-      {countDownState && (
-        <div className='auction-status-wrapper'>
-          <h4 className='auction-status-title'>{auctionStage}</h4>
-          <p className='auction-status-time'>{`${
-            countDownState?.days && countDownState?.days != 0
-              ? countDownState?.days + ' Days'
-              : ''
-          } ${countDownState.hours} hr ${countDownState.minutes} min ${
-            countDownState.seconds
-          } seconds`}</p>
-        </div>
-      )}
-    </div>
+    <>
+      {countDownState &&
+        (page === 'event' ? (
+          <div className='col col-10 mx-auto'>
+            {countDownState && (
+              <div className='auction-status-wrapper'>
+                <h4 className='auction-status-title'>{auctionStage}</h4>
+                <p className='auction-status-time'>{`${
+                  countDownState?.days && countDownState?.days != 0
+                    ? countDownState?.days + ' Days'
+                    : ''
+                } ${countDownState.hours} hr ${countDownState.minutes} min ${
+                  countDownState.seconds
+                } seconds`}</p>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className='auction-asset-time-counter'>
+            <label className='auction-asset-part-title'>{auctionStage}</label>
+            {/* <h2 className='asset-main-time-count'>12 34 56</h2> */}
+            <h2 className='asset-main-time-count'>{`${
+              countDownState?.days && countDownState?.days != 0
+                ? countDownState?.days
+                : ''
+            } ${countDownState.hours}  ${countDownState.minutes} ${
+              countDownState.seconds
+            }`}</h2>
+          </div>
+        ))}
+    </>
   );
 };
 export default AuctionTimer;

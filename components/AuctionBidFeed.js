@@ -50,7 +50,7 @@ const AuctionBidFeed = ({ nftDataObj, nftId, liveEthPriceInDollar }) => {
                         key={index}
                         className={`bidding-history-item ${
                           index === 0 && checkIsWinningBidder(nftDataObj, value)
-                            ? 'border'
+                            ? 'active'
                             : ''
                         }`}
                       >

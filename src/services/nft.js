@@ -122,16 +122,39 @@ export const fetchWinningBidByNftId = (nftId) => {
 
 //dummy set Winning bid by event id
 export const setWinningBidByNftId = () => {
-  const nftRef = ref(db, `nft-data/${'-MvNWGvCi-vsUTydRVB4'}/winning_bid`);
+  const nftRef = ref(db, `nft-data/${'-Mvsj4P_tCH_g5XWlb6w'}/winning_bid`);
   return new Promise((res, rej) => {
     try {
       set(nftRef, {
-        bid_amount: 10,
+        bid_amount: 1,
         bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
         timestamp: 1644415894663,
       })
         .then((response) => {
           res();
+          console.log('aaaaaaaaaaaaaaa');
+        })
+        .catch((err) => {
+          rej();
+          console.log('aaaaaaaaaaaa');
+          console.log(err.message);
+        });
+    } catch (err) {
+      console.log('llllllllllllllllllll');
+      rej(err.message);
+    }
+  });
+};
+
+// set isApprove by owner
+export const setIsApproveByOwner = (nftId) => {
+  console.log({ nftId });
+  const nftRef = ref(db, `nft-data/${'-Mvrt-nHziVAsrKSSjJz'}/is_approved`);
+  return new Promise((res, rej) => {
+    try {
+      set(nftRef, true)
+        .then((response) => {
+          res(true);
         })
         .catch((err) => {
           rej();

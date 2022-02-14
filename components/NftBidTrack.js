@@ -48,7 +48,7 @@ const NftBidTrack = ({ nftDataObj, liveEthPriceInDollar }) => {
           <h2 className='asset-main-price'>{bidState.value} ETH</h2>
           <p>
             {liveEthPriceInDollar &&
-              `$${(liveEthPriceInDollar * bidState.value).toFixed()}`}
+              `$${(liveEthPriceInDollar * bidState.value).toFixed(2)}`}
           </p>
         </div>
       )}
