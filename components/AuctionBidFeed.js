@@ -5,18 +5,25 @@ import { db } from '../firebase';
 import moment from 'moment';
 import { checkIsWinningBidder } from '../src/utils/helper';
 
-const AuctionBidFeed = ({ nftDataObj, nftId, liveEthPriceInDollar }) => {
+const AuctionBidFeed = ({
+  nftDataObj,
+  nftId,
+  liveEthPriceInDollar,
+  eventDetail,
+}) => {
   const [bidData, setBidData] = useState(false);
   const [auctionNotStarted, setAuctionNotStarted] = useState(false);
   const currentUserWallet = localStorage.getItem('userWallet');
   useEffect(() => {
-    if (nftDataObj && nftId) {
+    if (eventDetail && nftId) {
       setAuctionNotStarted(
-        moment(nftDataObj.auction_start).isAfter(moment(new Date()).format())
+        moment(eventDetail.event_auction_start).isAfter(
+          moment(new Date()).format()
+        )
       );
       nftId && fetchActiveBidsByNftIdFunc(nftId);
     }
-  }, [nftDataObj, nftId]);
+  }, [eventDetail, nftId]);
 
   const fetchActiveBidsByNftIdFunc = async (nftId) => {
     try {
@@ -29,7 +36,6 @@ const AuctionBidFeed = ({ nftDataObj, nftId, liveEthPriceInDollar }) => {
       console.log(err.message);
     }
   };
-
   return (
     <>
       <div className='row bidding-history-row'>

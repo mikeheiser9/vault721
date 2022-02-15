@@ -1,4 +1,7 @@
+import Web3 from 'web3';
+import { vault721ABI } from '../../../../blockChainAssets/abis/vault721';
 import { db } from '../../../../firebase';
+import web3 from '../../../../ethereum/web3';
 import {
   ref,
   onValue,
@@ -26,6 +29,7 @@ const AddNFT = () => {
   const [loadingDataFromOpensea, setLoadingDataFromOpensea] = useState(false);
   const [nftDataFromOpensea, setNftDataFromOpensea] = useState({});
   const [initialValue, setInitialValue] = useState({});
+  const [adminWallet, setAdminWallet] = useState(false);
 
   const getNftDataFromOpensea = async (values) => {
     const { tokenId, contractAddress } = values;
@@ -78,6 +82,8 @@ const AddNFT = () => {
 
   const handleSubmitForm = async (values) => {
     setSubmitLoader(true);
+    const adminContractAddress =
+      process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
     let created = serverTimestamp();
     const {
       artist_name,
@@ -102,41 +108,85 @@ const AddNFT = () => {
       : nftDataFromOpensea.image_thumbnail_url;
 
     const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
-    try {
-      const nftRef = await ref(db, 'nft-data');
-      const newNftRef = await push(nftRef, {
-        contract_address,
-        token_id,
-        collection_name,
-        artist_name,
-        collection_description,
-        owner_wallet,
-        starting_bid: parseFloat(starting_bid),
-        reserve_price: parseFloat(reserve_price),
-        created,
-        type,
-        url,
-        highest_bid: 0,
-        ...(contractType && { contractType }),
-      });
-
-      const vaultCollectionsRef = await ref(
-        db,
-        'nft-data/' + newNftRef.key + '/vault_collections'
-      );
-      vault_collections &&
-        vault_collections?.length > 0 &&
-        vault_collections.forEach((collection) => {
-          update(vaultCollectionsRef, {
-            [collection.vault_collection_name]: collection,
-          });
+    //add in blockchain
+    if (adminWallet) {
+      if (typeof web3 !== 'undefined') {
+        const web3js = new Web3(web3.currentProvider);
+        const accounts = await ethereum.request({
+          method: 'eth_requestAccounts',
         });
-      router.push('/admin/nft');
-      openNotificationWithIcon('success', 'Nft added successfully!');
+        let account = accounts[0];
+        if (account) {
+          const vault721 = new web3js.eth.Contract(
+            vault721ABI,
+            adminContractAddress
+          );
+          console.log(`${contract_address}_${token_id}_${owner_wallet}`);
+          vault721.methods
+            .setVaultData(
+              `${contract_address}_${token_id}_${owner_wallet}`.toLowerCase(),
+              contract_address,
+              owner_wallet,
+              token_id,
+              Web3.utils.toWei(reserve_price + '', 'ether')
+            )
+            .send({ from: account })
+            .then(async (res) => {
+              try {
+                const nftRef = await ref(db, 'nft-data');
+                const newNftRef = await push(nftRef, {
+                  contract_address,
+                  token_id,
+                  collection_name,
+                  artist_name,
+                  collection_description,
+                  owner_wallet,
+                  starting_bid: parseFloat(starting_bid),
+                  reserve_price: parseFloat(reserve_price),
+                  created,
+                  type: 'ERC1155',
+                  url,
+                  highest_bid: 0,
+                  ...(contractType && { contractType }),
+                });
+                const vaultCollectionsRef = await ref(
+                  db,
+                  'nft-data/' + newNftRef.key + '/vault_collections'
+                );
+                vault_collections &&
+                  vault_collections?.length > 0 &&
+                  vault_collections.forEach((collection) => {
+                    update(vaultCollectionsRef, {
+                      [collection.vault_collection_name]: collection,
+                    });
+                  });
+                router.push('/admin/nft');
+                openNotificationWithIcon('success', 'Nft added successfully!');
+                setSubmitLoader(false);
+              } catch (err) {
+                setSubmitLoader(false);
+                console.log(err.message);
+              }
+            })
+            .catch((err) => {
+              console.log(err.message);
+            });
+        }
+      } else {
+        // Handle the case where the user doesn't have Metamask installed
+        // Probably show them a message prompting them to install Metamask
+      }
+    } else {
       setSubmitLoader(false);
-    } catch (err) {
-      setSubmitLoader(false);
-      console.log(err.message);
+      if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
+        try {
+          await window.ethereum.enable();
+          const accounts = await web3.eth.getAccounts();
+          setAdminWallet(accounts[0]);
+        } catch (err) {
+          console.log(err);
+        }
+      }
     }
   };
 
@@ -170,49 +220,11 @@ const AddNFT = () => {
     // tempInitialValue['vault_collections'] = [{ vault_collection_name: '' }];
     setInitialValue(tempInitialValue);
   };
-  const addBids = async () => {
-    try {
-      setWinningBidByNftId();
-      return;
-      let created = serverTimestamp();
-      let activeBidsArray = [
-        {
-          bid_amount: 110,
-          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
-          timestamp: created,
-        },
-        {
-          bid_amount: 10,
-          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
-          timestamp: created,
-        },
-        {
-          bid_amount: 52,
-          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
-          timestamp: created,
-        },
-        {
-          bid_amount: 100,
-          bidder_wallet: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64',
-          timestamp: created,
-        },
-      ];
-      const nftActiveBidsRef = await ref(
-        db,
-        'nft-data/' + '-Mvrf5yHyd5dyaoJRR4K' + '/active_bids'
-      );
-      activeBidsArray.forEach((bid) => {
-        push(nftActiveBidsRef, bid);
-      });
-    } catch (err) {
-      console.log('error', err.message);
-    }
-  };
+
   return (
     <DashBoardWrapper>
       <Card>
         <Row>
-          {/* <button onClick={() => addBids()}>Click</button> */}
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={getNftDataFromOpensea} className='reportForm'>
               <Form.Item

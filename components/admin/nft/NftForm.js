@@ -3,13 +3,37 @@ import { PlusOutlined, CloseCircleOutlined } from '@ant-design/icons';
 const NftForm = () => {
   return (
     <>
-      <Form.Item name='artist_name' label='Artist Name'>
+      <Form.Item
+        name='artist_name'
+        label='Artist Name'
+        rules={[
+          {
+            required: true,
+          },
+        ]}
+      >
         <Input allowClear />
       </Form.Item>
-      <Form.Item name='collection_name' label='Collection Name'>
+      <Form.Item
+        name='collection_name'
+        label='Collection Name'
+        rules={[
+          {
+            required: true,
+          },
+        ]}
+      >
         <Input allowClear />
       </Form.Item>
-      <Form.Item name='collection_description' label='Collection Description'>
+      <Form.Item
+        name='collection_description'
+        label='Collection Description'
+        rules={[
+          {
+            required: true,
+          },
+        ]}
+      >
         <Input.TextArea allowClear />
       </Form.Item>
       <Form.Item name='owner_wallet' label='Owner Wallet'>

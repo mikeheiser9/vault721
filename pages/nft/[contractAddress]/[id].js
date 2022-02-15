@@ -42,10 +42,6 @@ const NftDetail = (props) => {
     };
   }, []);
 
-  // useEffect(() => {
-  //   nftId && checkApprovedOrNot();
-  // }, [nftId]);
-
   useEffect(() => {
     let auctionInterval;
     if (nftId && eventDetail) {
@@ -73,12 +69,9 @@ const NftDetail = (props) => {
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data && isObject(data)) {
-          // setApproveVisible(true);
-
           setWinnerData(data);
           checkApprovedOrNot();
         } else {
-          // setApproveVisible(false);
           setWinnerData(false);
         }
       });
@@ -146,19 +139,14 @@ const NftDetail = (props) => {
             .call()
             .then(async (res) => {
               if (res === true) {
-                const result1 = await setIsApproveByOwner(nftId);
-                // checkApprovedOrNot();
-                console.log({ result1 });
+                await setIsApproveByOwner(nftId);
               } else {
                 vault721.methods
                   .setApprovalForAll(adminContractAddress, true)
                   .send({ from: account })
                   .then(async (res) => {
                     console.log({ res });
-                    const result = await setIsApproveByOwner(nftId);
-                    // checkApprovedOrNot();
-                    console.log({ result });
-                    // console.log({ data });
+                    await setIsApproveByOwner(nftId);
                   })
                   .catch((err) => {
                     console.log(err.message);
@@ -203,16 +191,13 @@ const NftDetail = (props) => {
             if (nftDataObj.contractType === 'ERC1155') {
               vault721.methods
                 .claimERC1155(
-                  nftContractAddress,
-                  nftOwnerWallet,
-                  nftBidderWallet,
-                  tokenId,
                   1,
-                  '0x00'
+                  0x00,
+                  `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
                 )
                 .send({
                   from: account,
-                  value: Web3.utils.toWei(winnerData.bid_amount + '', 'ether'),
+                  value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
                 })
                 .then((res) => {
                   console.log({ res });
@@ -223,14 +208,11 @@ const NftDetail = (props) => {
             } else {
               vault721.methods
                 .claimERC721(
-                  nftContractAddress,
-                  nftOwnerWallet,
-                  account,
-                  tokenId
+                  `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
                 )
                 .send({
                   from: account,
-                  value: Web3.utils.toWei(winnerData.bid_amount + '', 'ether'),
+                  value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
                 })
                 .then((res) => {
                   console.log({ res });
@@ -280,6 +262,27 @@ const NftDetail = (props) => {
         spinner
       ) : (
         <>
+          {/* <div className='bradcrumb-wrapper'>
+            <div className='container'>
+              <div className='row'>
+                <div className='col col-12'>
+                  <ul className='bradcrumb-listing'>
+                    <li className='bradcrumb-item'>
+                      <a href='#!' className='bradcrumb-link'>
+                        Collation Name
+                      </a>
+                    </li>
+                    <li className='bradcrumb-item'>
+                      <a href='#!' className='bradcrumb-link'>
+                        Item name
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div> */}
+
           <section className='auction-asset-details-sec'>
             <div className='container'>
               <div className='row'>
@@ -310,7 +313,9 @@ const NftDetail = (props) => {
                 <div className='col col-6'>
                   <div className='auction-asset-info-wrapper'>
                     <div className='auction-asset-info-title'>
-                      <h1>{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
+                      <h1
+                        title={`${nftDataObj.collection_name}#${nftDataObj.token_id}`}
+                      >{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
                       <a
                         href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
                         target={'_blank'}
@@ -323,6 +328,13 @@ const NftDetail = (props) => {
                         Collection
                       </label>
                       <p>{nftDataObj.collection_name}</p>
+                    </div>
+                    <div className='auction-asset-own-by'>
+                      <label className='auction-asset-part-title'>
+                        Own By :
+                      </label>
+                      <a href='#!'>{nftDataObj.owner_wallet}</a>
+                      {/* <p>Own By:  </p> */}
                     </div>
                     {nftDataObj && (
                       <NftBidTrack
@@ -343,7 +355,8 @@ const NftDetail = (props) => {
                           </label>
                           <h2 className='asset-main-time-count'>12 34 56</h2>
                         </div> */}
-                        {auctionStage !== 'AUCTION_ENDED' &&
+                        {auctionStage &&
+                          auctionStage !== 'AUCTION_ENDED' &&
                           nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() !==
                             wallet?.toLowerCase() && (
@@ -384,11 +397,14 @@ const NftDetail = (props) => {
                   </div>
                 </div>
               </div>
-              <AuctionBidFeed
-                nftDataObj={nftDataObj}
-                nftId={nftId}
-                liveEthPriceInDollar={liveEthPriceInDollar}
-              />
+              {eventDetail && nftDataObj && (
+                <AuctionBidFeed
+                  nftDataObj={nftDataObj}
+                  nftId={nftId}
+                  liveEthPriceInDollar={liveEthPriceInDollar}
+                  eventDetail={eventDetail}
+                />
+              )}
             </div>
           </section>
         </>
