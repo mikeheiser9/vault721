@@ -264,7 +264,7 @@ const NftDetail = (props) => {
           setApproveVisible(true);
         }
       });
-    } catch (err) {}
+    } catch (err) { }
   };
   //spinner
   let spinner = (
@@ -280,13 +280,30 @@ const NftDetail = (props) => {
         spinner
       ) : (
         <>
+          <div className="bradcrumb-wrapper">
+            <div className="container">
+              <div className="row">
+                <div className="col col-12">
+                  <ul className="bradcrumb-listing">
+                    <li className="bradcrumb-item">
+                      <a href="#!" className='bradcrumb-link'>Collation Name</a>
+                    </li>
+                    <li className="bradcrumb-item">
+                      <a href="#!" className='bradcrumb-link'>Item name</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <section className='auction-asset-details-sec'>
             <div className='container'>
               <div className='row'>
                 <div className='col col-6'>
                   <div className='auction-asset-details-item-wrapper'>
                     {nftDataObj.type === 'video/mp4' ||
-                    nftDataObj.type === 'video/mov' ? (
+                      nftDataObj.type === 'video/mov' ? (
                       <video
                         src={nftDataObj.url}
                         type={'video/mp4'}
@@ -310,7 +327,7 @@ const NftDetail = (props) => {
                 <div className='col col-6'>
                   <div className='auction-asset-info-wrapper'>
                     <div className='auction-asset-info-title'>
-                      <h1>{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
+                      <h1 title={`${nftDataObj.collection_name}#${nftDataObj.token_id}`}>{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
                       <a
                         href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
                         target={'_blank'}
@@ -323,6 +340,13 @@ const NftDetail = (props) => {
                         Collection
                       </label>
                       <p>{nftDataObj.collection_name}</p>
+                    </div>
+                    <div className="auction-asset-own-by">
+                      <label className='auction-asset-part-title'>
+                        Own By :
+                      </label>
+                      <a href="#!">XYZ</a>
+                      {/* <p>Own By:  </p> */}
                     </div>
                     {nftDataObj && (
                       <NftBidTrack
@@ -351,7 +375,7 @@ const NftDetail = (props) => {
                         )}
                         {nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() ===
-                            wallet?.toLowerCase() &&
+                          wallet?.toLowerCase() &&
                           approveVisible &&
                           contractAddress && (
                             <div className='btn-wrapper'>
@@ -364,7 +388,7 @@ const NftDetail = (props) => {
                           nftDataObj &&
                           winnerData &&
                           winnerData.bidder_wallet?.toLowerCase() ===
-                            wallet?.toLowerCase() &&
+                          wallet?.toLowerCase() &&
                           contractAddress && (
                             <div className='btn-wrapper'>
                               <button onClick={() => claimNFTFunc()}>
