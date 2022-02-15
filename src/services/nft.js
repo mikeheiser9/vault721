@@ -6,6 +6,8 @@ import {
   query,
   orderByKey,
   set,
+  push,
+  serverTimestamp,
 } from 'firebase/database';
 import { db } from '../../firebase';
 //fetch single nft by Id
@@ -121,7 +123,7 @@ export const fetchWinningBidByNftId = (nftId) => {
 };
 
 //dummy set Winning bid by event id
-export const setWinningBidByNftId = () => {
+export const setWinningBidByNftId = (nftId) => {
   const nftRef = ref(db, `nft-data/${'-Mvsj4P_tCH_g5XWlb6w'}/winning_bid`);
   return new Promise((res, rej) => {
     try {
@@ -132,15 +134,12 @@ export const setWinningBidByNftId = () => {
       })
         .then((response) => {
           res();
-          console.log('aaaaaaaaaaaaaaa');
         })
         .catch((err) => {
           rej();
-          console.log('aaaaaaaaaaaa');
           console.log(err.message);
         });
     } catch (err) {
-      console.log('llllllllllllllllllll');
       rej(err.message);
     }
   });
@@ -148,8 +147,6 @@ export const setWinningBidByNftId = () => {
 
 // set isApprove by owner
 export const setIsApproveByOwner = (nftId) => {
-  console.log({ nftId });
-  console.log(`nft-data/${nftId}/is_approved`);
   const nftRef = ref(db, `nft-data/${nftId}/is_approved`);
   return new Promise((res, rej) => {
     try {
@@ -162,6 +159,35 @@ export const setIsApproveByOwner = (nftId) => {
           console.log(err.message);
         });
     } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+//dummy set Winning bid by event id
+export const placeBidByNftId = async (nftId, bidValue, ownerWalletAddress) => {
+  return new Promise(async (res, rej) => {
+    try {
+      const nftActiveBidsRef = await ref(
+        db,
+        'nft-data/' + nftId + '/active_bids'
+      );
+      let created = serverTimestamp();
+      push(nftActiveBidsRef, {
+        bid_amount: bidValue,
+        bidder_wallet: ownerWalletAddress,
+        timestamp: created,
+      })
+        .then((response) => {
+          res(true);
+        })
+        .catch((err) => {
+          rej(false);
+          console.log(err.message);
+        });
+      res(true);
+    } catch (err) {
+      console.log(err.message);
       rej(err.message);
     }
   });

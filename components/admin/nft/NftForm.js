@@ -4,13 +4,13 @@ const NftForm = () => {
   return (
     <>
       <Form.Item name='artist_name' label='Artist Name'>
-        <Input allowClear disabled />
+        <Input allowClear />
       </Form.Item>
       <Form.Item name='collection_name' label='Collection Name'>
-        <Input allowClear disabled />
+        <Input allowClear />
       </Form.Item>
       <Form.Item name='collection_description' label='Collection Description'>
-        <Input.TextArea allowClear disabled />
+        <Input.TextArea allowClear />
       </Form.Item>
       <Form.Item name='owner_wallet' label='Owner Wallet'>
         <Input allowClear disabled />
@@ -66,7 +66,7 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && isNaN(parseInt(v))) {
+              if (v && isNaN(parseFloat(v))) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
                 return Promise.reject('Starting bid required!');
@@ -89,7 +89,7 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && isNaN(parseInt(v))) {
+              if (v && isNaN(parseFloat(v))) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
                 return Promise.reject('Reverse price required!');
@@ -101,21 +101,6 @@ const NftForm = () => {
         ]}
       >
         <Input allowClear />
-      </Form.Item>
-      <Form.Item
-        name='auction_range'
-        label='Auction Range'
-        rules={[
-          {
-            required: true,
-          },
-        ]}
-      >
-        <DatePicker.RangePicker
-          showTime={{ format: 'HH:mm:ss' }}
-          format='YYYY-MM-DD HH:mm:ss'
-          allowClear={true}
-        />
       </Form.Item>
     </>
   );

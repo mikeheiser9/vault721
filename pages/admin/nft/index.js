@@ -57,16 +57,6 @@ const Nft = () => {
       key: 'collection_name',
     },
     {
-      title: 'Auction Start',
-      dataIndex: 'auction_start',
-      key: 'collection_name',
-    },
-    {
-      title: 'Auction End',
-      dataIndex: 'auction_end',
-      key: 'collection_name',
-    },
-    {
       title: 'Actions',
       width: '10%',
       key: 'action',

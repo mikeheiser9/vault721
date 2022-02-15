@@ -25,8 +25,6 @@ const EditNFT = () => {
   const handleSubmitForm = async (values) => {
     setSubmitLoader(true);
     let created = serverTimestamp();
-    let auction_start = values.auction_range[0].format();
-    let auction_end = values.auction_range[1].format();
 
     const {
       artist_name,
@@ -43,6 +41,7 @@ const EditNFT = () => {
     const type = nftData?.type;
     const url = nftData?.url;
     const contractType = nftData?.contractType;
+    const highest_bid = nftData.highest_bid;
     const updates = {};
     updates['/nft-data/' + id] = {
       contract_address: contractAddress,
@@ -55,9 +54,8 @@ const EditNFT = () => {
       owner_wallet,
       starting_bid,
       reserve_price,
-      auction_start,
-      auction_end,
       created,
+      highest_bid,
       ...(active_bids && { active_bids }),
       type,
       url,

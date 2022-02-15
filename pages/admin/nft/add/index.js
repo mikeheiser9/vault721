@@ -79,8 +79,6 @@ const AddNFT = () => {
   const handleSubmitForm = async (values) => {
     setSubmitLoader(true);
     let created = serverTimestamp();
-    let auction_start = values.auction_range[0].format();
-    let auction_end = values.auction_range[1].format();
     const {
       artist_name,
       collection_name,
@@ -113,13 +111,12 @@ const AddNFT = () => {
         artist_name,
         collection_description,
         owner_wallet,
-        starting_bid,
-        reserve_price,
-        auction_start,
-        auction_end,
+        starting_bid: parseFloat(starting_bid),
+        reserve_price: parseFloat(reserve_price),
         created,
         type,
         url,
+        highest_bid: 0,
         ...(contractType && { contractType }),
       });
 

@@ -343,12 +343,19 @@ const NftDetail = (props) => {
                           </label>
                           <h2 className='asset-main-time-count'>12 34 56</h2>
                         </div> */}
-                        {auctionStage !== 'AUCTION_ENDED' && (
-                          <PlaceBidButton
-                            eventAuctionStart={eventDetail?.event_auction_start}
-                            eventAuctionEnd={eventDetail?.event_auction_end}
-                          />
-                        )}
+                        {auctionStage !== 'AUCTION_ENDED' &&
+                          nftDataObj &&
+                          nftDataObj.owner_wallet?.toLowerCase() !==
+                            wallet?.toLowerCase() && (
+                            <PlaceBidButton
+                              eventAuctionStart={
+                                eventDetail?.event_auction_start
+                              }
+                              eventAuctionEnd={eventDetail?.event_auction_end}
+                              nftDataObj={nftDataObj}
+                              nftId={nftId}
+                            />
+                          )}
                         {nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() ===
                             wallet?.toLowerCase() &&

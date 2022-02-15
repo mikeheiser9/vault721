@@ -48,9 +48,21 @@ export default function ButtonMetaMask(props) {
       try {
         await window.ethereum.enable();
         const accounts = await web3.eth.getAccounts();
-        props.setAddress(accounts[0]);
-        localStorage.setItem('userWallet', accounts[0]);
-        props.setWalletStatus('Connected');
+        if (accounts?.length > 0) {
+          props.setAddress(accounts[0]);
+          localStorage.setItem('userWallet', accounts[0]);
+          props.setWalletStatus('Connected');
+          const balance = web3.utils.fromWei(
+            await web3.eth.getBalance(accounts[0]),
+            'ether'
+          );
+          localStorage.setItem('walletAmount', balance);
+        }
+        if (!accounts.length > 0) {
+          localStorage.removeItem('userWallet');
+          localStorage.removeItem('walletAmount');
+          props.setAddress('');
+        }
         setConnectWalletModalVisible(false);
       } catch (err) {
         console.log(err);
@@ -110,13 +122,12 @@ export default function ButtonMetaMask(props) {
   useEffect(() => {
     window.ethereum &&
       window.ethereum.on('accountsChanged', (accounts) => {
-        if (accounts?.length > 0) {
-          props.setAddress(accounts[0]);
-          localStorage.setItem('userWallet', accounts[0]);
-        }
         if (!accounts.length > 0) {
           localStorage.removeItem('userWallet');
+          localStorage.removeItem('walletAmount');
           props.setAddress('');
+        } else {
+          setWalletAndStatus();
         }
       });
   }, []);
