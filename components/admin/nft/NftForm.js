@@ -3,14 +3,38 @@ import { PlusOutlined, CloseCircleOutlined } from '@ant-design/icons';
 const NftForm = () => {
   return (
     <>
-      <Form.Item name='artist_name' label='Artist Name'>
-        <Input allowClear disabled />
+      <Form.Item
+        name='artist_name'
+        label='Artist Name'
+        rules={[
+          {
+            required: true,
+          },
+        ]}
+      >
+        <Input allowClear />
       </Form.Item>
-      <Form.Item name='collection_name' label='Collection Name'>
-        <Input allowClear disabled />
+      <Form.Item
+        name='collection_name'
+        label='Collection Name'
+        rules={[
+          {
+            required: true,
+          },
+        ]}
+      >
+        <Input allowClear />
       </Form.Item>
-      <Form.Item name='collection_description' label='Collection Description'>
-        <Input.TextArea allowClear disabled />
+      <Form.Item
+        name='collection_description'
+        label='Collection Description'
+        rules={[
+          {
+            required: true,
+          },
+        ]}
+      >
+        <Input.TextArea allowClear />
       </Form.Item>
       <Form.Item name='owner_wallet' label='Owner Wallet'>
         <Input allowClear disabled />
@@ -66,10 +90,10 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && !/^[0-9]\d*$/.test(v)) {
+              if (v && isNaN(parseFloat(v))) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
-                return Promise.reject('PinCode required');
+                return Promise.reject('Starting bid required!');
               } else {
                 return Promise.resolve();
               }
@@ -89,10 +113,10 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && !/^[0-9]\d*$/.test(v)) {
+              if (v && isNaN(parseFloat(v))) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
-                return Promise.reject('PinCode required');
+                return Promise.reject('Reverse price required!');
               } else {
                 return Promise.resolve();
               }
@@ -101,21 +125,6 @@ const NftForm = () => {
         ]}
       >
         <Input allowClear />
-      </Form.Item>
-      <Form.Item
-        name='auction_range'
-        label='Auction Range'
-        rules={[
-          {
-            required: true,
-          },
-        ]}
-      >
-        <DatePicker.RangePicker
-          showTime={{ format: 'HH:mm:ss' }}
-          format='YYYY-MM-DD HH:mm:ss'
-          allowClear={true}
-        />
       </Form.Item>
     </>
   );

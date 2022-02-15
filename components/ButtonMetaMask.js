@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import web3 from '../ethereum/web3';
 import Web3 from 'web3';
 import { ENV } from '../constants';
-import { Modal, Button } from 'antd';
+import { Modal } from 'antd';
 
 export default function ButtonMetaMask(props) {
   const [connectWalletModalVisible, setConnectWalletModalVisible] =
@@ -48,9 +48,21 @@ export default function ButtonMetaMask(props) {
       try {
         await window.ethereum.enable();
         const accounts = await web3.eth.getAccounts();
-        props.setAddress(accounts[0]);
-        localStorage.setItem('userWallet', accounts[0]);
-        props.setWalletStatus('Connected');
+        if (accounts?.length > 0) {
+          props.setAddress(accounts[0]);
+          localStorage.setItem('userWallet', accounts[0]);
+          props.setWalletStatus('Connected');
+          const balance = web3.utils.fromWei(
+            await web3.eth.getBalance(accounts[0]),
+            'ether'
+          );
+          localStorage.setItem('walletAmount', balance);
+        }
+        if (!accounts.length > 0) {
+          localStorage.removeItem('userWallet');
+          localStorage.removeItem('walletAmount');
+          props.setAddress('');
+        }
         setConnectWalletModalVisible(false);
       } catch (err) {
         console.log(err);
@@ -106,18 +118,51 @@ export default function ButtonMetaMask(props) {
     }
   }, [props.chainId]);
 
+  // metamask disconnect remove wallet from local storage
+  useEffect(() => {
+    window.ethereum &&
+      window.ethereum.on('accountsChanged', (accounts) => {
+        if (!accounts.length > 0) {
+          localStorage.removeItem('userWallet');
+          localStorage.removeItem('walletAmount');
+          props.setWalletStatus('Connect Wallet');
+          props.setAddress('');
+        } else {
+          setWalletAndStatus();
+        }
+      });
+  }, []);
+
   return (
     <>
-      <div
+      <a
+        href='#'
+        className='site-menu-link'
         onClick={() => handleConnectWalletModal()}
-        className={'primary-button'}
       >
-        <span ref={statusRef}>
-          {props.walletStatus === 'Connected'
-            ? `${props.address.substring(0, 6)}....${props.address.substr(-4)}`
-            : props.walletStatus}
+        <span className='icon'>
+          <svg
+            xmlns='http://www.w3.org/2000/svg'
+            id='Filled'
+            viewBox='0 0 24 24'
+            width='512'
+            height='512'
+          >
+            <path d='M19,3H5A5.006,5.006,0,0,0,0,8H24A5.006,5.006,0,0,0,19,3Z' />
+            <path d='M0,16a5.006,5.006,0,0,0,5,5H19a5.006,5.006,0,0,0,5-5V10H0Zm7-.5A1.5,1.5,0,1,1,5.5,14,1.5,1.5,0,0,1,7,15.5' />
+          </svg>
         </span>
-      </div>
+        <div className={'primary-button'}>
+          <span ref={statusRef}>
+            {props.walletStatus === 'Connected'
+              ? `${props.address.substring(0, 6)}....${props.address.substr(
+                  -4
+                )}`
+              : props.walletStatus}
+          </span>
+        </div>
+      </a>
+
       <Modal
         visible={connectWalletModalVisible}
         onCancel={() => {
@@ -125,30 +170,88 @@ export default function ButtonMetaMask(props) {
         }}
         closable={false}
         footer={null}
+        className='connect-wallet-modal common-modal'
       >
         <div>
-          <h2>Connect your wallet</h2>
-          <p>
-            Connect your wallet to use this product. New to Ethereum? Learn more
-            about wallets.
-          </p>
-          <Button onClick={() => handleWalletConnect()}>METAMASK</Button>
+          <div className='modal-title'>
+            <h2>Connect your wallet</h2>
+            <span
+              className='icon'
+              onClick={() => setConnectWalletModalVisible(false)}
+            >
+              <svg
+                width='12'
+                height='12'
+                viewBox='0 0 12 12'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+              >
+                <path
+                  fillRule='evenodd'
+                  clipRule='evenodd'
+                  d='M6.00008 7.41423L1.70718 11.7071L0.292969 10.2929L4.58586 6.00001L0.292969 1.70712L1.70718 0.292908L6.00008 4.5858L10.293 0.292908L11.7072 1.70712L7.41429 6.00001L11.7072 10.2929L10.293 11.7071L6.00008 7.41423Z'
+                  fill='#CCCCCC'
+                />
+                {/* <path fill-rule="evenodd" clip-rule="evenodd" d="M6.00008 7.41423L1.70718 11.7071L0.292969 10.2929L4.58586 6.00001L0.292969 1.70712L1.70718 0.292908L6.00008 4.5858L10.293 0.292908L11.7072 1.70712L7.41429 6.00001L11.7072 10.2929L10.293 11.7071L6.00008 7.41423Z" fill="#CCCCCC" /> */}
+              </svg>
+            </span>
+          </div>
+
+          <div className='modal-content'>
+            <p className='desc'>
+              Connect your wallet to use this product. New to Ethereum? Learn
+              more about wallets.
+            </p>
+            <button className='c-btn' onClick={() => handleWalletConnect()}>
+              METAMASK
+            </button>
+          </div>
         </div>
       </Modal>
+
       <Modal
-        visible={wrongWalletModalVisible}
+        visible={wrongWalletModalVisible} //true
+        // visible={true} //true
         onCancel={() => {
           setWrongWalletModalVisible(false);
         }}
         closable={false}
         footer={null}
+        className='network-error-modal common-modal'
       >
         <div>
-          <h2>Wrong network</h2>
-          <p>
-            Your wallet is connected to the wrong network. Please change it to
-            the Ethereum mainnet to continue.
-          </p>
+          <h2></h2>
+          <p></p>
+
+          <div className='modal-title'>
+            <h2>Wrong network</h2>
+            <span
+              className='icon'
+              onClick={() => setWrongWalletModalVisible(false)}
+            >
+              <svg
+                width='12'
+                height='12'
+                viewBox='0 0 12 12'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+              >
+                <path
+                  fill-rule='evenodd'
+                  clip-rule='evenodd'
+                  d='M6.00008 7.41423L1.70718 11.7071L0.292969 10.2929L4.58586 6.00001L0.292969 1.70712L1.70718 0.292908L6.00008 4.5858L10.293 0.292908L11.7072 1.70712L7.41429 6.00001L11.7072 10.2929L10.293 11.7071L6.00008 7.41423Z'
+                  fill='#CCCCCC'
+                />
+              </svg>
+            </span>
+          </div>
+
+          <div className='modal-content'>
+            <p className='desc'>
+              Your wallet is connected to the wrong network. Please change it to
+              the Ethereum mainnet to continue.
+            </p>
+          </div>
         </div>
       </Modal>
     </>
