@@ -110,9 +110,13 @@ export default function ButtonMetaMask(props) {
   useEffect(() => {
     window.ethereum &&
       window.ethereum.on('accountsChanged', (accounts) => {
-        accounts?.length > 0 && localStorage.setItem('userWallet', accounts[0]);
+        if (accounts?.length > 0) {
+          props.setAddress(accounts[0]);
+          localStorage.setItem('userWallet', accounts[0]);
+        }
         if (!accounts.length > 0) {
           localStorage.removeItem('userWallet');
+          props.setAddress('');
         }
       });
   }, []);

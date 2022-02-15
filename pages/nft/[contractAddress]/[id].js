@@ -42,9 +42,9 @@ const NftDetail = (props) => {
     };
   }, []);
 
-  useEffect(() => {
-    nftId && checkApprovedOrNot();
-  }, [nftId]);
+  // useEffect(() => {
+  //   nftId && checkApprovedOrNot();
+  // }, [nftId]);
 
   useEffect(() => {
     let auctionInterval;
@@ -73,10 +73,12 @@ const NftDetail = (props) => {
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data && isObject(data)) {
-          setApproveVisible(true);
+          // setApproveVisible(true);
+
           setWinnerData(data);
+          checkApprovedOrNot();
         } else {
-          setApproveVisible(false);
+          // setApproveVisible(false);
           setWinnerData(false);
         }
       });
@@ -140,26 +142,31 @@ const NftDetail = (props) => {
             nftContractAddress
           );
           vault721.methods
-            .setApprovalForAll(adminContractAddress, true)
-            .send({ from: account })
+            .isApprovedForAll(nftDataObj.owner_wallet, adminContractAddress)
+            .call()
             .then(async (res) => {
-              console.log({ res });
-              const result = await setIsApproveByOwner(nftId);
-              checkApprovedOrNot();
-              console.log({ result });
-              console.log({ data });
+              if (res === true) {
+                const result1 = await setIsApproveByOwner(nftId);
+                // checkApprovedOrNot();
+                console.log({ result1 });
+              } else {
+                vault721.methods
+                  .setApprovalForAll(adminContractAddress, true)
+                  .send({ from: account })
+                  .then(async (res) => {
+                    console.log({ res });
+                    const result = await setIsApproveByOwner(nftId);
+                    // checkApprovedOrNot();
+                    console.log({ result });
+                    // console.log({ data });
+                  })
+                  .catch((err) => {
+                    console.log(err.message);
+                  });
+              }
             })
             .catch((err) => {
-              console.log(err.message);
-            });
-          vault721.methods
-            .setApprovalForAll(adminContractAddress, true)
-            .send({ from: account })
-            .then((res) => {
-              console.log({ res });
-            })
-            .catch((err) => {
-              console.log(err.message);
+              console.log('error', err.message);
             });
         }
       } else {
@@ -247,13 +254,14 @@ const NftDetail = (props) => {
 
   const checkApprovedOrNot = () => {
     try {
-      console.log({ nftId });
       const nftRef = ref(db, `nft-data/${nftId}/is_approved`);
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data) {
           setClaimBtnVisible(true);
           setApproveVisible(false);
+        } else {
+          setApproveVisible(true);
         }
       });
     } catch (err) {}
@@ -355,7 +363,7 @@ const NftDetail = (props) => {
                         {claimBtnVisible &&
                           nftDataObj &&
                           winnerData &&
-                          nftDataObj.owner_wallet?.toLowerCase() !==
+                          winnerData.bidder_wallet?.toLowerCase() ===
                             wallet?.toLowerCase() &&
                           contractAddress && (
                             <div className='btn-wrapper'>

@@ -149,7 +149,8 @@ export const setWinningBidByNftId = () => {
 // set isApprove by owner
 export const setIsApproveByOwner = (nftId) => {
   console.log({ nftId });
-  const nftRef = ref(db, `nft-data/${'-Mvrt-nHziVAsrKSSjJz'}/is_approved`);
+  console.log(`nft-data/${nftId}/is_approved`);
+  const nftRef = ref(db, `nft-data/${nftId}/is_approved`);
   return new Promise((res, rej) => {
     try {
       set(nftRef, true)
