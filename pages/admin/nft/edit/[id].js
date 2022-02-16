@@ -41,7 +41,7 @@ const EditNFT = () => {
     const type = nftData?.type;
     const url = nftData?.url;
     const contractType = nftData?.contractType;
-    const highest_bid = nftData.highest_bid;
+    const is_sold = nftData.is_sold;
     const updates = {};
     updates['/nft-data/' + id] = {
       contract_address: contractAddress,
@@ -55,7 +55,7 @@ const EditNFT = () => {
       starting_bid,
       reserve_price,
       created,
-      highest_bid,
+      is_sold,
       ...(active_bids && { active_bids }),
       type,
       url,

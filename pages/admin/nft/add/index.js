@@ -16,11 +16,10 @@ import axios from 'axios';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
 import { useState } from 'react/cjs/react.development';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
-import { isEmpty } from 'lodash';
+import { isEmpty, isObject } from 'lodash';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
 import NftForm from '../../../../components/admin/nft/NftForm';
-import { setWinningBidByNftId } from '../../../../src/services/nft';
 
 const AddNFT = () => {
   const router = useRouter();
@@ -45,15 +44,30 @@ const AddNFT = () => {
         nftRef,
         async (snapshot) => {
           const data = snapshot.exists();
-          if (data) {
+          let filteredData;
+          if (isObject(data)) {
+            filteredData = Object.values(data).filter(
+              (value) => value.token_id == id
+            );
+          }
+          if (filteredData) {
             openNotificationWithIcon('error', 'This nft already exist');
             setLoadingDataFromOpensea(false);
             return;
           } else {
             //****** Testing
-            const data = await axios.get(
-              `https://testnets-api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`
-            );
+            try {
+              const data = await axios.get(
+                `https://testnets-api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`
+              );
+              if (data?.data) {
+                setNftDataFromOpensea(data.data);
+                setFormDataFunc(data.data);
+              }
+            } catch (err) {
+              openNotificationWithIcon('error', err.message);
+              setLoadingDataFromOpensea(false);
+            }
             //****** Live
             // const data = await axios.get(
             //   `https://api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`,
@@ -63,11 +77,6 @@ const AddNFT = () => {
             //     },
             //   }
             // );
-            if (data?.data) {
-              setNftDataFromOpensea(data.data);
-              setFormDataFunc(data.data);
-            }
-            setLoadingDataFromOpensea(false);
           }
         },
         {
@@ -106,87 +115,121 @@ const AddNFT = () => {
     const url = nftDataFromOpensea?.animation_original_url
       ? nftDataFromOpensea.animation_original_url
       : nftDataFromOpensea.image_thumbnail_url;
-
+    const newUrl = url.split('=')[0] + '=s600';
     const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
     //add in blockchain
-    if (adminWallet) {
-      if (typeof web3 !== 'undefined') {
-        const web3js = new Web3(web3.currentProvider);
-        const accounts = await ethereum.request({
-          method: 'eth_requestAccounts',
+    // if (adminWallet) {
+    //   if (typeof web3 !== 'undefined') {
+    //     const web3js = new Web3(web3.currentProvider);
+    //     const accounts = await ethereum.request({
+    //       method: 'eth_requestAccounts',
+    //     });
+    //     let account = accounts[0];
+    //     if (account) {
+    //       const vault721 = new web3js.eth.Contract(
+    //         vault721ABI,
+    //         adminContractAddress
+    //       );
+    //       vault721.methods
+    //         .setVaultData(
+    //           `${contract_address}_${token_id}_${owner_wallet}`.toLowerCase(),
+    //           contract_address,
+    //           owner_wallet,
+    //           token_id,
+    //           Web3.utils.toWei(reserve_price + '', 'ether')
+    //         )
+    //         .send({ from: account })
+    //         .then(async (res) => {
+    //           try {
+    //             const nftRef = await ref(db, 'nft-data');
+    //             const newNftRef = await push(nftRef, {
+    //               contract_address,
+    //               token_id,
+    //               collection_name,
+    //               artist_name,
+    //               collection_description,
+    //               owner_wallet,
+    //               starting_bid: parseFloat(starting_bid),
+    //               reserve_price: parseFloat(reserve_price),
+    //               created,
+    //               type: 'ERC1155',
+    //               url: newUrl,
+    //               highest_bid: 0,
+    //               ...(contractType && { contractType }),
+    //             });
+    //             const vaultCollectionsRef = await ref(
+    //               db,
+    //               'nft-data/' + newNftRef.key + '/vault_collections'
+    //             );
+    //             vault_collections &&
+    //               vault_collections?.length > 0 &&
+    //               vault_collections.forEach((collection) => {
+    //                 update(vaultCollectionsRef, {
+    //                   [collection.vault_collection_name]: collection,
+    //                 });
+    //               });
+    //             router.push('/admin/nft');
+    //             openNotificationWithIcon('success', 'Nft added successfully!');
+    //             setSubmitLoader(false);
+    //           } catch (err) {
+    //             setSubmitLoader(false);
+    //             console.log(err.message);
+    //           }
+    //         })
+    //         .catch((err) => {
+    //           console.log(err.message);
+    //         });
+    //     }
+    //   } else {
+    //     // Handle the case where the user doesn't have Metamask installed
+    //     // Probably show them a message prompting them to install Metamask
+    //   }
+    // } else {
+    //   setSubmitLoader(false);
+    //   if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
+    //     try {
+    //       await window.ethereum.enable();
+    //       const accounts = await web3.eth.getAccounts();
+    //       setAdminWallet(accounts[0]);
+    //     } catch (err) {
+    //       console.log(err);
+    //     }
+    //   }
+    // }
+    try {
+      const nftRef = await ref(db, 'nft-data');
+      const newNftRef = await push(nftRef, {
+        contract_address,
+        token_id,
+        collection_name,
+        artist_name,
+        collection_description,
+        owner_wallet,
+        starting_bid: parseFloat(starting_bid),
+        reserve_price: parseFloat(reserve_price),
+        created,
+        type: 'ERC1155',
+        url: newUrl,
+        is_sold: false,
+        ...(contractType && { contractType }),
+      });
+      const vaultCollectionsRef = await ref(
+        db,
+        'nft-data/' + newNftRef.key + '/vault_collections'
+      );
+      vault_collections &&
+        vault_collections?.length > 0 &&
+        vault_collections.forEach((collection) => {
+          update(vaultCollectionsRef, {
+            [collection.vault_collection_name]: collection,
+          });
         });
-        let account = accounts[0];
-        if (account) {
-          const vault721 = new web3js.eth.Contract(
-            vault721ABI,
-            adminContractAddress
-          );
-          console.log(`${contract_address}_${token_id}_${owner_wallet}`);
-          vault721.methods
-            .setVaultData(
-              `${contract_address}_${token_id}_${owner_wallet}`.toLowerCase(),
-              contract_address,
-              owner_wallet,
-              token_id,
-              Web3.utils.toWei(reserve_price + '', 'ether')
-            )
-            .send({ from: account })
-            .then(async (res) => {
-              try {
-                const nftRef = await ref(db, 'nft-data');
-                const newNftRef = await push(nftRef, {
-                  contract_address,
-                  token_id,
-                  collection_name,
-                  artist_name,
-                  collection_description,
-                  owner_wallet,
-                  starting_bid: parseFloat(starting_bid),
-                  reserve_price: parseFloat(reserve_price),
-                  created,
-                  type: 'ERC1155',
-                  url,
-                  highest_bid: 0,
-                  ...(contractType && { contractType }),
-                });
-                const vaultCollectionsRef = await ref(
-                  db,
-                  'nft-data/' + newNftRef.key + '/vault_collections'
-                );
-                vault_collections &&
-                  vault_collections?.length > 0 &&
-                  vault_collections.forEach((collection) => {
-                    update(vaultCollectionsRef, {
-                      [collection.vault_collection_name]: collection,
-                    });
-                  });
-                router.push('/admin/nft');
-                openNotificationWithIcon('success', 'Nft added successfully!');
-                setSubmitLoader(false);
-              } catch (err) {
-                setSubmitLoader(false);
-                console.log(err.message);
-              }
-            })
-            .catch((err) => {
-              console.log(err.message);
-            });
-        }
-      } else {
-        // Handle the case where the user doesn't have Metamask installed
-        // Probably show them a message prompting them to install Metamask
-      }
-    } else {
+      router.push('/admin/nft');
+      openNotificationWithIcon('success', 'Nft added successfully!');
       setSubmitLoader(false);
-      if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
-        try {
-          await window.ethereum.enable();
-          const accounts = await web3.eth.getAccounts();
-          setAdminWallet(accounts[0]);
-        } catch (err) {
-          console.log(err);
-        }
-      }
+    } catch (err) {
+      setSubmitLoader(false);
+      console.log(err.message);
     }
   };
 

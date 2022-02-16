@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react/cjs/react.development';
-import { bidTrackerFunc, eventNftBidTitleByStage } from '../src/utils/helper';
+import { bidTrackerFunc } from '../src/utils/helper';
 import Link from 'next/link';
 export default function BaseSoldNftCardAuction(props) {
   const [bidState, setBidState] = useState(false);
@@ -14,7 +14,6 @@ export default function BaseSoldNftCardAuction(props) {
       setBidState(bid);
     }
   }, [props.nftData, props.eventDetail]);
-
   return (
     <>
       <Link
@@ -42,7 +41,7 @@ export default function BaseSoldNftCardAuction(props) {
             <div className='card-body'>
               <div className='auction-asset-wrapper'>
                 {props.extension === 'video/mp4' ||
-                  props.extension === 'video/mov' ? (
+                props.extension === 'video/mov' ? (
                   <video
                     src={props.url}
                     type={'video/mp4'}

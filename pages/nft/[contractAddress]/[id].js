@@ -9,11 +9,12 @@ import PlaceBidButton from '../../../components/PlaceBidButton';
 import VoneHeader from '../../../components/VoneHeader';
 import { db } from '../../../firebase';
 import {
-  fetchNFTByTokenID,
+  changeOwnerById,
+  fetchNFTByContractAddress,
   setIsApproveByOwner,
 } from '../../../src/services/nft';
 import { standardErc721ABI } from '../../../blockChainAssets/abis/standardErc721';
-import { vault721ABI } from '../../../blockChainAssets/abis/vault721';
+import { erc1155, vault721ABI } from '../../../blockChainAssets/abis/vault721';
 import {
   checkAuctionStage,
   getEthToDollarPrice,
@@ -21,7 +22,8 @@ import {
 import Web3 from 'web3';
 
 const NftDetail = (props) => {
-  const wallet = localStorage.getItem('userWallet');
+  const [wallet, setWallet] = useState('');
+  // const wallet = localStorage.getItem('userWallet');
   const [nftDataObj, setNftDataObj] = useState(false);
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -43,6 +45,15 @@ const NftDetail = (props) => {
   }, []);
 
   useEffect(() => {
+    if (props.address) {
+      setWallet(props.address);
+    } else {
+      const wallet = localStorage.getItem('userWallet');
+      wallet && setWallet(wallet);
+    }
+  }, [props.address]);
+
+  useEffect(() => {
     let auctionInterval;
     if (nftId && eventDetail) {
       let stage;
@@ -51,6 +62,7 @@ const NftDetail = (props) => {
           eventDetail.event_auction_start,
           eventDetail.event_auction_end
         );
+        setAuctionStage(stage);
         if (stage === 'AUCTION_ENDED') {
           setAuctionStage(stage);
           clearInterval(auctionInterval);
@@ -86,17 +98,17 @@ const NftDetail = (props) => {
   };
 
   useEffect(() => {
-    id && fetchNftByEventNameFunc(id);
-  }, [id]);
+    contractAddress && id && fetchNftByEventNameFunc(contractAddress, id);
+  }, [contractAddress, id]);
 
   //for fetch nft by event name
-  const fetchNftByEventNameFunc = async (id) => {
+  const fetchNftByEventNameFunc = async (contractAddress, id) => {
     try {
       setLoading(true);
-      const data = await fetchNFTByTokenID(id);
-      if (data && isObject(data)) {
-        setNftId(Object.keys(data)[0]);
-        setNftDataObj(Object.values(data)[0]);
+      const data = await fetchNFTByContractAddress(contractAddress, id);
+      if (data?.data && data?.key) {
+        setNftId(data?.key);
+        setNftDataObj(data?.data);
       }
       const eventRef = query(
         ref(db, 'events'),
@@ -130,12 +142,9 @@ const NftDetail = (props) => {
         let account = accounts[0];
         let nftContractAddress = contractAddress;
         if (account) {
-          const vault721 = new web3js.eth.Contract(
-            standardErc721ABI,
-            nftContractAddress
-          );
+          const vault721 = new web3js.eth.Contract(erc1155, nftContractAddress);
           vault721.methods
-            .isApprovedForAll(nftDataObj.owner_wallet, adminContractAddress)
+            .isApprovedForAll(account, adminContractAddress)
             .call()
             .then(async (res) => {
               if (res === true) {
@@ -145,7 +154,6 @@ const NftDetail = (props) => {
                   .setApprovalForAll(adminContractAddress, true)
                   .send({ from: account })
                   .then(async (res) => {
-                    console.log({ res });
                     await setIsApproveByOwner(nftId);
                   })
                   .catch((err) => {
@@ -191,9 +199,12 @@ const NftDetail = (props) => {
             if (nftDataObj.contractType === 'ERC1155') {
               vault721.methods
                 .claimERC1155(
+                  nftContractAddress,
+                  nftOwnerWallet,
+                  nftBidderWallet,
+                  tokenId,
                   1,
-                  0x00,
-                  `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
+                  '0x00'
                 )
                 .send({
                   from: account,
@@ -205,17 +216,53 @@ const NftDetail = (props) => {
                 .catch((err) => {
                   console.log(err.message);
                 });
+              // vault721.methods
+              //   .claimERC1155(
+              //     1,
+              //     0x00,
+              //     `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
+              //   )
+              //   .send({
+              //     from: account,
+              //     value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
+              //   })
+              //   .then((res) => {
+              //     console.log({ res });
+              //   })
+              //   .catch((err) => {
+              //     console.log(err.message);
+              //   });
+              // vault721.methods
+              //   .claimERC1155(
+              //     1,
+              //     0x00,
+              //     `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
+              //   )
+              //   .send({
+              //     from: account,
+              //     value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
+              //   })
+              //   .then((res) => {
+              //     console.log({ res });
+              //   })
+              //   .catch((err) => {
+              //     console.log(err.message);
+              //   });
             } else {
               vault721.methods
                 .claimERC721(
-                  `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
+                  nftContractAddress,
+                  nftOwnerWallet,
+                  nftBidderWallet,
+                  tokenId
                 )
                 .send({
                   from: account,
                   value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
                 })
-                .then((res) => {
-                  console.log({ res });
+                .then(async (res) => {
+                  await changeOwnerById(nftId, account);
+                  await setNftIsSoldById(nftId);
                 })
                 .catch((err) => {
                   console.log(err.message);
@@ -333,28 +380,30 @@ const NftDetail = (props) => {
                       <label className='auction-asset-part-title'>
                         Own By :
                       </label>
-                      <a href='#!'>{nftDataObj.owner_wallet}</a>
-                      {/* <p>Own By:  </p> */}
+                      <a href='#!'>
+                        {`${nftDataObj.owner_wallet}` ===
+                        `${wallet}`.toLowerCase()
+                          ? 'You'
+                          : nftDataObj.owner_wallet}
+                      </a>
                     </div>
-                    {nftDataObj && (
+                    {nftDataObj && eventDetail && nftId && (
                       <NftBidTrack
                         nftDataObj={nftDataObj}
                         liveEthPriceInDollar={liveEthPriceInDollar}
+                        eventDetail={eventDetail}
+                        nftId={nftId}
                       />
                     )}
                     {eventDetail && (
                       <>
-                        <AuctionTimer
-                          eventAuctionStart={eventDetail?.event_auction_start}
-                          eventAuctionEnd={eventDetail?.event_auction_end}
-                          page='nft'
-                        />
-                        {/* <div className='auction-asset-time-counter'>
-                          <label className='auction-asset-part-title'>
-                            Auction ends in
-                          </label>
-                          <h2 className='asset-main-time-count'>12 34 56</h2>
-                        </div> */}
+                        {auctionStage !== 'AUCTION_ENDED' && (
+                          <AuctionTimer
+                            eventAuctionStart={eventDetail?.event_auction_start}
+                            eventAuctionEnd={eventDetail?.event_auction_end}
+                            page='nft'
+                          />
+                        )}
                         {auctionStage &&
                           auctionStage !== 'AUCTION_ENDED' &&
                           nftDataObj &&

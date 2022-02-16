@@ -8,7 +8,7 @@ const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd, page }) => {
     if (eventAuctionStart && eventAuctionEnd) {
       const eventStartTime = eventAuctionStart;
       const eventEndTime = eventAuctionEnd;
-      var currentTime = moment(moment(new Date()).format());
+      let currentTime = moment(moment(new Date()).format());
       const auctionOnGoing = currentTime.isBetween(
         eventStartTime,
         eventEndTime
@@ -58,25 +58,40 @@ const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd, page }) => {
             {countDownState && (
               <div className='auction-status-wrapper'>
                 <h4 className='auction-status-title'>{auctionStage}</h4>
-                <p className='auction-status-time'>{`${countDownState?.days && countDownState?.days != 0
-                  ? countDownState?.days + ' Days'
-                  : ''
-                  } ${countDownState.hours} hr ${countDownState.minutes} min ${countDownState.seconds
-                  } seconds`}</p>
+                <p className='auction-status-time'>{`${
+                  countDownState?.days && countDownState?.days != 0
+                    ? countDownState?.days + ' Days'
+                    : ''
+                } ${countDownState.hours} hr ${countDownState.minutes} min ${
+                  countDownState.seconds
+                } seconds`}</p>
               </div>
             )}
           </div>
         ) : (
           <div className='auction-asset-time-counter'>
             <label className='auction-asset-part-title'>{auctionStage}</label>
-            {/* <h2 className='asset-main-time-count'>12 34 56</h2> */}
-            <h2 className='asset-main-time-count'>{`${countDownState?.days && countDownState?.days != 0 ? countDownState?.days : ''}`}
-              <label htmlFor=""><span>{`${countDownState.hours}`}</span><span>Hours</span></label>
-              <label htmlFor=""><span>{`${countDownState.minutes}`}</span><span>Minutes</span></label>
-              <label htmlFor=""><span>{`${countDownState.seconds}`}</span><span>Second</span></label></h2>
+            <h2 className='asset-main-time-count'>
+              {`${
+                countDownState?.days && countDownState?.days != 0
+                  ? countDownState?.days
+                  : ''
+              }`}
+              <label htmlFor=''>
+                <span>{`${countDownState.hours}`}</span>
+                <span>Hours</span>
+              </label>
+              <label htmlFor=''>
+                <span>{`${countDownState.minutes}`}</span>
+                <span>Minutes</span>
+              </label>
+              <label htmlFor=''>
+                <span>{`${countDownState.seconds}`}</span>
+                <span>Second</span>
+              </label>
+            </h2>
           </div>
-        ))
-      }
+        ))}
     </>
   );
 };
