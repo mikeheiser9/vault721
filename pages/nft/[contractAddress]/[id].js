@@ -14,7 +14,7 @@ import {
   setIsApproveByOwner,
 } from '../../../src/services/nft';
 import { standardErc721ABI } from '../../../blockChainAssets/abis/standardErc721';
-import { erc1155, vault721ABI } from '../../../blockChainAssets/abis/vault721';
+// import { erc1155, vault721ABI } from '../../../blockChainAssets/abis/vault721';
 import {
   checkAuctionStage,
   getEthToDollarPrice,
@@ -128,6 +128,856 @@ const NftDetail = (props) => {
     }
   };
 
+  let erc721 = [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'owner',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'approved',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'Approval',
+      type: 'event',
+    },
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'owner',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+        {
+          indexed: false,
+          internalType: 'bool',
+          name: 'approved',
+          type: 'bool',
+        },
+      ],
+      name: 'ApprovalForAll',
+      type: 'event',
+    },
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'Transfer',
+      type: 'event',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'bytes4',
+          name: 'interfaceId',
+          type: 'bytes4',
+        },
+      ],
+      name: 'supportsInterface',
+      outputs: [
+        {
+          internalType: 'bool',
+          name: '',
+          type: 'bool',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'owner',
+          type: 'address',
+        },
+      ],
+      name: 'balanceOf',
+      outputs: [
+        {
+          internalType: 'uint256',
+          name: 'balance',
+          type: 'uint256',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'ownerOf',
+      outputs: [
+        {
+          internalType: 'address',
+          name: 'owner',
+          type: 'address',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'transferFrom',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'approve',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'getApproved',
+      outputs: [
+        {
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+        {
+          internalType: 'bool',
+          name: '_approved',
+          type: 'bool',
+        },
+      ],
+      name: 'setApprovalForAll',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'owner',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+      ],
+      name: 'isApprovedForAll',
+      outputs: [
+        {
+          internalType: 'bool',
+          name: '',
+          type: 'bool',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'safeTransferFrom',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+        {
+          internalType: 'bytes',
+          name: 'data',
+          type: 'bytes',
+        },
+      ],
+      name: 'safeTransferFrom',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ];
+  let erc1155 = [
+    {
+      inputs: [
+        {
+          internalType: 'string',
+          name: 'uri_',
+          type: 'string',
+        },
+      ],
+      stateMutability: 'nonpayable',
+      type: 'constructor',
+    },
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'account',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+        {
+          indexed: false,
+          internalType: 'bool',
+          name: 'approved',
+          type: 'bool',
+        },
+      ],
+      name: 'ApprovalForAll',
+      type: 'event',
+    },
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          indexed: false,
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+        {
+          indexed: false,
+          internalType: 'uint256[]',
+          name: 'values',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'TransferBatch',
+      type: 'event',
+    },
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          indexed: false,
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+        {
+          indexed: false,
+          internalType: 'uint256',
+          name: 'value',
+          type: 'uint256',
+        },
+      ],
+      name: 'TransferSingle',
+      type: 'event',
+    },
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: false,
+          internalType: 'string',
+          name: 'value',
+          type: 'string',
+        },
+        {
+          indexed: true,
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+      ],
+      name: 'URI',
+      type: 'event',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'account',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+      ],
+      name: 'balanceOf',
+      outputs: [
+        {
+          internalType: 'uint256',
+          name: '',
+          type: 'uint256',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address[]',
+          name: 'accounts',
+          type: 'address[]',
+        },
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+      ],
+      name: 'balanceOfBatch',
+      outputs: [
+        {
+          internalType: 'uint256[]',
+          name: '',
+          type: 'uint256[]',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'account',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+      ],
+      name: 'isApprovedForAll',
+      outputs: [
+        {
+          internalType: 'bool',
+          name: '',
+          type: 'bool',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256[]',
+          name: 'ids',
+          type: 'uint256[]',
+        },
+        {
+          internalType: 'uint256[]',
+          name: 'amounts',
+          type: 'uint256[]',
+        },
+        {
+          internalType: 'bytes',
+          name: 'data',
+          type: 'bytes',
+        },
+      ],
+      name: 'safeBatchTransferFrom',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'from',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'to',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'id',
+          type: 'uint256',
+        },
+        {
+          internalType: 'uint256',
+          name: 'amount',
+          type: 'uint256',
+        },
+        {
+          internalType: 'bytes',
+          name: 'data',
+          type: 'bytes',
+        },
+      ],
+      name: 'safeTransferFrom',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'operator',
+          type: 'address',
+        },
+        {
+          internalType: 'bool',
+          name: 'approved',
+          type: 'bool',
+        },
+      ],
+      name: 'setApprovalForAll',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'bytes4',
+          name: 'interfaceId',
+          type: 'bytes4',
+        },
+      ],
+      name: 'supportsInterface',
+      outputs: [
+        {
+          internalType: 'bool',
+          name: '',
+          type: 'bool',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'uint256',
+          name: '',
+          type: 'uint256',
+        },
+      ],
+      name: 'uri',
+      outputs: [
+        {
+          internalType: 'string',
+          name: '',
+          type: 'string',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+    },
+  ];
+
+  let abi3 = [
+    {
+      anonymous: false,
+      inputs: [
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'previousOwner',
+          type: 'address',
+        },
+        {
+          indexed: true,
+          internalType: 'address',
+          name: 'newOwner',
+          type: 'address',
+        },
+      ],
+      name: 'OwnershipTransferred',
+      type: 'event',
+    },
+    {
+      inputs: [],
+      name: 'owner',
+      outputs: [
+        {
+          internalType: 'address',
+          name: '',
+          type: 'address',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+      constant: true,
+    },
+    {
+      inputs: [],
+      name: 'renounceOwnership',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: 'newOwner',
+          type: 'address',
+        },
+      ],
+      name: 'transferOwnership',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: '',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: '',
+          type: 'uint256',
+        },
+        {
+          internalType: 'address',
+          name: '',
+          type: 'address',
+        },
+      ],
+      name: 'vaultItemData',
+      outputs: [
+        {
+          internalType: 'address',
+          name: 'nftContract',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: 'owner',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'tokenId',
+          type: 'uint256',
+        },
+        {
+          internalType: 'address',
+          name: 'bidder',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: 'bidderPrice',
+          type: 'uint256',
+        },
+        {
+          internalType: 'uint256',
+          name: 'commision',
+          type: 'uint256',
+        },
+        {
+          internalType: 'bool',
+          name: 'sold',
+          type: 'bool',
+        },
+      ],
+      stateMutability: 'view',
+      type: 'function',
+      constant: true,
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: '_nftContract',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: '_owner',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: '_tokenId',
+          type: 'uint256',
+        },
+        {
+          internalType: 'address',
+          name: '_bidder',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: '_bidderPrice',
+          type: 'uint256',
+        },
+      ],
+      name: 'setVaultData',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'uint64',
+          name: '_commision',
+          type: 'uint64',
+        },
+      ],
+      name: 'setLevelUpFee',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: '_nftContract',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: '_owner',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: '_bidder',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: '_tokenId',
+          type: 'uint256',
+        },
+      ],
+      name: 'claimERC721',
+      outputs: [],
+      stateMutability: 'payable',
+      type: 'function',
+      payable: true,
+    },
+    {
+      inputs: [
+        {
+          internalType: 'address',
+          name: '_nftContract',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: '_owner',
+          type: 'address',
+        },
+        {
+          internalType: 'address',
+          name: '_bidder',
+          type: 'address',
+        },
+        {
+          internalType: 'uint256',
+          name: '_tokenId',
+          type: 'uint256',
+        },
+        {
+          internalType: 'uint256',
+          name: '_amount',
+          type: 'uint256',
+        },
+        {
+          internalType: 'bytes',
+          name: '_data',
+          type: 'bytes',
+        },
+      ],
+      name: 'claimERC1155',
+      outputs: [],
+      stateMutability: 'payable',
+      type: 'function',
+      payable: true,
+    },
+    {
+      inputs: [],
+      name: 'withdraw',
+      outputs: [],
+      stateMutability: 'nonpayable',
+      type: 'function',
+    },
+  ]; //   let contractAddress = "0x0B1a4E589FC3501c2c1233c04bF013C9E2679dab"
+
   //smart contract approve for all
   const approveForAll = async () => {
     const adminContractAddress =
@@ -140,30 +990,32 @@ const NftDetail = (props) => {
           method: 'eth_requestAccounts',
         });
         let account = accounts[0];
-        let nftContractAddress = contractAddress;
+        // let nftContractAddress = contractAddress;
+        let ercContractAddress = '0x88b48f654c30e99bc2e4a1559b4dcf1ad93fa656';
         if (account) {
-          const vault721 = new web3js.eth.Contract(erc1155, nftContractAddress);
+          const vault721 = new web3js.eth.Contract(erc1155, ercContractAddress);
+          // vault721.methods
+          //   .isApprovedForAll(account, adminContractAddress)
+          //   .call()
+          //   .then(async (res) => {
+          //     if (res === true) {
+          //       await setIsApproveByOwner(nftId);
+          //     } else {
+          let contractAddress = '0x55e4cC68881884c90DcDdB997f73639dCa897666';
           vault721.methods
-            .isApprovedForAll(account, adminContractAddress)
-            .call()
+            .setApprovalForAll(contractAddress, true)
+            .send({ from: '0xbb32269788b37321f7D330BDBd6Fd8b69aa9441D' })
             .then(async (res) => {
-              if (res === true) {
-                await setIsApproveByOwner(nftId);
-              } else {
-                vault721.methods
-                  .setApprovalForAll(adminContractAddress, true)
-                  .send({ from: account })
-                  .then(async (res) => {
-                    await setIsApproveByOwner(nftId);
-                  })
-                  .catch((err) => {
-                    console.log(err.message);
-                  });
-              }
+              await setIsApproveByOwner(nftId);
             })
             .catch((err) => {
-              console.log('error', err.message);
+              console.log(err.message);
             });
+          //   }
+          // })
+          // .catch((err) => {
+          //   console.log('error', err.message);
+          // });
         }
       } else {
         // Handle the case where the user doesn't have Metamask installed
@@ -188,86 +1040,87 @@ const NftDetail = (props) => {
           });
           let account = accounts[0];
           if (account) {
-            let nftContractAddress = contractAddress;
+            // let nftContractAddress = contractAddress;
             let nftOwnerWallet = nftDataObj.owner_wallet;
             let nftBidderWallet = winnerData.bidder_wallet;
             let tokenId = nftDataObj.token_id;
-            const vault721 = new web3js.eth.Contract(
-              vault721ABI,
-              adminContractAddress
-            );
-            if (nftDataObj.contractType === 'ERC1155') {
-              vault721.methods
-                .claimERC1155(
-                  nftContractAddress,
-                  nftOwnerWallet,
-                  nftBidderWallet,
-                  tokenId,
-                  1,
-                  '0x00'
-                )
-                .send({
-                  from: account,
-                  value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
-                })
-                .then((res) => {
-                  console.log({ res });
-                })
-                .catch((err) => {
-                  console.log(err.message);
-                });
-              // vault721.methods
-              //   .claimERC1155(
-              //     1,
-              //     0x00,
-              //     `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
-              //   )
-              //   .send({
-              //     from: account,
-              //     value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
-              //   })
-              //   .then((res) => {
-              //     console.log({ res });
-              //   })
-              //   .catch((err) => {
-              //     console.log(err.message);
-              //   });
-              // vault721.methods
-              //   .claimERC1155(
-              //     1,
-              //     0x00,
-              //     `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
-              //   )
-              //   .send({
-              //     from: account,
-              //     value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
-              //   })
-              //   .then((res) => {
-              //     console.log({ res });
-              //   })
-              //   .catch((err) => {
-              //     console.log(err.message);
-              //   });
-            } else {
-              vault721.methods
-                .claimERC721(
-                  nftContractAddress,
-                  nftOwnerWallet,
-                  nftBidderWallet,
-                  tokenId
-                )
-                .send({
-                  from: account,
-                  value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
-                })
-                .then(async (res) => {
-                  await changeOwnerById(nftId, account);
-                  await setNftIsSoldById(nftId);
-                })
-                .catch((err) => {
-                  console.log(err.message);
-                });
-            }
+            let contractAddress = '0x55e4cC68881884c90DcDdB997f73639dCa897666';
+            let ercContractAddress =
+              '0x88b48f654c30e99bc2e4a1559b4dcf1ad93fa656';
+            const vault721 = new web3js.eth.Contract(abi3, contractAddress);
+            // if (nftDataObj.contractType === 'ERC1155') {
+            vault721.methods
+              .claimERC1155(
+                ercContractAddress,
+                '0xbb32269788b37321f7D330BDBd6Fd8b69aa9441D',
+                '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
+                '3909202202067429029008324858911674398334960901187792849023985788220277260289',
+                1,
+                '0x00'
+              )
+              .send({
+                from: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
+                value: '200000000000000000',
+              })
+              .then((res) => {
+                console.log({ res });
+              })
+              .catch((err) => {
+                console.log(err.message);
+              });
+            // vault721.methods
+            //   .claimERC1155(
+            //     1,
+            //     0x00,
+            //     `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
+            //   )
+            //   .send({
+            //     from: account,
+            //     value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
+            //   })
+            //   .then((res) => {
+            //     console.log({ res });
+            //   })
+            //   .catch((err) => {
+            //     console.log(err.message);
+            //   });
+            // vault721.methods
+            //   .claimERC1155(
+            //     1,
+            //     0x00,
+            //     `${nftContractAddress}_${tokenId}_${nftOwnerWallet}`.toLowerCase()
+            //   )
+            //   .send({
+            //     from: account,
+            //     value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
+            //   })
+            //   .then((res) => {
+            //     console.log({ res });
+            //   })
+            //   .catch((err) => {
+            //     console.log(err.message);
+            //   });
+            // } else {
+            //   vault721.methods
+            //     .claimERC721(
+            //       ercContractAddress,
+            //       '0x6b1FA6c546b6CaFcaAd562b9d34Aa06166dC343A',
+            //       '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
+            //       5
+            //     )
+            //     .send({
+            //       from: '0x08A487B0859ACae3922c5799D2249A8cDdC1f64A',
+            //       value: '300000000000000000',
+            //     })
+            //     .then(async (res) => {
+            //       console.log(res);
+            //       // await changeOwnerById(nftId, account);
+            //       // await setNftIsSoldById(nftId);
+            //     })
+            //     .catch((err) => {
+            //       console.log(err.message);
+            //     });
+            // }
           }
         } else {
           // Handle the case where the user doesn't have Metamask installed
@@ -429,6 +1282,11 @@ const NftDetail = (props) => {
                               </button>
                             </div>
                           )}
+                        <div className='btn-wrapper'>
+                          <button onClick={() => approveForAll()}>
+                            Approve For Sell NFT
+                          </button>
+                        </div>
                         {claimBtnVisible &&
                           nftDataObj &&
                           winnerData &&
@@ -441,6 +1299,9 @@ const NftDetail = (props) => {
                               </button>
                             </div>
                           )}
+                        <div className='btn-wrapper'>
+                          <button onClick={() => claimNFTFunc()}>Claim</button>
+                        </div>
                       </>
                     )}
                   </div>

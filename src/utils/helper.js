@@ -98,6 +98,7 @@ export const onlyNftBidTitleByStage = {
   5: 'sold',
   6: 'Reserve price not met!',
   7: 'Starting Bid',
+  8: 'Highest Bid -- Reserve price met!',
 };
 
 export const fetchNftByTokenIdAndContractAddress = async (

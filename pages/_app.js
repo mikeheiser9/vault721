@@ -5,6 +5,7 @@ import '../styles/vOneEvents.css';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
+import { isConnectedMetamask } from '../src/utils/helper/isConnectedMetamask';
 
 function MyApp({ Component, pageProps }) {
   const [walletStatus, setWalletStatus] = useState('Connect Wallet');
@@ -13,9 +14,19 @@ function MyApp({ Component, pageProps }) {
   const [address, setAddress] = useState('');
 
   useEffect(() => {
-    const wallet = localStorage.getItem('userWallet');
-    wallet && setAddress(wallet);
+    checkMetamaskIsConnected();
   }, []);
+
+  const checkMetamaskIsConnected = async () => {
+    const result = await isConnectedMetamask();
+    if (result === 'Connected') {
+      const wallet = localStorage.getItem('userWallet');
+      if (wallet) {
+        setAddress(wallet);
+        setWalletStatus('Connected');
+      }
+    }
+  };
 
   const featuredDummyData = [
     {

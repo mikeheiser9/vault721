@@ -125,7 +125,7 @@ const NftBidTrack = ({
           } else if (bidAmount) {
             setBidState({
               value: bidAmount,
-              stage: 'Highest Bid -- Reserve price not met!',
+              stage: 'Highest Bid -- Reserve price  met!',
             });
             checkNftSoldOrNot(nftId, bidAmount);
           } else {
