@@ -23,19 +23,19 @@ const PlaceBidButton = ({
     }
   }, [eventAuctionStart, eventAuctionEnd]);
 
-  const openBidModalVisible = () => {
-    const isConnected = isConnectedMetamask();
-    if (isConnected) {
+  const openBidModalVisible = async () => {
+    const isConnected = await isConnectedMetamask();
+    if (isConnected === 'Connected') {
       setPlaceBidModalVisible(true);
     } else {
-      openNotificationWithIcon('error', 'Please connect your metamask!');
+      openNotificationWithIcon('error', isConnected);
     }
   };
 
   return (
     <>
       <div className='btn-wrapper' disabled={disabled}>
-        <button onClick={() => openBidModalVisible()}>PACE A BID</button>
+        <button onClick={() => openBidModalVisible()}>PLACE A BID</button>
       </div>
       <PlaceBidModal
         placeBidModalVisible={placeBidModalVisible}

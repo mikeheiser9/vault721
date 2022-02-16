@@ -1,3 +1,4 @@
+import { isObject } from 'lodash';
 import {
   onValue,
   ref,
@@ -8,6 +9,7 @@ import {
   set,
   push,
   serverTimestamp,
+  limitToLast,
 } from 'firebase/database';
 import { db } from '../../firebase';
 //fetch single nft by Id
@@ -32,6 +34,41 @@ export const fetchNFTByID = (ID) => {
         );
       } else {
         return rej('please send ID');
+      }
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+//fetch single nft by contract
+export const fetchNFTByContractAddress = (contractAddress, id) => {
+  return new Promise((res, rej) => {
+    try {
+      if (contractAddress) {
+        const nftRef = query(
+          ref(db, 'nft-data'),
+          orderByChild('contract_address'),
+          equalTo(contractAddress.trim())
+        );
+        onValue(
+          nftRef,
+          (snapshot) => {
+            const data = snapshot.val();
+            let filteredKey;
+            if (isObject(data)) {
+              filteredKey = Object.keys(data).filter(
+                (key) => data[key].token_id == id
+              );
+              res({ data: data[filteredKey], key: filteredKey[0] });
+            }
+          },
+          {
+            onlyOnce: true,
+          }
+        );
+      } else {
+        return rej('please send Contract Address');
       }
     } catch (err) {
       rej(err.message);
@@ -92,7 +129,7 @@ export const fetchNftByEventName = (event_name) => {
     }
   });
 };
-//fetch active bids by event id
+//fetch active bids by nft id
 export const fetchActiveBidsByNftId = (nftId) => {
   const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
   return new Promise((res, rej) => {
@@ -107,7 +144,7 @@ export const fetchActiveBidsByNftId = (nftId) => {
   });
 };
 
-//fetch highest bid by event id
+//fetch highest bid by nft id
 export const fetchWinningBidByNftId = (nftId) => {
   const nftRef = ref(db, `nft-data/${nftId}/winning_bid`);
   return new Promise((res, rej) => {
@@ -188,6 +225,61 @@ export const placeBidByNftId = async (nftId, bidValue, ownerWalletAddress) => {
       res(true);
     } catch (err) {
       console.log(err.message);
+      rej(err.message);
+    }
+  });
+};
+
+// set change owner by id
+export const changeOwnerById = (nftId, owner_wallet) => {
+  const nftRef = ref(db, `nft-data/${nftId}/owner_wallet`);
+  return new Promise((res, rej) => {
+    try {
+      set(nftRef, owner_wallet)
+        .then((response) => {
+          res(true);
+        })
+        .catch((err) => {
+          rej();
+          console.log(err.message);
+        });
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+// set nft is sold by id
+export const setNftIsSoldById = (nftId) => {
+  const nftRef = ref(db, `nft-data/${nftId}/is_sold`);
+  return new Promise((res, rej) => {
+    try {
+      set(nftRef, true)
+        .then((response) => {
+          res(true);
+        })
+        .catch((err) => {
+          rej();
+          console.log(err.message);
+        });
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+export const fetchHighestBidder = (nftId) => {
+  const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
+  return new Promise((res, rej) => {
+    try {
+      const nftRef1 = query(
+        ref(db, `nft-data/${d}/active_bids`),
+        orderByChild(`bid_amount`),
+        limitToLast(1)
+      );
+      onValue(nftRef1, async (snapshot) => {
+        let data = snapshot.val();
+      });
+    } catch (err) {
       rej(err.message);
     }
   });

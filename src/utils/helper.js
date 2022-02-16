@@ -12,7 +12,7 @@ export const openNotificationWithIcon = (type, message) => {
 export const checkAuctionStage = (startTime, endTime) => {
   const eventStartTime = startTime;
   const eventEndTime = endTime;
-  var currentTime = moment(moment(new Date()).format());
+  let currentTime = moment(moment(new Date()).format());
   const auctionOnGoing = currentTime.isBetween(eventStartTime, eventEndTime);
   if (auctionOnGoing) {
     return 'AUCTION_ON_GOING';
@@ -98,6 +98,7 @@ export const onlyNftBidTitleByStage = {
   5: 'sold',
   6: 'Reserve price not met!',
   7: 'Starting Bid',
+  8: 'Highest Bid -- Reserve price met!',
 };
 
 export const fetchNftByTokenIdAndContractAddress = async (
