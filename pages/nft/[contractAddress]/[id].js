@@ -23,7 +23,8 @@ import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 
 const NftDetail = (props) => {
-  const [wallet, setWallet] = useState('');
+  const { address } = props;
+  // const [wallet, setWallet] = useState('');
   // const wallet = localStorage.getItem('userWallet');
   const [nftDataObj, setNftDataObj] = useState(false);
   const [eventDetail, setEventDetail] = useState(false);
@@ -45,14 +46,14 @@ const NftDetail = (props) => {
     };
   }, []);
 
-  useEffect(() => {
-    if (props.address) {
-      setWallet(props.address);
-    } else {
-      const wallet = localStorage.getItem('userWallet');
-      wallet && setWallet(wallet);
-    }
-  }, [props.address]);
+  // useEffect(() => {
+  //   if (props.address) {
+  //     setWallet(props.address);
+  //   } else {
+  //     const wallet = localStorage.getItem('userWallet');
+  //     wallet && setWallet(wallet);
+  //   }
+  // }, [props.address]);
 
   useEffect(() => {
     let auctionInterval;
@@ -132,8 +133,7 @@ const NftDetail = (props) => {
   const approveForAll = async () => {
     const adminContractAddress =
       process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
-    const wallet = localStorage.getItem('userWallet');
-    if (wallet) {
+    if (address) {
       if (typeof web3 !== 'undefined') {
         const web3js = new Web3(web3.currentProvider);
         const accounts = await ethereum.request({
@@ -219,8 +219,7 @@ const NftDetail = (props) => {
     try {
       const adminContractAddress =
         process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
-      const wallet = localStorage.getItem('userWallet');
-      if (wallet) {
+      if (address) {
         if (typeof web3 !== 'undefined') {
           const web3js = new Web3(web3.currentProvider);
           const accounts = await ethereum.request({
@@ -257,8 +256,10 @@ const NftDetail = (props) => {
                   from: winnerData.bidder_wallet,
                   value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
                 })
-                .then((res) => {
+                .then(async (res) => {
                   console.log({ res });
+                  await changeOwnerById(nftId, winnerData.bidder_wallet);
+                  await setNftIsSoldById(nftId);
                 })
                 .catch((err) => {
                   console.log(err.message);
@@ -310,8 +311,8 @@ const NftDetail = (props) => {
                 })
                 .then(async (res) => {
                   console.log(res);
-                  // await changeOwnerById(nftId, account);
-                  // await setNftIsSoldById(nftId);
+                  await changeOwnerById(nftId, winnerData.bidder_wallet);
+                  await setNftIsSoldById(nftId);
                 })
                 .catch((err) => {
                   console.log(err.message);
@@ -431,7 +432,7 @@ const NftDetail = (props) => {
                       </label>
                       <a href='#!'>
                         {`${nftDataObj.owner_wallet}` ===
-                        `${wallet}`.toLowerCase()
+                        `${address}`.toLowerCase()
                           ? 'You'
                           : nftDataObj.owner_wallet}
                       </a>
@@ -457,7 +458,7 @@ const NftDetail = (props) => {
                           auctionStage !== 'AUCTION_ENDED' &&
                           nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() !==
-                            wallet?.toLowerCase() && (
+                            address?.toLowerCase() && (
                             <PlaceBidButton
                               eventAuctionStart={
                                 eventDetail?.event_auction_start
@@ -469,7 +470,7 @@ const NftDetail = (props) => {
                           )}
                         {nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() ===
-                            wallet?.toLowerCase() &&
+                            address?.toLowerCase() &&
                           approveVisible &&
                           contractAddress && (
                             <div className='btn-wrapper'>
@@ -482,7 +483,7 @@ const NftDetail = (props) => {
                           nftDataObj &&
                           winnerData &&
                           winnerData.bidder_wallet?.toLowerCase() ===
-                            wallet?.toLowerCase() &&
+                            address?.toLowerCase() &&
                           contractAddress && (
                             <div className='btn-wrapper'>
                               <button onClick={() => claimNFTFunc()}>
@@ -501,6 +502,7 @@ const NftDetail = (props) => {
                   nftId={nftId}
                   liveEthPriceInDollar={liveEthPriceInDollar}
                   eventDetail={eventDetail}
+                  address={address}
                 />
               )}
             </div>

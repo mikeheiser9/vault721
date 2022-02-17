@@ -10,10 +10,11 @@ const AuctionBidFeed = ({
   nftId,
   liveEthPriceInDollar,
   eventDetail,
+  address,
 }) => {
   const [bidData, setBidData] = useState(false);
   const [auctionNotStarted, setAuctionNotStarted] = useState(false);
-  const currentUserWallet = localStorage.getItem('userWallet');
+  // const currentUserWallet = localStorage.getItem('userWallet');
   useEffect(() => {
     if (eventDetail && nftId) {
       setAuctionNotStarted(
@@ -67,7 +68,8 @@ const AuctionBidFeed = ({
                               ? `Winning bid by`
                               : 'Bid placed by'
                           }  ${
-                            currentUserWallet === value.bidder_wallet
+                            address.toLowerCase() ===
+                            value.bidder_wallet.toLowerCase()
                               ? 'YOU'
                               : value.bidder_wallet
                           }`}</p>
