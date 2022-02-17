@@ -72,11 +72,14 @@ const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd, page }) => {
           <div className='auction-asset-time-counter'>
             <label className='auction-asset-part-title'>{auctionStage}</label>
             <h2 className='asset-main-time-count'>
-              {`${
-                countDownState?.days && countDownState?.days != 0
-                  ? countDownState?.days
-                  : ''
-              }`}
+              {countDownState?.days && countDownState?.days != 0 ? (
+                <label htmlFor=''>
+                  <span>{`${countDownState.days}`}</span>
+                  <span>Days</span>
+                </label>
+              ) : (
+                <></>
+              )}
               <label htmlFor=''>
                 <span>{`${countDownState.hours}`}</span>
                 <span>Hours</span>
