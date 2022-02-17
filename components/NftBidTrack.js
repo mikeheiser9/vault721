@@ -23,7 +23,7 @@ const NftBidTrack = ({
 
   useEffect(() => {
     let auctionInterval;
-    if (nftDataObj && nftId) {
+    if (nftDataObj && nftId && eventDetail) {
       auctionInterval = setInterval(() => {
         const stage = checkAuctionStage(
           eventDetail.event_auction_start,
@@ -38,6 +38,8 @@ const NftBidTrack = ({
         eventDetail.event_auction_start,
         eventDetail.event_auction_end
       );
+
+      console.log({ stage });
       if (stage === 'AUCTION_ON_GOING') {
         try {
           const nftRef1 = query(
@@ -87,7 +89,7 @@ const NftBidTrack = ({
     return () => {
       clearInterval(auctionInterval);
     };
-  }, [nftDataObj, nftId]);
+  }, [nftDataObj, nftId, eventDetail]);
 
   const checkNftSoldOrNot = (nftId, bidAmount) => {
     const nftRef1 = ref(db, `nft-data/${nftId}/is_sold`);

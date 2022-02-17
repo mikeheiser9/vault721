@@ -1,14 +1,5 @@
 import { Modal } from 'antd';
-import {
-  limitToLast,
-  onValue,
-  orderByChild,
-  query,
-  ref,
-} from 'firebase/database';
-import { isObject } from 'lodash';
-import { useEffect, useState } from 'react';
-import { db } from '../firebase';
+import { useState } from 'react';
 import { placeBidByNftId } from '../src/services/nft';
 import { openNotificationWithIcon } from '../src/utils/helper';
 const PlaceBidModal = ({
@@ -16,39 +7,20 @@ const PlaceBidModal = ({
   setPlaceBidModalVisible,
   nftDataObj,
   nftId,
+  address,
+  currentHighestBidderPrice,
+  loading,
 }) => {
-  const [currentHighestBidderPrice, setCurrentHighestBidderPrice] = useState(
-    nftDataObj.starting_bid
-  );
-  const [loading, setLoading] = useState(false);
+  // const [currentHighestBidderPrice, setCurrentHighestBidderPrice] = useState(
+  //   nftDataObj.starting_bid
+  // );
   const [bidValue, setBidValue] = useState();
   const [errorMessage, setErrorMessage] = useState('');
   const [bidButtonEnable, setBidButtonEnable] = useState(true);
   const ownerWalletETH = localStorage.getItem('walletAmount');
-  const ownerWalletAddress = localStorage.getItem('userWallet');
-  useEffect(() => {
-    nftId && fetchingHighestBidder(nftId);
-  }, [nftId]);
-  const fetchingHighestBidder = (nftId) => {
-    setLoading(true);
-    try {
-      const nftRef = query(
-        ref(db, `nft-data/${nftId}/active_bids`),
-        orderByChild(`bid_amount`),
-        limitToLast(1)
-      );
-      onValue(nftRef, (snapshot) => {
-        const data = snapshot.val();
-        setLoading(false);
-        data &&
-          isObject(data) &&
-          Object.values(data)[0]?.bid_amount &&
-          setCurrentHighestBidderPrice(Object.values(data)[0]?.bid_amount);
-      });
-    } catch (err) {
-      console.log('error', err.message);
-    }
-  };
+  // const ownerWalletAddress = localStorage.getItem('userWallet');
+  const ownerWalletAddress = address;
+
   const placeBid = async () => {
     const result = validation(bidValue, true);
     if (result) {
@@ -61,6 +33,9 @@ const PlaceBidModal = ({
         if (response) {
           openNotificationWithIcon('success', 'Your bid successfully created!');
           setBidValue();
+          if (document.getElementById('bid_amount').value) {
+            document.getElementById('bid_amount').value = '';
+          }
           setPlaceBidModalVisible(false);
         } else {
           openNotificationWithIcon('error', 'Your bid has been failed!');
@@ -88,9 +63,17 @@ const PlaceBidModal = ({
       setBidValue();
       setBidButtonEnable(true);
     } else if (!(bid > currentHighestBidderPrice)) {
-      setErrorMessage(
-        `Offer must be at least the minimum price per unit of ${currentHighestBidderPrice} WETH`
-      );
+      setErrorMessage(' Offer must be higher than the current highest bid');
+      setBidValue();
+      setBidButtonEnable(true);
+    } else if (parseFloat(bid) != parseFloat(bid).toFixed(1)) {
+      setErrorMessage(`Bid only one decimal point`);
+      setBidValue();
+      setBidButtonEnable(true);
+    } else if (
+      parseFloat(bid) != parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
+    ) {
+      setErrorMessage(`Increase bid by one decimal`);
       setBidValue();
       setBidButtonEnable(true);
     } else {
@@ -149,6 +132,7 @@ const PlaceBidModal = ({
                     type='text'
                     placeholder='Enter bid'
                     onKeyUp={(e) => validation(e)}
+                    id='bid_amount'
                   />
                   <span>ETH</span>
                   <small>{errorMessage}</small>
@@ -176,7 +160,9 @@ const PlaceBidModal = ({
               </div>
               <div className='btn-wrapper'>
                 <button
-                  className='c-btn c-btn-blue'
+                  className={`c-btn c-btn-blue ${
+                    bidButtonEnable && 'disable-place-bid'
+                  }`}
                   onClick={() => placeBid()}
                   disabled={bidButtonEnable}
                 >

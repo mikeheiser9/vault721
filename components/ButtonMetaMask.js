@@ -9,6 +9,14 @@ export default function ButtonMetaMask(props) {
     useState(false);
   const [wrongWalletModalVisible, setWrongWalletModalVisible] = useState(false);
   const statusRef = useRef(null);
+  const [showDisconnect, setShowDisconnect] = useState(false);
+
+  async function handleWalletDisconnect() {
+    localStorage.removeItem('userWallet');
+    localStorage.removeItem('walletAmount');
+    props.setWalletStatus('Connect Wallet');
+    props.setAddress('');
+  }
 
   async function handleWalletConnect() {
     let testWeb3;
@@ -154,13 +162,48 @@ export default function ButtonMetaMask(props) {
         </span>
         <div className={'primary-button'}>
           <span ref={statusRef}>
+            {props.walletStatus === 'Connected' ? (
+              <div>
+                <span>
+                  {props.address.substring(0, 6)}....
+                  {props.address.substr(-4)}
+                  <span
+                    className='icon'
+                    onClick={() => setShowDisconnect(!showDisconnect)}
+                  >
+                    <svg
+                      xmlns='http://www.w3.org/2000/svg'
+                      width='16'
+                      height='16'
+                      viewBox='0 0 16 16'
+                    >
+                      <path
+                        fill='#ffffff'
+                        fillRule='evenodd'
+                        d='M12.2929,5.292875 C12.6834,4.902375 13.3166,4.902375 13.7071,5.292875 C14.0976,5.683375 14.0976,6.316555 13.7071,6.707085 L8.70711,11.707085 C8.31658,12.097605 7.68342,12.097605 7.29289,11.707085 L2.29289,6.707085 C1.90237,6.316555 1.90237,5.683375 2.29289,5.292875 C2.68342,4.902375 3.31658,4.902375 3.70711,5.292875 L8,9.585765 L12.2929,5.292875 Z'
+                      />
+                    </svg>
+                  </span>
+                </span>
+                <ul style={{ display: `${showDisconnect ? 'block' : 'none'}` }}>
+                  <li onClick={() => handleWalletDisconnect()}>disconnect</li>
+                </ul>
+              </div>
+            ) : (
+              props.walletStatus
+            )}
+          </span>
+        </div>
+
+        {/* <div className={'primary-button'}>
+          <span ref={statusRef}>
             {props.walletStatus === 'Connected'
               ? `${props.address.substring(0, 6)}....${props.address.substr(
                   -4
                 )}`
               : props.walletStatus}
           </span>
-        </div>
+        </div> */}
       </a>
 
       <Modal
