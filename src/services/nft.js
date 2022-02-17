@@ -13,6 +13,7 @@ import {
 } from 'firebase/database';
 import { db } from '../../firebase';
 import { fetchEventByEventName } from './event';
+import axios from 'axios';
 //fetch single nft by Id
 export const fetchNFTByID = (ID) => {
   return new Promise((res, rej) => {
@@ -207,21 +208,29 @@ export const setWinningBidByNftId = (nftId) => {
 
 // set isApprove by owner
 export const setIsApproveByOwner = (nftId) => {
-  const nftRef = ref(db, `nft-data/${nftId}/is_approved`);
-  return new Promise((res, rej) => {
-    try {
-      set(nftRef, true)
-        .then((response) => {
-          res(true);
-        })
-        .catch((err) => {
-          rej();
-          console.log(err.message);
-        });
-    } catch (err) {
-      rej(err.message);
-    }
-  });
+  try {
+    const response = axios.post(
+      `http://localhost:8000/setApproveByOwner/${nftId}`
+    );
+    return response;
+  } catch (err) {
+    console.log('error', err.message);
+  }
+  // const nftRef = ref(db, `nft-data/${nftId}/is_approved`);
+  // return new Promise((res, rej) => {
+  //   try {
+  //     set(nftRef, true)
+  //       .then((response) => {
+  //         res(true);
+  //       })
+  //       .catch((err) => {
+  //         rej();
+  //         console.log(err.message);
+  //       });
+  //   } catch (err) {
+  //     rej(err.message);
+  //   }
+  // });
 };
 
 //place bid

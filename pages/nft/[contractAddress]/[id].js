@@ -8,11 +8,11 @@ import NftBidTrack from '../../../components/NftBidTrack';
 import PlaceBidButton from '../../../components/PlaceBidButton';
 import VoneHeader from '../../../components/VoneHeader';
 import { db } from '../../../firebase';
+import { fetchNFTByContractAddress } from '../../../src/services/nft';
 import {
-  changeOwnerById,
-  fetchNFTByContractAddress,
-  setIsApproveByOwner,
-} from '../../../src/services/nft';
+  changeOwnerByIdAPI,
+  setIsApproveByOwnerAPI,
+} from '../../../src/services/backendServices';
 import {
   checkAuctionStage,
   getEthToDollarPrice,
@@ -21,12 +21,9 @@ import Web3 from 'web3';
 import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
-import axios from 'axios';
 
 const NftDetail = (props) => {
   const { address } = props;
-  // const [wallet, setWallet] = useState('');
-  // const wallet = localStorage.getItem('userWallet');
   const [nftDataObj, setNftDataObj] = useState(false);
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -50,27 +47,10 @@ const NftDetail = (props) => {
     const interval = setInterval(() => {
       convertEthToDollar();
     }, 1000);
-    test();
     return () => {
       clearInterval(interval);
     };
   }, []);
-
-  const test = async () => {
-    // const res = await axios.get(
-    //   'http://192.168.10.36:8000/nftHighestBidder/-Mw6-YqTvDv1rQKZs2AE'
-    // );
-    // console.log({ res });
-  };
-
-  // useEffect(() => {
-  //   if (props.address) {
-  //     setWallet(props.address);
-  //   } else {
-  //     const wallet = localStorage.getItem('userWallet');
-  //     wallet && setWallet(wallet);
-  //   }
-  // }, [props.address]);
 
   useEffect(() => {
     let auctionInterval;
@@ -102,6 +82,7 @@ const NftDetail = (props) => {
         if (data && isObject(data)) {
           setWinnerData(data);
           checkApprovedOrNot();
+          checkSoldOrNot();
         } else {
           setWinnerData(false);
         }
@@ -165,8 +146,6 @@ const NftDetail = (props) => {
         // let ercContractAddress = '0x88b48f654c30e99bc2e4a1559b4dcf1ad93fa656';
         if (account) {
           if (nftDataObj.contractType === 'ERC1155') {
-            console.log({ nftContractAddress });
-            console.log('ERC1155');
             const vault721 = new web3js.eth.Contract(
               erc1155,
               nftContractAddress
@@ -176,7 +155,7 @@ const NftDetail = (props) => {
             //   .call()
             //   .then(async (res) => {
             //     if (res === true) {
-            //       await setIsApproveByOwner(nftId);
+            //       await setIsApproveByOwnerAPI(nftId);
             //     } else {
             // let contractAddress = '0x55e4cC68881884c90DcDdB997f73639dCa897666';
             // vault721.methods
@@ -184,13 +163,13 @@ const NftDetail = (props) => {
             //   .call()
             //   .then(async (res) => {
             //     if (res === true) {
-            //       await setIsApproveByOwner(nftId);
+            //       await setIsApproveByOwnerAPI(nftId);
             //     } else {
             //       vault721.methods
             //         .setApprovalForAll(adminContractAddress, true)
             //         .send({ from: nftDataObj.owner_wallet })
             //         .then(async (res) => {
-            //           await setIsApproveByOwner(nftId);
+            //           await setIsApproveByOwnerAPI(nftId);
             //         })
             //         .catch((err) => {
             //           console.log(err.message);
@@ -205,7 +184,6 @@ const NftDetail = (props) => {
               .exists(nftDataObj.token_id)
               .call()
               .then((res) => {
-                console.log({ res });
                 if (!res) {
                   vault721.methods
                     .mint(
@@ -221,7 +199,7 @@ const NftDetail = (props) => {
                         .call()
                         .then(async (res) => {
                           if (res === true) {
-                            await setIsApproveByOwner(nftId);
+                            await setIsApproveByOwnerAPI(nftId);
                             setApprovalLoading({
                               loading: true,
                               message: 'Your transaction has been completed.',
@@ -231,7 +209,11 @@ const NftDetail = (props) => {
                               .setApprovalForAll(adminContractAddress, true)
                               .send({ from: nftDataObj.owner_wallet })
                               .then(async (res) => {
-                                await setIsApproveByOwner(nftId);
+                                console.log('aaaaaaaaaaaaaaaaaaaaaaaaaaa');
+                                const response = await setIsApproveByOwnerAPI(
+                                  nftId
+                                );
+                                console.log({ response });
                                 setApprovalLoading({
                                   loading: true,
                                   message:
@@ -270,7 +252,7 @@ const NftDetail = (props) => {
                     .call()
                     .then(async (res) => {
                       if (res === true) {
-                        await setIsApproveByOwner(nftId);
+                        await setIsApproveByOwnerAPI(nftId);
                         setApprovalLoading({
                           loading: true,
                           message: 'Your transaction has been completed.',
@@ -280,7 +262,10 @@ const NftDetail = (props) => {
                           .setApprovalForAll(adminContractAddress, true)
                           .send({ from: nftDataObj.owner_wallet })
                           .then(async (res) => {
-                            await setIsApproveByOwner(nftId);
+                            const response = await setIsApproveByOwnerAPI(
+                              nftId
+                            );
+                            console.log({ response });
                             setApprovalLoading({
                               loading: true,
                               message: 'Your transaction has been completed.',
@@ -322,7 +307,7 @@ const NftDetail = (props) => {
               .call()
               .then(async (res) => {
                 if (res === true) {
-                  await setIsApproveByOwner(nftId);
+                  await setIsApproveByOwnerAPI(nftId);
                   setApprovalLoading({
                     loading: true,
                     message: 'Your transaction has been completed.',
@@ -332,7 +317,7 @@ const NftDetail = (props) => {
                     .setApprovalForAll(adminContractAddress, true)
                     .send({ from: nftDataObj.owner_wallet })
                     .then(async (res) => {
-                      await setIsApproveByOwner(nftId);
+                      await setIsApproveByOwnerAPI(nftId);
                       setApprovalLoading({
                         loading: true,
                         message: 'Your transaction has been completed.',
@@ -382,19 +367,10 @@ const NftDetail = (props) => {
           let account = accounts[0];
           console.log({ account });
           if (account) {
-            // let nftContractAddress = contractAddress;
-            // let nftOwnerWallet = nftDataObj.owner_wallet;
-            // let nftBidderWallet = winnerData.bidder_wallet;
-            // let tokenId = nftDataObj.token_id;
-            // let contractAddress = '0x55e4cC68881884c90DcDdB997f73639dCa897666';
-            // let ercContractAddress =
-            //   '0x88b48f654c30e99bc2e4a1559b4dcf1ad93fa656';
-
             const vault721 = new web3js.eth.Contract(
               vault721Abi,
               adminContractAddress
             );
-            console.log('nftDataObj.contractType', nftDataObj.contractType);
             if (nftDataObj.contractType === 'ERC1155') {
               console.log('Erc1155');
               vault721.methods
@@ -410,13 +386,21 @@ const NftDetail = (props) => {
                   value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
                 })
                 .then(async (res) => {
-                  console.log({ res });
-                  await changeOwnerById(nftId, winnerData.bidder_wallet);
-                  await setNftIsSoldById(nftId);
-                  setApprovalLoading({
-                    loading: true,
-                    message: 'Your transaction has been completed.',
-                  });
+                  // await changeOwnerById(nftId, winnerData.bidder_wallet);
+                  // await setNftIsSoldById(nftId);
+                  const response = await changeOwnerByIdAPI(
+                    nftId,
+                    winnerData.bidder_wallet
+                  );
+                  if (response.data.response_type === 'success') {
+                    setApprovalLoading({
+                      loading: true,
+                      message: 'Your transaction has been completed.',
+                    });
+                    // setClaimBtnVisible(false);
+                  } else {
+                    throw new Error();
+                  }
                 })
                 .catch((err) => {
                   console.log(err.message);
@@ -471,12 +455,21 @@ const NftDetail = (props) => {
                 })
                 .then(async (res) => {
                   console.log(res);
-                  await changeOwnerById(nftId, winnerData.bidder_wallet);
-                  await setNftIsSoldById(nftId);
-                  setApprovalLoading({
-                    loading: true,
-                    message: 'Your transaction has been completed.',
-                  });
+                  // await changeOwnerById(nftId, winnerData.bidder_wallet);
+                  // await setNftIsSoldById(nftId);
+                  const response = await changeOwnerByIdAPI(
+                    nftId,
+                    winnerData.bidder_wallet
+                  );
+                  if (response.data.response_type === 'success') {
+                    setApprovalLoading({
+                      loading: true,
+                      message: 'Your transaction has been completed.',
+                    });
+                    // setClaimBtnVisible(false);
+                  } else {
+                    throw new Error();
+                  }
                 })
                 .catch((err) => {
                   console.log(err.message);
@@ -506,7 +499,7 @@ const NftDetail = (props) => {
         const data = snapshot.val();
         if (data) {
           setClaimBtnVisible(true);
-          setApproveVisible(false);
+          // setApproveVisible(false);
           setApprovalLoading({
             loading: true,
             message: 'Your transaction has been completed.',
@@ -517,6 +510,23 @@ const NftDetail = (props) => {
       });
     } catch (err) {}
   };
+
+  const checkSoldOrNot = () => {
+    try {
+      const nftRef = ref(db, `nft-data/${nftId}/is_sold`);
+      onValue(nftRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          setClaimBtnVisible(true);
+          setClaimLoading({
+            loading: true,
+            message: 'Your transaction has been completed.',
+          });
+        }
+      });
+    } catch (err) {}
+  };
+
   //spinner
   let spinner = (
     <div className='site-spinner'>

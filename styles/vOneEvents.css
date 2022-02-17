@@ -503,7 +503,7 @@
 .auction-section-banner {
   height: 320px;
   background-color: #e3e3e3;
-  margin-top: 90px;
+  /* margin-top: 90px; */
 }
 .auction-section {
   position: relative;
