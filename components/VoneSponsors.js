@@ -51,8 +51,18 @@ export default function VoneSponsors() {
             width: '190px'
         },
         {
+            url: '/imgs/vone-hompage-assets/sponsors/fever-tree.png',
+            alt: 'fever-tree',
+            width: '190px'
+        },
+        {
             url: '/imgs/vone-hompage-assets/sponsors/egt.png',
             alt: 'elon-goat-token',
+            width: '120px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/xlogo.png',
+            alt: 'xlogo',
             width: '120px'
         },
         {

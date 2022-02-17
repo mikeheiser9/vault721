@@ -63,7 +63,7 @@ export default function VoneWelcome() {
                 <h2>Web3. IRL.</h2>
             </div>
             <div className='vOne-about-hero'>
-                <p>Vault721 delivers a new type of accessibility to the NFT space. With unrivaled experiences and careful curation we be bring together industry elites.</p>
+                <p>Vault721 delivers a new type of accessibility to the NFT space. With unrivaled experiences and careful curation we bring together industry elites.</p>
             </div>
             <div className='vOne-welcome-signup'>
             <h3>Get Event Updates!</h3>

@@ -24,7 +24,7 @@ export default function Home(props) {
             <VonePastSold {...props} />
             <VonePartners />
             <VoneFooter />
-          </div>
-</div>
+        </div>
+    </div>
   )
 }
