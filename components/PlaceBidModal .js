@@ -1,66 +1,37 @@
 import { Modal } from 'antd';
-import {
-  limitToLast,
-  onValue,
-  orderByChild,
-  query,
-  ref,
-} from 'firebase/database';
-import { isObject } from 'lodash';
-import { useEffect, useState } from 'react';
-import { db } from '../firebase';
-import { placeBidByNftId } from '../src/services/nft';
+import { useState } from 'react';
+import { placeBidByIdAPI } from '../src/services/backendServices';
 import { openNotificationWithIcon } from '../src/utils/helper';
 const PlaceBidModal = ({
   placeBidModalVisible,
   setPlaceBidModalVisible,
   nftDataObj,
   nftId,
+  address,
+  currentHighestBidderPrice,
+  loading,
 }) => {
-  const [currentHighestBidderPrice, setCurrentHighestBidderPrice] = useState(
-    nftDataObj.starting_bid
-  );
-  const [loading, setLoading] = useState(false);
   const [bidValue, setBidValue] = useState();
   const [errorMessage, setErrorMessage] = useState('');
   const [bidButtonEnable, setBidButtonEnable] = useState(true);
   const ownerWalletETH = localStorage.getItem('walletAmount');
-  const ownerWalletAddress = localStorage.getItem('userWallet');
-  useEffect(() => {
-    nftId && fetchingHighestBidder(nftId);
-  }, [nftId]);
-  const fetchingHighestBidder = (nftId) => {
-    setLoading(true);
-    try {
-      const nftRef = query(
-        ref(db, `nft-data/${nftId}/active_bids`),
-        orderByChild(`bid_amount`),
-        limitToLast(1)
-      );
-      onValue(nftRef, (snapshot) => {
-        const data = snapshot.val();
-        setLoading(false);
-        data &&
-          isObject(data) &&
-          Object.values(data)[0]?.bid_amount &&
-          setCurrentHighestBidderPrice(Object.values(data)[0]?.bid_amount);
-      });
-    } catch (err) {
-      console.log('error', err.message);
-    }
-  };
+  const ownerWalletAddress = address;
+
   const placeBid = async () => {
     const result = validation(bidValue, true);
     if (result) {
       try {
-        const response = await placeBidByNftId(
+        const response = await placeBidByIdAPI(
           nftId,
           parseFloat(bidValue),
           ownerWalletAddress
         );
-        if (response) {
+        if (response.data.response_type === 'success') {
           openNotificationWithIcon('success', 'Your bid successfully created!');
           setBidValue();
+          if (document.getElementById('bid_amount').value) {
+            document.getElementById('bid_amount').value = '';
+          }
           setPlaceBidModalVisible(false);
         } else {
           openNotificationWithIcon('error', 'Your bid has been failed!');
@@ -88,9 +59,17 @@ const PlaceBidModal = ({
       setBidValue();
       setBidButtonEnable(true);
     } else if (!(bid > currentHighestBidderPrice)) {
-      setErrorMessage(
-        `Offer must be at least the minimum price per unit of ${currentHighestBidderPrice} WETH`
-      );
+      setErrorMessage(' Offer must be higher than the current highest bid');
+      setBidValue();
+      setBidButtonEnable(true);
+    } else if (parseFloat(bid) != parseFloat(bid).toFixed(1)) {
+      setErrorMessage(`Bid only one decimal point`);
+      setBidValue();
+      setBidButtonEnable(true);
+    } else if (
+      parseFloat(bid) != parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
+    ) {
+      setErrorMessage(`Increase bid by one decimal`);
       setBidValue();
       setBidButtonEnable(true);
     } else {
@@ -127,7 +106,6 @@ const PlaceBidModal = ({
                   fill='none'
                   xmlns='http://www.w3.org/2000/svg'
                 >
-                  {/* <path fill-rule="evenodd" clip-rule="evenodd" d="M6.00008 7.41423L1.70718 11.7071L0.292969 10.2929L4.58586 6.00001L0.292969 1.70712L1.70718 0.292908L6.00008 4.5858L10.293 0.292908L11.7072 1.70712L7.41429 6.00001L11.7072 10.2929L10.293 11.7071L6.00008 7.41423Z" fill="#CCCCCC" /> */}
                   <path
                     fillRule='evenodd'
                     clipRule='evenodd'
@@ -149,6 +127,7 @@ const PlaceBidModal = ({
                     type='text'
                     placeholder='Enter bid'
                     onKeyUp={(e) => validation(e)}
+                    id='bid_amount'
                   />
                   <span>ETH</span>
                   <small>{errorMessage}</small>
@@ -176,7 +155,9 @@ const PlaceBidModal = ({
               </div>
               <div className='btn-wrapper'>
                 <button
-                  className='c-btn c-btn-blue'
+                  className={`c-btn c-btn-blue ${
+                    bidButtonEnable && 'disable-place-bid'
+                  }`}
                   onClick={() => placeBid()}
                   disabled={bidButtonEnable}
                 >

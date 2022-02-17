@@ -1,4 +1,4 @@
-import { isObject } from 'lodash';
+import { isObject, map } from 'lodash';
 import {
   onValue,
   ref,
@@ -12,6 +12,8 @@ import {
   limitToLast,
 } from 'firebase/database';
 import { db } from '../../firebase';
+import { fetchEventByEventName } from './event';
+import axios from 'axios';
 //fetch single nft by Id
 export const fetchNFTByID = (ID) => {
   return new Promise((res, rej) => {
@@ -106,27 +108,49 @@ export const fetchNFTByTokenID = (ID) => {
 };
 
 //fetch nfts by event name
-export const fetchNftByEventName = (event_name) => {
-  const nftRef = query(
-    ref(db, 'nft-data'),
-    orderByChild(`vault_collections/${event_name}/vault_collection_name`),
-    equalTo(event_name.trim())
-  );
-  return new Promise((res, rej) => {
-    try {
-      onValue(
-        nftRef,
-        (snapshot) => {
-          const data = snapshot.val();
-          return res(data);
-        },
-        {
-          onlyOnce: true,
+export const fetchNftByEventName = async (event_name) => {
+  const data = await fetchEventByEventName(event_name);
+  const eventData = Object.values(data)[0];
+  const collectionDataKeys = Object.keys(eventData.vault_collections);
+  const collectionPromiseArray = [];
+  collectionDataKeys.map((key) => {
+    collectionPromiseArray.push(
+      new Promise((res, rej) => {
+        try {
+          const nftRef = query(
+            ref(db, 'nft-data'),
+            orderByChild(`vault_collections/${key}/vault_collection_name`),
+            equalTo(key.trim())
+          );
+          onValue(
+            nftRef,
+            (snapshot) => {
+              const data = snapshot.val();
+              return res(data);
+            },
+            {
+              onlyOnce: true,
+            }
+          );
+        } catch (err) {
+          rej(err.message);
         }
-      );
-    } catch (err) {
-      rej(err.message);
-    }
+      })
+    );
+  });
+  return new Promise((res, rej) => {
+    Promise.all(collectionPromiseArray)
+      .then((result) => {
+        let concatArray = {};
+        result.forEach((r) => {
+          concatArray = { ...concatArray, ...r };
+        });
+        return res(concatArray);
+      })
+      .then((err) => {
+        rej();
+        console.log('error', err?.message);
+      });
   });
 };
 //fetch active bids by nft id
@@ -184,24 +208,32 @@ export const setWinningBidByNftId = (nftId) => {
 
 // set isApprove by owner
 export const setIsApproveByOwner = (nftId) => {
-  const nftRef = ref(db, `nft-data/${nftId}/is_approved`);
-  return new Promise((res, rej) => {
-    try {
-      set(nftRef, true)
-        .then((response) => {
-          res(true);
-        })
-        .catch((err) => {
-          rej();
-          console.log(err.message);
-        });
-    } catch (err) {
-      rej(err.message);
-    }
-  });
+  try {
+    const response = axios.post(
+      `http://localhost:8000/setApproveByOwner/${nftId}`
+    );
+    return response;
+  } catch (err) {
+    console.log('error', err.message);
+  }
+  // const nftRef = ref(db, `nft-data/${nftId}/is_approved`);
+  // return new Promise((res, rej) => {
+  //   try {
+  //     set(nftRef, true)
+  //       .then((response) => {
+  //         res(true);
+  //       })
+  //       .catch((err) => {
+  //         rej();
+  //         console.log(err.message);
+  //       });
+  //   } catch (err) {
+  //     rej(err.message);
+  //   }
+  // });
 };
 
-//dummy set Winning bid by event id
+//place bid
 export const placeBidByNftId = async (nftId, bidValue, ownerWalletAddress) => {
   return new Promise(async (res, rej) => {
     try {

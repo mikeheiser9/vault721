@@ -84,22 +84,43 @@ export const eventNftBidTitleByStage = {
   1: 'Minimum Bid',
   2: 'Highest Bid',
   3: 'Minimum Bid',
-  4: 'Reserve price not met!',
+  4: 'Highest Bid',
   5: 'Winning Bid',
-  6: 'Reserve price not met!',
+  6: 'Minimum Bid',
   7: 'Starting Bid',
+  8: 'Highest Bid',
+  9: 'Sold!',
 };
+// export const eventNftBidTitleByStage = {
+//   1: 'Minimum Bid',
+//   2: 'Highest Bid',
+//   3: 'Minimum Bid',
+//   4: 'Reserve price not met!',
+//   5: 'Winning Bid',
+//   6: 'Reserve price not met!',
+//   7: 'Starting Bid',
+// };
 
 export const onlyNftBidTitleByStage = {
-  1: 'Current bid -- Reserve price not met!',
-  2: 'Current bid -- Reserve price met!',
-  3: 'Current bid -- Reserve price not met!',
-  4: 'Highest Bid -- Reserve price not met!',
+  1: 'Current bid',
+  2: 'Current bid',
+  3: 'Current bid',
+  4: 'Highest Bid',
   5: 'sold',
-  6: 'Reserve price not met!',
+  6: 'Starting Bid',
   7: 'Starting Bid',
-  8: 'Highest Bid -- Reserve price met!',
+  8: 'Highest Bid',
 };
+// export const onlyNftBidTitleByStage = {
+//   1: 'Current bid -- Reserve price not met!',
+//   2: 'Current bid -- Reserve price met!',
+//   3: 'Current bid -- Reserve price not met!',
+//   4: 'Highest Bid -- Reserve price not met!',
+//   5: 'sold',
+//   6: 'Reserve price not met!',
+//   7: 'Starting Bid',
+//   8: 'Highest Bid -- Reserve price met!',
+// };
 
 export const fetchNftByTokenIdAndContractAddress = async (
   contractAddress,

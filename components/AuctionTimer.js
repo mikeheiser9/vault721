@@ -1,9 +1,13 @@
 import moment from 'moment';
 import { useEffect, useState } from 'react';
-const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd, page }) => {
+const AuctionTimer = ({
+  eventAuctionStart,
+  eventAuctionEnd,
+  page,
+  eventDetail,
+}) => {
   const [countDownState, setCountDownState] = useState(false);
   const [auctionStage, setAuctionStage] = useState(false);
-
   useEffect(() => {
     if (eventAuctionStart && eventAuctionEnd) {
       const eventStartTime = eventAuctionStart;
@@ -49,7 +53,7 @@ const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd, page }) => {
         }, 1000);
       }
     }
-  }, [eventAuctionEnd, eventAuctionStart]);
+  }, [eventAuctionEnd, eventAuctionStart, eventDetail]);
   return (
     <>
       {countDownState &&
@@ -69,14 +73,20 @@ const AuctionTimer = ({ eventAuctionStart, eventAuctionEnd, page }) => {
             )}
           </div>
         ) : (
-          <div className='auction-asset-time-counter'>
+          <div
+            className='auction-asset-time-counter'
+            key={`${eventAuctionStart}_${eventAuctionEnd}`}
+          >
             <label className='auction-asset-part-title'>{auctionStage}</label>
             <h2 className='asset-main-time-count'>
-              {`${
-                countDownState?.days && countDownState?.days != 0
-                  ? countDownState?.days
-                  : ''
-              }`}
+              {countDownState?.days && countDownState?.days != 0 ? (
+                <label htmlFor=''>
+                  <span>{`${countDownState.days}`}</span>
+                  <span>Days</span>
+                </label>
+              ) : (
+                <></>
+              )}
               <label htmlFor=''>
                 <span>{`${countDownState.hours}`}</span>
                 <span>Hours</span>

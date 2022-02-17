@@ -171,11 +171,6 @@ let vault721Abi = [
         type: 'address',
       },
       {
-        internalType: 'address',
-        name: '_bidder',
-        type: 'address',
-      },
-      {
         internalType: 'uint256',
         name: '_tokenId',
         type: 'uint256',
@@ -200,11 +195,6 @@ let vault721Abi = [
         type: 'address',
       },
       {
-        internalType: 'address',
-        name: '_bidder',
-        type: 'address',
-      },
-      {
         internalType: 'uint256',
         name: '_tokenId',
         type: 'uint256',
@@ -225,13 +215,6 @@ let vault721Abi = [
     stateMutability: 'payable',
     type: 'function',
     payable: true,
-  },
-  {
-    inputs: [],
-    name: 'withdraw',
-    outputs: [],
-    stateMutability: 'nonpayable',
-    type: 'function',
   },
 ];
 

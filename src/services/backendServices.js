@@ -1,0 +1,34 @@
+import axios from 'axios';
+const API_URI = process.env.NEXT_PUBLIC_API_URL;
+export const placeBidByIdAPI = (nftId, bidValue, ownerWalletAddress) => {
+  try {
+    const response = axios.post(`${API_URI}placeBid/${nftId}`, {
+      bid_amount: bidValue,
+      bidder_wallet: ownerWalletAddress,
+    });
+    return response;
+  } catch (err) {
+    console.log('error', err.message);
+  }
+};
+
+export const setIsApproveByOwnerAPI = (nftId) => {
+  try {
+    const response = axios.post(`${API_URI}setApproveByOwner/${nftId}`);
+    return response;
+  } catch (err) {
+    console.log('error', err.message);
+  }
+};
+
+// set change owner by id
+export const changeOwnerByIdAPI = (nftId, owner_wallet) => {
+  try {
+    const response = axios.post(`${API_URI}setNftSoldAndOwnerById/${nftId}`, {
+      owner_wallet,
+    });
+    return response;
+  } catch (err) {
+    rej(err.message);
+  }
+};

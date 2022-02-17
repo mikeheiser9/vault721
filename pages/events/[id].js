@@ -8,6 +8,7 @@ import { useState } from 'react/cjs/react.development';
 import { Spin } from 'antd';
 import AuctionTimer from '../../components/AuctionTimer';
 import { getEthToDollarPrice } from '../../src/utils/helper';
+import VoneHeader from '../../components/VoneHeader';
 
 //spinner
 let spinner = (
@@ -81,6 +82,7 @@ const Events = (props) => {
         spinner
       ) : (
         <>
+          <VoneHeader {...props} />
           <section className='auction-section-banner'></section>
           <section className='auction-section'>
             <div className='container'>

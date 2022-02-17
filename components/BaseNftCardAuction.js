@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react/cjs/react.development';
-import { bidTrackerFunc } from '../src/utils/helper';
+import { bidTrackerFunc, eventNftBidTitleByStage } from '../src/utils/helper';
 import Link from 'next/link';
-import { onlyNftBidTitleByStage } from '../src/utils/helper';
+
 export default function BaseSoldNftCardAuction(props) {
   const [bidState, setBidState] = useState(false);
-
   useEffect(() => {
     if (props.nftData && props.eventDetail) {
       const bid = bidTrackerFunc(
@@ -12,10 +11,11 @@ export default function BaseSoldNftCardAuction(props) {
         props.eventDetail.event_auction_end,
         props.nftData
       );
-
       if (bid.stage === 5) {
         if (!props.nftData.is_sold) {
           setBidState({ ...bid, stage: 8 });
+        } else {
+          setBidState({ ...bid, stage: 9 });
         }
       } else {
         setBidState(bid);
@@ -32,18 +32,18 @@ export default function BaseSoldNftCardAuction(props) {
           <div className='auction-card'>
             <div className='card-header'>
               <div className='auction-card-title'>
-                <span>{onlyNftBidTitleByStage[bidState.stage]}</span>
+                <span>{eventNftBidTitleByStage[bidState.stage]}</span>
                 {/* <span>Starting Bid</span> */}
               </div>
               <div className='auction-card-price'>
                 <p>
                   <span>{bidState.value} ETH</span>
-                  <span>
+                  {/* <span>
                     |{' '}
                     {props.dollars
                       ? `$${(props.dollars * bidState.value).toFixed()}`
                       : '(Not For Sale)'}
-                  </span>
+                  </span> */}
                 </p>
               </div>
             </div>

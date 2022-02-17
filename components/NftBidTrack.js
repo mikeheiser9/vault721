@@ -23,7 +23,7 @@ const NftBidTrack = ({
 
   useEffect(() => {
     let auctionInterval;
-    if (nftDataObj && nftId) {
+    if (nftDataObj && nftId && eventDetail) {
       auctionInterval = setInterval(() => {
         const stage = checkAuctionStage(
           eventDetail.event_auction_start,
@@ -54,18 +54,30 @@ const NftBidTrack = ({
             if (bidAmount < nftDataObj.reserve_price) {
               setBidState({
                 value: bidAmount,
-                stage: 'Current bid -- Reserve price not met!',
+                stage: 'Current bid',
               });
+              // setBidState({
+              //   value: bidAmount,
+              //   stage: 'Current bid -- Reserve price not met!',
+              // });
             } else if (bidAmount) {
               setBidState({
                 value: bidAmount,
-                stage: 'Current bid -- Reserve price met!',
+                stage: 'Current bid ',
               });
+              // setBidState({
+              //   value: bidAmount,
+              //   stage: 'Current bid -- Reserve price met!',
+              // });
             } else {
               setBidState({
                 value: nftDataObj.starting_bid,
-                stage: 'Current bid -- Reserve price not met!',
+                stage: 'Current bid',
               });
+              // setBidState({
+              //   value: nftDataObj.starting_bid,
+              //   stage: 'Current bid -- Reserve price not met!',
+              // });
             }
           });
         } catch (err) {
@@ -87,7 +99,7 @@ const NftBidTrack = ({
     return () => {
       clearInterval(auctionInterval);
     };
-  }, [nftDataObj, nftId]);
+  }, [nftDataObj, nftId, eventDetail]);
 
   const checkNftSoldOrNot = (nftId, bidAmount) => {
     const nftRef1 = ref(db, `nft-data/${nftId}/is_sold`);
@@ -120,13 +132,21 @@ const NftBidTrack = ({
           if (bidAmount < nftDataObj.reserve_price) {
             setBidState({
               value: bidAmount,
-              stage: 'Highest Bid -- Reserve price not met!',
+              stage: 'Highest Bid',
             });
+            // setBidState({
+            //   value: bidAmount,
+            //   stage: 'Highest Bid -- Reserve price not met!',
+            // });
           } else if (bidAmount) {
             setBidState({
               value: bidAmount,
-              stage: 'Highest Bid -- Reserve price  met!',
+              stage: 'Highest Bid',
             });
+            // setBidState({
+            //   value: bidAmount,
+            //   stage: 'Highest Bid -- Reserve price  met!',
+            // });
             checkNftSoldOrNot(nftId, bidAmount);
           } else {
             setBidState({
