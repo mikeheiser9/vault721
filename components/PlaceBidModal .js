@@ -50,7 +50,11 @@ const PlaceBidModal = ({
     } else {
       bid = e.target.value;
     }
-    if (isNaN(bid)) {
+    if (!bid) {
+      setBidValue();
+      setErrorMessage('');
+      setBidButtonEnable(true);
+    } else if (isNaN(bid)) {
       setBidValue();
       setErrorMessage('Enter valid ETH');
       setBidButtonEnable(true);
@@ -71,27 +75,21 @@ const PlaceBidModal = ({
         setErrorMessage(`First bid not less than starting bid`);
         setBidValue();
         setBidButtonEnable(true);
-      } else if (
-        !bidData &&
-        currentHighestBidderPrice === nftDataObj.starting_bid &&
-        parseFloat(bid).toFixed(1) > nftDataObj.starting_bid
-      ) {
-        setErrorMessage(`Make first same as starting bid`);
-        setBidValue();
-        setBidButtonEnable(true);
       } else if (bidData && !(bid > currentHighestBidderPrice)) {
-        setErrorMessage(' Offer must be higher than the current highest bid');
+        setErrorMessage('Offer must be higher than the current highest bid');
         setBidValue();
         setBidButtonEnable(true);
-      } else if (
-        bidData &&
-        parseFloat(bid) !=
-          parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
-      ) {
-        setErrorMessage(`Increase bid by one decimal`);
-        setBidValue();
-        setBidButtonEnable(true);
-      } else {
+      }
+      //  else if (
+      //   bidData &&
+      //   parseFloat(bid) !=
+      //     parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
+      // ) {
+      //   setErrorMessage(`Increase bid by one decimal`);
+      //   setBidValue();
+      //   setBidButtonEnable(true);
+      // }
+      else {
         setBidValue(bid);
         setErrorMessage('');
         setBidButtonEnable(false);
