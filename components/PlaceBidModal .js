@@ -11,11 +11,12 @@ const PlaceBidModal = ({
   currentHighestBidderPrice,
   loading,
   bidData,
+  walletAmount,
 }) => {
   const [bidValue, setBidValue] = useState();
   const [errorMessage, setErrorMessage] = useState('');
   const [bidButtonEnable, setBidButtonEnable] = useState(true);
-  const ownerWalletETH = localStorage.getItem('walletAmount');
+  // const ownerWalletETH = localStorage.getItem('walletAmount');
   const ownerWalletAddress = address;
   const placeBid = async () => {
     const result = validation(bidValue, true);
@@ -58,7 +59,7 @@ const PlaceBidModal = ({
       setBidValue();
       setErrorMessage('Enter valid ETH');
       setBidButtonEnable(true);
-    } else if (!(parseFloat(ownerWalletETH) >= parseFloat(bid))) {
+    } else if (!(parseFloat(walletAmount) >= parseFloat(bid))) {
       setErrorMessage('Not enough ETH to make offer');
       setBidValue();
       setBidButtonEnable(true);
@@ -72,7 +73,7 @@ const PlaceBidModal = ({
         currentHighestBidderPrice === nftDataObj.starting_bid &&
         parseFloat(bid).toFixed(1) < nftDataObj.starting_bid
       ) {
-        setErrorMessage(`First bid not less than starting bid`);
+        setErrorMessage(`Bid not less than starting bid`);
         setBidValue();
         setBidButtonEnable(true);
       } else if (bidData && !(bid > currentHighestBidderPrice)) {
@@ -156,8 +157,7 @@ const PlaceBidModal = ({
                   <li>
                     <label className=' info-label'>Your balance</label>
                     <span className=' info-label'>
-                      {ownerWalletETH && parseFloat(ownerWalletETH).toFixed(4)}{' '}
-                      ETH
+                      {walletAmount && parseFloat(walletAmount).toFixed(4)} ETH
                     </span>
                   </li>
                   <li>

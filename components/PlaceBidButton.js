@@ -22,6 +22,7 @@ const PlaceBidButton = ({
   nftId,
   address,
   bidData,
+  walletAmount,
 }) => {
   const [disabled, setDisabled] = useState(true);
   const [placeBidModalVisible, setPlaceBidModalVisible] = useState(false);
@@ -102,6 +103,7 @@ const PlaceBidButton = ({
         currentHighestBidderPrice={currentHighestBidderPrice}
         loading={loading}
         bidData={bidData}
+        walletAmount={walletAmount}
       />
     </>
   );

@@ -62,7 +62,6 @@ export const fetchNFTByContractAddress = (contractAddress, id) => {
               filteredKey = Object.keys(data).filter(
                 (key) => data[key].token_id == id
               );
-              console.log({ filteredKey });
               res({ data: data[filteredKey], key: filteredKey[0] });
             }
           },
