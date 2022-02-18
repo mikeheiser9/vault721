@@ -127,14 +127,19 @@ export const fetchNftByTokenIdAndContractAddress = async (
   tokenId
 ) => {
   try {
-    const data = await axios.get(
-      `https://api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`,
-      {
-        headers: {
-          'X-API-KEY': 'e7c9a8f253e9406d879c17077f3f6dff',
-        },
-      }
+    let data;
+    let headers = {};
+    if (process.env.NEXT_PUBLIC_OPENSEA_X_API_KEY) {
+      headers = {
+        'X-API-KEY': process.env.NEXT_PUBLIC_OPENSEA_X_API_KEY,
+      };
+    }
+    // live
+    data = await axios.get(
+      `${process.env.NEXT_PUBLIC_OPENSEA_ASSET_URL}/asset/${contractAddress}/${tokenId}/`,
+      { headers }
     );
+
     return data;
   } catch (err) {
     return false;

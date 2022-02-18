@@ -62,13 +62,13 @@ const AddNFT = () => {
               }
               // live
               data = await axios.get(
-                `${process.env.NEXT_PUBLIC_OPENSEA_ASSET_URL}/${contractAddress}/${tokenId}/`,
+                `${process.env.NEXT_PUBLIC_OPENSEA_ASSET_URL}/asset/${contractAddress}/${tokenId}/`,
                 { headers }
               );
 
               setTimeout(async () => {
                 let collectionData = await axios.get(
-                  `${process.env.NEXT_PUBLIC_OPENSEA_COLLECTION_URL}/${data?.data.collection.slug}`,
+                  `${process.env.NEXT_PUBLIC_OPENSEA_COLLECTION_URL}/collection/${data?.data.collection.slug}`,
                   {
                     headers,
                   }
