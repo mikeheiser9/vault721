@@ -55,57 +55,17 @@ let vault721Abi = [
   {
     inputs: [
       {
-        internalType: 'address',
+        internalType: 'string',
         name: '',
-        type: 'address',
-      },
-      {
-        internalType: 'uint256',
-        name: '',
-        type: 'uint256',
-      },
-      {
-        internalType: 'address',
-        name: '',
-        type: 'address',
+        type: 'string',
       },
     ],
     name: 'vaultItemData',
     outputs: [
       {
-        internalType: 'address',
-        name: 'nftContract',
-        type: 'address',
-      },
-      {
-        internalType: 'address',
-        name: 'owner',
-        type: 'address',
-      },
-      {
         internalType: 'uint256',
-        name: 'tokenId',
+        name: '',
         type: 'uint256',
-      },
-      {
-        internalType: 'address',
-        name: 'bidder',
-        type: 'address',
-      },
-      {
-        internalType: 'uint256',
-        name: 'bidderPrice',
-        type: 'uint256',
-      },
-      {
-        internalType: 'uint256',
-        name: 'commision',
-        type: 'uint256',
-      },
-      {
-        internalType: 'bool',
-        name: 'sold',
-        type: 'bool',
       },
     ],
     stateMutability: 'view',
@@ -115,24 +75,9 @@ let vault721Abi = [
   {
     inputs: [
       {
-        internalType: 'address',
-        name: '_nftContract',
-        type: 'address',
-      },
-      {
-        internalType: 'address',
-        name: '_owner',
-        type: 'address',
-      },
-      {
-        internalType: 'uint256',
-        name: '_tokenId',
-        type: 'uint256',
-      },
-      {
-        internalType: 'address',
-        name: '_bidder',
-        type: 'address',
+        internalType: 'string',
+        name: '_nftKey',
+        type: 'string',
       },
       {
         internalType: 'uint256',
@@ -148,18 +93,23 @@ let vault721Abi = [
   {
     inputs: [
       {
-        internalType: 'uint64',
+        internalType: 'uint256',
         name: '_commision',
-        type: 'uint64',
+        type: 'uint256',
       },
     ],
-    name: 'setLevelUpFee',
+    name: 'setCommisionPercentage',
     outputs: [],
     stateMutability: 'nonpayable',
     type: 'function',
   },
   {
     inputs: [
+      {
+        internalType: 'string',
+        name: '_nftKey',
+        type: 'string',
+      },
       {
         internalType: 'address',
         name: '_nftContract',
@@ -185,6 +135,11 @@ let vault721Abi = [
   {
     inputs: [
       {
+        internalType: 'string',
+        name: '_nftKey',
+        type: 'string',
+      },
+      {
         internalType: 'address',
         name: '_nftContract',
         type: 'address',
@@ -196,12 +151,12 @@ let vault721Abi = [
       },
       {
         internalType: 'uint256',
-        name: '_tokenId',
+        name: '_amount',
         type: 'uint256',
       },
       {
         internalType: 'uint256',
-        name: '_amount',
+        name: '_tokenId',
         type: 'uint256',
       },
       {

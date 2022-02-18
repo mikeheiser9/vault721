@@ -5,6 +5,7 @@ const AuctionTimer = ({
   eventAuctionEnd,
   page,
   eventDetail,
+  liveAuctionStage,
 }) => {
   const [countDownState, setCountDownState] = useState(false);
   const [auctionStage, setAuctionStage] = useState(false);
@@ -53,7 +54,7 @@ const AuctionTimer = ({
         }, 1000);
       }
     }
-  }, [eventAuctionEnd, eventAuctionStart, eventDetail]);
+  }, [eventAuctionEnd, eventAuctionStart, eventDetail, liveAuctionStage]);
   return (
     <>
       {countDownState &&

@@ -11,32 +11,35 @@ const AuctionBidFeed = ({
   liveEthPriceInDollar,
   eventDetail,
   address,
+  bidData,
+  auctionNotStarted,
 }) => {
-  const [bidData, setBidData] = useState(false);
-  const [auctionNotStarted, setAuctionNotStarted] = useState(false);
+  // const [bidData, setBidData] = useState(false);
+  // const [auctionNotStarted, setAuctionNotStarted] = useState(false);
   // const currentUserWallet = localStorage.getItem('userWallet');
-  useEffect(() => {
-    if (eventDetail && nftId) {
-      setAuctionNotStarted(
-        moment(eventDetail.event_auction_start).isAfter(
-          moment(new Date()).format()
-        )
-      );
-      nftId && fetchActiveBidsByNftIdFunc(nftId);
-    }
-  }, [eventDetail, nftId]);
+  // useEffect(() => {
+  //   if (eventDetail && nftId) {
+  //     setAuctionNotStarted(
+  //       moment(eventDetail.event_auction_start).isAfter(
+  //         moment(new Date()).format()
+  //       )
+  //     );
+  //     nftId && fetchActiveBidsByNftIdFunc(nftId);
+  //   }
+  // }, [eventDetail, nftId]);
 
-  const fetchActiveBidsByNftIdFunc = async (nftId) => {
-    try {
-      const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
-      onValue(nftRef, (snapshot) => {
-        const data = snapshot.val();
-        data && setBidData(data);
-      });
-    } catch (err) {
-      console.log(err.message);
-    }
-  };
+  // const fetchActiveBidsByNftIdFunc = async (nftId) => {
+  //   try {
+  //     const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
+  //     onValue(nftRef, (snapshot) => {
+  //       const data = snapshot.val();
+  //       data && setBidData(data);
+  //     });
+  //   } catch (err) {
+  //     console.log(err.message);
+  //   }
+  // };
+
   return (
     <>
       <div className='row bidding-history-row'>

@@ -22,6 +22,7 @@ export default function BaseSoldNftCardAuction(props) {
       }
     }
   }, [props.nftData, props.eventDetail]);
+  console.log({ props });
   return (
     <>
       <Link

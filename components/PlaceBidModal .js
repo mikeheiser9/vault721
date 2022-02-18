@@ -10,13 +10,13 @@ const PlaceBidModal = ({
   address,
   currentHighestBidderPrice,
   loading,
+  bidData,
 }) => {
   const [bidValue, setBidValue] = useState();
   const [errorMessage, setErrorMessage] = useState('');
   const [bidButtonEnable, setBidButtonEnable] = useState(true);
   const ownerWalletETH = localStorage.getItem('walletAmount');
   const ownerWalletAddress = address;
-
   const placeBid = async () => {
     const result = validation(bidValue, true);
     if (result) {
@@ -58,25 +58,45 @@ const PlaceBidModal = ({
       setErrorMessage('Not enough ETH to make offer');
       setBidValue();
       setBidButtonEnable(true);
-    } else if (!(bid > currentHighestBidderPrice)) {
-      setErrorMessage(' Offer must be higher than the current highest bid');
-      setBidValue();
-      setBidButtonEnable(true);
     } else if (parseFloat(bid) != parseFloat(bid).toFixed(1)) {
       setErrorMessage(`Bid only one decimal point`);
       setBidValue();
       setBidButtonEnable(true);
-    } else if (
-      parseFloat(bid) != parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
-    ) {
-      setErrorMessage(`Increase bid by one decimal`);
-      setBidValue();
-      setBidButtonEnable(true);
     } else {
-      setBidValue(bid);
-      setErrorMessage('');
-      setBidButtonEnable(false);
-      return true;
+      if (
+        !bidData &&
+        currentHighestBidderPrice === nftDataObj.starting_bid &&
+        parseFloat(bid).toFixed(1) < nftDataObj.starting_bid
+      ) {
+        setErrorMessage(`First bid not less than starting bid`);
+        setBidValue();
+        setBidButtonEnable(true);
+      } else if (
+        !bidData &&
+        currentHighestBidderPrice === nftDataObj.starting_bid &&
+        parseFloat(bid).toFixed(1) > nftDataObj.starting_bid
+      ) {
+        setErrorMessage(`Make first same as starting bid`);
+        setBidValue();
+        setBidButtonEnable(true);
+      } else if (bidData && !(bid > currentHighestBidderPrice)) {
+        setErrorMessage(' Offer must be higher than the current highest bid');
+        setBidValue();
+        setBidButtonEnable(true);
+      } else if (
+        bidData &&
+        parseFloat(bid) !=
+          parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
+      ) {
+        setErrorMessage(`Increase bid by one decimal`);
+        setBidValue();
+        setBidButtonEnable(true);
+      } else {
+        setBidValue(bid);
+        setErrorMessage('');
+        setBidButtonEnable(false);
+        return true;
+      }
     }
   };
 

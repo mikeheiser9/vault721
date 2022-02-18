@@ -2,17 +2,17 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
 import { isObject } from 'lodash';
-import { fetchNftByEventName } from '../../src/services/nft';
 import { fetchEventByEventName } from '../../src/services/event';
 import { Spin } from 'antd';
 import AuctionTimer from '../../components/AuctionTimer';
-import { getEthToDollarPrice } from '../../src/utils/helper';
+import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
 import VoneHeader from '../../components/VoneHeader';
+import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
+import { db } from '../../firebase';
 
 //spinner
 let spinner = (
   <div className='site-spinner'>
-    {/* <Spin size='large' /> */}
     <div className='spin-loader' aria-hidden='true'></div>
   </div>
 );
@@ -24,6 +24,7 @@ const Events = (props) => {
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(false);
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
+  const [auctionStage, setAuctionStage] = useState('');
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -36,6 +37,27 @@ const Events = (props) => {
     const data = await getEthToDollarPrice();
     data?.data && data?.data?.USD && setLiveEthPriceInDollar(data?.data?.USD);
   };
+
+  useEffect(() => {
+    let auctionInterval;
+    if (eventDetail) {
+      let stage;
+      auctionInterval = setInterval(() => {
+        stage = checkAuctionStage(
+          eventDetail.event_auction_start,
+          eventDetail.event_auction_end
+        );
+        setAuctionStage(stage);
+        if (stage === 'AUCTION_ENDED') {
+          setAuctionStage(stage);
+          clearInterval(auctionInterval);
+        }
+      }, 1000);
+    }
+    return () => {
+      clearInterval(auctionInterval);
+    };
+  }, [eventDetail]);
 
   useEffect(() => {
     setLoading(true);
@@ -66,10 +88,18 @@ const Events = (props) => {
   const fetchEventByEventNameFunc = async (id) => {
     return new Promise(async (res, rej) => {
       try {
-        const data = await fetchEventByEventName(id);
-        data && isObject(data) && setEventDetail(Object.values(data)[0]);
-        res();
+        const eventRef = query(
+          ref(db, 'events'),
+          orderByChild(`event_name`),
+          equalTo(id.trim())
+        );
+        onValue(eventRef, (snapshot) => {
+          const data = snapshot.val();
+          data && isObject(data) && setEventDetail(Object.values(data)[0]);
+          res();
+        });
       } catch (err) {
+        console.log(err.message);
         rej(err);
       }
     });
@@ -105,13 +135,16 @@ const Events = (props) => {
                     eventAuctionStart={eventDetail.event_auction_start}
                     eventAuctionEnd={eventDetail.event_auction_end}
                     page='event'
+                    eventDetail={eventDetail}
+                    key={`${eventDetail.event_auction_end}_${eventDetail?.event_auction_start}_${auctionStage}`}
+                    auctionStage1={auctionStage}
                   />
                 )}
                 {Object.values(nftDataObj).map((value, index) => (
                   <BaseSoldNftCardAuction
                     listPrice={value.starting_bid}
                     dollars={liveEthPriceInDollar}
-                    floor={value.reserve_price}
+                    floor={value.floor_price}
                     collection={value.collection_name}
                     url={value.url}
                     extension={value.type}
@@ -132,12 +165,3 @@ const Events = (props) => {
 };
 
 export default Events;
-
-// export async function getServerSideProps(props) {
-//   // Fetch data from external API
-// //   const res = await fetch(`https://.../data`)
-// //   const data = await res.json()
-
-//   // Pass data to the page via props
-//   return { props: { props.eventDummy } }
-// }
