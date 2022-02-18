@@ -41,6 +41,7 @@ const EditNFT = () => {
     const url = nftData?.url;
     const contractType = nftData?.contractType;
     const is_sold = nftData.is_sold;
+
     const floor_price = nftData.floor_price;
     const updates = {};
     updates['/nft-data/' + id] = {
@@ -56,8 +57,9 @@ const EditNFT = () => {
       reserve_price,
       created,
       is_sold,
-      floor_price,
+      // floor_price,
       ...(active_bids && { active_bids }),
+      ...(floor_price && { floor_price }),
       type,
       url,
       ...(contractType && { contractType }),
