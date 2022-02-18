@@ -32,3 +32,13 @@ export const changeOwnerByIdAPI = (nftId, owner_wallet) => {
     rej(err.message);
   }
 };
+
+// set vaultData in blockChain
+export const setVaultDataIntoContractAPI = (reqBody) => {
+  try {
+    const response = axios.post(`${API_URI}setVaultDataIntoContract/`, reqBody);
+    return response;
+  } catch (err) {
+    rej(err.message);
+  }
+};

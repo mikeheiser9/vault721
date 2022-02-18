@@ -10,7 +10,7 @@ import {
   query,
   ref,
 } from 'firebase/database';
-import { add, isObject } from 'lodash';
+import { isObject } from 'lodash';
 import { db } from '../firebase';
 import { isConnectedMetamask } from '../src/utils/helper/isConnectedMetamask';
 import PlaceBidModal from './PlaceBidModal ';
@@ -21,6 +21,7 @@ const PlaceBidButton = ({
   nftDataObj,
   nftId,
   address,
+  bidData,
 }) => {
   const [disabled, setDisabled] = useState(true);
   const [placeBidModalVisible, setPlaceBidModalVisible] = useState(false);
@@ -100,6 +101,7 @@ const PlaceBidButton = ({
         address={address}
         currentHighestBidderPrice={currentHighestBidderPrice}
         loading={loading}
+        bidData={bidData}
       />
     </>
   );

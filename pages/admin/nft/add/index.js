@@ -1,7 +1,4 @@
-import Web3 from 'web3';
-import { vault721ABI } from '../../../../blockChainAssets/abis/vault721';
 import { db } from '../../../../firebase';
-import web3 from '../../../../ethereum/web3';
 import {
   ref,
   onValue,
@@ -28,7 +25,6 @@ const AddNFT = () => {
   const [loadingDataFromOpensea, setLoadingDataFromOpensea] = useState(false);
   const [nftDataFromOpensea, setNftDataFromOpensea] = useState({});
   const [initialValue, setInitialValue] = useState({});
-  const [adminWallet, setAdminWallet] = useState(false);
 
   const getNftDataFromOpensea = async (values) => {
     const { tokenId, contractAddress } = values;
@@ -60,10 +56,20 @@ const AddNFT = () => {
               const data = await axios.get(
                 `https://testnets-api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`
               );
-              if (data?.data) {
-                setNftDataFromOpensea(data.data);
-                setFormDataFunc(data.data);
-              }
+              setTimeout(async () => {
+                const collectionData = await axios.get(
+                  `https://testnets-api.opensea.io/api/v1/collection/${data?.data.collection.slug}`
+                );
+                setLoadingDataFromOpensea(false);
+                if (data?.data) {
+                  setNftDataFromOpensea({
+                    ...data.data,
+                    floor_price:
+                      collectionData.data.collection.stats.floor_price,
+                  });
+                  setFormDataFunc(data.data);
+                }
+              }, 1000);
             } catch (err) {
               openNotificationWithIcon('error', err.message);
               setLoadingDataFromOpensea(false);
@@ -107,6 +113,7 @@ const AddNFT = () => {
       token_id,
       asset_contract: { address: contract_address },
     } = nftDataFromOpensea;
+    const floor_price = nftDataFromOpensea.floor_price;
     const type = await getImageType(
       nftDataFromOpensea?.animation_original_url
         ? nftDataFromOpensea.animation_original_url
@@ -117,85 +124,6 @@ const AddNFT = () => {
       : nftDataFromOpensea.image_thumbnail_url;
     const newUrl = url.split('=')[0] + '=s600';
     const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
-    //add in blockchain
-    // if (adminWallet) {
-    //   if (typeof web3 !== 'undefined') {
-    //     const web3js = new Web3(web3.currentProvider);
-    //     const accounts = await ethereum.request({
-    //       method: 'eth_requestAccounts',
-    //     });
-    //     let account = accounts[0];
-    //     if (account) {
-    //       const vault721 = new web3js.eth.Contract(
-    //         vault721ABI,
-    //         adminContractAddress
-    //       );
-    //       vault721.methods
-    //         .setVaultData(
-    //           `${contract_address}_${token_id}_${owner_wallet}`.toLowerCase(),
-    //           contract_address,
-    //           owner_wallet,
-    //           token_id,
-    //           Web3.utils.toWei(reserve_price + '', 'ether')
-    //         )
-    //         .send({ from: account })
-    //         .then(async (res) => {
-    //           try {
-    //             const nftRef = await ref(db, 'nft-data');
-    //             const newNftRef = await push(nftRef, {
-    //               contract_address,
-    //               token_id,
-    //               collection_name,
-    //               artist_name,
-    //               collection_description,
-    //               owner_wallet,
-    //               starting_bid: parseFloat(starting_bid),
-    //               reserve_price: parseFloat(reserve_price),
-    //               created,
-    //               type: 'ERC1155',
-    //               url: newUrl,
-    //               highest_bid: 0,
-    //               ...(contractType && { contractType }),
-    //             });
-    //             const vaultCollectionsRef = await ref(
-    //               db,
-    //               'nft-data/' + newNftRef.key + '/vault_collections'
-    //             );
-    //             vault_collections &&
-    //               vault_collections?.length > 0 &&
-    //               vault_collections.forEach((collection) => {
-    //                 update(vaultCollectionsRef, {
-    //                   [collection.vault_collection_name]: collection,
-    //                 });
-    //               });
-    //             router.push('/admin/nft');
-    //             openNotificationWithIcon('success', 'Nft added successfully!');
-    //             setSubmitLoader(false);
-    //           } catch (err) {
-    //             setSubmitLoader(false);
-    //             console.log(err.message);
-    //           }
-    //         })
-    //         .catch((err) => {
-    //           console.log(err.message);
-    //         });
-    //     }
-    //   } else {
-    //     // Handle the case where the user doesn't have Metamask installed
-    //     // Probably show them a message prompting them to install Metamask
-    //   }
-    // } else {
-    //   setSubmitLoader(false);
-    //   if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
-    //     try {
-    //       await window.ethereum.enable();
-    //       const accounts = await web3.eth.getAccounts();
-    //       setAdminWallet(accounts[0]);
-    //     } catch (err) {
-    //       console.log(err);
-    //     }
-    //   }
-    // }
     try {
       const nftRef = await ref(db, 'nft-data');
       const newNftRef = await push(nftRef, {
@@ -208,8 +136,9 @@ const AddNFT = () => {
         starting_bid: parseFloat(starting_bid),
         reserve_price: parseFloat(reserve_price),
         created,
-        type: 'ERC1155',
+        type: type,
         url: newUrl,
+        floor_price,
         is_sold: false,
         ...(contractType && { contractType }),
       });
@@ -260,7 +189,6 @@ const AddNFT = () => {
     } else {
       tempInitialValue['owner_wallet'] = '';
     }
-    // tempInitialValue['vault_collections'] = [{ vault_collection_name: '' }];
     setInitialValue(tempInitialValue);
   };
 
