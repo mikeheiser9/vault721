@@ -855,6 +855,16 @@
     margin-top: 120px;
 }
 
+.vOne-sponsor-img-cont {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    width: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .vOne-partner-img-cont, .vOne-sponsor-img-cont {
     position: relative;
     margin-bottom: 50px;

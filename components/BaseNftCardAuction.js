@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react/cjs/react.development';
+import { useEffect, useState } from 'react';
 import { bidTrackerFunc, eventNftBidTitleByStage } from '../src/utils/helper';
 import Link from 'next/link';
 

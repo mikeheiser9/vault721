@@ -11,7 +11,7 @@ import {
 } from 'firebase/database';
 import axios from 'axios';
 import { Button, Card, Col, Form, Input, Row } from 'antd';
-import { useState } from 'react/cjs/react.development';
+import { useState } from 'react';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import { isEmpty, isObject } from 'lodash';
 import { useRouter } from 'next/router';
