@@ -10,7 +10,7 @@ import {
   onValue,
 } from 'firebase/database';
 import { Button, Card, Col, Form, Row } from 'antd';
-import { useState } from 'react/cjs/react.development';
+import { useState } from 'react';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import moment from 'moment';
 import { useRouter } from 'next/router';

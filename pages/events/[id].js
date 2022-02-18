@@ -1,10 +1,9 @@
 import { useRouter } from 'next/router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
 import { isObject } from 'lodash';
 import { fetchNftByEventName } from '../../src/services/nft';
 import { fetchEventByEventName } from '../../src/services/event';
-import { useState } from 'react/cjs/react.development';
 import { Spin } from 'antd';
 import AuctionTimer from '../../components/AuctionTimer';
 import { getEthToDollarPrice } from '../../src/utils/helper';
