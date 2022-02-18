@@ -128,7 +128,12 @@ export const fetchNftByTokenIdAndContractAddress = async (
 ) => {
   try {
     const data = await axios.get(
-      `https://testnets-api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`
+      `https://api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`,
+      {
+        headers: {
+          'X-API-KEY': 'e7c9a8f253e9406d879c17077f3f6dff',
+        },
+      }
     );
     return data;
   } catch (err) {
