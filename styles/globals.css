@@ -1,46 +1,50 @@
+@import '~antd/dist/antd.css';
+@import './adminHeader.css';
+@import './hamburgerMenu.css';
+@import './adminGlobal.css';
+@import './login.css';
 @font-face {
-  font-family: "Bakerville";
-  src: url("../public/fonts/Baskerville-SemiBold-05.ttf");
+  font-family: 'Bakerville';
+  src: url('../public/fonts/Baskerville-SemiBold-05.ttf');
   font-style: bold;
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Bakerville";
-  src: url("../public/fonts/Baskerville-01.ttf");
+  font-family: 'Bakerville';
+  src: url('../public/fonts/Baskerville-01.ttf');
   font-style: medium;
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Avenir";
-  src: url("../public/fonts/Avenir-Light-07.ttf");
+  font-family: 'Avenir';
+  src: url('../public/fonts/Avenir-Light-07.ttf');
   font-style: thin;
   font-weight: 200;
   font-display: swap;
 }
 @font-face {
-  font-family: "Avenir";
-  src: url("../public/fonts/Avenir-Book-01.ttf");
+  font-family: 'Avenir';
+  src: url('../public/fonts/Avenir-Book-01.ttf');
   font-style: medium;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Avenir";
-  src: url("../public/fonts/Avenir-Medium-09.ttf");
+  font-family: 'Avenir';
+  src: url('../public/fonts/Avenir-Medium-09.ttf');
   font-style: medium;
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Avenir";
-  src: url("../public/fonts/Avenir-Heavy-05.ttf");
+  font-family: 'Avenir';
+  src: url('../public/fonts/Avenir-Heavy-05.ttf');
   font-style: bold;
   font-weight: 700;
   font-display: swap;
 }
-
 
 html,
 body {
@@ -53,20 +57,28 @@ body {
   font-family: 'Avenir';
   scroll-behavior: smooth;
 }
+body.light {
+  background-color: #f6fafe;
+}
 
 * {
   box-sizing: border-box;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: 'Bakerville';
   margin: 0;
+  color: #fff;
 }
 
-h4, h5, h6, p, span {
+h4,
+h5,
+h6,
+p,
+span {
   font-family: 'Avenir';
   margin: 0;
+  color: #fff;
 }
-
-
-

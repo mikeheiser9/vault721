@@ -1,0 +1,52 @@
+import { onValue, ref, orderByChild, equalTo, query } from 'firebase/database';
+import { db } from '../../firebase';
+
+//fetch single event by eventName
+export const fetchEventByEventName = (event_name) => {
+  return new Promise((res, rej) => {
+    try {
+      if (event_name) {
+        const eventRef = query(
+          ref(db, 'events'),
+          orderByChild(`event_name`),
+          equalTo(event_name.trim())
+        );
+        onValue(
+          eventRef,
+          (snapshot) => {
+            const data = snapshot.val();
+            res(data);
+          },
+          {
+            onlyOnce: true,
+          }
+        );
+      } else {
+        return rej('please send event_name');
+      }
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+//fetch all events
+export const fetchAllEvents = () => {
+  return new Promise((res, rej) => {
+    try {
+      const eventRef = ref(db, 'events');
+      onValue(
+        eventRef,
+        (snapshot) => {
+          const data = snapshot.val();
+          res(data);
+        },
+        {
+          onlyOnce: true,
+        }
+      );
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};

@@ -4,7 +4,7 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger"
 
 
-export default function VonePastSold(props) {
+export default function     VonePastSold(props) {
 
     gsap.registerPlugin(ScrollTrigger);
     

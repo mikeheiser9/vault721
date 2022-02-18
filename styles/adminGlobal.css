@@ -1,0 +1,49 @@
+.admin-main-container {
+  background-color: #f6fafe;
+  /* justify-content: space-between; */
+}
+
+.admin-main-container .content-wrapper {
+  margin: auto;
+}
+
+.admin-main-container .dashboard-content {
+  min-height: 90vh;
+}
+
+.admin-main-container .spinner {
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+}
+.edit-btn-icon,
+.delete-btn-icon {
+  cursor: pointer;
+}
+.edit-btn-icon svg {
+  fill: green;
+}
+.delete-btn-icon svg {
+  fill: red;
+}
+
+.reportForm .ant-picker,
+.reportForm .ant-select-selector,
+.reportForm .ant-input-number {
+  width: 100%;
+}
+
+.reportForm .ant-form-item-label > label {
+  min-width: 180px;
+}
+
+.reportForm .collection-wrapper {
+  position: relative;
+}
+.reportForm .close-question__card {
+  position: absolute;
+  top: 7px;
+  right: -21px;
+}
