@@ -53,12 +53,25 @@ const AddNFT = () => {
           } else {
             //****** Testing
             try {
-              const data = await axios.get(
-                `https://testnets-api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`
+              let data;
+              let headers = {};
+              if (process.env.NEXT_PUBLIC_OPENSEA_X_API_KEY) {
+                headers = {
+                  'X-API-KEY': process.env.NEXT_PUBLIC_OPENSEA_X_API_KEY,
+                };
+              }
+              // live
+              data = await axios.get(
+                `${process.env.NEXT_PUBLIC_OPENSEA_ASSET_URL}/${contractAddress}/${tokenId}/`,
+                { headers }
               );
+
               setTimeout(async () => {
-                const collectionData = await axios.get(
-                  `https://testnets-api.opensea.io/api/v1/collection/${data?.data.collection.slug}`
+                let collectionData = await axios.get(
+                  `${process.env.NEXT_PUBLIC_OPENSEA_COLLECTION_URL}/${data?.data.collection.slug}`,
+                  {
+                    headers,
+                  }
                 );
                 setLoadingDataFromOpensea(false);
                 if (data?.data) {
@@ -74,15 +87,6 @@ const AddNFT = () => {
               openNotificationWithIcon('error', err.message);
               setLoadingDataFromOpensea(false);
             }
-            //****** Live
-            // const data = await axios.get(
-            //   `https://api.opensea.io/api/v1/asset/${contractAddress}/${tokenId}/`,
-            //   {
-            //     headers: {
-            //       'X-API-KEY': 'e7c9a8f253e9406d879c17077f3f6dff',
-            //     },
-            //   }
-            // );
           }
         },
         {
