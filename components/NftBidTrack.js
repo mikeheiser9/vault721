@@ -8,10 +8,7 @@ import {
 import { isObject } from 'lodash';
 import { useState, useEffect } from 'react';
 import { db } from '../firebase';
-import {
-  checkAuctionStage,
-  fetchNftByTokenIdAndContractAddress,
-} from '../src/utils/helper';
+import { checkAuctionStage } from '../src/utils/helper';
 
 const NftBidTrack = ({
   nftDataObj,
@@ -164,22 +161,6 @@ const NftBidTrack = ({
     }
   };
 
-  //check on chain nft is sold or not
-  const getNftData = async (bid) => {
-    try {
-      const data = await fetchNftByTokenIdAndContractAddress(
-        nftDataObj.contract_address,
-        nftDataObj.token_id
-      );
-      if (data?.data) {
-        if (bid.value !== data.data.owner.address) {
-          setBidState({ ...bid, stage: 'Highest Bid' });
-        }
-      }
-    } catch (err) {
-      console.log(err?.message);
-    }
-  };
   return (
     <>
       {bidState && (

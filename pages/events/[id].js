@@ -9,6 +9,7 @@ import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
 import VoneHeader from '../../components/VoneHeader';
 import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
 import { db } from '../../firebase';
+import { fetchNftByEventName } from '../../src/services/nft';
 
 //spinner
 let spinner = (
