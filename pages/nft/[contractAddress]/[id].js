@@ -136,6 +136,7 @@ const NftDetail = (props) => {
     try {
       setLoading(true);
       const data = await fetchNFTByContractAddress(contractAddress, id);
+      // console.log({ data });
       if (data?.data && data?.key) {
         setNftId(data?.key);
         setNftDataObj(data?.data);

@@ -57,7 +57,6 @@ export const fetchNFTByContractAddress = (contractAddress, id) => {
           nftRef,
           (snapshot) => {
             const data = snapshot.val();
-            console.log({ data });
             let filteredKey;
             if (isObject(data)) {
               filteredKey = Object.keys(data).filter(

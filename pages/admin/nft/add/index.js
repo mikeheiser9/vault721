@@ -77,8 +77,10 @@ const AddNFT = () => {
                 if (data?.data) {
                   setNftDataFromOpensea({
                     ...data.data,
-                    floor_price:
-                      collectionData.data.collection.stats.floor_price,
+                    floor_price: collectionData.data.collection.stats
+                      .floor_price
+                      ? collectionData.data.collection.stats.floor_price
+                      : 0.1,
                   });
                   setFormDataFunc(data.data);
                 }
