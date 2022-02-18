@@ -41,9 +41,9 @@ export default function VonePartners() {
             width: '190px'
         },
         {
-            url: '/imgs/vone-hompage-assets/partners/nft-white.png',
-            alt: '@nft',
-            width: '140px'
+            url: '/imgs/vone-hompage-assets/sponsors/brokeboyz.png',
+            alt: 'brokeboyz',
+            width: '190px'
         },
         {
             url: '/imgs/vone-hompage-assets/partners/eleven-residences.png',
