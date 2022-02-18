@@ -1,4 +1,4 @@
-import { db } from '../../../../firebase';
+import { db } from "../../../../firebase"
 import {
   ref,
   onValue,
@@ -8,102 +8,102 @@ import {
   orderByChild,
   equalTo,
   update,
-} from 'firebase/database';
-import axios from 'axios';
-import { Button, Card, Col, Form, Input, Row } from 'antd';
-import { useState } from 'react';
-import { openNotificationWithIcon } from '../../../../src/utils/helper';
-import { isEmpty, isObject } from 'lodash';
-import { useRouter } from 'next/router';
-import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
-import NftForm from '../../../../components/admin/nft/NftForm';
+} from "firebase/database"
+import axios from "axios"
+import { Button, Card, Col, Form, Input, Row } from "antd"
+import { useState } from "react"
+import { openNotificationWithIcon } from "../../../../src/utils/helper"
+import { isEmpty, isObject } from "lodash"
+import { useRouter } from "next/router"
+import DashBoardWrapper from "../../../../components/partials/admin/DashBoardWrapper"
+import NftForm from "../../../../components/admin/nft/NftForm"
 
 const AddNFT = () => {
-  const router = useRouter();
-  const [form] = Form.useForm();
-  const [submitLoader, setSubmitLoader] = useState(false);
-  const [loadingDataFromOpensea, setLoadingDataFromOpensea] = useState(false);
-  const [nftDataFromOpensea, setNftDataFromOpensea] = useState({});
-  const [initialValue, setInitialValue] = useState({});
+  const router = useRouter()
+  const [form] = Form.useForm()
+  const [submitLoader, setSubmitLoader] = useState(false)
+  const [loadingDataFromOpensea, setLoadingDataFromOpensea] = useState(false)
+  const [nftDataFromOpensea, setNftDataFromOpensea] = useState({})
+  const [initialValue, setInitialValue] = useState({})
 
   const getNftDataFromOpensea = async (values) => {
-    const { tokenId, contractAddress } = values;
+    const { tokenId, contractAddress } = values
     try {
-      setLoadingDataFromOpensea(true);
+      setLoadingDataFromOpensea(true)
       const nftRef = query(
-        ref(db, 'nft-data'),
-        orderByChild('token_id'),
+        ref(db, "nft-data"),
+        orderByChild("token_id"),
         equalTo(tokenId)
-      );
+      )
 
       onValue(
         nftRef,
         async (snapshot) => {
-          const data = snapshot.exists();
-          let filteredData;
+          const data = snapshot.exists()
+          let filteredData
           if (isObject(data)) {
             filteredData = Object.values(data).filter(
               (value) => value.token_id == id
-            );
+            )
           }
           if (filteredData) {
-            openNotificationWithIcon('error', 'This nft already exist');
-            setLoadingDataFromOpensea(false);
-            return;
+            openNotificationWithIcon("error", "This nft already exist")
+            setLoadingDataFromOpensea(false)
+            return
           } else {
             //****** Testing
             try {
-              let data;
-              let headers = {};
+              let data
+              let headers = {}
               if (process.env.NEXT_PUBLIC_OPENSEA_X_API_KEY) {
                 headers = {
-                  'X-API-KEY': process.env.NEXT_PUBLIC_OPENSEA_X_API_KEY,
-                };
+                  "X-API-KEY": process.env.NEXT_PUBLIC_OPENSEA_X_API_KEY,
+                }
               }
               // live
               data = await axios.get(
-                `${process.env.NEXT_PUBLIC_OPENSEA_ASSET_URL}/asset/${contractAddress}/${tokenId}/`,
+                `${process.env.NEXT_PUBLIC_OPENSEA_URL}/asset/${contractAddress}/${tokenId}/`,
                 { headers }
-              );
+              )
 
               setTimeout(async () => {
                 let collectionData = await axios.get(
-                  `${process.env.NEXT_PUBLIC_OPENSEA_COLLECTION_URL}/collection/${data?.data.collection.slug}`,
+                  `${process.env.NEXT_PUBLIC_OPENSEA_URL}/collection/${data?.data.collection.slug}`,
                   {
                     headers,
                   }
-                );
-                setLoadingDataFromOpensea(false);
+                )
+                setLoadingDataFromOpensea(false)
                 if (data?.data) {
                   setNftDataFromOpensea({
                     ...data.data,
                     floor_price:
                       collectionData.data.collection.stats.floor_price,
-                  });
-                  setFormDataFunc(data.data);
+                  })
+                  setFormDataFunc(data.data)
                 }
-              }, 1000);
+              }, 1000)
             } catch (err) {
-              openNotificationWithIcon('error', err.message);
-              setLoadingDataFromOpensea(false);
+              openNotificationWithIcon("error", err.message)
+              setLoadingDataFromOpensea(false)
             }
           }
         },
         {
           onlyOnce: true,
         }
-      );
+      )
     } catch (err) {
-      setLoadingDataFromOpensea(false);
-      openNotificationWithIcon('error', err.message);
+      setLoadingDataFromOpensea(false)
+      openNotificationWithIcon("error", err.message)
     }
-  };
+  }
 
   const handleSubmitForm = async (values) => {
-    setSubmitLoader(true);
+    setSubmitLoader(true)
     const adminContractAddress =
-      process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
-    let created = serverTimestamp();
+      process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS
+    let created = serverTimestamp()
     const {
       artist_name,
       collection_name,
@@ -112,24 +112,24 @@ const AddNFT = () => {
       starting_bid,
       reserve_price,
       vault_collections,
-    } = values;
+    } = values
     const {
       token_id,
       asset_contract: { address: contract_address },
-    } = nftDataFromOpensea;
-    const floor_price = nftDataFromOpensea.floor_price;
+    } = nftDataFromOpensea
+    const floor_price = nftDataFromOpensea.floor_price
     const type = await getImageType(
       nftDataFromOpensea?.animation_original_url
         ? nftDataFromOpensea.animation_original_url
         : nftDataFromOpensea.image_thumbnail_url
-    );
+    )
     const url = nftDataFromOpensea?.animation_original_url
       ? nftDataFromOpensea.animation_original_url
-      : nftDataFromOpensea.image_thumbnail_url;
-    const newUrl = url.split('=')[0] + '=s600';
-    const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
+      : nftDataFromOpensea.image_thumbnail_url
+    const newUrl = url.split("=")[0] + "=s600"
+    const contractType = nftDataFromOpensea?.asset_contract?.schema_name
     try {
-      const nftRef = await ref(db, 'nft-data');
+      const nftRef = await ref(db, "nft-data")
       const newNftRef = await push(nftRef, {
         contract_address,
         token_id,
@@ -145,66 +145,66 @@ const AddNFT = () => {
         floor_price,
         is_sold: false,
         ...(contractType && { contractType }),
-      });
+      })
       const vaultCollectionsRef = await ref(
         db,
-        'nft-data/' + newNftRef.key + '/vault_collections'
-      );
+        "nft-data/" + newNftRef.key + "/vault_collections"
+      )
       vault_collections &&
         vault_collections?.length > 0 &&
         vault_collections.forEach((collection) => {
           update(vaultCollectionsRef, {
             [collection.vault_collection_name]: collection,
-          });
-        });
-      router.push('/admin/nft');
-      openNotificationWithIcon('success', 'Nft added successfully!');
-      setSubmitLoader(false);
+          })
+        })
+      router.push("/admin/nft")
+      openNotificationWithIcon("success", "Nft added successfully!")
+      setSubmitLoader(false)
     } catch (err) {
-      setSubmitLoader(false);
-      console.log(err.message);
+      setSubmitLoader(false)
+      console.log(err.message)
     }
-  };
+  }
 
   async function getImageType(url) {
     try {
       let resp = await axios.get(url, {
-        responseType: 'stream',
-      });
-      const contentType = resp.headers['content-type'];
-      return contentType;
+        responseType: "stream",
+      })
+      const contentType = resp.headers["content-type"]
+      return contentType
     } catch (err) {
-      return;
+      return
     }
   }
 
   const setFormDataFunc = (data) => {
-    let tempInitialValue = {};
-    let username = data?.creator?.user?.username;
-    let description = data?.collection?.description;
-    let name = data?.collection?.name;
-    let top_ownerships = data?.top_ownerships;
+    let tempInitialValue = {}
+    let username = data?.creator?.user?.username
+    let description = data?.collection?.description
+    let name = data?.collection?.name
+    let top_ownerships = data?.top_ownerships
 
-    tempInitialValue['artist_name'] = username;
-    tempInitialValue['collection_name'] = name;
-    tempInitialValue['collection_description'] = description;
+    tempInitialValue["artist_name"] = username
+    tempInitialValue["collection_name"] = name
+    tempInitialValue["collection_description"] = description
     if (top_ownerships?.[0]?.owner?.address) {
-      tempInitialValue['owner_wallet'] = top_ownerships?.[0]?.owner?.address;
+      tempInitialValue["owner_wallet"] = top_ownerships?.[0]?.owner?.address
     } else {
-      tempInitialValue['owner_wallet'] = '';
+      tempInitialValue["owner_wallet"] = ""
     }
-    setInitialValue(tempInitialValue);
-  };
+    setInitialValue(tempInitialValue)
+  }
 
   return (
     <DashBoardWrapper>
       <Card>
         <Row>
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
-            <Form onFinish={getNftDataFromOpensea} className='reportForm'>
+            <Form onFinish={getNftDataFromOpensea} className="reportForm">
               <Form.Item
-                name='contractAddress'
-                label='Contract Address'
+                name="contractAddress"
+                label="Contract Address"
                 rules={[
                   {
                     required: true,
@@ -214,8 +214,8 @@ const AddNFT = () => {
                 <Input allowClear />
               </Form.Item>
               <Form.Item
-                name='tokenId'
-                label='Token Id'
+                name="tokenId"
+                label="Token Id"
                 rules={[
                   {
                     required: true,
@@ -227,8 +227,8 @@ const AddNFT = () => {
               <Row>
                 <Col>
                   <Button
-                    type='primary'
-                    htmlType='submit'
+                    type="primary"
+                    htmlType="submit"
                     loading={loadingDataFromOpensea}
                     disabled={loadingDataFromOpensea}
                   >
@@ -254,8 +254,8 @@ const AddNFT = () => {
                 <Row>
                   <Col>
                     <Button
-                      type='primary'
-                      htmlType='submit'
+                      type="primary"
+                      htmlType="submit"
                       loading={submitLoader}
                       disabled={submitLoader}
                     >
@@ -269,7 +269,7 @@ const AddNFT = () => {
         )}
       </Card>
     </DashBoardWrapper>
-  );
-};
+  )
+}
 
-export default AddNFT;
+export default AddNFT
