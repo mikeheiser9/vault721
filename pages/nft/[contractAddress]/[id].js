@@ -25,7 +25,7 @@ import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
 
 const NftDetail = (props) => {
-  const { address } = props;
+  const { address, walletAmount } = props;
   const [nftDataObj, setNftDataObj] = useState(false);
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -136,6 +136,7 @@ const NftDetail = (props) => {
     try {
       setLoading(true);
       const data = await fetchNFTByContractAddress(contractAddress, id);
+      // console.log({ data });
       if (data?.data && data?.key) {
         setNftId(data?.key);
         setNftDataObj(data?.data);
@@ -545,6 +546,7 @@ const NftDetail = (props) => {
                               nftId={nftId}
                               address={address}
                               bidData={bidData}
+                              walletAmount={walletAmount}
                             />
                           )}
                         {nftDataObj &&

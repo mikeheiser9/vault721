@@ -14,6 +14,7 @@ export default function ButtonMetaMask(props) {
   async function handleWalletDisconnect() {
     localStorage.removeItem('userWallet');
     localStorage.removeItem('walletAmount');
+    props.setWalletAmount('');
     props.setWalletStatus('Connect Wallet');
     props.setAddress('');
   }
@@ -64,11 +65,13 @@ export default function ButtonMetaMask(props) {
             await web3.eth.getBalance(accounts[0]),
             'ether'
           );
+          props.setWalletAmount(balance);
           localStorage.setItem('walletAmount', balance);
         }
         if (!accounts.length > 0) {
           localStorage.removeItem('userWallet');
           localStorage.removeItem('walletAmount');
+          props.setWalletAmount('');
           props.setAddress('');
         }
         setConnectWalletModalVisible(false);
@@ -133,6 +136,7 @@ export default function ButtonMetaMask(props) {
         if (!accounts.length > 0) {
           localStorage.removeItem('userWallet');
           localStorage.removeItem('walletAmount');
+          props.setWalletAmount('');
           props.setWalletStatus('Connect Wallet');
           props.setAddress('');
         } else {

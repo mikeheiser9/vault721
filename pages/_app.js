@@ -12,6 +12,7 @@ function MyApp({ Component, pageProps }) {
   const [hasProvider, setHasProvider] = useState(false);
   const [chainId, setChainId] = useState(1);
   const [address, setAddress] = useState('');
+  const [walletAmount, setWalletAmount] = useState('');
 
   useEffect(() => {
     checkMetamaskIsConnected();
@@ -21,9 +22,11 @@ function MyApp({ Component, pageProps }) {
     const result = await isConnectedMetamask();
     if (result === 'Connected') {
       const wallet = localStorage.getItem('userWallet');
+      const useWalletAmount = localStorage.getItem('walletAmount');
       if (wallet) {
         setAddress(wallet);
         setWalletStatus('Connected');
+        setWalletAmount(useWalletAmount);
       }
     }
   };
@@ -105,6 +108,8 @@ function MyApp({ Component, pageProps }) {
           setAddress={setAddress}
           featuredDummyData={featuredDummyData}
           eventDummy={eventDummy}
+          walletAmount={walletAmount}
+          setWalletAmount={setWalletAmount}
         />
       </RouteGuard>
     </>

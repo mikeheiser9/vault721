@@ -11,11 +11,12 @@ const PlaceBidModal = ({
   currentHighestBidderPrice,
   loading,
   bidData,
+  walletAmount,
 }) => {
   const [bidValue, setBidValue] = useState();
   const [errorMessage, setErrorMessage] = useState('');
   const [bidButtonEnable, setBidButtonEnable] = useState(true);
-  const ownerWalletETH = localStorage.getItem('walletAmount');
+  // const ownerWalletETH = localStorage.getItem('walletAmount');
   const ownerWalletAddress = address;
   const placeBid = async () => {
     const result = validation(bidValue, true);
@@ -50,11 +51,15 @@ const PlaceBidModal = ({
     } else {
       bid = e.target.value;
     }
-    if (isNaN(bid)) {
+    if (!bid) {
+      setBidValue();
+      setErrorMessage('');
+      setBidButtonEnable(true);
+    } else if (isNaN(bid)) {
       setBidValue();
       setErrorMessage('Enter valid ETH');
       setBidButtonEnable(true);
-    } else if (!(parseFloat(ownerWalletETH) >= parseFloat(bid))) {
+    } else if (!(parseFloat(walletAmount) >= parseFloat(bid))) {
       setErrorMessage('Not enough ETH to make offer');
       setBidValue();
       setBidButtonEnable(true);
@@ -68,30 +73,24 @@ const PlaceBidModal = ({
         currentHighestBidderPrice === nftDataObj.starting_bid &&
         parseFloat(bid).toFixed(1) < nftDataObj.starting_bid
       ) {
-        setErrorMessage(`First bid not less than starting bid`);
-        setBidValue();
-        setBidButtonEnable(true);
-      } else if (
-        !bidData &&
-        currentHighestBidderPrice === nftDataObj.starting_bid &&
-        parseFloat(bid).toFixed(1) > nftDataObj.starting_bid
-      ) {
-        setErrorMessage(`Make first same as starting bid`);
+        setErrorMessage(`Bid not less than starting bid`);
         setBidValue();
         setBidButtonEnable(true);
       } else if (bidData && !(bid > currentHighestBidderPrice)) {
-        setErrorMessage(' Offer must be higher than the current highest bid');
+        setErrorMessage('Offer must be higher than the current highest bid');
         setBidValue();
         setBidButtonEnable(true);
-      } else if (
-        bidData &&
-        parseFloat(bid) !=
-          parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
-      ) {
-        setErrorMessage(`Increase bid by one decimal`);
-        setBidValue();
-        setBidButtonEnable(true);
-      } else {
+      }
+      //  else if (
+      //   bidData &&
+      //   parseFloat(bid) !=
+      //     parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
+      // ) {
+      //   setErrorMessage(`Increase bid by one decimal`);
+      //   setBidValue();
+      //   setBidButtonEnable(true);
+      // }
+      else {
         setBidValue(bid);
         setErrorMessage('');
         setBidButtonEnable(false);
@@ -158,8 +157,7 @@ const PlaceBidModal = ({
                   <li>
                     <label className=' info-label'>Your balance</label>
                     <span className=' info-label'>
-                      {ownerWalletETH && parseFloat(ownerWalletETH).toFixed(4)}{' '}
-                      ETH
+                      {walletAmount && parseFloat(walletAmount).toFixed(4)} ETH
                     </span>
                   </li>
                   <li>
