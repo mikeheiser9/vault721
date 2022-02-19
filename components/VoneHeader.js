@@ -11,13 +11,13 @@ export default function VoneHeader(props) {
           <div className='head-cont-right'> 
             <ul className='site-header-menu'>
                 <li>
-                  <Link href='/' className='site-menu-link'>
-                    <span>Home</span>
+                  <Link href='/'>
+                    <a className='site-menu-link'><span>Home</span></a>
                   </Link>
                 </li>
                 <li>
-                  <Link href='/events/bored-apes-yacht-rock-revue' className='site-menu-link'>
-                    <span>Auction</span>
+                  <Link href='/events/bored-apes-yacht-rock-revue'>
+                    <a className='site-menu-link'><span>Auction</span></a>
                   </Link>
                 </li>
                 <li>
