@@ -7,9 +7,11 @@ import { Spin } from 'antd';
 import AuctionTimer from '../../components/AuctionTimer';
 import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
 import VoneHeader from '../../components/VoneHeader';
+import VoneFooter from '../../components/VoneFooter';
 import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
 import { db } from '../../firebase';
 import { fetchNftByEventName } from '../../src/services/nft';
+import { replace, startCase } from 'lodash';
 
 //spinner
 let spinner = (
@@ -26,6 +28,7 @@ const Events = (props) => {
   const [loading, setLoading] = useState(false);
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
   const [auctionStage, setAuctionStage] = useState('');
+  const eventTitle = eventDetail.event_name;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -113,13 +116,16 @@ const Events = (props) => {
       ) : (
         <>
           <VoneHeader {...props} />
-          <section className='auction-section-banner'></section>
           <section className='auction-section'>
             <div className='container'>
               <div className='row'>
                 <div className='col col-12 mx-auto'>
                   <div className='auction-section-title'>
-                    <h1 className='title'>{eventDetail.event_name}</h1>
+                    <h1 className='title'>
+                       {
+                         startCase(replace(eventTitle, '-', ' '))
+                       }
+                      </h1>
                     <label className='sub-title'>About the event</label>
                     <img
                       className='title-img'
@@ -159,6 +165,7 @@ const Events = (props) => {
               </div>
             </div>
           </section>
+          <VoneFooter />
         </>
       )}
     </>

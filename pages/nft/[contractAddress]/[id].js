@@ -492,7 +492,7 @@ const NftDetail = (props) => {
                         href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
                         target={'_blank'}
                         rel='noreferrer'
-                        className='desc'
+                        className='desc nft-page-link'
                       >{`View on Etherscan >>`}</a>
                     </div>
                     <div className='auction-asset-collection'>
@@ -503,9 +503,9 @@ const NftDetail = (props) => {
                     </div>
                     <div className='auction-asset-own-by'>
                       <label className='auction-asset-part-title'>
-                        Own By :
+                        Owned By :
                       </label>
-                      <a href='#!'>
+                      <a href='#!' className='nft-page-link'>
                         {`${nftDataObj.owner_wallet}`.toLowerCase() ===
                         `${address}`.toLowerCase()
                           ? 'You'

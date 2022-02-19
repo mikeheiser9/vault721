@@ -677,6 +677,11 @@
     max-width: 100%;
 }
 
+.vOne-vid-cont video::-webkit-media-controls-fullscreen-button
+{
+    display: none !important;
+}
+
 .vOne-collection-info {
     position: relative;
     font-size: 20px;
@@ -1254,6 +1259,7 @@
 @media screen and (max-width: 540px) {
     .vOne-welcome-cont {
         padding: 10% 5%;
+        margin-top: 60px;
     }
     .vOne-welcome-half-right {
         max-width: 87%;
