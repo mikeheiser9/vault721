@@ -523,6 +523,15 @@
   margin-bottom: 5px;
 }
 
+
+.mobile-header-styles {
+  top: 20px;
+  position: absolute;
+  width: 250px;
+  right: -20px;
+}
+
+
 /*  */
 .auction-section-banner {
   height: 320px;
@@ -1069,7 +1078,8 @@
   color: #cccccc;
 }
 .common-modal {
-  max-width: 430px;
+  max-width: 90%;
+  width: 430px !important;
 }
 .place-bid-modal button {
   width: 100%;
@@ -1301,6 +1311,12 @@
   }
   .site-menu-link span {
     font-size: 12px;
+  }
+
+  .mobile-header-styles {
+    top: 20px;
+    width: unset;
+    right: 0px;
   }
 
 }

@@ -180,7 +180,7 @@ export default function ButtonMetaMask(props) {
                     <img src='../../images/down-arrow.png' alt='down-arrow' />
                   </span>
                 </span>
-                <ul style={{display: `${showDisconnect ? 'block' : 'none'}`, top: '30px', position: 'absolute', width: '250px', right: '-20px'}}>
+                <ul className="mobile-header-styles" style={{display: `${showDisconnect ? 'block' : 'none'}`, position: 'absolute'}}>
                   <li onClick={() => handleWalletDisconnect()}>Disconnect Wallet</li>
                 </ul>
               </div>
