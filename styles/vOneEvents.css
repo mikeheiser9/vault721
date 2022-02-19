@@ -651,7 +651,7 @@
 }
 .auction-asset-colletion-wrap p:last-child {
   font-weight: 800;
-  max-width: 30%;
+  max-width: 40%;
   text-align: center;
 }
 .auction-status-wrapper {
@@ -712,7 +712,7 @@
   margin-bottom: 25px;
 }
 .auction-asset-info-title h1 {
-  font-size: 48px;
+  font-size: 36px;
   line-height: normal;
   font-weight: 600;
   display: -webkit-box;

@@ -57,11 +57,16 @@ export default function ButtonMetaMask(props) {
   }
 
   const setWalletAndStatus = async () => {
+    let testWeb3;
+
+    testWeb3 = await detectEthereumProvider();
+
     setWrongWalletModalVisible(false);
     if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
       try {
+        testWeb3 = new Web3(window.ethereum);
         await window.ethereum.enable();
-        const accounts = await web3.eth.getAccounts();
+        const accounts = await testWeb3.eth.getAccounts();
         if (accounts?.length > 0) {
           props.setAddress(accounts[0]);
           localStorage.setItem('userWallet', accounts[0]);

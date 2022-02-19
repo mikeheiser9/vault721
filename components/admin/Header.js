@@ -77,10 +77,13 @@ function Header({ setAdminWallet }) {
   };
 
   const setWalletAndStatus = async () => {
+    let testWeb3;
+    testWeb3 = await detectEthereumProvider();
     if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
       try {
         await window.ethereum.enable();
-        const accounts = await web3.eth.getAccounts();
+        testWeb3 = new Web3(window.ethereum);
+        const accounts = await testWeb3.eth.getAccounts();
         if (accounts?.length > 0) {
           const balance = web3.utils.fromWei(
             await web3.eth.getBalance(accounts[0]),
