@@ -82,11 +82,10 @@ const PlaceBidButton = ({
   return (
     <>
       {address && (
-        <div className='btn-wrapper'>
+        <div className='btn-wrapper' disabled={disabled}>
           <button
-            disabled={disabled}
             onClick={disabled ? null : () => openBidModalVisible()}
-            disabled={address === currentHighestBidderAddress}
+            disabled={address === currentHighestBidderAddress || disabled}
             className={`${
               address === currentHighestBidderAddress && 'current-highest-bid'
             }`}
