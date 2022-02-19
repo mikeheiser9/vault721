@@ -562,7 +562,7 @@ const NftDetail = (props) => {
                                   approvalLoading.loading && 'disable-approval'
                                 }`}
                               >
-                                Approve For Sell NFT
+                                Approve Sale of Your NFT
                               </button>
                               <p>{approvalLoading.message}</p>
                             </div>

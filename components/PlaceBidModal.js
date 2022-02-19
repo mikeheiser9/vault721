@@ -29,7 +29,7 @@ const PlaceBidModal = ({
           ownerWalletAddress
         );
         if (response.data.response_type === 'success') {
-          openNotificationWithIcon('success', 'Your bid successfully created!');
+          openNotificationWithIcon('success', 'Your bid has been recorded!');
           setBidValue();
           if (document.getElementById('bid_amount').value) {
             document.getElementById('bid_amount').value = '';
@@ -65,7 +65,7 @@ const PlaceBidModal = ({
       setBidValue();
       setBidButtonEnable(true);
     } else if (parseFloat(bid) != parseFloat(bid).toFixed(1)) {
-      setErrorMessage(`Bid only one decimal point`);
+      setErrorMessage(`Bid can only be one decimal point`);
       setBidValue();
       setBidButtonEnable(true);
     } else {
