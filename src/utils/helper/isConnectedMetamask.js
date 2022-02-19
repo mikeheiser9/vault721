@@ -1,7 +1,6 @@
 import detectEthereumProvider from '@metamask/detect-provider';
 import Web3 from 'web3';
 import { ENV } from '../../../constants';
-import web3 from '../../../ethereum/web3';
 
 export const isConnectedMetamaskUsingLocalStorageUsingLocalStorage = () => {
   const userWallet = localStorage.getItem('userWallet');
@@ -24,7 +23,7 @@ export const isConnectedMetamask = () => {
       testWeb3 = await detectEthereumProvider();
       if (testWeb3) {
         testWeb3 = new Web3(window.ethereum);
-        let id = await web3.eth.getChainId();
+        let id = await testWeb3.eth.getChainId();
         const accounts = await testWeb3.eth.getAccounts();
         if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
           return res('Connected');

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import defaultProfile from '../../public/images/defaultProfile.jpg';
 import { auth } from '../../firebase';
 import { signOut } from 'firebase/auth';
-import web3 from '../../ethereum/web3';
 import { ENV } from '../../constants/index';
 import Web3 from 'web3';
 import detectEthereumProvider from '@metamask/detect-provider';
@@ -56,20 +55,20 @@ function Header({ setAdminWallet }) {
     testWeb3 = await detectEthereumProvider();
     if (testWeb3) {
       testWeb3 = new Web3(window.ethereum);
-      let id = await web3.eth.getChainId();
+      let id = await testWeb3.eth.getChainId();
       const accounts = await testWeb3.eth.getAccounts();
       if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
         setWalletAndStatus();
       } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
         await window.ethereum.request({
           method: 'wallet_switchEthereumChain',
-          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+          params: [{ chainId: testWeb3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
         });
         setWalletAndStatus();
       } else {
         await window.ethereum.request({
           method: 'wallet_switchEthereumChain',
-          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+          params: [{ chainId: testWeb3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
         });
         setWalletAndStatus();
       }
@@ -77,13 +76,14 @@ function Header({ setAdminWallet }) {
   };
 
   const setWalletAndStatus = async () => {
-    if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
+    if (typeof window !== 'undefined') {
       try {
+        let testWeb3 = new Web3(window.ethereum);
         await window.ethereum.enable();
-        const accounts = await web3.eth.getAccounts();
+        const accounts = await testWeb3.eth.getAccounts();
         if (accounts?.length > 0) {
-          const balance = web3.utils.fromWei(
-            await web3.eth.getBalance(accounts[0]),
+          const balance = testWeb3.utils.fromWei(
+            await testWeb3.eth.getBalance(accounts[0]),
             'ether'
           );
           setAdminWallet(accounts[0]);
