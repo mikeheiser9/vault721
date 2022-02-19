@@ -24,6 +24,7 @@ import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
 
+
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
   const [nftDataObj, setNftDataObj] = useState(false);
