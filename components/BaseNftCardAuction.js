@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { bidTrackerFunc, eventNftBidTitleByStage } from '../src/utils/helper';
 import Link from 'next/link';
 
+
 export default function BaseSoldNftCardAuction(props) {
   const [bidState, setBidState] = useState(false);
   useEffect(() => {
