@@ -35,7 +35,7 @@ export default function Home(props) {
         <link rel='shortcut icon' href='../imgs/logos/721favicon.png' />
       </Head>
       <div className='vOne-cont'>
-        {/* <VoneHeader {...props} /> */}
+        <VoneHeader {...props} />
         <VoneWelcome />
         <VoneUpcoming />
         <VoneSponsors />

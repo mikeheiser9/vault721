@@ -45,6 +45,13 @@
   font-weight: 700;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Posterama';
+  src: url('../public/fonts/Posterama.ttf');
+  font-style: medium;
+  font-weight: 200;
+  font-display: swap;
+}
 
 html,
 body {

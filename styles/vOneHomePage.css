@@ -677,6 +677,11 @@
     max-width: 100%;
 }
 
+.vOne-vid-cont video::-webkit-media-controls-fullscreen-button
+{
+    display: none !important;
+}
+
 .vOne-collection-info {
     position: relative;
     font-size: 20px;

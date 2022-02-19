@@ -458,45 +458,69 @@
 
 /*  */
 .site-header {
-  padding: 15px 0;
+  position: fixed;
+  min-width: 100vw;
+  top: 0;
+  padding: 0 15px;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #000;
+  z-index: 10000;
 }
+
+.head-cont-left {
+  position: relative;
+  width: 30%;
+}
+
+.head-cont-left img {
+  max-width: 135px;
+  margin-top: 5px;
+}
+
+.head-cont-right {
+  position: relative;
+  width: 70%;
+}
+
 .site-header-menu {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-flow: row nowrap;
+  justify-content: flex-end;
   margin: 0;
   padding: 0;
-  margin: 0 -8px;
   list-style-type: none;
 }
+
 .site-header-menu li {
-  padding: 0 8px;
-  width: 33.3333333%;
   text-align: center;
+  margin: 0;
+  margin-right: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.site-menu-link {
-  display: inline-flex;
-  flex-direction: column;
+
+.site-header-menu li:last-child {
+  margin-right: 0;
 }
+
 .site-menu-link span {
-  display: inline-block;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 300;
   font-family: 'Avenir';
   letter-spacing: 0.44px;
   color: #ccc;
 }
-.site-menu-link .icon {
-  width: 20px;
-  height: 20px;
-  margin: 0 auto 10px;
-}
-.site-menu-link .icon svg {
-  width: 20px;
-  height: 20px;
-}
-.site-menu-link .icon svg path {
-  fill: #fff;
+.site-menu-link .icon img {
+  width: 16px;
+  height: 16px;
+  margin-left: 5px;
+  margin-bottom: 5px;
 }
 
 /*  */
@@ -513,22 +537,21 @@
   text-align: center;
 }
 .auction-section-title .title {
-  font-size: 48px;
+  font-size: 60px;
   line-height: 60px;
-  font-family: 'Gilroy';
-  font-weight: 800;
-  margin-bottom: 57px;
+  font-weight: 600;
+  margin-bottom: 50px;
 }
 .auction-section-title .sub-title {
-  font-weight: 800;
+  font-weight: 00;
   font-size: 24px;
   line-height: 32px;
   display: block;
   margin-bottom: 32px;
 }
 .auction-section-title .title-img {
-  width: 100px;
-  height: 100px;
+  width: 175px;
+  height: 175px;
   border-radius: 100px;
   -webkit-border-radius: 100px;
   -moz-border-radius: 100px;
@@ -541,6 +564,10 @@
   max-width: 660px;
   text-align: center;
   margin: 60px auto;
+  color: #fff;
+}
+.nft-page-link {
+  color: #fff !important;
 }
 .auction-card-column {
   margin-bottom: 16px;
@@ -604,8 +631,7 @@
   font-size: 24px;
   line-height: 32px;
   color: #e5e5e5;
-  font-weight: 800;
-  font-family: 'Gilroy';
+  font-weight: 500;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
@@ -664,7 +690,7 @@
 }
 .auction-asset-detail-about h4 {
   margin-bottom: 8px;
-  font-size: 16px;
+  font-size: 24px;
   font-weight: 600;
 }
 .auction-asset-detail-about p {
@@ -772,7 +798,7 @@
   font-size: 24px;
   line-height: 32px;
   font-weight: 600;
-  font-family: serif;
+  font-family: 'Avenir';
   letter-spacing: 0.4px;
   margin-bottom: 16px;
 }
@@ -803,7 +829,6 @@
   flex-wrap: wrap;
 }
 .auction-asset-own-by {
-  color: #ccc;
   font-size: 16px;
   line-height: 24px;
   font-weight: 800;
@@ -1133,11 +1158,6 @@
     margin-bottom: 22px;
   }
 
-  .auction-section-title .title-img {
-    width: 80px;
-    height: 80px;
-  }
-
   .auction-section-title .desc {
     margin: 20px auto 40px auto;
   }
@@ -1247,7 +1267,40 @@
     height: calc(100vh - 40vh);
   }
 
+  .auction-asset-info-wrapper, .auction-asset-detail-about {
+    padding: 2%;
+  }
+
   .auction-asset-info-wrapper .asset-main-time-count label {
     width: 33.33333%;
   }
+
+  .auction-card-column {
+    margin-bottom: 50px;
+  }
+
+  .btn-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .bidding-history-main-wrapper {
+    padding: 2%;
+  }
+
+  .head-cont-left {
+    width: 40%;
+  }
+  .head-cont-right {
+    width: 60%;
+  }
+  .site-header-menu li {
+    margin-right: 12px;
+  }
+  .site-menu-link span {
+    font-size: 12px;
+  }
+
 }
