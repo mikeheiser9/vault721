@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@metamask/detect-provider": "^1.2.0",
     "antd": "^4.18.5",
     "axios": "^0.25.0",
     "firebase": "^9.6.3",
