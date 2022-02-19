@@ -2,6 +2,7 @@ import { Modal } from 'antd';
 import { useState } from 'react';
 import { placeBidByIdAPI } from '../src/services/backendServices';
 import { openNotificationWithIcon } from '../src/utils/helper';
+
 const PlaceBidModal = ({
   placeBidModalVisible,
   setPlaceBidModalVisible,
