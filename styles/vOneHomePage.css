@@ -1259,6 +1259,7 @@
 @media screen and (max-width: 540px) {
     .vOne-welcome-cont {
         padding: 10% 5%;
+        margin-top: 60px;
     }
     .vOne-welcome-half-right {
         max-width: 87%;
