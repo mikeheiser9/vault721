@@ -96,26 +96,31 @@ export default function ButtonMetaMask(props) {
     if (props.hasProvider) {
       window.ethereum.on('chainChanged', async (chainId) => {
         let testWeb3;
-        if (window.ethereum) {
+        testWeb3 = await detectEthereumProvider();
+
+        // if (window.ethereum) {
+        //   testWeb3 = new Web3(window.ethereum);
+        // } else if (window.web3) {
+        //   testWeb3 = new Web3(window.web3.currentProvider);
+        // }
+        if(testWeb3){
           testWeb3 = new Web3(window.ethereum);
-        } else if (window.web3) {
-          testWeb3 = new Web3(window.web3.currentProvider);
-        }
-        props.setChainId(web3.utils.hexToNumber(chainId));
-        const accounts = await testWeb3.eth.getAccounts();
-        if (
-          accounts[0] &&
-          web3.utils.hexToNumber(chainId) === ENV.ETH_NETWORK_CODE
-        ) {
-          setWalletAndStatus();
-        } else if (
-          accounts[0] &&
-          web3.utils.hexToNumber(chainId) !== ENV.ETH_NETWORK_CODE
-        ) {
-          setWrongWalletModalVisible(true);
-          setConnectWalletModalVisible(false);
-          props.setAddress('');
-          props.setWalletStatus('Connect Wallet');
+          props.setChainId(web3.utils.hexToNumber(chainId));
+          const accounts = await testWeb3.eth.getAccounts();
+          if (
+            accounts[0] &&
+            web3.utils.hexToNumber(chainId) === ENV.ETH_NETWORK_CODE
+          ) {
+            setWalletAndStatus();
+          } else if (
+            accounts[0] &&
+            web3.utils.hexToNumber(chainId) !== ENV.ETH_NETWORK_CODE
+          ) {
+            setWrongWalletModalVisible(true);
+            setConnectWalletModalVisible(false);
+            props.setAddress('');
+            props.setWalletStatus('Connect Wallet');
+          }
         }
       });
 

@@ -1,14 +1,17 @@
 import web3 from '../../../ethereum/web3';
 import Web3 from 'web3';
+import detectEthereumProvider from '@metamask/detect-provider';
 export const connectMetamask = () => {
   async function handleWalletConnect() {
     let testWeb3;
-    if (window.ethereum) {
-      testWeb3 = new Web3(window.ethereum);
-    } else if (window.web3) {
-      testWeb3 = new Web3(window.web3.currentProvider);
-    }
+    // if (window.ethereum) {
+    //   testWeb3 = new Web3(window.ethereum);
+    // } else if (window.web3) {
+    //   testWeb3 = new Web3(window.web3.currentProvider);
+    // }
+    testWeb3 = await detectEthereumProvider();
     if (testWeb3) {
+      testWeb3 = new Web3(window.ethereum);
       let id = await web3.eth.getChainId();
       props.setChainId(id);
       const accounts = await testWeb3.eth.getAccounts();
