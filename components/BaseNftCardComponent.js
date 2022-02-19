@@ -1,5 +1,4 @@
 import mime from 'mime';
-
 export default function BaseSoldNftCardComponent(props) {
   return (
     <div className='vOne-feat-card-cont'>
