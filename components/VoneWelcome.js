@@ -27,27 +27,32 @@ export default function VoneWelcome() {
 
     const iconOne = useRef(null)
 
-    useLayoutEffect(() => {
+    useEffect(() => {
         // header scramble
         gsap.to(vOneHead.current, {duration: 5, scrambleText:{text:"VAULT", chars:"lowerCase", revealDelay:0.5, tweenLength:false, chars:"0x7a356aDEc"}})
         gsap.to(vOneHeadTwo.current, {duration: 5, scrambleText:{text:"721", chars:"lowerCase", revealDelay:0.5, tweenLength:false, chars:"0123456789"}})
-        let iconOneAni = iconOne.current.cloneNode(true);
-        iconOne.current.parentNode.append(iconOneAni);
-
-        var d = iconOne.current.clientWidth;
-        iconOne.current.style.width = d
-        let r = 100;
-        let adjustJank = 5;
-        let t = d/r;
-
-        gsap.to(iconOne.current.parentNode, t,
-            {
-                x: "-"+(d+adjustJank), 
-                ease: Linear.easeNone,
-                repeat: -1,
-            }
-        );
     }, []);
+
+    useLayoutEffect(()=>{
+        setTimeout(()=>{
+            let iconOneAni = iconOne.current.cloneNode(true);
+            iconOne.current.parentNode.append(iconOneAni);
+    
+            let d = iconOne.current.clientWidth;
+            iconOne.current.style.width = d
+            let r = 100;
+            let adjustJank = 5;
+            let t = d/r;
+    
+            gsap.to(iconOne.current.parentNode, t,
+                {
+                    x: "-"+(d+adjustJank), 
+                    ease: Linear.easeNone,
+                    repeat: -1,
+                }
+            );
+        }, 300)
+    }, [iconOne])
 
     return (
         <div className='vOne-welcome-cont'>
