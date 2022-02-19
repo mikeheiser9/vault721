@@ -6,19 +6,19 @@ export default function VoneHeader(props) {
     <>
       <header className='site-header'>
           <div className='head-cont-left'>
-             <a href='/'><img src={'../../images/721.png'} alt={'vault-logo'} /></a>
+             <Link to='/'><img src={'../../images/721.png'} alt={'vault-logo'} /></Link>
           </div>
           <div className='head-cont-right'> 
             <ul className='site-header-menu'>
                 <li>
-                  <a href='/' className='site-menu-link'>
+                  <Link to='/' className='site-menu-link'>
                     <span>Home</span>
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href='/events/bored-apes-yacht-rock-revue' className='site-menu-link'>
+                  <Link to='/events/bored-apes-yacht-rock-revue' className='site-menu-link'>
                     <span>Auction</span>
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <ButtonMetaMask {...props} />
