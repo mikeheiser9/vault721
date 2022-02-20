@@ -897,7 +897,7 @@
 .vOne-footer {
     position: relative;
     margin-top: 150px;
-    margin-bottom: 50px;
+    padding-bottom: 50px;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;

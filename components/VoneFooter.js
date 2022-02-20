@@ -11,12 +11,12 @@ export default function VoneFooter() {
                     </div> */}
                     <div className="vOne-f-social-icon">
                         <a href={'https://www.instagram.com/vault.721/'} target={'_blank'} rel={"noreferrer"}>
-                            <img src={'../imgs/footer-icons/ig.png'} alt={'ig'} />
+                            <img src={'/imgs/footer-icons/ig.png'} alt={'ig'} />
                         </a>
                     </div>
                     <div className="vOne-f-social-icon">
                         <a href={'https://twitter.com/vault721'} target={'_blank'} rel={"noreferrer"}>
-                            <img src={'../imgs/footer-icons/twitter.png'} alt={'twitter'} />
+                            <img src={'/imgs/footer-icons/twitter.png'} alt={'twitter'} />
                         </a>
                     </div>
             </div>
