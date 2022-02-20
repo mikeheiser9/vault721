@@ -7,6 +7,7 @@ import AuctionTimer from '../../../components/AuctionTimer';
 import NftBidTrack from '../../../components/NftBidTrack';
 import PlaceBidButton from '../../../components/PlaceBidButton';
 import VoneHeader from '../../../components/VoneHeader';
+import VoneFooter from '../../../components/VoneFooter';
 import { db } from '../../../firebase';
 import { fetchNFTByContractAddress } from '../../../src/services/nft';
 import {
@@ -605,6 +606,7 @@ const NftDetail = (props) => {
               )}
             </div>
           </section>
+          <VoneFooter />
         </>
       )}
       <VoneFooter />
