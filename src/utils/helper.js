@@ -3,6 +3,12 @@ import axios from "axios"
 import { isObject } from "lodash"
 import moment from "moment"
 //Helper functions
+
+notification.config({
+  top: 65,
+});
+
+
 export const openNotificationWithIcon = (type, message) => {
   notification[type]({
     message: message,
