@@ -23,6 +23,7 @@ import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
+import VoneFooter from '../../../components/VoneFooter';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
@@ -606,6 +607,7 @@ const NftDetail = (props) => {
           </section>
         </>
       )}
+      <VoneFooter />
     </>
   );
 };
