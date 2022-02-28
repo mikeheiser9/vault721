@@ -605,6 +605,7 @@ const NftDetail = (props) => {
               )}
             </div>
           </section>
+          <VoneFooter />
         </>
       )}
       <VoneFooter />
