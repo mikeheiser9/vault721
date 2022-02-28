@@ -7,6 +7,7 @@ import AuctionTimer from '../../../components/AuctionTimer';
 import NftBidTrack from '../../../components/NftBidTrack';
 import PlaceBidButton from '../../../components/PlaceBidButton';
 import VoneHeader from '../../../components/VoneHeader';
+import VoneFooter from '../../../components/VoneFooter';
 import { db } from '../../../firebase';
 import { fetchNFTByContractAddress } from '../../../src/services/nft';
 import {
@@ -23,7 +24,6 @@ import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
-import VoneFooter from '../../../components/VoneFooter';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
