@@ -41,7 +41,7 @@ export default function VonePastEvents(props) {
                 <h3>PAST EVENTS</h3>
                 <p>
                 <b>ECHT.ART: </b>
-                 Together Vault-721 and E11EVEN Hotel and Residences brought together  a one of a kind NFT gallery valued at +$25M. Guests were be immersed in art, metaverse experiences, special performances and a live auction.
+                 Together Vault721 and E11EVEN Hotel and Residences brought together  a one of a kind NFT gallery valued at +$25M. Guests were be immersed in art, metaverse experiences, special performances and a live auction.
                 </p>
             </div>
             <div className="vOne-vid-wrap">

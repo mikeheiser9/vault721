@@ -60,6 +60,7 @@ export default function VoneWelcome() {
             <div className='vOne-welcome-text-wrap'>
                 <h1 ref={vOneHead}></h1>
                 <h1 ref={vOneHeadTwo} style={{fontWeight:100}}></h1>
+                <h1 style={{display: "none"}}>Vault721</h1>
             </div>
             <div className='vOne-subhead'>
                 <h2>Web3. IRL.</h2>

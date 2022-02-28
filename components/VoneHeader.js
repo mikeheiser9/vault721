@@ -6,7 +6,7 @@ export default function VoneHeader(props) {
     <>
       <header className='site-header'>
           <div className='head-cont-left'>
-             <Link href='/'><img src={'../../images/721.png'} alt={'vault-logo'} /></Link>
+             <Link href='/'><img src={'../../images/vault721-logo.png'} alt={'vault721-logo'} /></Link>
           </div>
           <div className='head-cont-right'> 
             <ul className='site-header-menu'>

@@ -46,7 +46,7 @@ function MyApp({ Component, pageProps }) {
       listPrice: '7ETH',
       dollars: '$23,611',
       collection: 'BrokeBoyz',
-      floor: '0.06ETH',
+      floor: '0.1ETH',
     },
     {
       url: '/imgs/nft-art/mutant-petey.png',

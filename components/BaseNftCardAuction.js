@@ -65,7 +65,7 @@ export default function BaseSoldNftCardAuction(props) {
                 )}
               </div>
               <div className='auction-asset-details'>
-                <p title={props.collection}>{props.collection}</p>
+                <p title={props.collection}>{props.collection} #{props.tokenId}</p>
               </div>
               <div className='auction-asset-colletion-wrap'>
                 <p>Collection Floor </p>

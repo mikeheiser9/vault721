@@ -540,7 +540,7 @@
 }
 .auction-section {
   position: relative;
-  padding-top: 100px;
+  padding-top: 180px;
 }
 .auction-section-title {
   text-align: center;
@@ -637,7 +637,7 @@
   border-bottom: 1px solid #999999;
 }
 .auction-asset-details p {
-  font-size: 24px;
+  font-size: 20px;
   line-height: 32px;
   color: #e5e5e5;
   font-weight: 500;
@@ -649,7 +649,7 @@
 .auction-asset-colletion-wrap {
   display: flex;
   flex-wrap: wrap;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 32px;
   font-family: 'Gilroy';
   justify-content: space-between;
@@ -1102,7 +1102,7 @@
   }
 
   .auction-section {
-    padding-top: 80px;
+    padding-top: 120px;
   }
 
   .auction-section-title .title {
@@ -1145,10 +1145,6 @@
 }
 
 @media screen and (max-width: 1170px) {
-  .auction-section {
-    padding-top: 60px;
-  }
-
   .auction-card-column {
     flex: 0 0 33.3333333%;
     max-width: 33.3333333%;
