@@ -29,6 +29,20 @@ function HamburgerMenu() {
             </a>
           </div>
           <div className='sidebar-icon-group__wrapper'>
+            <a onClick={() => router.push('/admin/bundle')} className='link'>
+              <div
+                className={
+                  path.includes('/admin/bundle')
+                    ? 'sidebar-icon__wrapper menu-item active'
+                    : 'sidebar-icon__wrapper menu-item'
+                }
+              >
+                <ContactsOutlined className='sidebar__icon' />
+                <span className='sidebar__text'>Bundles</span>
+              </div>
+            </a>
+          </div>
+          <div className='sidebar-icon-group__wrapper'>
             <a onClick={() => router.push('/admin/event')} className='link'>
               <div
                 className={

@@ -15,6 +15,7 @@ const NftBidTrack = ({
   liveEthPriceInDollar,
   eventDetail,
   nftId,
+  type,
 }) => {
   const [bidState, setBidState] = useState(false);
 
@@ -38,7 +39,7 @@ const NftBidTrack = ({
       if (stage === 'AUCTION_ON_GOING') {
         try {
           const nftRef1 = query(
-            ref(db, `nft-data/${nftId}/active_bids`),
+            ref(db, `${type}/${nftId}/active_bids`),
             orderByChild(`bid_amount`),
             limitToLast(1)
           );
@@ -99,7 +100,7 @@ const NftBidTrack = ({
   }, [nftDataObj, nftId, eventDetail]);
 
   const checkNftSoldOrNot = (nftId, bidAmount) => {
-    const nftRef1 = ref(db, `nft-data/${nftId}/is_sold`);
+    const nftRef1 = ref(db, `${type}/${nftId}/is_sold`);
     onValue(nftRef1, async (snapshot) => {
       let data = snapshot.val();
       if (data) {
@@ -114,7 +115,7 @@ const NftBidTrack = ({
   const setBidStateAfterAuctionEnd = (nftId, nftDataObj) => {
     try {
       const nftRef1 = query(
-        ref(db, `nft-data/${nftId}/active_bids`),
+        ref(db, `${type}/${nftId}/active_bids`),
         orderByChild(`bid_amount`),
         limitToLast(1)
       );
@@ -160,7 +161,6 @@ const NftBidTrack = ({
       console.log(err.message);
     }
   };
-
   return (
     <>
       {bidState && (
@@ -175,7 +175,7 @@ const NftBidTrack = ({
           {liveEthPriceInDollar && bidState?.value ? (
             <p>{`$${(liveEthPriceInDollar * bidState.value).toFixed(2)}`}</p>
           ) : (
-            ''
+            <p>0</p>
           )}
         </div>
       )}

@@ -2,8 +2,6 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
 import { isObject } from 'lodash';
-import { fetchEventByEventName } from '../../src/services/event';
-import { Spin } from 'antd';
 import AuctionTimer from '../../components/AuctionTimer';
 import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
 import VoneHeader from '../../components/VoneHeader';
@@ -12,6 +10,8 @@ import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
 import { db } from '../../firebase';
 import { fetchNftByEventName } from '../../src/services/nft';
 import { replace, startCase } from 'lodash';
+import { fetchNftBundleByEventName } from '../../src/services/bundle';
+import BaseSoldNftBundleCardAuction from '../../components/BaseNftBundleCardAuction';
 
 //spinner
 let spinner = (
@@ -24,6 +24,7 @@ const Events = (props) => {
   const router = useRouter();
   const { id } = router.query;
   const [nftDataObj, setNftDataObj] = useState({});
+  const [nftBundleDataObj, setNftBundleDataObj] = useState({});
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(false);
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
@@ -66,7 +67,11 @@ const Events = (props) => {
   useEffect(() => {
     setLoading(true);
     id &&
-      Promise.all([fetchNftByEventNameFunc(id), fetchEventByEventNameFunc(id)])
+      Promise.all([
+        fetchNftByEventNameFunc(id),
+        fetchEventByEventNameFunc(id),
+        fetchNftBundleByEventNameFunc(id),
+      ])
         .then(() => {
           setLoading(false);
         })
@@ -81,6 +86,18 @@ const Events = (props) => {
       try {
         const data = await fetchNftByEventName(id);
         data && isObject(data) && setNftDataObj(data);
+        res();
+      } catch (err) {
+        rej(err);
+      }
+    });
+  };
+  //for fetch nft by event name
+  const fetchNftBundleByEventNameFunc = async (id) => {
+    return new Promise(async (res, rej) => {
+      try {
+        const data = await fetchNftBundleByEventName(id);
+        data && isObject(data) && setNftBundleDataObj(data);
         res();
       } catch (err) {
         rej(err);
@@ -122,10 +139,8 @@ const Events = (props) => {
                 <div className='col col-12 mx-auto'>
                   <div className='auction-section-title'>
                     <h1 className='title'>
-                       {
-                         startCase(replace(eventTitle, '-', ' '))
-                       }
-                      </h1>
+                      {startCase(replace(eventTitle, '-', ' '))}
+                    </h1>
                     <label className='sub-title'>About the event</label>
                     <img
                       className='title-img'
@@ -159,6 +174,23 @@ const Events = (props) => {
                     tokenId={value.token_id}
                     contractAddress={value.contract_address}
                     nftData={value}
+                    eventDetail={eventDetail}
+                  />
+                ))}
+                {Object.keys(nftBundleDataObj).map((key, index) => (
+                  <BaseSoldNftBundleCardAuction
+                    nftBundleData={nftBundleDataObj[key]}
+                    id={key}
+                    // listPrice={value.starting_bid}
+                    // dollars={liveEthPriceInDollar}
+                    // floor={value.floor_price}
+                    // collection={value.collection_name}
+                    // url={value.url}
+                    // extension={value.type}
+                    key={index}
+                    // tokenId={value.token_id}
+                    // contractAddress={value.contract_address}
+                    // nftData={value}
                     eventDetail={eventDetail}
                   />
                 ))}

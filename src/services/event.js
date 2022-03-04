@@ -1,4 +1,5 @@
 import { onValue, ref, orderByChild, equalTo, query } from 'firebase/database';
+import { isObject } from 'lodash';
 import { db } from '../../firebase';
 
 //fetch single event by eventName
@@ -45,6 +46,33 @@ export const fetchAllEvents = () => {
           onlyOnce: true,
         }
       );
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+export const fetchVaultCollectionFromEvent = () => {
+  const eventRef = ref(db, `events`);
+  return new Promise((res, rej) => {
+    try {
+      onValue(eventRef, async (snapshot) => {
+        let data = snapshot.val();
+        let collectionArray = [];
+        if (isObject(data)) {
+          Object.values(data).map((event) => {
+            if (event.vault_collections) {
+              collectionArray = [
+                ...collectionArray,
+                ...Object.values(event.vault_collections).map(
+                  (collection) => collection.vault_collection_name
+                ),
+              ];
+            }
+          });
+          return res(collectionArray);
+        }
+      });
     } catch (err) {
       rej(err.message);
     }

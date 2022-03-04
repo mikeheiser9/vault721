@@ -89,3 +89,74 @@ span {
   margin: 0;
   color: #fff;
 }
+
+.auction-bundle-card .slick-slider {
+  position: static;
+}
+.auction-bundle-card .auction-card {
+  position: relative;
+}
+.auction-bundle-card .slick-dots {
+  bottom: 9px;
+  z-index: 999;
+}
+.auction-bundle-card .slick-dots li {
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0 5px;
+}
+.auction-bundle-card .slick-dots li.slick-active {
+  background: rgba(255, 255, 255, 1);
+}
+.auction-bundle-card .slick-dots li div {
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 0px !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+.auction-bundle-card .as-loading {
+  position: relative;
+}
+.auction-bundle-card .site-spinner {
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  position: absolute;
+}
+.auction-bundle-card .auction-card .prevent-footer {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  height: 56px;
+  z-index: 99;
+  cursor: auto;
+}
+.cs-pagination .ant-pagination-item a {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.cs-pagination .ant-pagination-item-active {
+  font-weight: 700;
+  background-color: transparent;
+  border: none;
+}
+.cs-pagination .ant-pagination-item-active a {
+  color: rgba(255, 255, 255, 1);
+  position: relative;
+  top: 1px;
+}
+.cs-pagination .ant-pagination-prev .ant-pagination-item-link svg,
+.cs-pagination .ant-pagination-next .ant-pagination-item-link svg {
+  fill: #fff;
+  position: relative;
+  top: -2px;
+}
+.cs-pagination.ant-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}

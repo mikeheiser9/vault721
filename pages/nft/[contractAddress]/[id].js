@@ -519,6 +519,7 @@ const NftDetail = (props) => {
                         liveEthPriceInDollar={liveEthPriceInDollar}
                         eventDetail={eventDetail}
                         nftId={nftId}
+                        type='nft-data'
                       />
                     )}
                     {eventDetail && (
