@@ -12,6 +12,8 @@ import {
   remove,
   endAt,
   limitToLast,
+  startAt,
+  limitToFirst,
 } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
@@ -31,8 +33,8 @@ const Nft = () => {
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
-  const nftDataKeyRef = useRef();
-  nftDataKeyRef.current = nftsDataKeyState;
+  // const nftDataKeyRef = useRef();
+  // nftDataKeyRef.current = nftsDataKeyState;
 
   const columns = [
     {
@@ -104,8 +106,9 @@ const Nft = () => {
           snapshot.forEach(function (childSnapshot) {
             tempArray.push(childSnapshot.key);
           });
-          setNftsDataKeyState(tempArray.reverse());
-          tempArray.length > 0 && getNfts();
+          tempArray = tempArray.reverse();
+          setNftsDataKeyState(tempArray);
+          tempArray.length > 0 && getNfts(undefined, undefined, tempArray);
         },
         {
           onlyOnce: true,
@@ -121,12 +124,9 @@ const Nft = () => {
   const getNfts = (
     currentPage = currentPageState,
     pageDataSize = pageDataSizeState,
-    nftsDataKeys
+    nftsDataKeys = nftsDataKeyState
   ) => {
     try {
-      if (!nftsDataKeys) {
-        nftsDataKeys = nftDataKeyRef.current;
-      }
       setLoading(true);
       const start = nftsDataKeys[(currentPage - 1) * pageDataSize];
       if (!start) {
@@ -238,6 +238,7 @@ const Nft = () => {
         />
       )}
       <Modal
+        className='admin-modal'
         title='Are you sure you want to delete this NFT ?'
         visible={deleteConfirmModalVisible}
         onOk={handleDeleteNft}

@@ -23,6 +23,7 @@ const PlaceBidButton = ({
   address,
   bidData,
   walletAmount,
+  tableName,
 }) => {
   const [disabled, setDisabled] = useState(true);
   const [placeBidModalVisible, setPlaceBidModalVisible] = useState(false);
@@ -40,7 +41,7 @@ const PlaceBidButton = ({
     setLoading(true);
     try {
       const nftRef = query(
-        ref(db, `nft-data/${nftId}/active_bids`),
+        ref(db, `${tableName}/${nftId}/active_bids`),
         orderByChild(`bid_amount`),
         limitToLast(1)
       );
@@ -104,6 +105,7 @@ const PlaceBidButton = ({
         loading={loading}
         bidData={bidData}
         walletAmount={walletAmount}
+        tableName={tableName}
       />
     </>
   );

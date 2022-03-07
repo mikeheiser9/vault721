@@ -12,7 +12,6 @@ import { db } from '../../../firebase';
 import { fetchNFTByContractAddress } from '../../../src/services/nft';
 import {
   changeOwnerByIdAPI,
-  setIsApproveByOwnerAPI,
   setVaultDataIntoContractAPI,
 } from '../../../src/services/backendServices';
 import {
@@ -47,6 +46,13 @@ const NftDetail = (props) => {
   //----------------
   const [bidData, setBidData] = useState(false);
   const [auctionNotStarted, setAuctionNotStarted] = useState(false);
+
+  const router = useRouter();
+  const { id, event, contractAddress } = router.query;
+  useEffect(() => {
+    contractAddress && id && fetchNftByEventNameFunc(contractAddress, id);
+  }, [contractAddress, id]);
+
   useEffect(() => {
     if (eventDetail && nftId) {
       setAuctionNotStarted(
@@ -71,9 +77,6 @@ const NftDetail = (props) => {
   };
 
   //------------------
-
-  const router = useRouter();
-  const { id, event, contractAddress } = router.query;
   useEffect(() => {
     const interval = setInterval(() => {
       convertEthToDollar();
@@ -128,16 +131,11 @@ const NftDetail = (props) => {
     data?.data && data?.data?.USD && setLiveEthPriceInDollar(data?.data?.USD);
   };
 
-  useEffect(() => {
-    contractAddress && id && fetchNftByEventNameFunc(contractAddress, id);
-  }, [contractAddress, id]);
-
   //for fetch nft by event name
   const fetchNftByEventNameFunc = async (contractAddress, id) => {
     try {
       setLoading(true);
       const data = await fetchNFTByContractAddress(contractAddress, id);
-      // console.log({ data });
       if (data?.data && data?.key) {
         setNftId(data?.key);
         setNftDataObj(data?.data);
@@ -259,6 +257,7 @@ const NftDetail = (props) => {
           nftVaultKey,
           bid_amount: winnerData.bid_amount,
           nftId,
+          tableName: 'nft-data',
         });
         if (data?.data?.response_type === 'success') {
           setApprovalLoading({
@@ -549,6 +548,7 @@ const NftDetail = (props) => {
                               address={address}
                               bidData={bidData}
                               walletAmount={walletAmount}
+                              tableName='nft-data'
                             />
                           )}
                         {nftDataObj &&

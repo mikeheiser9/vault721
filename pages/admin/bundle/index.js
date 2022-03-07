@@ -30,8 +30,6 @@ const Bundle = () => {
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
-  const bundleDataKeyRef = useRef();
-  bundleDataKeyRef.current = bundlesDataKeyState;
   const columns = [
     {
       title: 'No',
@@ -97,8 +95,9 @@ const Bundle = () => {
           snapshot.forEach(function (childSnapshot) {
             tempArray.push(childSnapshot.key);
           });
-          setBundlesDataKeyState(tempArray.reverse());
-          tempArray.length > 0 && getBundles();
+          tempArray = tempArray.reverse();
+          setBundlesDataKeyState(tempArray);
+          tempArray.length > 0 && getBundles(undefined, undefined, tempArray);
         },
         {
           onlyOnce: true,
@@ -114,12 +113,9 @@ const Bundle = () => {
   const getBundles = (
     currentPage = currentPageState,
     pageDataSize = pageDataSizeState,
-    bundlesDataKeys
+    bundlesDataKeys = bundlesDataKeyState
   ) => {
     try {
-      if (!bundlesDataKeys) {
-        bundlesDataKeys = bundleDataKeyRef.current;
-      }
       setLoading(true);
       const start = bundlesDataKeys[(currentPage - 1) * pageDataSize];
       if (!start) {
@@ -225,6 +221,7 @@ const Bundle = () => {
         />
       )}
       <Modal
+        className='admin-modal'
         title='Are you sure you want to delete this Bundle ?'
         visible={deleteConfirmModalVisible}
         onOk={handleDeleteBundle}

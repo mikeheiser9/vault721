@@ -2,9 +2,10 @@ import { Button, Col, DatePicker, Form, Input, Select, TimePicker } from 'antd';
 import { useEffect, useState } from 'react';
 import { fetchVaultCollectionFromEvent } from '../../../src/services/event';
 import { fetchAllNFT } from '../../../src/services/nft';
-const BundleForm = () => {
+const BundleForm = ({ formRef }) => {
   const [collectionArrayState, setCollectionArrayState] = useState([]);
   const [nftObjState, setNftObjState] = useState([]);
+  const [countTotalReservePrice, setCountTotalReservePrice] = useState(true);
   useEffect(() => {
     fetchCollectionCF();
   }, []);
@@ -19,8 +20,8 @@ const BundleForm = () => {
       console.log('error', err?.message);
     }
   };
-
   const { Option } = Select;
+
   return (
     <>
       <Form.Item
@@ -37,6 +38,17 @@ const BundleForm = () => {
           allowClear
           style={{ width: '100%' }}
           placeholder='Select NFT'
+          onChange={(e) => {
+            if (formRef && countTotalReservePrice) {
+              let totalReservePrice = 0;
+              e.map((key) => {
+                totalReservePrice += nftObjState[key].reserve_price;
+              });
+              formRef.setFieldsValue({
+                bundle_reserve_price: totalReservePrice.toFixed(2),
+              });
+            }
+          }}
         >
           {Object.keys(nftObjState).map((key, index) => (
             <Option
@@ -78,7 +90,7 @@ const BundleForm = () => {
           },
         ]}
       >
-        <Input allowClear />
+        <Input allowClear onChange={() => setCountTotalReservePrice(false)} />
       </Form.Item>
       <Form.Item name='bundle_description' label='Bundle Description'>
         <Input.TextArea allowClear />

@@ -1,5 +1,5 @@
 import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
-import { isObject } from 'lodash';
+import { isArray, isObject } from 'lodash';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AuctionBidFeed from '../../components/AuctionBidFeed';
@@ -9,10 +9,7 @@ import PlaceBidButton from '../../components/PlaceBidButton';
 import VoneHeader from '../../components/VoneHeader';
 import VoneFooter from '../../components/VoneFooter';
 import { db } from '../../firebase';
-import {
-  fetchNFTByContractAddress,
-  fetchNFTByID,
-} from '../../src/services/nft';
+import { fetchNFTByID } from '../../src/services/nft';
 import {
   changeOwnerByIdAPI,
   setVaultDataIntoContractAPI,
@@ -32,6 +29,7 @@ const NftBundleDetail = (props) => {
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(true);
   const [nftBundleId, setNftBundleId] = useState(false);
+  const [nftBundleDataState, setNftBundleDataState] = useState({});
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
   const [approveVisible, setApproveVisible] = useState(false);
   const [claimBtnVisible, setClaimBtnVisible] = useState(false);
@@ -139,6 +137,8 @@ const NftBundleDetail = (props) => {
     try {
       setLoading(true);
       const nftBundleData = await fetchNftBundleById(id);
+      isObject(nftBundleData) &&
+        setNftBundleDataState(Object.values(nftBundleData)[0]);
       let nftPromiseArray = [];
       Object.keys(Object.values(nftBundleData)[0].nft_bundle).forEach(
         async (key) => {
@@ -183,6 +183,12 @@ const NftBundleDetail = (props) => {
   };
 
   const approveForAll = async () => {
+    //filet NFT's by owner
+    const filteredNftArray = nftArrayState.filter(
+      (nft) => nft.owner_wallet.toLowerCase() === address?.toLowerCase()
+    );
+    const tokenIds = filteredNftArray.map((nft) => nft.token_id);
+    const amounts = tokenIds.map(() => 1);
     const adminContractAddress =
       process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
     const nftVaultKey =
@@ -205,18 +211,26 @@ const NftBundleDetail = (props) => {
               erc1155,
               nftContractAddress
             );
+            // console.log(nftDataObj.token_id);
+            // console.log({ address });
+
+            vault721.methods
+              .exists(nftDataObj.token_id)
+              .call()
+              .then((res) => {
+                console.log({ res });
+              })
+              .catch((err) => {
+                console.log(err.message);
+              });
+            // return;
             vault721.methods
               .exists(nftDataObj.token_id)
               .call()
               .then((res) => {
                 if (!res) {
                   vault721.methods
-                    .mint(
-                      nftDataObj.owner_wallet,
-                      nftDataObj.token_id,
-                      1,
-                      '0x00'
-                    )
+                    .batchMint(address, [tokenIds], [amounts], '0x00')
                     .send({ from: nftDataObj.owner_wallet })
                     .then((res) => {
                       callApprovalForContract(
@@ -281,6 +295,7 @@ const NftBundleDetail = (props) => {
           nftVaultKey,
           bid_amount: winnerData.bid_amount,
           nftBundleId,
+          tableName: 'bundles',
         });
         if (data?.data?.response_type === 'success') {
           setApprovalLoading({
@@ -415,7 +430,6 @@ const NftBundleDetail = (props) => {
         const data = snapshot.val();
         if (data) {
           setClaimBtnVisible(true);
-          // setApproveVisible(false);
           setApprovalLoading({
             loading: true,
             message: 'Your transaction has been completed.',
@@ -514,38 +528,24 @@ const NftBundleDetail = (props) => {
                   />
                   <div className='auction-asset-detail-about'>
                     <h4>About</h4>
-                    <p>{nftDataObj.collection_description}</p>
+                    <p>{nftBundleDataState.bundle_description}</p>
                   </div>
                 </div>
                 <div className='col col-6'>
                   <div className='auction-asset-info-wrapper'>
                     <div className='auction-asset-info-title'>
-                      <h1
-                        title={`${nftDataObj.collection_name}#${nftDataObj.token_id}`}
-                      >{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
-                      <a
-                        href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
-                        target={'_blank'}
-                        rel='noreferrer'
-                        className='desc nft-page-link'
-                      >{`View on Etherscan >>`}</a>
+                      <h1>{nftBundleDataState.bundle_name}</h1>
                     </div>
                     <div className='auction-asset-collection'>
                       <label className='auction-asset-part-title'>
-                        Collection
+                        Collection(s)
                       </label>
-                      <p>{nftDataObj.collection_name}</p>
-                    </div>
-                    <div className='auction-asset-own-by'>
-                      <label className='auction-asset-part-title'>
-                        Owned By :
-                      </label>
-                      <a href='#!' className='nft-page-link'>
-                        {`${nftDataObj.owner_wallet}`.toLowerCase() ===
-                        `${address}`.toLowerCase()
-                          ? 'You'
-                          : nftDataObj.owner_wallet}
-                      </a>
+                      {Object.keys(nftBundleDataState.collections).map(
+                        (collection, index) => (
+                          <p key={index}>{collection}</p>
+                        )
+                      )}
+                      {/* <p>{nftDataObj.collection_name}</p> */}
                     </div>
                     {nftDataObj && eventDetail && nftBundleId && (
                       <NftBidTrack
@@ -568,7 +568,19 @@ const NftBundleDetail = (props) => {
                             liveAuctionStage={auctionStage}
                           />
                         )}
-                        {auctionStage &&
+                        {auctionStage && auctionStage !== 'AUCTION_ENDED' && (
+                          <PlaceBidButton
+                            eventAuctionStart={eventDetail?.event_auction_start}
+                            eventAuctionEnd={eventDetail?.event_auction_end}
+                            nftDataObj={nftBundleDataState}
+                            address={address}
+                            nftId={nftBundleId}
+                            bidData={bidData}
+                            walletAmount={walletAmount}
+                            tableName='bundles'
+                          />
+                        )}
+                        {/* {auctionStage &&
                           auctionStage !== 'AUCTION_ENDED' &&
                           nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() !==
@@ -584,8 +596,28 @@ const NftBundleDetail = (props) => {
                               bidData={bidData}
                               walletAmount={walletAmount}
                             />
+                          )} */}
+                        {isArray(nftArrayState) &&
+                          nftArrayState.find(
+                            (nft) =>
+                              nft.owner_wallet.toLowerCase() ===
+                              address?.toLowerCase()
+                          ) &&
+                          approveVisible && (
+                            <div className='btn-wrapper'>
+                              <button
+                                onClick={() => approveForAll()}
+                                disabled={approvalLoading.loading}
+                                className={`${
+                                  approvalLoading.loading && 'disable-approval'
+                                }`}
+                              >
+                                Approve Sale of Your NFT
+                              </button>
+                              <p>{approvalLoading.message}</p>
+                            </div>
                           )}
-                        {nftDataObj &&
+                        {/* {nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() ===
                             address?.toLowerCase() &&
                           approveVisible &&
@@ -602,13 +634,12 @@ const NftBundleDetail = (props) => {
                               </button>
                               <p>{approvalLoading.message}</p>
                             </div>
-                          )}
+                          )} */}
                         {claimBtnVisible &&
                           nftDataObj &&
                           winnerData &&
                           winnerData.bidder_wallet?.toLowerCase() ===
-                            address?.toLowerCase() &&
-                          contractAddress && (
+                            address?.toLowerCase() && (
                             <div className='btn-wrapper'>
                               <button
                                 onClick={() => claimNFTFunc()}

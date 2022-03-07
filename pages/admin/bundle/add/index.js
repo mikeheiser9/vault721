@@ -15,9 +15,12 @@ import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
 import BundleForm from '../../../../components/admin/bundle/BundleForm';
+
 const AddBundle = () => {
   const router = useRouter();
   const [submitLoader, setSubmitLoader] = useState(false);
+
+  const [formRef] = Form.useForm();
   //submit bundle
   const handleSubmitForm = async (values) => {
     try {
@@ -97,8 +100,12 @@ const AddBundle = () => {
       <Card>
         <Row>
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
-            <Form onFinish={handleSubmitForm} className='reportForm'>
-              <BundleForm />
+            <Form
+              form={formRef}
+              onFinish={handleSubmitForm}
+              className='reportForm'
+            >
+              <BundleForm formRef={formRef} />
               <Row>
                 <Col>
                   <Button

@@ -30,8 +30,7 @@ const Event = () => {
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
-  const eventDataKeyRef = useRef();
-  eventDataKeyRef.current = eventsDataKeyState;
+
   const columns = [
     {
       title: 'No',
@@ -107,8 +106,9 @@ const Event = () => {
           snapshot.forEach(function (childSnapshot) {
             tempArray.push(childSnapshot.key);
           });
-          setEventsDataKeyState(tempArray.reverse());
-          tempArray.length > 0 && getEvents();
+          tempArray = tempArray.reverse();
+          setEventsDataKeyState(tempArray);
+          tempArray.length > 0 && getEvents(undefined, undefined, tempArray);
         },
         {
           onlyOnce: true,
@@ -124,12 +124,9 @@ const Event = () => {
   const getEvents = (
     currentPage = currentPageState,
     pageDataSize = pageDataSizeState,
-    eventsDataKeys
+    eventsDataKeys = eventsDataKeyState
   ) => {
     try {
-      if (!eventsDataKeys) {
-        eventsDataKeys = eventDataKeyRef.current;
-      }
       setLoading(true);
       const start = eventsDataKeys[(currentPage - 1) * pageDataSize];
       if (!start) {
@@ -241,6 +238,7 @@ const Event = () => {
         />
       )}
       <Modal
+        className='admin-modal'
         title='Are you sure you want to delete this Event ?'
         visible={deleteConfirmModalVisible}
         onOk={handleDeleteEvent}

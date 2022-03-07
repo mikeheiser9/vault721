@@ -40,11 +40,11 @@ const AddNFT = () => {
       onValue(
         nftRef,
         async (snapshot) => {
-          const data = snapshot.exists();
+          const data = snapshot.val();
           let filteredData;
           if (isObject(data)) {
             filteredData = Object.values(data).filter(
-              (value) => value.token_id == id
+              (value) => value.token_id == tokenId
             );
           }
           if (filteredData) {
@@ -104,8 +104,6 @@ const AddNFT = () => {
 
   const handleSubmitForm = async (values) => {
     setSubmitLoader(true);
-    const adminContractAddress =
-      process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
     let created = serverTimestamp();
     const {
       artist_name,
@@ -129,7 +127,7 @@ const AddNFT = () => {
     const url = nftDataFromOpensea?.animation_original_url
       ? nftDataFromOpensea.animation_original_url
       : nftDataFromOpensea.image_thumbnail_url;
-    const newUrl = url.split('=')[0] + '=s600';
+    const newUrl = url ? url.split('=')[0] + '=s600' : '';
     const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
     try {
       const nftRef = await ref(db, 'nft-data');
@@ -143,7 +141,7 @@ const AddNFT = () => {
         starting_bid: parseFloat(starting_bid),
         reserve_price: parseFloat(reserve_price),
         created,
-        type: type,
+        type: type ?? '',
         url: newUrl,
         floor_price,
         is_sold: false,

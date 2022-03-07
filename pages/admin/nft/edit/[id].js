@@ -60,8 +60,8 @@ const EditNFT = () => {
       // floor_price,
       ...(active_bids && { active_bids }),
       ...(floor_price && { floor_price }),
-      type,
-      url,
+      type: type ?? '',
+      url: url ?? '',
       ...(contractType && { contractType }),
     };
     try {

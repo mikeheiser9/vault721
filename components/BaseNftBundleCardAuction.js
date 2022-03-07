@@ -45,16 +45,22 @@ export default function BaseSoldNftBundleCardAuction(props) {
   };
 
   const settings = {
+    appendDots: (dots) => (
+      <div
+        onClick={(e) => {
+          setAutoplayCarousel(false);
+          e.preventDefault();
+        }}
+      >
+        <ul style={{ margin: '0px' }}> {dots} </ul>
+      </div>
+    ),
     customPaging: (i) => (
       <div
         style={{
           width: '30px',
           backgroundColor: '#ddd',
           border: '1px blue solid',
-        }}
-        onClick={(e) => {
-          setAutoplayCarousel(false);
-          e.preventDefault();
         }}
       >
         {i + 1}
@@ -88,7 +94,11 @@ export default function BaseSoldNftBundleCardAuction(props) {
                   </div>
                 </div>
               ) : (
-                <Carousel {...settings} autoplay={autoplayCarousel}>
+                <Carousel
+                  {...settings}
+                  autoplay={autoplayCarousel}
+                  dotPosition={'bottom'}
+                >
                   {nftArrayState.map((nft, index) => (
                     <div className='auction-asset-wrapper' key={index}>
                       {nft.type === 'video/mp4' || nft.type === 'video/mov' ? (
@@ -109,12 +119,12 @@ export default function BaseSoldNftBundleCardAuction(props) {
               <div className='auction-asset-details'>
                 <p>{bundle_name}</p>
               </div>
-              <div
+              {/* <div
                 className='prevent-footer'
                 onClick={(e) => {
                   e.preventDefault();
                 }}
-              ></div>
+              ></div> */} 
             </div>
           </div>
         </div>

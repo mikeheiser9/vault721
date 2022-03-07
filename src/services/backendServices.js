@@ -1,10 +1,16 @@
 import axios from 'axios';
 const API_URI = process.env.NEXT_PUBLIC_API_URL;
-export const placeBidByIdAPI = (nftId, bidValue, ownerWalletAddress) => {
+export const placeBidByIdAPI = (
+  nftId,
+  bidValue,
+  ownerWalletAddress,
+  tableName
+) => {
   try {
     const response = axios.post(`${API_URI}placeBid/${nftId}`, {
       bid_amount: bidValue,
       bidder_wallet: ownerWalletAddress,
+      tableName: tableName,
     });
     return response;
   } catch (err) {

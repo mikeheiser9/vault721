@@ -45,54 +45,38 @@ const NftBidTrack = ({
           );
           onValue(nftRef1, async (snapshot) => {
             let data = snapshot.val();
-            let bidAmount = 0;
-            if (isObject(data)) {
-              bidAmount = Object.values(data)[0].bid_amount;
-            }
-            if (bidAmount < nftDataObj.reserve_price) {
+            if (!data) {
               setBidState({
-                value: bidAmount,
-                stage: 'Current bid',
+                value: 0,
+                stage: 'There is no bids yet!',
               });
-              // setBidState({
-              //   value: bidAmount,
-              //   stage: 'Current bid -- Reserve price not met!',
-              // });
-            } else if (bidAmount) {
-              setBidState({
-                value: bidAmount,
-                stage: 'Current bid ',
-              });
-              // setBidState({
-              //   value: bidAmount,
-              //   stage: 'Current bid -- Reserve price met!',
-              // });
             } else {
-              setBidState({
-                value: nftDataObj.starting_bid,
-                stage: 'Current bid',
-              });
-              // setBidState({
-              //   value: nftDataObj.starting_bid,
-              //   stage: 'Current bid -- Reserve price not met!',
-              // });
+              let bidAmount = 0;
+              if (isObject(data)) {
+                bidAmount = Object.values(data)[0].bid_amount;
+              }
+              if (bidAmount < nftDataObj.reserve_price) {
+                setBidState({
+                  value: bidAmount,
+                  stage: 'Current bid',
+                });
+              } else if (bidAmount) {
+                setBidState({
+                  value: bidAmount,
+                  stage: 'Current bid ',
+                });
+              } else {
+                setBidState({
+                  value: nftDataObj.starting_bid,
+                  stage: 'Current bid',
+                });
+              }
             }
           });
         } catch (err) {
           console.log(err.message);
         }
       }
-      // const bid = bidTrackerFunc(
-      //   nftDataObj.auction_start,
-      //   nftDataObj.auction_end,
-      //   nftDataObj
-      // );
-
-      // if (bid.stage === 5) {
-      //   getNftData(bid);
-      // }
-      // bid.stage = onlyNftBidTitleByStage[bid.stage];
-      // setBidState(bid);
     }
     return () => {
       clearInterval(auctionInterval);
@@ -123,34 +107,33 @@ const NftBidTrack = ({
         nftRef1,
         async (snapshot) => {
           let data = snapshot.val();
-          let bidAmount = 0;
-          if (isObject(data)) {
-            bidAmount = Object.values(data)[0].bid_amount;
-          }
-          if (bidAmount < nftDataObj.reserve_price) {
+          if (!data) {
             setBidState({
-              value: bidAmount,
-              stage: 'Highest Bid',
+              value: 0,
+              stage: 'Auction has ended! & There is no bids yet!',
             });
-            // setBidState({
-            //   value: bidAmount,
-            //   stage: 'Highest Bid -- Reserve price not met!',
-            // });
-          } else if (bidAmount) {
-            setBidState({
-              value: bidAmount,
-              stage: 'Highest Bid',
-            });
-            // setBidState({
-            //   value: bidAmount,
-            //   stage: 'Highest Bid -- Reserve price  met!',
-            // });
-            checkNftSoldOrNot(nftId, bidAmount);
           } else {
-            setBidState({
-              value: nftDataObj.starting_bid,
-              stage: 'Starting Bid',
-            });
+            let bidAmount = 0;
+            if (isObject(data)) {
+              bidAmount = Object.values(data)[0].bid_amount;
+            }
+            if (bidAmount < nftDataObj.reserve_price) {
+              setBidState({
+                value: bidAmount,
+                stage: 'Highest Bid',
+              });
+            } else if (bidAmount) {
+              setBidState({
+                value: bidAmount,
+                stage: 'Highest Bid',
+              });
+              checkNftSoldOrNot(nftId, bidAmount);
+            } else {
+              setBidState({
+                value: nftDataObj.starting_bid,
+                stage: 'Starting Bid',
+              });
+            }
           }
         },
         {
@@ -175,7 +158,7 @@ const NftBidTrack = ({
           {liveEthPriceInDollar && bidState?.value ? (
             <p>{`$${(liveEthPriceInDollar * bidState.value).toFixed(2)}`}</p>
           ) : (
-            <p>0</p>
+            ''
           )}
         </div>
       )}

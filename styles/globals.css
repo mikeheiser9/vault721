@@ -96,9 +96,8 @@ span {
 .auction-bundle-card .auction-card {
   position: relative;
 }
-.auction-bundle-card .slick-dots {
-  bottom: 9px;
-  z-index: 999;
+.auction-bundle-card .slick-dots ul {
+  padding: 0;
 }
 .auction-bundle-card .slick-dots li {
   width: 13px !important;
