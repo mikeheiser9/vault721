@@ -570,81 +570,122 @@ const NftDetail = (props) => {
               vault721Abi,
               adminContractAddress
             );
-            const nftVaultKey =
-              `${contractAddress}_${nftDataObj.token_id}_${nftDataObj.owner_wallet}_${winnerData.bidder_wallet}`.toLowerCase();
+            let type = '';
             if (nftDataObj.contractType === 'ERC1155') {
-              vault721.methods
-                .claimERC1155(
-                  nftVaultKey,
-                  contractAddress,
-                  nftDataObj.owner_wallet,
-                  1,
-                  nftDataObj.token_id,
-                  '0x00'
-                )
-                .send({
-                  from: winnerData.bidder_wallet,
-                  value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
-                })
-                .then(async (res) => {
-                  const response = await changeOwnerByIdAPI(
-                    nftId,
-                    winnerData.bidder_wallet
-                  );
-                  if (response.data.response_type === 'success') {
-                    setApprovalLoading({
-                      loading: true,
-                      message: 'Your transaction has been completed.',
-                    });
-                  } else {
-                    throw new Error();
-                  }
-                })
-                .catch((err) => {
-                  console.log(err.message);
-                  setApprovalLoading({
-                    loading: false,
-                    message: 'Your transaction has been failed try again.',
-                  });
-                });
+              type = '1155';
             } else {
-              console.log('ERC721');
-              const nftVaultKey =
-                `${contractAddress}_${nftDataObj.token_id}_${nftDataObj.owner_wallet}_${winnerData.bidder_wallet}`.toLowerCase();
-              vault721.methods
-                .claimERC721(
-                  nftVaultKey,
-                  contractAddress,
-                  nftDataObj.owner_wallet,
-                  nftDataObj.token_id
-                )
-                .send({
-                  from: winnerData.bidder_wallet,
-                  value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
-                })
-                .then(async (res) => {
-                  console.log(res);
-                  const response = await changeOwnerByIdAPI(
-                    nftId,
-                    winnerData.bidder_wallet
-                  );
-                  if (response.data.response_type === 'success') {
-                    setApprovalLoading({
-                      loading: true,
-                      message: 'Your transaction has been completed.',
-                    });
-                  } else {
-                    throw new Error();
-                  }
-                })
-                .catch((err) => {
-                  console.log(err.message);
-                  setApprovalLoading({
-                    loading: false,
-                    message: 'Your transaction has been failed try again.',
-                  });
-                });
+              type = '721';
             }
+            vault721.methods
+              .claimBundle(
+                [contractAddress],
+                nftDataObj.owner_wallet,
+                [[nftDataObj.token_id]],
+                [type],
+                [[1]],
+                '0x00',
+                2
+              )
+              .send({
+                from: winnerData.bidder_wallet,
+                value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
+              })
+              .then(async (res) => {
+                const response = await changeOwnerByIdAPI(
+                  nftBundleId,
+                  winnerData.bidder_wallet
+                );
+                if (response.data.response_type === 'success') {
+                  setApprovalLoading({
+                    loading: true,
+                    message: 'Your transaction has been completed.',
+                  });
+                } else {
+                  throw new Error();
+                }
+              })
+              .catch((err) => {
+                console.log(err.message);
+                setApprovalLoading({
+                  loading: false,
+                  message: 'Your transaction has been failed try again.',
+                });
+              });
+            // const nftVaultKey =
+            //   `${contractAddress}_${nftDataObj.token_id}_${nftDataObj.owner_wallet}_${winnerData.bidder_wallet}`.toLowerCase();
+            // if (nftDataObj.contractType === 'ERC1155') {
+            //   vault721.methods
+            //     .claimERC1155(
+            //       nftVaultKey,
+            //       contractAddress,
+            //       nftDataObj.owner_wallet,
+            //       1,
+            //       nftDataObj.token_id,
+            //       '0x00'
+            //     )
+            //     .send({
+            //       from: winnerData.bidder_wallet,
+            //       value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
+            //     })
+            //     .then(async (res) => {
+            //       const response = await changeOwnerByIdAPI(
+            //         nftId,
+            //         winnerData.bidder_wallet
+            //       );
+            //       if (response.data.response_type === 'success') {
+            //         setApprovalLoading({
+            //           loading: true,
+            //           message: 'Your transaction has been completed.',
+            //         });
+            //       } else {
+            //         throw new Error();
+            //       }
+            //     })
+            //     .catch((err) => {
+            //       console.log(err.message);
+            //       setApprovalLoading({
+            //         loading: false,
+            //         message: 'Your transaction has been failed try again.',
+            //       });
+            //     });
+            // } else {
+            //   console.log('ERC721');
+            //   const nftVaultKey =
+            //     `${contractAddress}_${nftDataObj.token_id}_${nftDataObj.owner_wallet}_${winnerData.bidder_wallet}`.toLowerCase();
+            //   vault721.methods
+            //     .claimERC721(
+            //       nftVaultKey,
+            //       contractAddress,
+            //       nftDataObj.owner_wallet,
+            //       nftDataObj.token_id
+            //     )
+            //     .send({
+            //       from: winnerData.bidder_wallet,
+            //       value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
+            //     })
+            //     .then(async (res) => {
+            //       console.log(res);
+            //       const response = await changeOwnerByIdAPI(
+            //         nftId,
+            //         winnerData.bidder_wallet
+            //       );
+            //       if (response.data.response_type === 'success') {
+            //         setApprovalLoading({
+            //           loading: true,
+            //           message: 'Your transaction has been completed.',
+            //         });
+            //       } else {
+            //         throw new Error();
+            //       }
+            //     })
+            //     .catch((err) => {
+            //       console.log(err.message);
+            //       setApprovalLoading({
+            //         loading: false,
+            //         message: 'Your transaction has been failed try again.',
+            //       });
+            //     });
+            // }
           }
         } else {
           // Handle the case where the user doesn't have Metamask installed

@@ -106,7 +106,7 @@ const AddBundle = () => {
               onFinish={handleSubmitForm}
               className='reportForm'
             >
-              <BundleForm formRef={formRef} />
+              <BundleForm formRef={formRef} initialValue={'false'} />
               <Row>
                 <Col>
                   <Button

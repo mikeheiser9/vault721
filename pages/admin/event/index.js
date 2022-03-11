@@ -1,7 +1,7 @@
 import { Table, Space, Pagination, Button } from 'antd';
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/router';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { openNotificationWithIcon } from '../../../src/utils/helper';
 import Modal from 'antd/lib/modal/Modal';
 import {
@@ -30,6 +30,14 @@ const Event = () => {
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
+
+  useEffect(() => {
+    if (eventsDataState.length === 0 && currentPageState > 1) {
+      setCurrentPageState(currentPageState - 1);
+      setTotalEventDataCountState(eventsDataKeyState.length);
+      getEvents(currentPageState - 1);
+    }
+  }, [eventsDataState]);
 
   const columns = [
     {
@@ -190,6 +198,7 @@ const Event = () => {
           (key) => key !== eventIdToBeDeleted
         );
         setEventsDataKeyState(tempEventsDataKeys);
+        setTotalEventDataCountState(tempEventsDataKeys.length);
         getEvents(undefined, undefined, tempEventsDataKeys);
         setDeleteLoader(false);
         setDeleteConfirmModalVisible(false);

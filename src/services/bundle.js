@@ -8,6 +8,7 @@ import {
   orderByKey,
 } from 'firebase/database';
 import { db } from '../../firebase';
+import { isObject } from 'lodash';
 //fetch nft bundle by event name
 export const fetchNftBundleByEventName = async (event_name) => {
   const data = await fetchEventByEventName(event_name);
@@ -69,6 +70,31 @@ export const fetchNftBundleById = async (id) => {
         (snapshot) => {
           const data = snapshot.val();
           return res(data);
+        },
+        {
+          onlyOnce: true,
+        }
+      );
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+//fetch All nft bundle
+export const fetchAllNftBundle = async () => {
+  const nftBundleRef = ref(db, 'bundles');
+  return new Promise((res, rej) => {
+    try {
+      onValue(
+        nftBundleRef,
+        (snapshot) => {
+          const data = snapshot.val();
+          if (isObject(data)) {
+            return res(data);
+          } else {
+            return res({});
+          }
         },
         {
           onlyOnce: true,

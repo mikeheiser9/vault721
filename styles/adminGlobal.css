@@ -48,6 +48,12 @@
   right: -21px;
 }
 
+/* CSS For Show Per Page Item span tag 11-03-2022 */
+.ant-select-selection-item {
+  color: #000;
+}
+/* END */
+
 .admin-main-container .ant-select-multiple .ant-select-selection-item-content {
   color: #000;
 }
