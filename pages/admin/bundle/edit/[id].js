@@ -143,7 +143,7 @@ const EditBundle = () => {
                   onFinish={handleSubmitForm}
                   className='reportForm'
                 >
-                  <BundleForm />
+                  <BundleForm initialValue={initialValue} />
                   <Row>
                     <Col>
                       <Button

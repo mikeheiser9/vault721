@@ -2,13 +2,15 @@ import { Button, Col, DatePicker, Form, Input, Select, TimePicker } from 'antd';
 import { useEffect, useState } from 'react';
 import { fetchVaultCollectionFromEvent } from '../../../src/services/event';
 import { fetchAllNFT } from '../../../src/services/nft';
-const BundleForm = ({ formRef }) => {
+const BundleForm = ({ formRef, initialValue }) => {
   const [collectionArrayState, setCollectionArrayState] = useState([]);
   const [nftObjState, setNftObjState] = useState([]);
   const [countTotalReservePrice, setCountTotalReservePrice] = useState(true);
+  const [nftWithSameOwnerData, setNftWithSameOwnerData] = useState(null);
+
   useEffect(() => {
-    fetchCollectionCF();
-  }, []);
+    initialValue && fetchCollectionCF();
+  }, [initialValue]);
 
   const fetchCollectionCF = async () => {
     try {
@@ -16,8 +18,34 @@ const BundleForm = ({ formRef }) => {
       collectionData && setCollectionArrayState(collectionData);
       const nftData = await fetchAllNFT();
       nftData && setNftObjState(nftData);
+      if (initialValue !== 'false') {
+        filterNFTByOwner(nftData, initialValue.nft_bundle);
+      }
     } catch (err) {
       console.log('error', err?.message);
+    }
+  };
+
+  const filterNFTByOwner = (nftData, nftKey) => {
+    if (nftKey.length > 0 && !nftWithSameOwnerData) {
+      let nftWithSameOwner = {};
+      let singleNft;
+      Object.keys(nftData).forEach((key, index) => {
+        if (key === nftKey[0]) {
+          singleNft = nftData[key];
+        }
+      });
+      Object.keys(nftData).forEach((key, index) => {
+        if (nftData[key].owner_wallet === singleNft.owner_wallet) {
+          nftWithSameOwner[key] = {
+            ...nftWithSameOwner[key],
+            ...nftData[key],
+          };
+        }
+      });
+      nftWithSameOwner && setNftWithSameOwnerData(nftWithSameOwner);
+    } else if (nftKey.length === 0) {
+      setNftWithSameOwnerData(null);
     }
   };
   const { Option } = Select;
@@ -39,6 +67,7 @@ const BundleForm = ({ formRef }) => {
           style={{ width: '100%' }}
           placeholder='Select NFT'
           onChange={(e) => {
+            filterNFTByOwner(nftObjState, e);
             if (formRef && countTotalReservePrice) {
               let totalReservePrice = 0;
               e.map((key) => {
@@ -50,12 +79,25 @@ const BundleForm = ({ formRef }) => {
             }
           }}
         >
-          {Object.keys(nftObjState).map((key, index) => (
+          {nftWithSameOwnerData
+            ? Object.keys(nftWithSameOwnerData).map((key, index) => (
+                <Option
+                  key={index}
+                  value={key}
+                >{`${nftWithSameOwnerData[key].collection_name}--${nftWithSameOwnerData[key].token_id}`}</Option>
+              ))
+            : Object.keys(nftObjState).map((key, index) => (
+                <Option
+                  key={index}
+                  value={key}
+                >{`${nftObjState[key].collection_name}--${nftObjState[key].token_id}`}</Option>
+              ))}
+          {/* {Object.keys(nftObjState).map((key, index) => (
             <Option
               key={index}
               value={key}
             >{`${nftObjState[key].collection_name}--${nftObjState[key].token_id}`}</Option>
-          ))}
+          ))} */}
         </Select>
       </Form.Item>
       <Form.Item

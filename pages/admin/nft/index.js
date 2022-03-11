@@ -1,7 +1,7 @@
 import { Table, Space, Pagination, Button } from 'antd';
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/router';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { openNotificationWithIcon } from '../../../src/utils/helper';
 import Modal from 'antd/lib/modal/Modal';
 import {
@@ -17,6 +17,8 @@ import {
 } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
+import { fetchAllNftBundle } from '../../../src/services/bundle';
+import { isObject } from 'lodash';
 
 const Nft = () => {
   const router = useRouter();
@@ -33,6 +35,15 @@ const Nft = () => {
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
+  const [allBundleNFTData, setAllBundleNFTData] = useState([]);
+
+  useEffect(() => {
+    if (nftsDataState.length === 0 && currentPageState > 1) {
+      setCurrentPageState(currentPageState - 1);
+      setTotalNftDataCountState(nftsDataKeyState.length);
+      getNfts(currentPageState - 1);
+    }
+  }, [nftsDataState]);
   // const nftDataKeyRef = useRef();
   // nftDataKeyRef.current = nftsDataKeyState;
 
@@ -88,8 +99,24 @@ const Nft = () => {
 
   useLayoutEffect(() => {
     getAllNftCount();
+    getAllBundles();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const getAllBundles = async () => {
+    try {
+      let nftObjects = {};
+      const allBundleData = await fetchAllNftBundle();
+      if (allBundleData && isObject(allBundleData)) {
+        Object.values(allBundleData).map((e) => {
+          nftObjects = { ...nftObjects, ...e.nft_bundle };
+        });
+      }
+      nftObjects && setAllBundleNFTData(Object.values(nftObjects));
+    } catch (err) {
+      console.log('err', err.message);
+    }
+  };
 
   //get all NFT data count
   const getAllNftCount = () => {
@@ -184,15 +211,22 @@ const Nft = () => {
   const handleDeleteNft = async () => {
     if (nftIdToBeDeleted) {
       try {
+        if (allBundleNFTData && allBundleNFTData.includes(nftIdToBeDeleted)) {
+          setDeleteConfirmModalVisible(false);
+          openNotificationWithIcon('error', 'This NFT is attach to Bundle');
+          return;
+        }
         setDeleteLoader(true);
         await remove(ref(db, `nft-data/${nftIdToBeDeleted}`));
         let tempNftsDataKeys = nftsDataKeyState.filter(
           (key) => key !== nftIdToBeDeleted
         );
         setNftsDataKeyState(tempNftsDataKeys);
+        setTotalNftDataCountState(tempNftsDataKeys.length);
         getNfts(undefined, undefined, tempNftsDataKeys);
         setDeleteLoader(false);
         setDeleteConfirmModalVisible(false);
+        openNotificationWithIcon('success', 'Successfully deleted');
       } catch (err) {
         console.log('err', err.message);
         setDeleteLoader(false);
