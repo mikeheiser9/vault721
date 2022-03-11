@@ -16,11 +16,6 @@ export const isConnectedMetamask = () => {
   return new Promise(async (res, rej) => {
     try {
       let testWeb3;
-      // if (window.ethereum) {
-      //   testWeb3 = new Web3(window.ethereum);
-      // } else if (window.web3) {
-      //   testWeb3 = new Web3(window.web3.currentProvider);
-      // }
       testWeb3 = await detectEthereumProvider();
       if (testWeb3) {
         testWeb3 = new Web3(window.ethereum);

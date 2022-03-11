@@ -33,8 +33,8 @@ const AddNFT = () => {
       setLoadingDataFromOpensea(true);
       const nftRef = query(
         ref(db, 'nft-data'),
-        orderByChild('token_id'),
-        equalTo(tokenId)
+        orderByChild('contract_address'),
+        equalTo(contractAddress)
       );
 
       onValue(
@@ -47,7 +47,7 @@ const AddNFT = () => {
               (value) => value.token_id == tokenId
             );
           }
-          if (filteredData) {
+          if (filteredData?.length > 0) {
             openNotificationWithIcon('error', 'This nft already exist');
             setLoadingDataFromOpensea(false);
             return;
@@ -132,6 +132,7 @@ const AddNFT = () => {
     try {
       const nftRef = await ref(db, 'nft-data');
       const newNftRef = await push(nftRef, {
+        nft_type: 'single_nft',
         contract_address,
         token_id,
         collection_name,

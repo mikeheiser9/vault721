@@ -41,6 +41,7 @@ const EditBundle = () => {
       updates['/bundles/' + id] = {
         bundle_reserve_price,
         bundle_name,
+        nft_type: 'bundle_nft',
         ...(bundle_description
           ? { bundle_description }
           : { bundle_description: '' }),

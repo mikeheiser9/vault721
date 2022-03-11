@@ -22,12 +22,6 @@ export default function ButtonMetaMask(props) {
 
   async function handleWalletConnect() {
     let testWeb3;
-    // if (window.ethereum) {
-    //   testWeb3 = new Web3(window.ethereum);
-    // } else if (window.web3) {
-    //   testWeb3 = new Web3(window.web3.currentProvider);
-    // } else {
-    // }
 
     testWeb3 = await detectEthereumProvider();
     if (testWeb3) {
@@ -35,6 +29,7 @@ export default function ButtonMetaMask(props) {
       let id = await web3.eth.getChainId();
       props.setChainId(id);
       const accounts = await testWeb3.eth.getAccounts();
+
       if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
         setWalletAndStatus();
       } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
@@ -103,12 +98,7 @@ export default function ButtonMetaMask(props) {
         let testWeb3;
         testWeb3 = await detectEthereumProvider();
 
-        // if (window.ethereum) {
-        //   testWeb3 = new Web3(window.ethereum);
-        // } else if (window.web3) {
-        //   testWeb3 = new Web3(window.web3.currentProvider);
-        // }
-        if(testWeb3){
+        if (testWeb3) {
           testWeb3 = new Web3(window.ethereum);
           props.setChainId(web3.utils.hexToNumber(chainId));
           const accounts = await testWeb3.eth.getAccounts();
@@ -165,7 +155,8 @@ export default function ButtonMetaMask(props) {
       <a
         href='#'
         className='site-menu-link'
-        onClick={() => handleConnectWalletModal()}>
+        onClick={() => handleConnectWalletModal()}
+      >
         <div className={'primary-button'}>
           <span ref={statusRef}>
             {props.walletStatus === 'Connected' ? (
@@ -180,8 +171,16 @@ export default function ButtonMetaMask(props) {
                     <img src='../../images/down-arrow.png' alt='down-arrow' />
                   </span>
                 </span>
-                <ul className="mobile-header-styles" style={{display: `${showDisconnect ? 'block' : 'none'}`, position: 'absolute'}}>
-                  <li onClick={() => handleWalletDisconnect()}>Disconnect Wallet</li>
+                <ul
+                  className='mobile-header-styles'
+                  style={{
+                    display: `${showDisconnect ? 'block' : 'none'}`,
+                    position: 'absolute',
+                  }}
+                >
+                  <li onClick={() => handleWalletDisconnect()}>
+                    Disconnect Wallet
+                  </li>
                 </ul>
               </div>
             ) : (

@@ -45,6 +45,7 @@ const EditNFT = () => {
     const floor_price = nftData.floor_price;
     const updates = {};
     updates['/nft-data/' + id] = {
+      nft_type: 'single_nft',
       contract_address: contractAddress,
       token_id: tokenId,
       collection_name,
