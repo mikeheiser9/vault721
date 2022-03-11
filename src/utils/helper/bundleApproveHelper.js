@@ -151,7 +151,7 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
                     });
                     Promise.all(approveNFTPromiseArray)
                       .then((result) => {
-                        mainResolve(result);
+                        mainResolve({ result, filterByContract });
                       })
                       .catch((err) => {
                         console.log('error', err?.message);

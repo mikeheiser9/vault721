@@ -17,8 +17,6 @@ import {
 import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
 import Web3 from 'web3';
 import { vault721Abi } from '../../blockChainAssets/abi1/vault721';
-import { erc1155 } from '../../blockChainAssets/abi1/erc1155';
-import { erc721 } from '../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
 import { fetchNftBundleById } from '../../src/services/bundle';
 import { Pagination } from 'antd';
@@ -231,14 +229,18 @@ const NftBundleDetail = (props) => {
           bid_amount: winnerData.bid_amount,
           nftId: nftBundleId,
           tableName: 'bundles',
+          nftObjArray: approveResult.filterByContract,
         });
-        if (data) {
+        if (data.data.response_type === 'success') {
           setApprovalLoading({
             loading: true,
             message: 'Your transaction has been completed.',
           });
         } else {
-          throw new Error();
+          setApprovalLoading({
+            loading: false,
+            message: data.data.message,
+          });
         }
       } else {
         throw new Error();
@@ -554,7 +556,7 @@ const NftBundleDetail = (props) => {
                               <p>{approvalLoading.message}</p>
                             </div>
                           )}
-                        <div className='btn-wrapper'>
+                        {/* <div className='btn-wrapper'>
                           <button
                             onClick={() => approveForAll()}
                             disabled={approvalLoading.loading}
@@ -565,7 +567,7 @@ const NftBundleDetail = (props) => {
                             Approve Sale of Your NFT
                           </button>
                           <p>{approvalLoading.message}</p>
-                        </div>
+                        </div> */}
                         {/* {nftDataObj &&
                           nftDataObj.owner_wallet?.toLowerCase() ===
                             address?.toLowerCase() &&
