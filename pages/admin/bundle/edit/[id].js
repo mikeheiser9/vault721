@@ -102,10 +102,16 @@ const EditBundle = () => {
 
   const setFormDataFunc = (data) => {
     let tempInitialValue = {};
-    let { bundle_description, bundle_name, bundle_reserve_price } = data;
+    let {
+      bundle_description,
+      bundle_name,
+      bundle_reserve_price,
+      starting_bid,
+    } = data;
     tempInitialValue['bundle_description'] = bundle_description;
     tempInitialValue['bundle_name'] = bundle_name;
     tempInitialValue['bundle_reserve_price'] = bundle_reserve_price;
+    tempInitialValue['starting_bid'] = starting_bid;
 
     if (data?.collections && isObject(data?.collections)) {
       let tempCollections = Object.values(data?.collections);
