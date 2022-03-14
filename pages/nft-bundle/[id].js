@@ -11,6 +11,7 @@ import VoneFooter from '../../components/VoneFooter';
 import { db } from '../../firebase';
 import { fetchNFTByID } from '../../src/services/nft';
 import {
+  approveForSellByAdminAPI,
   changeOwnerByIdAPI,
   setVaultDataIntoContractAPI,
 } from '../../src/services/backendServices';
@@ -292,18 +293,20 @@ const NftBundleDetail = (props) => {
                 value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
               })
               .then(async (res) => {
-                const response = await changeOwnerByIdAPI(
-                  nftBundleId,
-                  winnerData.bidder_wallet
-                );
-                if (response.data.response_type === 'success') {
-                  setApprovalLoading({
-                    loading: true,
-                    message: 'Your transaction has been completed.',
-                  });
-                } else {
-                  throw new Error();
-                }
+                const temp = await approveForSellByAdminAPI();
+                console.log({ temp });
+                // const response = await changeOwnerByIdAPI(
+                //   nftBundleId,
+                //   winnerData.bidder_wallet
+                // );
+                // if (response.data.response_type === 'success') {
+                //   setApprovalLoading({
+                //     loading: true,
+                //     message: 'Your transaction has been completed.',
+                //   });
+                // } else {
+                //   throw new Error();
+                // }
               })
               .catch((err) => {
                 console.log(err.message);
