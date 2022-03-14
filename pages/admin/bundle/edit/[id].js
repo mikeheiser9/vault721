@@ -27,6 +27,7 @@ const EditBundle = () => {
       bundle_name,
       bundle_description,
       bundle_reserve_price,
+      starting_bid,
       nft_bundle,
     } = values;
 
@@ -35,18 +36,18 @@ const EditBundle = () => {
     try {
       const updates = {};
       const active_bids = nftBundleData?.active_bids;
-      const starting_bid = nftBundleData?.starting_bid;
+      // const starting_bid = nftBundleData?.starting_bid;
 
       const is_sold = nftBundleData.is_sold;
       updates['/bundles/' + id] = {
         bundle_reserve_price,
+        starting_bid,
         bundle_name,
         nft_type: 'bundle_nft',
         ...(bundle_description
           ? { bundle_description }
           : { bundle_description: '' }),
         ...(active_bids && { active_bids }),
-        ...(starting_bid && { starting_bid }),
         is_sold,
         created,
       };
