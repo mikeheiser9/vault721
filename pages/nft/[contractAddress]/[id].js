@@ -22,7 +22,7 @@ import { db } from '../../../firebase';
 import { fetchNFTByContractAddress } from '../../../src/services/nft';
 import {
   approveForSellByAdminAPI,
-  changeOwnerByIdAPI,
+  changeOwnerByIdsAPI,
   setVaultDataIntoContractAPI,
 } from '../../../src/services/backendServices';
 import {
@@ -317,12 +317,13 @@ const NftDetail = (props) => {
                 setTimeout(async () => {
                   const sellResponse = await approveForSellByAdminAPI(claimId);
                   if (sellResponse.data.response_type === 'success') {
-                    const response = await changeOwnerByIdAPI(
+                    const response = await changeOwnerByIdsAPI(
                       [nftId],
-                      winnerData.bidder_wallet
+                      winnerData.bidder_wallet,
+                      false
                     );
                     if (response.data.response_type === 'success') {
-                      setApprovalLoading({
+                      setClaimLoading({
                         loading: true,
                         message: 'Your transaction has been completed.',
                       });
@@ -332,14 +333,10 @@ const NftDetail = (props) => {
                     throw 'error';
                   }
                 }, 5000);
-                setClaimLoading({
-                  loading: true,
-                  message: 'Your transaction has been completed.',
-                });
               })
               .catch((err) => {
                 console.log(err.message);
-                setApprovalLoading({
+                setClaimLoading({
                   loading: false,
                   message: 'Your transaction has been failed try again.',
                 });

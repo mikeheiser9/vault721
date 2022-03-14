@@ -78,3 +78,13 @@ export const fetchVaultCollectionFromEvent = () => {
     }
   });
 };
+
+// add event API
+export const addEventAPI = (reqBody) => {
+  try {
+    const response = axios.post(`${API_URI}addEvent/`, reqBody);
+    return response;
+  } catch (err) {
+    rej(err.message);
+  }
+};

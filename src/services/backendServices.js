@@ -28,11 +28,12 @@ export const setIsApproveByOwnerAPI = (nftId) => {
 };
 
 // set change owner by id
-export const changeOwnerByIdAPI = (nftIds, owner_wallet) => {
+export const changeOwnerByIdsAPI = (nftIds, owner_wallet, bundleId) => {
   try {
     const response = axios.post(`${API_URI}setNftSoldAndOwnerByIds`, {
       owner_wallet,
       ids: nftIds,
+      bundleId,
     });
     return response;
   } catch (err) {

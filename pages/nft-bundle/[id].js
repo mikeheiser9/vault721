@@ -12,7 +12,7 @@ import { db } from '../../firebase';
 import { fetchNFTByID } from '../../src/services/nft';
 import {
   approveForSellByAdminAPI,
-  changeOwnerByIdAPI,
+  changeOwnerByIdsAPI,
   setVaultDataIntoContractAPI,
 } from '../../src/services/backendServices';
 import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
@@ -298,12 +298,13 @@ const NftBundleDetail = (props) => {
                   const sellResponse = await approveForSellByAdminAPI(claimId);
                   if (sellResponse.data.response_type === 'success') {
                     nftBundleDataState;
-                    const response = await changeOwnerByIdAPI(
+                    const response = await changeOwnerByIdsAPI(
                       Object.keys(nftBundleDataState.nft_bundle),
-                      winnerData.bidder_wallet
+                      winnerData.bidder_wallet,
+                      nftBundleId
                     );
                     if (response.data.response_type === 'success') {
-                      setApprovalLoading({
+                      setClaimLoading({
                         loading: true,
                         message: 'Your transaction has been completed.',
                       });
@@ -316,50 +317,13 @@ const NftBundleDetail = (props) => {
               })
               .catch((err) => {
                 console.log(err.message);
-                setApprovalLoading({
+                setClaimLoading({
                   loading: false,
                   message: 'Your transaction has been failed try again.',
                 });
               });
           }
         }
-      }
-    } catch (err) {
-      console.log(err.message);
-    }
-  };
-
-  const newApproveForSale = async () => {
-    try {
-      const adminContractAddress =
-        process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
-      if (address) {
-        if (typeof web3 !== 'undefined') {
-          const web3js = new Web3(web3.currentProvider);
-          const accounts = await ethereum.request({
-            method: 'eth_requestAccounts',
-          });
-          let account = accounts[0];
-          if (account) {
-            const vault721 = new web3js.eth.Contract(
-              vault721Abi,
-              adminContractAddress
-            );
-            vault721.methods
-              .newApproveSale(2)
-              .send({
-                from: account,
-              })
-              .then(async (res) => {
-                console.log({ res });
-              })
-              .catch((err) => {
-                console.log(err.message);
-              });
-          }
-        }
-      } else {
-        console.log('please connect metamask');
       }
     } catch (err) {
       console.log(err.message);
@@ -474,7 +438,17 @@ const NftBundleDetail = (props) => {
                           <p key={index}>{collection}</p>
                         )
                       )}
-                      {/* <p>{nftDataObj.collection_name}</p> */}
+                    </div>
+                    <div className='auction-asset-own-by'>
+                      <label className='auction-asset-part-title'>
+                        Owned By :
+                      </label>
+                      <a href='#!' className='nft-page-link'>
+                        {`${nftDataObj.owner_wallet}`.toLowerCase() ===
+                        `${address}`.toLowerCase()
+                          ? 'You'
+                          : nftDataObj.owner_wallet}
+                      </a>
                     </div>
                     {nftDataObj && eventDetail && nftBundleId && (
                       <NftBidTrack
@@ -539,13 +513,6 @@ const NftBundleDetail = (props) => {
                               <p>{approvalLoading.message}</p>
                             </div>
                           )}
-
-                        {/* <div className='btn-wrapper'>
-                          <button onClick={() => newApproveForSale()}>
-                            NewApproveForSale
-                          </button>
-                        </div> */}
-
                         {claimBtnVisible &&
                           nftDataObj &&
                           winnerData &&
