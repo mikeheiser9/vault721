@@ -1,26 +1,57 @@
 import { Button, Col, DatePicker, Form, Input, Select, TimePicker } from 'antd';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { fetchVaultCollectionFromEvent } from '../../../src/services/event';
 import { fetchAllNFT } from '../../../src/services/nft';
+import { fetchAllNftBundle } from '../../../src/services/bundle';
+
 const BundleForm = ({ formRef, initialValue }) => {
   const [collectionArrayState, setCollectionArrayState] = useState([]);
   const [nftObjState, setNftObjState] = useState([]);
   const [countTotalReservePrice, setCountTotalReservePrice] = useState(true);
   const [nftWithSameOwnerData, setNftWithSameOwnerData] = useState(null);
+  const [bundleData, setBundleData] = useState(false);
+
+  // const bundleData = useMemo(async () => {
+  //   const data = await fetchAllNftBundle();
+  //   console.log(data);
+  //   return data ? Object.values(data) : [];
+  // }, []);
 
   useEffect(() => {
-    initialValue && fetchCollectionCF();
+    initialValue && getAllNftBundle();
+    // initialValue && fetchCollectionCF();
   }, [initialValue]);
 
-  const fetchCollectionCF = async () => {
+  const getAllNftBundle = async () => {
+    const data = await fetchAllNftBundle();
+    const nftsIncludeInBundle = [];
+    Object.values(data).map((d) => {
+      nftsIncludeInBundle.push(...Object.values(d.nft_bundle));
+    });
+    fetchCollectionCF(Object.values(nftsIncludeInBundle));
+  };
+
+  const fetchCollectionCF = async (nftsIncludeInBundle) => {
     try {
       const collectionData = await fetchVaultCollectionFromEvent();
       collectionData && setCollectionArrayState(collectionData);
       const nftData = await fetchAllNFT();
-      nftData && setNftObjState(nftData);
+      let notAssignNFTS = {};
+      Object.keys(nftData).forEach((n) => {
+        if (!nftsIncludeInBundle.includes(n)) {
+          notAssignNFTS[n] = nftData[n];
+        }
+      });
       if (initialValue !== 'false') {
-        filterNFTByOwner(nftData, initialValue.nft_bundle);
+        Object.keys(nftData).forEach((n) => {
+          if (initialValue?.nft_bundle.includes(n)) {
+            notAssignNFTS[n] = nftData[n];
+          }
+        });
+        // console.log();
+        filterNFTByOwner(notAssignNFTS, initialValue.nft_bundle);
       }
+      notAssignNFTS && setNftObjState(notAssignNFTS);
     } catch (err) {
       console.log('error', err?.message);
     }
@@ -36,7 +67,10 @@ const BundleForm = ({ formRef, initialValue }) => {
         }
       });
       Object.keys(nftData).forEach((key, index) => {
-        if (nftData[key].owner_wallet === singleNft.owner_wallet) {
+        if (
+          nftData[key].owner_wallet.toLowerCase() ===
+          singleNft.owner_wallet.toLowerCase()
+        ) {
           nftWithSameOwner[key] = {
             ...nftWithSameOwner[key],
             ...nftData[key],
