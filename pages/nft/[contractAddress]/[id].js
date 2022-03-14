@@ -45,6 +45,7 @@ const NftDetail = (props) => {
   const [claimBtnVisible, setClaimBtnVisible] = useState(false);
   const [winnerData, setWinnerData] = useState(false);
   const [auctionStage, setAuctionStage] = useState('');
+  const [claimId, setClaimId] = useState(null);
   const [approvalLoading, setApprovalLoading] = useState({
     loading: false,
     message: '',
@@ -301,7 +302,7 @@ const NftDetail = (props) => {
                 [type],
                 [[1]],
                 '0x00',
-                2
+                claimId
               )
               .send({
                 from: winnerData.bidder_wallet,
@@ -348,10 +349,14 @@ const NftDetail = (props) => {
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data) {
-          //-------------------------------------------------
-          //--->>
+          const nftClaimIdRef = ref(db, `nft-data/${nftId}/claim_id`);
+          onValue(nftClaimIdRef, (snapshot) => {
+            const claimIdData = snapshot.val();
+            if (claimIdData) {
+              setClaimId(claimIdData);
+            }
+          });
           setClaimBtnVisible(true);
-          // setApproveVisible(false);
           setApprovalLoading({
             loading: true,
             message: 'Your transaction has been completed.',

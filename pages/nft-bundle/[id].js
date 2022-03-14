@@ -35,6 +35,7 @@ const NftBundleDetail = (props) => {
   const [claimBtnVisible, setClaimBtnVisible] = useState(false);
   const [winnerData, setWinnerData] = useState(false);
   const [auctionStage, setAuctionStage] = useState('');
+  const [claimId, setClaimId] = useState(null);
   const [approvalLoading, setApprovalLoading] = useState({
     loading: false,
     message: '',
@@ -286,7 +287,7 @@ const NftBundleDetail = (props) => {
                 typeArr,
                 quantityArr,
                 '0x00',
-                2
+                claimId
               )
               .send({
                 from: winnerData.bidder_wallet,
@@ -362,10 +363,17 @@ const NftBundleDetail = (props) => {
 
   const checkApprovedOrNot = async () => {
     try {
-      const nftRef = ref(db, `nft-data/${nftBundleId}/is_approved`);
+      const nftRef = ref(db, `bundles/${nftBundleId}/is_approved`);
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data) {
+          const nftClaimIdRef = ref(db, `bundles/${nftBundleId}/claim_id`);
+          onValue(nftClaimIdRef, (snapshot) => {
+            const claimIdData = snapshot.val();
+            if (claimIdData) {
+              setClaimId(claimIdData);
+            }
+          });
           setClaimBtnVisible(true);
           setApprovalLoading({
             loading: true,
@@ -380,7 +388,7 @@ const NftBundleDetail = (props) => {
 
   const checkSoldOrNot = () => {
     try {
-      const nftRef = ref(db, `nft-data/${nftBundleId}/is_sold`);
+      const nftRef = ref(db, `bundles/${nftBundleId}/is_sold`);
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data) {
