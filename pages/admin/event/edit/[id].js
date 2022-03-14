@@ -20,8 +20,18 @@ const EditEvent = () => {
   const [submitLoader, setSubmitLoader] = useState(false);
   const [loadingData, setLoadingData] = useState(false);
   const [initialValue, setInitialValue] = useState({});
+  const [eventsData, setEventsData] = useState(false);
 
   const handleSubmitForm = async (values) => {
+    let cronField;
+    if (
+      eventsData.event_auction_end_time_stamp.toString() ===
+      values.event_time_range[1].format('x')
+    ) {
+      cronField = true;
+    } else {
+      cronField = false;
+    }
     let { venue_name, event_name, event_description, venue_address } = values;
     let event_auction_start = values.event_time_range[0].format();
     let event_auction_end = values.event_time_range[1].format();
@@ -43,6 +53,7 @@ const EditEvent = () => {
         event_date,
         venue_name,
         event_name,
+        cron: cronField,
         event_description,
         venue_address,
         created,
@@ -77,6 +88,7 @@ const EditEvent = () => {
         const data = snapshot.val();
         if (data) {
           setFormDataFunc(data);
+          setEventsData(data);
           setLoadingData(false);
         }
       });

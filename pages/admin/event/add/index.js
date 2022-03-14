@@ -58,6 +58,7 @@ const AddEvent = () => {
               event_date,
               venue_name,
               event_name,
+              cron: false,
               event_description,
               venue_address,
               created,

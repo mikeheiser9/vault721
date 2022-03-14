@@ -45,6 +45,7 @@ const NftDetail = (props) => {
   const [claimBtnVisible, setClaimBtnVisible] = useState(false);
   const [winnerData, setWinnerData] = useState(false);
   const [auctionStage, setAuctionStage] = useState('');
+  const [claimId, setClaimId] = useState(null);
   const [approvalLoading, setApprovalLoading] = useState({
     loading: false,
     message: '',
@@ -53,268 +54,6 @@ const NftDetail = (props) => {
     loading: false,
     message: '',
   });
-
-  //---------------------------------------------------------------
-
-  const getEvents = () => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const eventDataRef = query(
-          ref(db, 'events'),
-          orderByChild('event_auction_end_time_stamp'),
-          startAt(new Date().getTime() - 60 * 60 * 1000),
-          endAt(new Date().getTime())
-        );
-        onValue(
-          eventDataRef,
-          async (snapshot) => {
-            const data = snapshot.val();
-            resolve(data);
-          },
-          {
-            onlyOnce: true,
-          }
-        );
-      } catch (err) {
-        reject(err.message);
-      }
-    });
-  };
-
-  const setEventCronIsDone = async (eventID) => {
-    try {
-      const eventCronRef = await ref(dbWrite, `${tableName}/${eventID}/cron`);
-      set(eventCronRef, true);
-    } catch (err) {
-      console.log('error', err.message);
-    }
-  };
-
-  useEffect(() => {
-    setInterval(async () => {
-      console.log('running a task every 5 second');
-      //fetch events are which end in last 1 hour
-      const eventDataByTime = await getEvents();
-      let filterEventsKeysArray = Object.keys(eventDataByTime).filter(
-        (key) => !eventDataByTime[key].cron
-      );
-      let filterEventArray = Object.values(eventDataByTime).filter(
-        (obj) => !obj.cron
-      );
-      isArray(filterEventsKeysArray) &&
-        filterEventsKeysArray.forEach((key) => {
-          setEventCronIsDone(key);
-        });
-      let allCollectionArray = [];
-
-      eventDataByTime &&
-        filterEventArray.map((obj) => {
-          Object.values(obj.vault_collections).map((name) => {
-            allCollectionArray = [
-              ...allCollectionArray,
-              {
-                collection_name: name.vault_collection_name,
-                eventEndTime: obj.event_auction_end_time_stamp,
-              },
-            ];
-          });
-        });
-      //get single & bundle nft promise
-      const getNFTsByEventPromiseArray = [];
-
-      //fetch single-bundle by collection
-      allCollectionArray &&
-        isArray(allCollectionArray) &&
-        allCollectionArray.map((collection) => {
-          if (collection.eventEndTime < new Date().getTime()) {
-            getNFTsByEventPromiseArray.push(
-              new Promise((resolve, reject) => {
-                try {
-                  const nftRef = query(
-                    ref(db, 'nft-data'),
-                    orderByChild(
-                      `vault_collections/${collection.collection_name}/vault_collection_name`
-                    ),
-                    equalTo(collection.collection_name)
-                  );
-                  onValue(
-                    nftRef,
-                    (snapshot) => {
-                      const data = snapshot.val();
-                      resolve(data);
-                    },
-                    {
-                      onlyOnce: true,
-                    }
-                  );
-                } catch (err) {
-                  reject(err);
-                }
-              })
-            );
-          }
-        });
-
-      //fetch nft-bundle by collection
-      allCollectionArray &&
-        isArray(allCollectionArray) &&
-        allCollectionArray.map((collection) => {
-          if (collection.eventEndTime < new Date().getTime()) {
-            getNFTsByEventPromiseArray.push(
-              new Promise((resolve, reject) => {
-                try {
-                  const nftRef = query(
-                    ref(db, 'bundles'),
-                    orderByChild(`collections/${collection.collection_name}`),
-                    equalTo(collection.collection_name)
-                  );
-                  onValue(
-                    nftRef,
-                    (snapshot) => {
-                      const data1 = snapshot.val();
-                      console.log({ data1 });
-                      resolve(data1);
-                    },
-                    {
-                      onlyOnce: true,
-                    }
-                  );
-                } catch (err) {
-                  reject(err);
-                }
-              })
-            );
-          }
-        });
-
-      //fetch all single & bundle nft
-      Promise.all(getNFTsByEventPromiseArray)
-        .then((res) => {
-          let allNftAndBundleNftArray = {};
-          isArray(res) &&
-            res.forEach((nftArray) => {
-              if (nftArray) {
-                allNftAndBundleNftArray = {
-                  ...allNftAndBundleNftArray,
-                  ...nftArray,
-                };
-              }
-            });
-
-          //remove duplicate value and store
-          let tempDuplicateRemoveObj = {};
-          Object.keys(allNftAndBundleNftArray).map((key) => {
-            if (!tempDuplicateRemoveObj[key]) {
-              tempDuplicateRemoveObj = {
-                ...tempDuplicateRemoveObj,
-                [key]: allNftAndBundleNftArray[key],
-              };
-            }
-          });
-
-          //store all nft & nft bundle array
-          let nftBundleArray = [];
-          let nftArray = [];
-
-          //differentiate bundle & nft
-          Object.keys(tempDuplicateRemoveObj).filter((key) => {
-            if (tempDuplicateRemoveObj[key].nft_type === 'bundle_nft') {
-              nftBundleArray.push({ ...tempDuplicateRemoveObj[key], key });
-            } else {
-              nftArray.push({ ...tempDuplicateRemoveObj[key], key });
-            }
-          });
-
-          //this filtered NFT's applicable for set highest bidder
-          let filteredNft = nftArray;
-          let filteredBundle = nftBundleArray;
-
-          //nft-bundle loop for set bundle highest bidder
-          nftBundleArray.forEach((nftBundle) => {
-            if (nftBundle.active_bids) {
-              const highestBidderObj = Object.values(
-                nftBundle.active_bids
-              ).reduce(function (prev, current) {
-                return prev.active_bids > current.active_bids ? prev : current;
-              });
-              //if bundle nft bid value met this reserve price then its nfts sell is canceled
-              if (
-                highestBidderObj.bid_amount >= nftBundle.bundle_reserve_price
-              ) {
-                //set highest bidder for bundle
-                setHighestBidForBundleFunc(
-                  nftBundle,
-                  highestBidderObj,
-                  'bundles'
-                );
-                filteredNft = filteredNft.filter(
-                  (nft) => !Object.keys(nftBundle.nft_bundle).includes(nft.key)
-                );
-              } else {
-                filteredBundle = filteredBundle.filter(
-                  (bundle) => !(nftBundle.key === bundle.key)
-                );
-              }
-            }
-          });
-          //
-          isArray(filteredNft) && setHighestBidderForSingleNftFunc(filteredNft);
-        })
-        .then((err) => {
-          console.log(err?.message ? err?.message : err);
-        });
-    }, 5000);
-  }, []);
-
-  //set highest bundle function
-  const setHighestBidForBundleFunc = async (
-    nftBundle,
-    highestBidderObj,
-    tableName
-  ) => {
-    try {
-      const winningBidRef = await ref(
-        dbWrite,
-        `${tableName}/` + nftBundle.key + '/winning_bid'
-      );
-      set(winningBidRef, {
-        bid_amount: highestBidderObj.bid_amount,
-        bidder_wallet: highestBidderObj.bidder_wallet,
-        timestamp: highestBidderObj.timestamp,
-      });
-    } catch (err) {
-      console.log('error', err.message);
-    }
-  };
-
-  //set highest bid for single nfts
-  const setHighestBidderForSingleNftFunc = (filteredNft) => {
-    try {
-      isArray(filteredNft) &&
-        filteredNft.forEach(async (obj) => {
-          if (filteredNft.active_bids) {
-            const highestBidderObj = Object.values(obj.active_bids).reduce(
-              function (prev, current) {
-                return prev.active_bids > current.active_bids ? prev : current;
-              }
-            );
-            const vaultCollectionsRef = await ref(
-              dbWrite,
-              'nft-data/' + obj.key + '/winning_bid'
-            );
-            set(vaultCollectionsRef, {
-              bid_amount: highestBidderObj.bid_amount,
-              bidder_wallet: highestBidderObj.bidder_wallet,
-              timestamp: highestBidderObj.timestamp,
-            });
-          }
-        });
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
-  //----------------------------------------------
 
   const [bidData, setBidData] = useState(false);
   const [auctionNotStarted, setAuctionNotStarted] = useState(false);
@@ -563,7 +302,7 @@ const NftDetail = (props) => {
                 [type],
                 [[1]],
                 '0x00',
-                2
+                claimId
               )
               .send({
                 from: winnerData.bidder_wallet,
@@ -610,10 +349,14 @@ const NftDetail = (props) => {
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data) {
-          //-------------------------------------------------
-          //--->>
+          const nftClaimIdRef = ref(db, `nft-data/${nftId}/claim_id`);
+          onValue(nftClaimIdRef, (snapshot) => {
+            const claimIdData = snapshot.val();
+            if (claimIdData) {
+              setClaimId(claimIdData);
+            }
+          });
           setClaimBtnVisible(true);
-          // setApproveVisible(false);
           setApprovalLoading({
             loading: true,
             message: 'Your transaction has been completed.',
