@@ -10,7 +10,7 @@ import {
   onValue,
 } from 'firebase/database';
 import { Button, Card, Col, Form, Row } from 'antd';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
@@ -19,11 +19,28 @@ import BundleForm from '../../../../components/admin/bundle/BundleForm';
 const AddBundle = () => {
   const router = useRouter();
   const [submitLoader, setSubmitLoader] = useState(false);
+  const [bundleData, setBundleData] = useState(false);
 
   const [formRef] = Form.useForm();
   //submit bundle
   const handleSubmitForm = async (values) => {
     try {
+      // let nftCheckFlag = false;
+      // bundleData.forEach((bundle) => {
+      //   if (
+      //     isEqual(
+      //       sortBy(Object.keys(bundle.nft_bundle)),
+      //       sortBy(values.nft_bundle)
+      //     )
+      //   ) {
+      //     nftCheckFlag = true;
+      //   }
+      // });
+      // if (nftCheckFlag) {
+      //   openNotificationWithIcon('error', 'Bundle error!');
+      //   return;
+      // }
+
       let {
         collections,
         bundle_name,
