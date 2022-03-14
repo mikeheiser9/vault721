@@ -11,6 +11,7 @@ import VoneFooter from '../../components/VoneFooter';
 import { db } from '../../firebase';
 import { fetchNFTByID } from '../../src/services/nft';
 import {
+  approveForSellByAdminAPI,
   changeOwnerByIdAPI,
   setVaultDataIntoContractAPI,
 } from '../../src/services/backendServices';
@@ -293,18 +294,25 @@ const NftBundleDetail = (props) => {
                 value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
               })
               .then(async (res) => {
-                const response = await changeOwnerByIdAPI(
-                  nftBundleId,
-                  winnerData.bidder_wallet
-                );
-                if (response.data.response_type === 'success') {
-                  setApprovalLoading({
-                    loading: true,
-                    message: 'Your transaction has been completed.',
-                  });
-                } else {
-                  throw new Error();
-                }
+                setTimeout(async () => {
+                  const sellResponse = await approveForSellByAdminAPI(claimId);
+                  if (sellResponse.data.response_type === 'success') {
+                    nftBundleDataState;
+                    const response = await changeOwnerByIdAPI(
+                      Object.keys(nftBundleDataState.nft_bundle),
+                      winnerData.bidder_wallet
+                    );
+                    if (response.data.response_type === 'success') {
+                      setApprovalLoading({
+                        loading: true,
+                        message: 'Your transaction has been completed.',
+                      });
+                    }
+                    throw 'error';
+                  } else {
+                    throw 'error';
+                  }
+                }, 5000);
               })
               .catch((err) => {
                 console.log(err.message);
@@ -495,7 +503,7 @@ const NftBundleDetail = (props) => {
                           isArray(nftArrayState) &&
                           nftArrayState.find(
                             (nft) =>
-                              nft.owner_wallet.toLowerCase() ===
+                              nft.owner_wallet.toLowerCase() !==
                               address?.toLowerCase()
                           ) && (
                             <PlaceBidButton
@@ -532,11 +540,11 @@ const NftBundleDetail = (props) => {
                             </div>
                           )}
 
-                        <div className='btn-wrapper'>
+                        {/* <div className='btn-wrapper'>
                           <button onClick={() => newApproveForSale()}>
                             NewApproveForSale
                           </button>
-                        </div>
+                        </div> */}
 
                         {claimBtnVisible &&
                           nftDataObj &&

@@ -28,10 +28,11 @@ export const setIsApproveByOwnerAPI = (nftId) => {
 };
 
 // set change owner by id
-export const changeOwnerByIdAPI = (nftId, owner_wallet) => {
+export const changeOwnerByIdAPI = (nftIds, owner_wallet) => {
   try {
-    const response = axios.post(`${API_URI}setNftSoldAndOwnerById/${nftId}`, {
+    const response = axios.post(`${API_URI}setNftSoldAndOwnerByIds`, {
       owner_wallet,
+      ids: nftIds,
     });
     return response;
   } catch (err) {
@@ -43,6 +44,16 @@ export const changeOwnerByIdAPI = (nftId, owner_wallet) => {
 export const setVaultDataIntoContractAPI = (reqBody) => {
   try {
     const response = axios.post(`${API_URI}setVaultDataIntoContract/`, reqBody);
+    return response;
+  } catch (err) {
+    rej(err.message);
+  }
+};
+
+// his function call by admin and sell nft
+export const approveForSellByAdminAPI = (clamId) => {
+  try {
+    const response = axios.post(`${API_URI}approveForSellByAdmin/${clamId}`);
     return response;
   } catch (err) {
     rej(err.message);

@@ -58,7 +58,6 @@ const EditNFT = () => {
       reserve_price,
       created,
       is_sold,
-      // floor_price,
       ...(active_bids && { active_bids }),
       ...(floor_price && { floor_price }),
       type: type ?? '',

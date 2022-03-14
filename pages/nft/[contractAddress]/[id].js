@@ -21,6 +21,7 @@ import VoneFooter from '../../../components/VoneFooter';
 import { db } from '../../../firebase';
 import { fetchNFTByContractAddress } from '../../../src/services/nft';
 import {
+  approveForSellByAdminAPI,
   changeOwnerByIdAPI,
   setVaultDataIntoContractAPI,
 } from '../../../src/services/backendServices';
@@ -243,21 +244,25 @@ const NftDetail = (props) => {
       .setApprovalForAll(adminContractAddress, true)
       .send({ from: nftDataObj.owner_wallet })
       .then(async (res) => {
-        const data = await setVaultDataIntoContractAPI({
-          buyer_address: winnerData.bidder_wallet,
-          bid_amount: winnerData.bid_amount,
-          nftId,
-          tableName: 'nft-data',
-          nftObjArray: false,
-        });
-        if (data?.data?.response_type === 'success') {
-          setApprovalLoading({
-            loading: true,
-            message: 'Your transaction has been completed.',
+        console.log('before 5', { res });
+        setTimeout(async () => {
+          console.log('after 5', { res });
+          const data = await setVaultDataIntoContractAPI({
+            buyer_address: winnerData.bidder_wallet,
+            bid_amount: winnerData.bid_amount,
+            nftId,
+            tableName: 'nft-data',
+            nftObjArray: false,
           });
-        } else {
-          throw new Error();
-        }
+          if (data?.data?.response_type === 'success') {
+            setApprovalLoading({
+              loading: true,
+              message: 'Your transaction has been completed.',
+            });
+          } else {
+            throw new Error();
+          }
+        }, 5000);
       })
       .catch((err) => {
         console.log(err.message);
@@ -309,22 +314,28 @@ const NftDetail = (props) => {
                 value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
               })
               .then(async (res) => {
-                setApprovalLoading({
+                setTimeout(async () => {
+                  const sellResponse = await approveForSellByAdminAPI(claimId);
+                  if (sellResponse.data.response_type === 'success') {
+                    const response = await changeOwnerByIdAPI(
+                      [nftId],
+                      winnerData.bidder_wallet
+                    );
+                    if (response.data.response_type === 'success') {
+                      setApprovalLoading({
+                        loading: true,
+                        message: 'Your transaction has been completed.',
+                      });
+                    }
+                    throw 'error';
+                  } else {
+                    throw 'error';
+                  }
+                }, 5000);
+                setClaimLoading({
                   loading: true,
                   message: 'Your transaction has been completed.',
                 });
-                // const response = await changeOwnerByIdAPI(
-                //   nftBundleId,
-                //   winnerData.bidder_wallet
-                // );
-                // if (response.data.response_type === 'success') {
-                //   setApprovalLoading({
-                //     loading: true,
-                //     message: 'Your transaction has been completed.',
-                //   });
-                // } else {
-                //   throw new Error();
-                // }
               })
               .catch((err) => {
                 console.log(err.message);
@@ -558,6 +569,7 @@ const NftDetail = (props) => {
                   </div>
                 </div>
               </div>
+
               {eventDetail && nftDataObj && (
                 <AuctionBidFeed
                   nftDataObj={nftDataObj}
