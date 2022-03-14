@@ -134,6 +134,30 @@ const BundleForm = ({ formRef, initialValue }) => {
       >
         <Input allowClear onChange={() => setCountTotalReservePrice(false)} />
       </Form.Item>
+
+      <Form.Item
+        label='Bundle Starting Bid'
+        name={'starting_bid'}
+        rules={[
+          {
+            required: true,
+            message: false,
+          },
+          {
+            validator(e, v) {
+              if (v && isNaN(parseFloat(v))) {
+                return Promise.reject('Invalid input');
+              } else if (!v || v == '' || v == null) {
+                return Promise.reject('Starting bid required!');
+              } else {
+                return Promise.resolve();
+              }
+            },
+          },
+        ]}
+      >
+        <Input allowClear />
+      </Form.Item>
       <Form.Item name='bundle_description' label='Bundle Description'>
         <Input.TextArea allowClear />
       </Form.Item>

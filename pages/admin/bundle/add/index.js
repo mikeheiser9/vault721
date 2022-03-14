@@ -29,6 +29,7 @@ const AddBundle = () => {
         bundle_name,
         bundle_description,
         bundle_reserve_price,
+        starting_bid,
         nft_bundle,
       } = values;
       let created = serverTimestamp();
@@ -51,6 +52,7 @@ const AddBundle = () => {
             const bundleRef = await ref(db, 'bundles');
             const newBundleRef = await push(bundleRef, {
               bundle_reserve_price,
+              starting_bid,
               bundle_name,
               nft_type: 'bundle_nft',
               ...(bundle_description
