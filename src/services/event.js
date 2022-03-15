@@ -1,6 +1,8 @@
+import axios from 'axios';
 import { onValue, ref, orderByChild, equalTo, query } from 'firebase/database';
 import { isObject } from 'lodash';
 import { db } from '../../firebase';
+const API_URI = process.env.NEXT_PUBLIC_API_URL;
 
 //fetch single event by eventName
 export const fetchEventByEventName = (event_name) => {
@@ -85,6 +87,18 @@ export const addEventAPI = (reqBody) => {
     const response = axios.post(`${API_URI}addEvent/`, reqBody);
     return response;
   } catch (err) {
-    rej(err.message);
+    console.log('error', err.message);
+    return false;
+  }
+};
+
+// update event API
+export const updateEventAPI = (reqBody, id) => {
+  try {
+    const response = axios.post(`${API_URI}updateEvent/${id}`, reqBody);
+    return response;
+  } catch (err) {
+    console.log('error', err.message);
+    return false;
   }
 };

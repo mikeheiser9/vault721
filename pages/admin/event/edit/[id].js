@@ -8,6 +8,7 @@ import moment from 'moment';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
 import EventForm from '../../../../components/admin/event/EventForm';
+import { addEventAPI, updateEventAPI } from '../../../../src/services/event';
 
 const EditEvent = () => {
   const router = useRouter();
@@ -40,40 +41,41 @@ const EditEvent = () => {
     ).valueOf();
     let event_date = values.event_date.format('DD-MM-YYYY');
     let vault_collections = values.vault_collections;
-    let created = serverTimestamp();
+    let event_image = values.event_image;
     setSubmitLoader(true);
     if (!event_description) {
       event_description = '';
     }
     try {
-      const updates = {};
-      updates['/events/' + id] = {
-        event_auction_start,
-        event_auction_end,
-        event_date,
-        venue_name,
-        event_name,
-        cron: cronField,
-        event_description,
-        venue_address,
-        created,
-        event_auction_end_time_stamp,
-      };
-      await update(ref(db), updates);
-      const vaultCollectionsRef = await ref(
-        db,
-        'events/' + id + '/vault_collections'
+      let formData = new FormData();
+      if (event_image?.file?.originFileObj) {
+        formData.append('event_image', event_image.file.originFileObj);
+      }
+      formData.append('event_image_path', eventsData.event_image);
+      formData.append('event_auction_start', event_auction_start);
+      formData.append('event_auction_end', event_auction_end);
+      formData.append('event_date', event_date);
+      formData.append('venue_name', venue_name);
+      formData.append('event_name', event_name);
+      formData.append('event_description', event_description);
+      formData.append('venue_address', venue_address);
+      formData.append('cronField', cronField);
+      formData.append(
+        'event_auction_end_time_stamp',
+        event_auction_end_time_stamp
       );
       vault_collections &&
         vault_collections?.length > 0 &&
-        vault_collections.forEach((collection) => {
-          update(vaultCollectionsRef, {
-            [collection.vault_collection_name]: collection,
-          });
-          // push(vaultCollectionsRef, collection);
-        });
-      openNotificationWithIcon('success', 'Event updated successfully!');
-      router.push('/admin/event');
+        formData.append('vault_collections', JSON.stringify(vault_collections));
+      const addEventResponse = await updateEventAPI(formData, id);
+      if (addEventResponse.data.response_type === 'success') {
+        openNotificationWithIcon('success', 'Event added successfully!');
+        router.push('/admin/event');
+        setSubmitLoader(false);
+      } else {
+        openNotificationWithIcon('error', 'Server error!');
+        setSubmitLoader(false);
+      }
       setSubmitLoader(false);
     } catch (err) {
       setSubmitLoader(false);
@@ -109,6 +111,8 @@ const EditEvent = () => {
       venue_address,
       venue_name,
     } = data;
+
+    let event_image = data?.event_image;
     tempInitialValue['event_time_range'] = [
       moment(event_auction_start, 'YYYY-MM-DD HH:mm:ss'),
       moment(event_auction_end, 'YYYY-MM-DD HH:mm:ss'),
@@ -118,6 +122,8 @@ const EditEvent = () => {
     tempInitialValue['event_name'] = event_name;
     tempInitialValue['venue_address'] = venue_address;
     tempInitialValue['venue_name'] = venue_name;
+
+    if (event_image) tempInitialValue['event_image'] = event_image;
 
     if (data?.vault_collections && isObject(data?.vault_collections)) {
       let tempVaultCollections = Object.values(data?.vault_collections);
@@ -150,7 +156,7 @@ const EditEvent = () => {
                   onFinish={handleSubmitForm}
                   className='reportForm'
                 >
-                  <EventForm />
+                  <EventForm initialValue={initialValue} />
                   <Row>
                     <Col>
                       <Button

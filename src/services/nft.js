@@ -169,6 +169,7 @@ export const changeOwnerById = (nftId, owner_wallet) => {
     }
   });
 };
+
 // set nft is sold by id
 export const setNftIsSoldById = (nftId) => {
   const nftRef = ref(db, `nft-data/${nftId}/is_sold`);
@@ -182,24 +183,6 @@ export const setNftIsSoldById = (nftId) => {
           rej();
           console.log(err.message);
         });
-    } catch (err) {
-      rej(err.message);
-    }
-  });
-};
-
-export const fetchHighestBidder = (nftId) => {
-  const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
-  return new Promise((res, rej) => {
-    try {
-      const nftRef1 = query(
-        ref(db, `nft-data/${d}/active_bids`),
-        orderByChild(`bid_amount`),
-        limitToLast(1)
-      );
-      onValue(nftRef1, async (snapshot) => {
-        let data = snapshot.val();
-      });
     } catch (err) {
       rej(err.message);
     }

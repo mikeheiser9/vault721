@@ -9,6 +9,7 @@ import {
 } from 'firebase/database';
 import { db } from '../../firebase';
 import { isObject } from 'lodash';
+
 //fetch nft bundle by event name
 export const fetchNftBundleByEventName = async (event_name) => {
   const data = await fetchEventByEventName(event_name);

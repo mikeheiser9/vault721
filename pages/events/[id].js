@@ -142,11 +142,19 @@ const Events = (props) => {
                       {startCase(replace(eventTitle, '-', ' '))}
                     </h1>
                     <label className='sub-title'>About the event</label>
-                    <img
-                      className='title-img'
-                      src={'../imgs/vone-hompage-assets/jimmy.png'}
-                      alt={'profile'}
-                    />
+                    {eventDetail?.event_image ? (
+                      <img
+                        className='title-img'
+                        src={`${process.env.NEXT_PUBLIC_API_URL}${eventDetail?.event_image}`}
+                        alt={'profile'}
+                      />
+                    ) : (
+                      <img
+                        className='title-img'
+                        src={'../imgs/vone-hompage-assets/jimmy.png'}
+                        alt={'profile'}
+                      />
+                    )}
                     <p className='desc'>{eventDetail.event_description}</p>
                   </div>
                 </div>

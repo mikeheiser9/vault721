@@ -1,7 +1,7 @@
 import { Table, Space, Pagination, Button } from 'antd';
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/router';
-import { useLayoutEffect, useRef, useState, useEffect } from 'react';
+import { useLayoutEffect, useState, useEffect } from 'react';
 import { openNotificationWithIcon } from '../../../src/utils/helper';
 import Modal from 'antd/lib/modal/Modal';
 import {
