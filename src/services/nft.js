@@ -79,7 +79,9 @@ export const fetchNFTByContractAddress = (contractAddress, id) => {
 export const fetchNftByEventName = async (event_name) => {
   const data = await fetchEventByEventName(event_name);
   const eventData = Object.values(data)[0];
-  const collectionDataKeys = Object.keys(eventData.vault_collections);
+  const collectionDataKeys = eventData.vault_collections
+    ? Object.keys(eventData.vault_collections)
+    : [];
   const collectionPromiseArray = [];
   collectionDataKeys.map((key) => {
     collectionPromiseArray.push(
@@ -234,4 +236,14 @@ export const fetchNFTByMultipleID = (ID) => {
       rej(err.message);
     }
   });
+};
+
+// his function call by admin and sell nft
+export const setClaimToggleAPI = (id) => {
+  try {
+    const response = axios.post(`${API_URI}setClaimToggle/${id}`);
+    return response;
+  } catch (err) {
+    rej(err.message);
+  }
 };

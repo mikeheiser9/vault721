@@ -80,3 +80,16 @@
 .ant-picker-header button {
   background-color: #fff !important;
 }
+
+.view-all-nft-btn,
+.nft-reject-btn,
+.nft-approve-btn {
+  background-color: #1890ff;
+  padding: 4px 1px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.nft-reject-btn {
+  background-color: #eb5662;
+}

@@ -22,7 +22,6 @@ export default function ButtonMetaMask(props) {
 
   async function handleWalletConnect() {
     let testWeb3;
-
     testWeb3 = await detectEthereumProvider();
     if (testWeb3) {
       testWeb3 = new Web3(window.ethereum);
@@ -48,16 +47,23 @@ export default function ButtonMetaMask(props) {
         setWalletAndStatus();
       }
       props.setHasProvider(true);
+    } else {
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
     }
   }
 
   const setWalletAndStatus = async () => {
     let testWeb3;
-
     testWeb3 = await detectEthereumProvider();
-
     setWrongWalletModalVisible(false);
-    if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
+    if (
+      testWeb3 &&
+      typeof window !== 'undefined' &&
+      typeof window.web3 !== 'undefined'
+    ) {
       try {
         testWeb3 = new Web3(window.ethereum);
         await window.ethereum.enable();
@@ -83,6 +89,11 @@ export default function ButtonMetaMask(props) {
       } catch (err) {
         console.log(err);
       }
+    } else {
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
     }
   };
 
@@ -116,6 +127,11 @@ export default function ButtonMetaMask(props) {
             props.setAddress('');
             props.setWalletStatus('Connect Wallet');
           }
+        } else {
+          window.open(
+            'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+            '_blank'
+          );
         }
       });
 

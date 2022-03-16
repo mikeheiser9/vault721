@@ -2,9 +2,7 @@ import { Row, Col } from 'antd';
 import HamburgerMenu from '../../../components/partials/admin/HamburgerMenu';
 import Header from '../../../components/admin/Header';
 import { useState } from 'react';
-const DashBoardWrapper = ({ children }) => {
-  const [adminWallet, setAdminWallet] = useState(false);
-  const [adminETH, setAdminETH] = useState(false);
+const DashBoardWrapper = ({ children, setAdminWallet: tempSetAdminWallet }) => {
   document.body.classList.add('light');
   return (
     <>
@@ -21,7 +19,7 @@ const DashBoardWrapper = ({ children }) => {
           className='content-wrapper'
         >
           <div className='dashboard-section__wrapper'>
-            <Header setAdminWallet={setAdminWallet} />
+            <Header setAdminWallet={tempSetAdminWallet} />
             <div className='dashboard-content'>{children}</div>
           </div>
         </Col>

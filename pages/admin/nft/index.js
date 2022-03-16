@@ -12,8 +12,6 @@ import {
   remove,
   endAt,
   limitToLast,
-  startAt,
-  limitToFirst,
 } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
@@ -44,8 +42,6 @@ const Nft = () => {
       getNfts(currentPageState - 1);
     }
   }, [nftsDataState]);
-  // const nftDataKeyRef = useRef();
-  // nftDataKeyRef.current = nftsDataKeyState;
 
   const columns = [
     {

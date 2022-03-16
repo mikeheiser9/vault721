@@ -1,29 +1,12 @@
-import { useRouter } from 'next/router';
-import { useEffect, useState, useLayoutEffect } from 'react';
-import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
-import { isObject } from 'lodash';
-import AuctionTimer from '../../components/AuctionTimer';
-import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
+import { useState, useLayoutEffect, Fragment } from 'react';
+
 import VoneHeader from '../../components/VoneHeader';
 import VoneFooter from '../../components/VoneFooter';
-import {
-  endAt,
-  equalTo,
-  limitToFirst,
-  limitToLast,
-  onValue,
-  orderByChild,
-  orderByKey,
-  query,
-  ref,
-  startAt,
-} from 'firebase/database';
+import Slider from 'react-slick';
+import { onValue, ref } from 'firebase/database';
 import { db } from '../../firebase';
-import { fetchNftByEventName } from '../../src/services/nft';
-import { replace, startCase } from 'lodash';
-import { fetchNftBundleByEventName } from '../../src/services/bundle';
-import BaseSoldNftBundleCardAuction from '../../components/BaseNftBundleCardAuction';
-import { getAllPastEventCount } from '../../src/services/pastEvent';
+import { Pagination } from 'antd';
+import PastEventCarousel from '../../components/PastEventCarousel';
 
 //spinner
 let spinner = (
@@ -33,93 +16,72 @@ let spinner = (
 );
 
 const PastEvents = (props) => {
-  const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(false);
-
-  const [pastEventsDataKeyState, setPastEventsDataKeyState] = useState([]);
   const [currentPageState, setCurrentPageState] = useState(1);
   const [pageDataSizeState, setPageDataSizeState] = useState(5);
-  const [totalEventDataCountState, setTotalEventDataCountState] = useState(1);
+  const [totalPastEventDataCountState, setTotalPastEventDataCountState] =
+    useState(1);
   const [pastEventsDataState, setPastEventsDataState] = useState([]);
-  const eventTitle = eventDetail.event_name;
+  const [pastEventsCurrentPageDataState, setPastEventsCurrentPageDataState] =
+    useState([]);
 
   useLayoutEffect(() => {
-    getAllPastEventCountFunc();
+    getPastEvents(undefined, undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  //fetch event details
-  const getAllPastEventCountFunc = async () => {
-    try {
-      setLoading(true);
-      const countData = await getAllPastEventCount();
-
-      const size = countData.size;
-      size === 0 && setLoading(false);
-      size && setTotalEventDataCountState(size);
-
-      let keyArray = countData.keyArray;
-
-      console.log({ keyArray });
-      setPastEventsDataKeyState(keyArray);
-      keyArray.length > 0 && getPastEvents(undefined, undefined, keyArray);
-    } catch (err) {
-      console.log(err.message);
-    }
-  };
-
   const getPastEvents = (
     currentPage = currentPageState,
-    pageDataSize = pageDataSizeState,
-    pastEventsDataKeys = pastEventsDataKeyState
+    pageDataSize = pageDataSizeState
   ) => {
     try {
-      currentPage = 2;
       setLoading(true);
-      const start = pastEventsDataKeys[(2 - 1) * pageDataSize];
-      if (!start) {
-        setEventsDataState([]);
-        setLoading(false);
-        return;
-      }
-
-      console.log({ start });
-      console.log({ pageDataSize });
-      const eventRef = query(
-        ref(db, 'pastEvents'),
-        // orderByChild('event_date_time_stamp'),
-        orderByKey(),
-        // startAt('-MyCpG78CRie55uA2UEX'),
-        endAt('-MyCozxMtMMSZGpNxWQF')
-        // limitToLast(pageDataSize)
-        // limitToFirst(pageDataSize)
-      );
+      const start = (currentPage - 1) * pageDataSize;
+      const eventRef = ref(db, 'pastEvents');
       onValue(
         eventRef,
         (snapshot) => {
-          let data = [];
-          snapshot.forEach(function (child) {
-            data.push({ ...child.val(), key: child.key });
-          });
-          console.log({ data });
-          //   if (data) {
-          //     let pastEventDataArray = Object.keys(data).map((key) => ({
-          //       ...data[key],
-          //       key: key,
-          //     }));
-          //   setPastEventsDataState(data);
-          //   }
+          const data = snapshot.val();
+          let pastEventDataArray = Object.keys(data).map((key) => ({
+            ...data[key],
+            key: key,
+          }));
+          let sortData = pastEventDataArray.sort(
+            (a, b) => b.event_date_time_stamp - a.event_date_time_stamp
+          );
+          setTotalPastEventDataCountState(sortData.length);
+          const tempCurrentPageData = sortData.slice(
+            start,
+            currentPage * pageDataSize
+          );
+          setPastEventsCurrentPageDataState(tempCurrentPageData);
+          setPastEventsDataState(sortData);
+          setLoading(false);
         },
         {
           onlyOnce: true,
         }
       );
-      setLoading(false);
     } catch (err) {
       setLoading(false);
       console.log('err', err.message);
       openNotificationWithIcon('error', 'server error!');
     }
+  };
+
+  const onChangePage = async (page, pageSize) => {
+    try {
+      const start = (page - 1) * pageSize;
+      const tempCurrentPageData = pastEventsDataState.slice(
+        start,
+        page * pageSize
+      );
+      setPastEventsCurrentPageDataState(tempCurrentPageData);
+    } catch (err) {
+      console.log(err.message);
+    }
+    setPageDataSizeState(pageSize);
+    setCurrentPageState(page);
   };
 
   return (
@@ -129,37 +91,30 @@ const PastEvents = (props) => {
       ) : (
         <>
           <VoneHeader {...props} />
-          <section className='auction-section'>
+          <section className='past-event-section auction-section'>
             <div className='container'>
               <div className='row'>
-                <div className='col col-12 mx-auto'>
-                  <div className='auction-section-title'>
-                    <h1 className='title'>
-                      {startCase(replace(eventTitle, '-', ' '))}
-                    </h1>
-                    <label className='sub-title'>About the event</label>
-                    {eventDetail?.event_image ? (
-                      <img
-                        className='title-img'
-                        src={`${process.env.NEXT_PUBLIC_API_URL}${eventDetail?.event_image}`}
-                        alt={'profile'}
-                      />
-                    ) : (
-                      <img
-                        className='title-img'
-                        src={'../imgs/vone-hompage-assets/jimmy.png'}
-                        alt={'profile'}
-                      />
-                    )}
-                    {pastEventsDataState &&
-                      Object.keys(pastEventsDataState).map((key, index) => (
-                        <p key={index}>{pastEventsDataState[key].event_date}</p>
-                      ))}
-                    <p className='desc'>{eventDetail.event_description}</p>
+                <div className='col-12'>
+                  <div className='main-title'>
+                    <label>PREVIOUS EVENTS</label>
                   </div>
                 </div>
               </div>
-              <div className='row'></div>
+              {pastEventsCurrentPageDataState.length > 0 &&
+                pastEventsCurrentPageDataState.map((event, index) => (
+                  <PastEventCarousel key={index} event={event} index={index} />
+                ))}
+            </div>
+            <div className='container'>
+              <Pagination
+                className='cs-pagination'
+                size='small'
+                pageSize={5}
+                responsive={true}
+                onChange={onChangePage}
+                current={currentPageState}
+                total={totalPastEventDataCountState}
+              />
             </div>
           </section>
           <VoneFooter />

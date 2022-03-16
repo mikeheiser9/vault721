@@ -48,11 +48,6 @@ function Header({ setAdminWallet }) {
 
   const connectMetamask = async () => {
     let testWeb3;
-    // if (window.ethereum) {
-    //   testWeb3 = new Web3(window.ethereum);
-    // } else if (window.web3) {
-    //   testWeb3 = new Web3(window.web3.currentProvider);
-    // }
     testWeb3 = await detectEthereumProvider();
     if (testWeb3) {
       testWeb3 = new Web3(window.ethereum);
@@ -73,13 +68,22 @@ function Header({ setAdminWallet }) {
         });
         setWalletAndStatus();
       }
+    } else {
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
     }
   };
 
   const setWalletAndStatus = async () => {
     let testWeb3;
     testWeb3 = await detectEthereumProvider();
-    if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
+    if (
+      testWeb3 &&
+      typeof window !== 'undefined' &&
+      typeof window.web3 !== 'undefined'
+    ) {
       try {
         await window.ethereum.enable();
         testWeb3 = new Web3(window.ethereum);
@@ -89,29 +93,30 @@ function Header({ setAdminWallet }) {
             await web3.eth.getBalance(accounts[0]),
             'ether'
           );
-          setAdminWallet(accounts[0]);
-          // localStorage.setItem('userWallet', accounts[0]);
-          // localStorage.setItem('walletAmount', balance);
+          setAdminWallet({ address: accounts[0], amount: balance });
         }
         if (!accounts.length > 0) {
-          // localStorage.removeItem('userWallet');
-          // localStorage.removeItem('walletAmount');
         }
       } catch (err) {
         console.log(err);
       }
+    } else {
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
     }
   };
 
   return (
     <div className='App header__container'>
       <div className='header__user-info-group-container justify-content-end'>
-        {/* <button
+        <button
           style={{ background: 'black' }}
           onClick={() => connectMetamask()}
         >
           Connect Metamask
-        </button>{' '} */}
+        </button>{' '}
         <span className='user-name'>{user}</span>
         <Dropdown
           overlay={avatarMenu}

@@ -65,7 +65,6 @@ const PastEventForm = ({ initialValue }) => {
     if (!file.url && !file.preview) {
       file.preview = await getBase64(file.originFileObj);
     }
-    // if (type === 'single') {
     setState({
       ...state,
       previewImage: file.url || file.preview,
@@ -73,15 +72,6 @@ const PastEventForm = ({ initialValue }) => {
       previewTitle:
         file.name || file.url.substring(file.url.lastIndexOf('/') + 1),
     });
-    // } else {
-    //   setEventImagesState({
-    //     ...eventImagesState,
-    //     previewImage: file.url || file.preview,
-    //     previewVisible: true,
-    //     previewTitle:
-    //       file.name || file.url.substring(file.url.lastIndexOf('/') + 1),
-    //   });
-    // }
   };
 
   const handleCancel = () => setState({ ...state, previewVisible: false });
@@ -106,7 +96,6 @@ const PastEventForm = ({ initialValue }) => {
           listType='picture-card'
           fileList={fileList}
           accept='.png,.jpg,.jpeg'
-          //   onPreview={handlePreview}
           onPreview={(e) => handlePreview(e)}
           onChange={handleChange}
           multiple={false}
@@ -137,7 +126,7 @@ const PastEventForm = ({ initialValue }) => {
           },
         ]}
       >
-        <DatePicker allowClear={true} />
+        <DatePicker allowClear={true} format='YYYY-MM-DD' />
       </Form.Item>
       <Form.Item
         name='event_description'

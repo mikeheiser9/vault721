@@ -8,7 +8,8 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
   return new Promise(async (mainResolve, mainReject) => {
     try {
       let flag = true;
-      if (typeof web3 !== 'undefined') {
+      const testWeb3 = await detectEthereumProvider();
+      if (testWeb3 && typeof web3 !== 'undefined') {
         const web3js = new Web3(web3.currentProvider);
         const accounts = await ethereum.request({
           method: 'eth_requestAccounts',
@@ -167,6 +168,11 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
               console.log('error', err.message);
             });
         }
+      } else {
+        window.open(
+          'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+          '_blank'
+        );
       }
       //something went wrong show the notification
       if (flag) {

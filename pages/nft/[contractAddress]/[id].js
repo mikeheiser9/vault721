@@ -42,8 +42,11 @@ const NftDetail = (props) => {
   const [loading, setLoading] = useState(true);
   const [nftId, setNftId] = useState(false);
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
+  //visible
   const [approveVisible, setApproveVisible] = useState(false);
   const [claimBtnVisible, setClaimBtnVisible] = useState(false);
+  const [placeBidBtnVisible, setPlaceBidBtnVisible] = useState(true);
+
   const [winnerData, setWinnerData] = useState(false);
   const [auctionStage, setAuctionStage] = useState('');
   const [claimId, setClaimId] = useState(null);
@@ -178,7 +181,8 @@ const NftDetail = (props) => {
         loading: true,
         message: 'Transaction is in progress.',
       });
-      if (typeof web3 !== 'undefined') {
+      const testWeb3 = await detectEthereumProvider();
+      if (testWeb3 && typeof web3 !== 'undefined') {
         const web3js = new Web3(web3.currentProvider);
         const accounts = await ethereum.request({
           method: 'eth_requestAccounts',
@@ -233,6 +237,11 @@ const NftDetail = (props) => {
             callApprovalForContract(vault721, adminContractAddress);
           }
         }
+      } else {
+        window.open(
+          'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+          '_blank'
+        );
       }
     } else {
       console.log('please connect metamask');
@@ -282,7 +291,8 @@ const NftDetail = (props) => {
           loading: true,
           message: 'Transaction is in process.',
         });
-        if (typeof web3 !== 'undefined') {
+        const testWeb3 = await detectEthereumProvider();
+        if (testWeb3 && typeof web3 !== 'undefined') {
           const web3js = new Web3(web3.currentProvider);
           const accounts = await ethereum.request({
             method: 'eth_requestAccounts',
@@ -342,6 +352,11 @@ const NftDetail = (props) => {
                 });
               });
           }
+        } else {
+          window.open(
+            'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+            '_blank'
+          );
         }
       } else {
         console.log('please connect metamask');
@@ -378,11 +393,13 @@ const NftDetail = (props) => {
 
   const checkSoldOrNot = () => {
     try {
-      const nftRef = ref(db, `nft-data/${nftId}/is_sold`);
+      const nftRef = ref(db, `nft-data/${nftId}/claimed`);
+      // const nftRef = ref(db, `nft-data/${nftId}/is_sold`);
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data) {
           setClaimBtnVisible(true);
+          setPlaceBidBtnVisible(false);
           setClaimLoading({
             loading: true,
             message: 'Your transaction has been completed.',
@@ -505,7 +522,8 @@ const NftDetail = (props) => {
                             liveAuctionStage={auctionStage}
                           />
                         )}
-                        {auctionStage &&
+                        {placeBidBtnVisible &&
+                          auctionStage &&
                           auctionStage !== 'AUCTION_ENDED' &&
                           auctionStage !== 'AUCTION_NOT_STARTED' && //--new
                           nftDataObj &&

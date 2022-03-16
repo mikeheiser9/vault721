@@ -30,7 +30,7 @@ const EditPastEvent = () => {
     let event_image = values.event_image;
     let event_images = values.event_images;
 
-    // setSubmitLoader(true);
+    setSubmitLoader(true);
     try {
       let formData = new FormData();
 
@@ -78,10 +78,8 @@ const EditPastEvent = () => {
       }
       formData.append('event_images_path', JSON.stringify(oldImagesList));
       //--------end
-
       let event_date_time_stamp = moment(values.event_date).valueOf();
       formData.append('event_date_time_stamp', event_date_time_stamp);
-
       formData.append('event_date', event_date);
       formData.append('event_name', event_name);
       formData.append('event_description', event_description);

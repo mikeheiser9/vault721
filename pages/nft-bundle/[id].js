@@ -9,7 +9,7 @@ import PlaceBidButton from '../../components/PlaceBidButton';
 import VoneHeader from '../../components/VoneHeader';
 import VoneFooter from '../../components/VoneFooter';
 import { db } from '../../firebase';
-import { fetchNFTByID } from '../../src/services/nft';
+import { fetchNFTByID, setClaimToggleAPI } from '../../src/services/nft';
 import {
   approveForSellByAdminAPI,
   changeOwnerByIdsAPI,
@@ -31,8 +31,12 @@ const NftBundleDetail = (props) => {
   const [nftBundleId, setNftBundleId] = useState(false);
   const [nftBundleDataState, setNftBundleDataState] = useState({});
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
+
+  //visible
   const [approveVisible, setApproveVisible] = useState(false);
   const [claimBtnVisible, setClaimBtnVisible] = useState(false);
+  const [placeBidBtnVisible, setPlaceBidBtnVisible] = useState(true);
+
   const [winnerData, setWinnerData] = useState(false);
   const [auctionStage, setAuctionStage] = useState('');
   const [claimId, setClaimId] = useState(null);
@@ -229,7 +233,6 @@ const NftBundleDetail = (props) => {
       let contractKeyObj = {};
       let quantityObj = {};
       let typeObj = {};
-
       let contractArr = [];
       let quantityArr = [];
       let typeArr = [];
@@ -268,7 +271,8 @@ const NftBundleDetail = (props) => {
           loading: true,
           message: 'Transaction is in process.',
         });
-        if (typeof web3 !== 'undefined') {
+        const testWeb3 = await detectEthereumProvider();
+        if (testWeb3 && typeof web3 !== 'undefined') {
           const web3js = new Web3(web3.currentProvider);
           const accounts = await ethereum.request({
             method: 'eth_requestAccounts',
@@ -294,26 +298,44 @@ const NftBundleDetail = (props) => {
                 value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
               })
               .then(async (res) => {
-                setTimeout(async () => {
-                  const sellResponse = await approveForSellByAdminAPI(claimId);
-                  if (sellResponse.data.response_type === 'success') {
-                    nftBundleDataState;
-                    const response = await changeOwnerByIdsAPI(
-                      Object.keys(nftBundleDataState.nft_bundle),
-                      winnerData.bidder_wallet,
-                      nftBundleId
-                    );
-                    if (response.data.response_type === 'success') {
-                      setClaimLoading({
-                        loading: true,
-                        message: 'Your transaction has been completed.',
-                      });
-                    }
-                    throw 'error';
-                  } else {
-                    throw 'error';
+                const claimResult = await setClaimToggleAPI(nftBundleId);
+                if (claimResult.data.response_type === 'success') {
+                  nftBundleDataState;
+                  const response = await changeOwnerByIdsAPI(
+                    Object.keys(nftBundleDataState.nft_bundle),
+                    winnerData.bidder_wallet,
+                    nftBundleId
+                  );
+                  if (response.data.response_type === 'success') {
+                    setClaimLoading({
+                      loading: true,
+                      message: 'Your transaction has been completed.',
+                    });
                   }
-                }, 5000);
+                  throw 'error';
+                } else {
+                  throw 'error';
+                }
+                // setTimeout(async () => {
+                //   const sellResponse = await approveForSellByAdminAPI(claimId);
+                //   if (sellResponse.data.response_type === 'success') {
+                //     nftBundleDataState;
+                //     const response = await changeOwnerByIdsAPI(
+                //       Object.keys(nftBundleDataState.nft_bundle),
+                //       winnerData.bidder_wallet,
+                //       nftBundleId
+                //     );
+                //     if (response.data.response_type === 'success') {
+                //       setClaimLoading({
+                //         loading: true,
+                //         message: 'Your transaction has been completed.',
+                //       });
+                //     }
+                //     throw 'error';
+                //   } else {
+                //     throw 'error';
+                //   }
+                // }, 5000);
               })
               .catch((err) => {
                 console.log(err.message);
@@ -323,6 +345,11 @@ const NftBundleDetail = (props) => {
                 });
               });
           }
+        } else {
+          window.open(
+            'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+            '_blank'
+          );
         }
       }
     } catch (err) {
@@ -357,11 +384,13 @@ const NftBundleDetail = (props) => {
 
   const checkSoldOrNot = () => {
     try {
-      const nftRef = ref(db, `bundles/${nftBundleId}/is_sold`);
+      // const nftRef = ref(db, `bundles/${nftBundleId}/is_sold`);
+      const nftRef = ref(db, `bundles/${nftBundleId}/claimed`);
       onValue(nftRef, (snapshot) => {
         const data = snapshot.val();
         if (data) {
           setClaimBtnVisible(true);
+          setPlaceBidBtnVisible(false);
           setClaimLoading({
             loading: true,
             message: 'Your transaction has been completed.',
@@ -471,7 +500,8 @@ const NftBundleDetail = (props) => {
                             liveAuctionStage={auctionStage}
                           />
                         )}
-                        {auctionStage &&
+                        {placeBidBtnVisible &&
+                          auctionStage &&
                           auctionStage !== 'AUCTION_ENDED' &&
                           auctionStage !== 'AUCTION_NOT_STARTED' &&
                           isArray(nftArrayState) &&

@@ -21,7 +21,7 @@ const AddPastEvent = () => {
       let event_image = values.event_image;
       let event_images = values.event_images;
 
-      //   setSubmitLoader(true);
+      setSubmitLoader(true);
       const pastEventCheckRef = query(
         ref(db, 'pastEvents'),
         orderByChild('event_name'),

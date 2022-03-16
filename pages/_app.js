@@ -14,6 +14,10 @@ function MyApp({ Component, pageProps }) {
   const [address, setAddress] = useState('');
   const [walletAmount, setWalletAmount] = useState('');
 
+  //------------
+  const [adminWallet, setAdminWallet] = useState({ address: '', amount: '' });
+  //------------
+
   useEffect(() => {
     checkMetamaskIsConnected();
   }, []);
@@ -110,6 +114,8 @@ function MyApp({ Component, pageProps }) {
           eventDummy={eventDummy}
           walletAmount={walletAmount}
           setWalletAmount={setWalletAmount}
+          setAdminWallet={setAdminWallet}
+          adminWallet={adminWallet}
         />
       </RouteGuard>
     </>

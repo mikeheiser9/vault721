@@ -28,6 +28,11 @@ export const isConnectedMetamask = () => {
         } else {
           return res('Please connect your metamask');
         }
+      } else {
+        window.open(
+          'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+          '_blank'
+        );
       }
     } catch (err) {
       rej(err?.message);
