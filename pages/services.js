@@ -41,20 +41,20 @@ export default function Services(props) {
                 </p>
             </div>
             <div className={'serv-nav-cont'}>
-               <a href={'#'} className={'serv-link'}>
+               <a href={'#productions'} className={'serv-link'}>
                  <img src={'../../imgs/services/productions-icon.png'} alt={'vault-productions-icon'} />
                  <p>Vault Productions</p>
                </a>
-               <a href={'#'} className={'serv-link'}>
+               <a href={'#labs'} className={'serv-link'}>
                 <img src={'../../imgs/services/labs-icon.png'} alt={'vault-labs-icon'} />
                 <p>Vault Labs</p>
                </a>
-               <a href={'#'} className={'serv-link'}>
+               <a href={'#launchpad'} className={'serv-link'}>
                 <img src={'../../imgs/services/launchpad-icon.png'} alt={'vault-launchpad-icon'} />
                 <p>Vault Launchpad</p>
                </a>
             </div>
-            <div className={'serv-prod-cont'}>
+            <div className={'serv-prod-cont'} id={'productions'}>
                 <div className={'serv-prod-head'}>
                     <img src={'../../imgs/services/productions-icon.png'} alt={'production-icon'} />
                     <p>Vault Productions</p>
@@ -80,8 +80,33 @@ export default function Services(props) {
                     </div>
                 </div>
             </div>
-            <div className={''}>
-
+            <div className={'serv-prod-cont'} id={'labs'}>
+                <div className={'serv-prod-head'}>
+                    <img src={'../../imgs/services/labs-icon.png'} alt={'vault-labs-icon'} />
+                    <p>Vault Labs</p>
+                </div>
+                <div className={'serv-prod-body'}>
+                    <p>
+                    Vault is at the forefront of establishing brands in the <b>metaverse</b>. Our experienced team of <b>architects</b> and developers can replicate real world structures or build a world that you never imagined possible, while strategically placing your brand within the metaverse. Our process is designed to <b>maximize</b> brand exposure, capture data, and provide a <b>qualitative</b> and <b>quantitative</b> ROI for clients.
+                    </p>
+                </div>
+                <div className={'serv-prod-list'}>
+                    <div className={'serv-prod-list-inner'}>
+                        <ul>
+                            <li>Consultative guidance</li>
+                            <li>Custom metaverse builds</li>
+                            <li>Utility-driven experiences</li>
+                            <li>Smart contract development</li>
+                        </ul>
+                    </div>
+                    <div className={'serv-prod-list-inner'}>
+                        <ul>
+                            <li>Web3 dApp Development</li>
+                            <li>Native dApp Development</li>
+                            <li>UI/UX</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
 
     </div>  
