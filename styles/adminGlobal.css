@@ -82,7 +82,6 @@
 }
 
 .view-all-nft-btn,
-.nft-reject-btn,
 .nft-approve-btn {
   background-color: #1890ff;
   padding: 4px 1px;
@@ -90,6 +89,34 @@
   cursor: pointer;
 }
 
+.view-all-nft-btn[disabled],
+.nft-approve-btn[disabled] {
+  background-color: #54a4f0;
+}
+
+.view-all-nft-btn[disabled]:hover,
+.view-all-nft-btn:focus,
+.nft-approve-btn[disabled]:hover {
+  background-color: #73aee6;
+}
+
+.view-all-nft-btn:hover,
+.nft-approve-btn:hover {
+  background-color: #73aee6;
+}
+
 .nft-reject-btn {
   background-color: #eb5662;
+}
+.nft-reject-btn[disabled],
+.nft-reject-btn:focus {
+  background-color: #eb5662;
+}
+
+.nft-reject-btn:hover {
+  background-color: #f07b85;
+}
+
+.nft-reject-btn[disabled]:hover {
+  background-color: #f07b85;
 }

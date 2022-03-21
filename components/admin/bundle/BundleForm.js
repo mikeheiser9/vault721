@@ -1,25 +1,18 @@
-import { Button, Col, DatePicker, Form, Input, Select, TimePicker } from 'antd';
-import { useEffect, useState, useMemo } from 'react';
+import { Form, Input, Select } from 'antd';
+import { useEffect, useState } from 'react';
 import { fetchVaultCollectionFromEvent } from '../../../src/services/event';
 import { fetchAllNFT } from '../../../src/services/nft';
 import { fetchAllNftBundle } from '../../../src/services/bundle';
 
-const BundleForm = ({ formRef, initialValue }) => {
+const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
   const [collectionArrayState, setCollectionArrayState] = useState([]);
   const [nftObjState, setNftObjState] = useState([]);
   const [countTotalReservePrice, setCountTotalReservePrice] = useState(true);
   const [nftWithSameOwnerData, setNftWithSameOwnerData] = useState(null);
   const [bundleData, setBundleData] = useState(false);
 
-  // const bundleData = useMemo(async () => {
-  //   const data = await fetchAllNftBundle();
-  //   console.log(data);
-  //   return data ? Object.values(data) : [];
-  // }, []);
-
   useEffect(() => {
     initialValue && getAllNftBundle();
-    // initialValue && fetchCollectionCF();
   }, [initialValue]);
 
   const getAllNftBundle = async () => {
@@ -36,6 +29,7 @@ const BundleForm = ({ formRef, initialValue }) => {
       const collectionData = await fetchVaultCollectionFromEvent();
       collectionData && setCollectionArrayState(collectionData);
       const nftData = await fetchAllNFT();
+      setNftDataFunc(nftData);
       let notAssignNFTS = {};
       Object.keys(nftData).forEach((n) => {
         if (!nftsIncludeInBundle.includes(n)) {
@@ -48,7 +42,6 @@ const BundleForm = ({ formRef, initialValue }) => {
             notAssignNFTS[n] = nftData[n];
           }
         });
-        // console.log();
         filterNFTByOwner(notAssignNFTS, initialValue.nft_bundle);
       }
       notAssignNFTS && setNftObjState(notAssignNFTS);

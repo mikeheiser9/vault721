@@ -15,32 +15,17 @@ import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
 import BundleForm from '../../../../components/admin/bundle/BundleForm';
+import { isObject } from 'lodash';
 
 const AddBundle = () => {
   const router = useRouter();
   const [submitLoader, setSubmitLoader] = useState(false);
-  const [bundleData, setBundleData] = useState(false);
-
+  const [nftsData, setNftsData] = useState({});
   const [formRef] = Form.useForm();
   //submit bundle
   const handleSubmitForm = async (values) => {
     try {
-      // let nftCheckFlag = false;
-      // bundleData.forEach((bundle) => {
-      //   if (
-      //     isEqual(
-      //       sortBy(Object.keys(bundle.nft_bundle)),
-      //       sortBy(values.nft_bundle)
-      //     )
-      //   ) {
-      //     nftCheckFlag = true;
-      //   }
-      // });
-      // if (nftCheckFlag) {
-      //   openNotificationWithIcon('error', 'Bundle error!');
-      //   return;
-      // }
-
+      let owner_wallet = nftsData[values.nft_bundle[0]].owner_wallet;
       let {
         collections,
         bundle_name,
@@ -71,6 +56,7 @@ const AddBundle = () => {
               bundle_reserve_price,
               starting_bid,
               bundle_name,
+              owner_wallet,
               nft_type: 'bundle_nft',
               ...(bundle_description
                 ? { bundle_description }
@@ -115,6 +101,11 @@ const AddBundle = () => {
     }
   };
 
+  //set all NFT's data
+  const setNftDataFunc = (data) => {
+    isObject(data) && setNftsData(data);
+  };
+
   return (
     <DashBoardWrapper>
       <Card>
@@ -125,7 +116,11 @@ const AddBundle = () => {
               onFinish={handleSubmitForm}
               className='reportForm'
             >
-              <BundleForm formRef={formRef} initialValue={'false'} />
+              <BundleForm
+                formRef={formRef}
+                initialValue={'false'}
+                setNftDataFunc={setNftDataFunc}
+              />
               <Row>
                 <Col>
                   <Button

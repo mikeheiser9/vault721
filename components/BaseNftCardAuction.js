@@ -3,7 +3,10 @@ import { bidTrackerFunc, eventNftBidTitleByStage } from '../src/utils/helper';
 import Link from 'next/link';
 
 export default function BaseSoldNftCardAuction(props) {
-  const [bidState, setBidState] = useState(false);
+  const [bidState, setBidState] = useState({
+    value: props.listPrice ?? '',
+    stage: 7,
+  });
   useEffect(() => {
     if (props.nftData && props.eventDetail) {
       const bid = bidTrackerFunc(

@@ -1,15 +1,5 @@
-import {
-  endAt,
-  equalTo,
-  limitToLast,
-  onValue,
-  orderByChild,
-  query,
-  ref,
-  set,
-  startAt,
-} from 'firebase/database';
-import { isArray, isObject } from 'lodash';
+import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
+import { isObject } from 'lodash';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AuctionBidFeed from '../../../components/AuctionBidFeed';
@@ -19,12 +9,11 @@ import PlaceBidButton from '../../../components/PlaceBidButton';
 import VoneHeader from '../../../components/VoneHeader';
 import VoneFooter from '../../../components/VoneFooter';
 import { db } from '../../../firebase';
-import { fetchNFTByContractAddress } from '../../../src/services/nft';
 import {
-  approveForSellByAdminAPI,
-  changeOwnerByIdsAPI,
-  setVaultDataIntoContractAPI,
-} from '../../../src/services/backendServices';
+  fetchNFTByContractAddress,
+  setClaimToggleAPI,
+} from '../../../src/services/nft';
+import { setVaultDataIntoContractAPI } from '../../../src/services/backendServices';
 import {
   checkAuctionStage,
   getEthToDollarPrice,
@@ -34,6 +23,7 @@ import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
+import detectEthereumProvider from '@metamask/detect-provider';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
@@ -114,7 +104,7 @@ const NftDetail = (props) => {
         if (stage === 'AUCTION_ENDED') {
           setAuctionStage(stage);
           clearInterval(auctionInterval);
-          checkAuctionEndOrNot(nftId);
+          fetchWinnerData(nftId);
         }
       }, 1000);
     }
@@ -123,7 +113,7 @@ const NftDetail = (props) => {
     };
   }, [nftId, eventDetail]);
 
-  const checkAuctionEndOrNot = (nftId) => {
+  const fetchWinnerData = (nftId) => {
     try {
       const nftRef = ref(db, `nft-data/${nftId}/winning_bid`);
       onValue(nftRef, (snapshot) => {
@@ -151,6 +141,9 @@ const NftDetail = (props) => {
     try {
       setLoading(true);
       const data = await fetchNFTByContractAddress(contractAddress, id);
+      if (data?.data?.is_sold) {
+        setPlaceBidBtnVisible(false);
+      }
       if (data?.data && data?.key) {
         setNftId(data?.key);
         setNftDataObj(data?.data);
@@ -253,9 +246,7 @@ const NftDetail = (props) => {
       .setApprovalForAll(adminContractAddress, true)
       .send({ from: nftDataObj.owner_wallet })
       .then(async (res) => {
-        console.log('before 5', { res });
         setTimeout(async () => {
-          console.log('after 5', { res });
           const data = await setVaultDataIntoContractAPI({
             buyer_address: winnerData.bidder_wallet,
             bid_amount: winnerData.bid_amount,
@@ -310,7 +301,7 @@ const NftDetail = (props) => {
               type = '721';
             }
             vault721.methods
-              .claimBundle(
+              .claimNFTs(
                 [contractAddress],
                 nftDataObj.owner_wallet,
                 [[nftDataObj.token_id]],
@@ -324,25 +315,15 @@ const NftDetail = (props) => {
                 value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
               })
               .then(async (res) => {
-                setTimeout(async () => {
-                  const sellResponse = await approveForSellByAdminAPI(claimId);
-                  if (sellResponse.data.response_type === 'success') {
-                    const response = await changeOwnerByIdsAPI(
-                      [nftId],
-                      winnerData.bidder_wallet,
-                      false
-                    );
-                    if (response.data.response_type === 'success') {
-                      setClaimLoading({
-                        loading: true,
-                        message: 'Your transaction has been completed.',
-                      });
-                    }
-                    throw 'error';
-                  } else {
-                    throw 'error';
-                  }
-                }, 5000);
+                const claimResult = await setClaimToggleAPI(nftId, 'nft-data');
+                if (claimResult?.data?.response_type === 'success') {
+                  setClaimLoading({
+                    loading: true,
+                    message: 'Your transaction has been completed.',
+                  });
+                } else {
+                  throw 'error';
+                }
               })
               .catch((err) => {
                 console.log(err.message);

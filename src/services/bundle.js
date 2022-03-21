@@ -13,8 +13,14 @@ import { isObject } from 'lodash';
 //fetch nft bundle by event name
 export const fetchNftBundleByEventName = async (event_name) => {
   const data = await fetchEventByEventName(event_name);
-  const eventData = Object.values(data)[0];
-  const collectionDataKeys = Object.keys(eventData.vault_collections);
+  let eventData = {};
+  if (data && isObject(data)) {
+    eventData = Object.values(data)[0];
+  }
+  let collectionDataKeys = [];
+  if (eventData.vault_collections) {
+    collectionDataKeys = Object.keys(eventData.vault_collections);
+  }
   const collectionPromiseArray = [];
   collectionDataKeys.map((key) => {
     collectionPromiseArray.push(
@@ -101,6 +107,35 @@ export const fetchAllNftBundle = async () => {
           onlyOnce: true,
         }
       );
+    } catch (err) {
+      rej(err.message);
+    }
+  });
+};
+
+//fetch single nft by contract
+export const fetchNFTBundleByOwnerAddress = (ownerAddress) => {
+  return new Promise((res, rej) => {
+    try {
+      if (ownerAddress) {
+        const nftRef = query(
+          ref(db, 'bundles'),
+          orderByChild('owner_wallet'),
+          equalTo(ownerAddress.trim())
+        );
+        onValue(
+          nftRef,
+          (snapshot) => {
+            const data = snapshot.val();
+            res(data);
+          },
+          {
+            onlyOnce: true,
+          }
+        );
+      } else {
+        return rej('please send Contract Address');
+      }
     } catch (err) {
       rej(err.message);
     }

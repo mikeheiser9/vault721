@@ -66,6 +66,9 @@ body {
   font-family: 'Avenir';
   scroll-behavior: smooth;
 }
+body {
+  overflow-x: hidden;
+}
 body.light {
   background-color: #f6fafe;
 }
@@ -273,4 +276,137 @@ span {
   display: none;
 }
 
+/* .slider_for_cs .slick-track {
+  display: flex;
+} */
 /* image_slider_end */
+
+.nft_platform_header .title-img {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+.nft_platform_header .title {
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+  margin-top: 15px;
+  line-height: normal !important;
+}
+.nft_platform_header .user_cs_name {
+  font-size: 13px;
+  color: #969696;
+  margin-bottom: 8px;
+}
+.nft_platform_header .para_text {
+  font-size: 18px;
+  color: #969696;
+  width: 520px;
+  max-width: 100%;
+  margin: 0px auto;
+}
+.nft_platform_header .ff_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.nft_platform_header .ff_wrapper .following,
+.nft_platform_header .ff_wrapper .followers {
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-block;
+}
+.nft_platform_header .ff_wrapper .following {
+  margin-right: 10px;
+}
+.crp_box_wrapper > .inner_wrapper {
+  display: inline-flex;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 7px 0px;
+}
+.crp_box_wrapper .crp_box {
+  padding: 0px 50px;
+}
+.crp_box_wrapper .crp_box:first-child {
+  border-right: 1px solid #b1b1b1;
+}
+.crp_box_wrapper .crp_box .gs_label {
+  color: #000000;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: normal;
+}
+.crp_box_wrapper .crp_box .gs2_label {
+  color: #686868;
+  font-size: 15px;
+  font-weight: 700;
+}
+.crp_box_wrapper .crp_box .label,
+.crp_box_wrapper .crp_box .price {
+  color: #686868;
+  font-size: 12px;
+}
+.nft_platform_header .follow_btn {
+  color: #000000;
+  font-size: 16px;
+  text-transform: uppercase;
+  background-color: #fff;
+  border-radius: 10px;
+  font-weight: bold;
+  border: none;
+  padding: 9px 30px 6px 30px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+.tabbing_cs {
+  position: relative;
+  padding: 14px 0px;
+  margin-top: 15px;
+  margin-bottom: 50px;
+}
+.tabbing_cs:before {
+  content: '';
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: #d9d9d9;
+}
+.tabbing_cs:after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: #d9d9d9;
+}
+.tabbing_cs ul {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tabbing_cs ul div {
+  color: #969696;
+  font-size: 18px;
+  padding: 10px 30px;
+  border-radius: 10px;
+  display: inline-block;
+  cursor: pointer;
+}
+.tabbing_cs ul li.active div {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-weight: 700;
+}

@@ -12,7 +12,7 @@ import {
 } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
-const ApproveEvent = () => {
+const ApproveEvent = ({ setAdminWallet, adminWallet }) => {
   const router = useRouter();
   //loader
   const [loading, setLoading] = useState(false);
@@ -168,7 +168,11 @@ const ApproveEvent = () => {
   };
 
   return (
-    <DashBoardWrapper>
+    <DashBoardWrapper
+      setAdminWallet={setAdminWallet}
+      adminWallet={adminWallet}
+      btnVisible={true}
+    >
       <Table
         className=''
         columns={columns}

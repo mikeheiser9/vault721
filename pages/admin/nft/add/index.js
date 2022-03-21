@@ -103,6 +103,10 @@ const AddNFT = () => {
   };
 
   const handleSubmitForm = async (values) => {
+    if (!values.vault_collections || values.vault_collections?.length === 0) {
+      openNotificationWithIcon('error', 'Please enter vault collection!');
+      return;
+    }
     setSubmitLoader(true);
     let created = serverTimestamp();
     const {

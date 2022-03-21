@@ -37,11 +37,31 @@ export default function BaseSoldNftBundleCardAuction(props) {
 
   const fetchBundleNft = () => {
     let nftArray = [];
+
+    let nftPromiseArray = [];
     Object.keys(props.nftBundleData.nft_bundle).forEach(async (key) => {
-      const data = await fetchNFTByID(key);
-      data && nftArray.push(Object.values(data)[0]);
+      nftPromiseArray.push(
+        new Promise(async (res, rej) => {
+          try {
+            const data = await fetchNFTByID(key);
+            data ? res(data) : rej(false);
+          } catch (err) {
+            rej(err);
+          }
+        })
+      );
     });
-    setNftArrayState(nftArray);
+
+    Promise.all(nftPromiseArray)
+      .then((res) => {
+        res.forEach((nft) => {
+          nft && nftArray.push(Object.values(nft)[0]);
+        });
+        setNftArrayState(nftArray);
+      })
+      .catch((err) => {
+        console.log('error', err.message);
+      });
   };
 
   const settings = {
@@ -72,7 +92,7 @@ export default function BaseSoldNftBundleCardAuction(props) {
     <>
       <Link
         passHref
-        href={`/nft-bundle/${props.id}?event=${props.eventDetail.event_name}`}
+        href={`/nft-bundle/${props.id}?event=${props?.eventDetail?.event_name}`}
       >
         <div className='col col-3 auction-bundle-card  auction-card-column bundle-nft-card'>
           <div className='auction-card'>
@@ -119,12 +139,6 @@ export default function BaseSoldNftBundleCardAuction(props) {
               <div className='auction-asset-details'>
                 <p>{bundle_name}</p>
               </div>
-              {/* <div
-                className='prevent-footer'
-                onClick={(e) => {
-                  e.preventDefault();
-                }}
-              ></div> */} 
             </div>
           </div>
         </div>

@@ -23,6 +23,10 @@ const AddEvent = () => {
 
   //submit event
   const handleSubmitForm = async (values) => {
+    if (!values.vault_collections || values.vault_collections?.length === 0) {
+      openNotificationWithIcon('error', 'Please enter vault collection!');
+      return;
+    }
     try {
       let event_auction_start = values.event_time_range[0].format();
       let event_auction_end = values.event_time_range[1].format();

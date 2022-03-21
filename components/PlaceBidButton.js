@@ -73,7 +73,7 @@ const PlaceBidButton = ({
 
   const openBidModalVisible = async () => {
     const isConnected = await isConnectedMetamask();
-    if (isConnected === 'Connected') {
+    if (isConnected.msg === 'Connected') {
       setPlaceBidModalVisible(true);
     } else {
       openNotificationWithIcon('error', isConnected);

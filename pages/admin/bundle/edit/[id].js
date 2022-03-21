@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useState } from 'react';
 import { db } from '../../../../firebase';
-import { ref, onValue, serverTimestamp, update, push } from 'firebase/database';
+import { ref, onValue, serverTimestamp, update } from 'firebase/database';
 import { Button, Card, Col, Form, Row, Spin } from 'antd';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import { isEmpty, isObject } from 'lodash';
@@ -20,8 +20,10 @@ const EditBundle = () => {
   const [loadingData, setLoadingData] = useState(false);
   const [initialValue, setInitialValue] = useState({});
   const [nftBundleData, setNftBundleData] = useState(false);
+  const [nftsData, setNftsData] = useState({});
 
   const handleSubmitForm = async (values) => {
+    let owner_wallet = nftsData[values.nft_bundle[0]].owner_wallet;
     let {
       collections,
       bundle_name,
@@ -40,6 +42,7 @@ const EditBundle = () => {
 
       const is_sold = nftBundleData.is_sold;
       updates['/bundles/' + id] = {
+        owner_wallet,
         bundle_reserve_price,
         starting_bid,
         bundle_name,
@@ -76,6 +79,7 @@ const EditBundle = () => {
       console.log(err.message);
     }
   };
+
   const getBundleData = useCallback(async () => {
     try {
       setLoadingData(true);
@@ -128,6 +132,11 @@ const EditBundle = () => {
     setInitialValue(tempInitialValue);
   };
 
+  //set all NFT's data
+  const setNftDataFunc = (data) => {
+    isObject(data) && setNftsData(data);
+  };
+
   //spinner
   let spinner = (
     <div className='spinner'>
@@ -150,7 +159,10 @@ const EditBundle = () => {
                   onFinish={handleSubmitForm}
                   className='reportForm'
                 >
-                  <BundleForm initialValue={initialValue} />
+                  <BundleForm
+                    initialValue={initialValue}
+                    setNftDataFunc={setNftDataFunc}
+                  />
                   <Row>
                     <Col>
                       <Button

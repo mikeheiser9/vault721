@@ -1,3 +1,4 @@
+import detectEthereumProvider from '@metamask/detect-provider';
 import { isArray } from 'lodash';
 import Web3 from 'web3';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';

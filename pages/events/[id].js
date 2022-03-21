@@ -189,16 +189,7 @@ const Events = (props) => {
                   <BaseSoldNftBundleCardAuction
                     nftBundleData={nftBundleDataObj[key]}
                     id={key}
-                    // listPrice={value.starting_bid}
-                    // dollars={liveEthPriceInDollar}
-                    // floor={value.floor_price}
-                    // collection={value.collection_name}
-                    // url={value.url}
-                    // extension={value.type}
                     key={index}
-                    // tokenId={value.token_id}
-                    // contractAddress={value.contract_address}
-                    // nftData={value}
                     eventDetail={eventDetail}
                   />
                 ))}

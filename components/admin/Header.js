@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Menu, Dropdown, Tag } from 'antd';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
@@ -9,10 +9,40 @@ import web3 from '../../ethereum/web3';
 import { ENV } from '../../constants/index';
 import Web3 from 'web3';
 import detectEthereumProvider from '@metamask/detect-provider';
+import { isConnectedMetamask } from '../../src/utils/helper/isConnectedMetamask';
 
-function Header({ setAdminWallet }) {
+function Header({
+  setAdminWallet = false,
+  adminWallet = false,
+  btnVisible = false,
+}) {
   const user = localStorage.getItem('user');
   const router = useRouter();
+
+  useEffect(() => {
+    btnVisible && checkMetamaskIsConnected();
+    btnVisible &&
+      window.ethereum &&
+      window.ethereum.on('accountsChanged', (accounts) => {
+        if (!accounts.length > 0) {
+          setAdminWallet({ address: '', amount: '' });
+        } else {
+          checkMetamaskIsConnected();
+        }
+      });
+  }, []);
+
+  const checkMetamaskIsConnected = async () => {
+    const result = await isConnectedMetamask();
+    if (result.msg === 'Connected') {
+      const wallet = result.account;
+      const useWalletAmount = result.balance;
+      if (wallet && useWalletAmount) {
+        setAdminWallet({ address: wallet, amount: useWalletAmount });
+      }
+    }
+  };
+
   const logOut = () => {
     try {
       signOut(auth)
@@ -107,16 +137,22 @@ function Header({ setAdminWallet }) {
       );
     }
   };
-
   return (
     <div className='App header__container'>
       <div className='header__user-info-group-container justify-content-end'>
-        <button
-          style={{ background: 'black' }}
-          onClick={() => connectMetamask()}
-        >
-          Connect Metamask
-        </button>{' '}
+        {btnVisible && (
+          <button
+            style={{ background: 'black' }}
+            onClick={() => connectMetamask()}
+          >
+            {adminWallet.address
+              ? `${adminWallet.address.substring(
+                  0,
+                  6
+                )}...${adminWallet.address.substr(-4)}`
+              : 'Connect Metamask'}
+          </button>
+        )}
         <span className='user-name'>{user}</span>
         <Dropdown
           overlay={avatarMenu}

@@ -1,4 +1,4 @@
-import { isArray, isObject, map } from 'lodash';
+import { isObject } from 'lodash';
 import {
   onValue,
   ref,
@@ -6,11 +6,11 @@ import {
   equalTo,
   query,
   orderByKey,
-  set,
-  limitToLast,
 } from 'firebase/database';
+const API_URI = process.env.NEXT_PUBLIC_API_URL;
 import { db } from '../../firebase';
 import { fetchEventByEventName } from './event';
+import axios from 'axios';
 //fetch single nft by Id
 export const fetchNFTByID = (ID) => {
   return new Promise((res, rej) => {
@@ -123,6 +123,7 @@ export const fetchNftByEventName = async (event_name) => {
       });
   });
 };
+
 //fetch active bids by nft id
 export const fetchActiveBidsByNftId = (nftId) => {
   const nftRef = ref(db, `nft-data/${nftId}/active_bids`);
@@ -153,44 +154,6 @@ export const fetchWinningBidByNftId = (nftId) => {
   });
 };
 
-// set change owner by id
-export const changeOwnerById = (nftId, owner_wallet) => {
-  const nftRef = ref(db, `nft-data/${nftId}/owner_wallet`);
-  return new Promise((res, rej) => {
-    try {
-      set(nftRef, owner_wallet)
-        .then((response) => {
-          res(true);
-        })
-        .catch((err) => {
-          rej();
-          console.log(err.message);
-        });
-    } catch (err) {
-      rej(err.message);
-    }
-  });
-};
-
-// set nft is sold by id
-export const setNftIsSoldById = (nftId) => {
-  const nftRef = ref(db, `nft-data/${nftId}/is_sold`);
-  return new Promise((res, rej) => {
-    try {
-      set(nftRef, true)
-        .then((response) => {
-          res(true);
-        })
-        .catch((err) => {
-          rej();
-          console.log(err.message);
-        });
-    } catch (err) {
-      rej(err.message);
-    }
-  });
-};
-
 export const fetchAllNFT = () => {
   const nftRef = ref(db, `nft-data`);
   return new Promise((res, rej) => {
@@ -209,15 +172,39 @@ export const fetchAllNFT = () => {
   });
 };
 
-//fetch multiple nft by Id
-export const fetchNFTByMultipleID = (ID) => {
+// set claim toggle
+export const setClaimToggleAPI = async (id, tableName) => {
+  try {
+    const response = await axios.post(`${API_URI}setClaimToggle/${id}`, {
+      tableName,
+    });
+    return response;
+  } catch (err) {
+    return err;
+  }
+};
+
+//set Reject toggle
+export const setRejectToggleAPI = async (id, tableName) => {
+  try {
+    const response = await axios.post(`${API_URI}setRejectToggle/${id}`, {
+      tableName,
+    });
+    return response;
+  } catch (err) {
+    return err;
+  }
+};
+
+//fetch single nft by contract
+export const fetchNFTByOwnerAddress = (ownerAddress) => {
   return new Promise((res, rej) => {
     try {
-      if (ID) {
+      if (ownerAddress) {
         const nftRef = query(
           ref(db, 'nft-data'),
-          orderByKey(),
-          equalTo(ID.trim())
+          orderByChild('owner_wallet'),
+          equalTo(ownerAddress.trim())
         );
         onValue(
           nftRef,
@@ -230,20 +217,10 @@ export const fetchNFTByMultipleID = (ID) => {
           }
         );
       } else {
-        return rej('please send ID');
+        return rej('please send Contract Address');
       }
     } catch (err) {
       rej(err.message);
     }
   });
-};
-
-// his function call by admin and sell nft
-export const setClaimToggleAPI = (id) => {
-  try {
-    const response = axios.post(`${API_URI}setClaimToggle/${id}`);
-    return response;
-  } catch (err) {
-    rej(err.message);
-  }
 };

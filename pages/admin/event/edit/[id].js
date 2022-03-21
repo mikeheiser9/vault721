@@ -24,6 +24,10 @@ const EditEvent = () => {
   const [eventsData, setEventsData] = useState(false);
 
   const handleSubmitForm = async (values) => {
+    if (!values.vault_collections || values.vault_collections?.length === 0) {
+      openNotificationWithIcon('error', 'Please enter vault collection!');
+      return;
+    }
     let cronField;
     if (
       eventsData.event_auction_end_time_stamp.toString() ===

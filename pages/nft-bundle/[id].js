@@ -10,11 +10,7 @@ import VoneHeader from '../../components/VoneHeader';
 import VoneFooter from '../../components/VoneFooter';
 import { db } from '../../firebase';
 import { fetchNFTByID, setClaimToggleAPI } from '../../src/services/nft';
-import {
-  approveForSellByAdminAPI,
-  changeOwnerByIdsAPI,
-  setVaultDataIntoContractAPI,
-} from '../../src/services/backendServices';
+import { setVaultDataIntoContractAPI } from '../../src/services/backendServices';
 import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
 import Web3 from 'web3';
 import { vault721Abi } from '../../blockChainAssets/abi1/vault721';
@@ -22,6 +18,7 @@ import moment from 'moment';
 import { fetchNftBundleById } from '../../src/services/bundle';
 import { Pagination } from 'antd';
 import { bundleApproveHelperFunc } from '../../src/utils/helper/bundleApproveHelper';
+import detectEthereumProvider from '@metamask/detect-provider';
 
 const NftBundleDetail = (props) => {
   const { address, walletAmount } = props;
@@ -105,7 +102,7 @@ const NftBundleDetail = (props) => {
         if (stage === 'AUCTION_ENDED') {
           setAuctionStage(stage);
           clearInterval(auctionInterval);
-          checkAuctionEndOrNot(nftBundleId);
+          fetchWinnerData(nftBundleId);
         }
       }, 1000);
     }
@@ -114,7 +111,7 @@ const NftBundleDetail = (props) => {
     };
   }, [nftBundleId, eventDetail]);
 
-  const checkAuctionEndOrNot = (nftBundleId) => {
+  const fetchWinnerData = (nftBundleId) => {
     try {
       const nftRef = ref(db, `bundles/${nftBundleId}/winning_bid`);
       onValue(nftRef, (snapshot) => {
@@ -142,6 +139,9 @@ const NftBundleDetail = (props) => {
     try {
       setLoading(true);
       const nftBundleData = await fetchNftBundleById(id);
+      if (isObject(nftBundleData) && Object.values(nftBundleData)[0].is_sold) {
+        setPlaceBidBtnVisible(false);
+      }
       isObject(nftBundleData) &&
         setNftBundleDataState(Object.values(nftBundleData)[0]);
       let nftPromiseArray = [];
@@ -284,7 +284,7 @@ const NftBundleDetail = (props) => {
               adminContractAddress
             );
             vault721.methods
-              .claimBundle(
+              .claimNFTs(
                 contractArr,
                 nftArrayState[0].owner_wallet,
                 tokenIdArr,
@@ -298,44 +298,18 @@ const NftBundleDetail = (props) => {
                 value: Web3.utils.toWei(`${winnerData.bid_amount}`, 'ether'),
               })
               .then(async (res) => {
-                const claimResult = await setClaimToggleAPI(nftBundleId);
-                if (claimResult.data.response_type === 'success') {
-                  nftBundleDataState;
-                  const response = await changeOwnerByIdsAPI(
-                    Object.keys(nftBundleDataState.nft_bundle),
-                    winnerData.bidder_wallet,
-                    nftBundleId
-                  );
-                  if (response.data.response_type === 'success') {
-                    setClaimLoading({
-                      loading: true,
-                      message: 'Your transaction has been completed.',
-                    });
-                  }
-                  throw 'error';
+                const claimResult = await setClaimToggleAPI(
+                  nftBundleId,
+                  'bundles'
+                );
+                if (claimResult?.data?.response_type === 'success') {
+                  setClaimLoading({
+                    loading: true,
+                    message: 'Your transaction has been completed.',
+                  });
                 } else {
                   throw 'error';
                 }
-                // setTimeout(async () => {
-                //   const sellResponse = await approveForSellByAdminAPI(claimId);
-                //   if (sellResponse.data.response_type === 'success') {
-                //     nftBundleDataState;
-                //     const response = await changeOwnerByIdsAPI(
-                //       Object.keys(nftBundleDataState.nft_bundle),
-                //       winnerData.bidder_wallet,
-                //       nftBundleId
-                //     );
-                //     if (response.data.response_type === 'success') {
-                //       setClaimLoading({
-                //         loading: true,
-                //         message: 'Your transaction has been completed.',
-                //       });
-                //     }
-                //     throw 'error';
-                //   } else {
-                //     throw 'error';
-                //   }
-                // }, 5000);
               })
               .catch((err) => {
                 console.log(err.message);

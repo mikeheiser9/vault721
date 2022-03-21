@@ -21,12 +21,16 @@ export const isConnectedMetamask = () => {
         testWeb3 = new Web3(window.ethereum);
         let id = await web3.eth.getChainId();
         const accounts = await testWeb3.eth.getAccounts();
+        const balance = web3.utils.fromWei(
+          await web3.eth.getBalance(accounts[0]),
+          'ether'
+        );
         if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
-          return res('Connected');
+          return res({ msg: 'Connected', account: accounts[0], balance });
         } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
-          return res('Please change your network!');
+          return res({ msg: 'Please change your network!' });
         } else {
-          return res('Please connect your metamask');
+          return res({ msg: 'Please connect your metamask' });
         }
       } else {
         window.open(

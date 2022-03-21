@@ -4,14 +4,18 @@ import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
-import { fetchNftByEventName } from '../../../../src/services/nft';
+import {
+  fetchNftByEventName,
+  setRejectToggleAPI,
+} from '../../../../src/services/nft';
 import detectEthereumProvider from '@metamask/detect-provider';
 import Web3 from 'web3';
 import { vault721Abi } from '../../../../blockChainAssets/abi1/vault721';
 import { fetchNftBundleByEventName } from '../../../../src/services/bundle';
 import { isObject } from 'lodash';
+import { changeOwnerByIdsAPI } from '../../../../src/services/backendServices';
 
-const ApproveNFT = () => {
+const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const router = useRouter();
   let id = router.query.id;
   //loader
@@ -27,6 +31,7 @@ const ApproveNFT = () => {
   const [totalNftDataCountState, setTotalNftDataCountState] = useState(1);
   const [currentPageNftsDataState, setCurrentPageNftsDataState] = useState([]);
 
+  //columns
   const columns = [
     {
       title: 'No',
@@ -52,16 +57,16 @@ const ApproveNFT = () => {
       render: (text) => (
         <Space size='middle'>
           <Button
-            disabled={btnLoadingRef.current}
+            disabled={btnLoadingRef.current || text.is_sold}
             className='nft-approve-btn'
-            onClick={() => approveSellNFT(text.claim_id)}
+            onClick={() => approveSellNFT(text.claim_id, text)}
           >
-            Approve
+            {text.is_sold ? 'Approved' : 'Approve'}
           </Button>
           <Button
-            disabled={btnLoadingRef.current}
+            disabled={btnLoadingRef.current || text.is_sold || text.rejected}
             className='nft-reject-btn'
-            onClick={() => rejectSellNFT()}
+            onClick={() => rejectSellNFT(text.claim_id, text)}
           >
             Reject
           </Button>
@@ -76,14 +81,14 @@ const ApproveNFT = () => {
 
   //for fetch nft by event name
   const fetchNftByEventNameFunc = async (
-    id,
+    NFTId = id,
     currentPage = currentPageState,
     pageDataSize = pageDataSizeState
   ) => {
     try {
       setLoading(true);
-      let nftData = await fetchNftByEventName(id);
-      let bundleData = await fetchNftBundleByEventName(id);
+      let nftData = await fetchNftByEventName(NFTId);
+      let bundleData = await fetchNftBundleByEventName(NFTId);
       if (!isObject(nftData)) {
         nftData = {};
       }
@@ -97,6 +102,9 @@ const ApproveNFT = () => {
         key: key,
       }));
       let filterData = nftDataArray.filter((nft) => nft.claimed);
+      // let filterData = nftDataArray.filter(
+      //   (nft) => nft.claimed && !nft.is_sold
+      // );
       filterData = filterData.map((nft) => {
         if (nft.nft_type === 'bundle_nft') {
           return {
@@ -139,7 +147,16 @@ const ApproveNFT = () => {
   };
 
   //approve sell NFT's by owner
-  const approveSellNFT = async (claimId) => {
+  const approveSellNFT = async (claimId, data) => {
+    let nftKeys = [];
+    let nftBundleId = false;
+    if (data.nft_type === 'bundle_nft') {
+      nftKeys = Object.keys(data.nft_bundle);
+      nftBundleId = data.key;
+    } else {
+      nftKeys = [data.key];
+    }
+
     setBtnLoading(true);
     btnLoadingRef.current = true;
     const adminContractAddress =
@@ -162,10 +179,19 @@ const ApproveNFT = () => {
           adminContractAddress
         );
         vault721.methods
-          .newApproveSale(claimId)
+          .NFTSaleByAdmin(claimId)
           .send({ from: process.env.NEXT_PUBLIC_ADMIN_WALLET })
-          .then(async (response) => {
-            console.log({ response });
+          .then(async (res) => {
+            console.log({ res });
+            const response = await changeOwnerByIdsAPI(
+              nftKeys,
+              data.winning_bid.bidder_wallet,
+              nftBundleId
+            );
+            if (response.data.response_type === 'success') {
+              openNotificationWithIcon('success', 'Nft Transfer successfully');
+              fetchNftByEventNameFunc();
+            }
             setBtnLoading(false);
             btnLoadingRef.current = false;
           })
@@ -189,10 +215,75 @@ const ApproveNFT = () => {
     }
   };
 
-  const rejectSellNFT = () => [];
+  //reject NFT by owner
+  const rejectSellNFT = async (claimId, data) => {
+    setBtnLoading(true);
+
+    let tableName = 'nft-data';
+    if (data.nft_type === 'bundle_nft') {
+      tableName = 'bundles';
+    }
+
+    btnLoadingRef.current = true;
+    const adminContractAddress =
+      process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
+
+    const testWeb3 = await detectEthereumProvider();
+    if (testWeb3 && typeof web3 !== 'undefined') {
+      const web3js = new Web3(web3.currentProvider);
+      const accounts = await ethereum.request({
+        method: 'eth_requestAccounts',
+      });
+      let account = accounts[0];
+      if (
+        account &&
+        account.toLowerCase() ===
+          process.env.NEXT_PUBLIC_ADMIN_WALLET.toLowerCase()
+      ) {
+        const vault721 = new web3js.eth.Contract(
+          vault721Abi,
+          adminContractAddress
+        );
+
+        vault721.methods
+          .rejectSale(claimId)
+          .send({ from: process.env.NEXT_PUBLIC_ADMIN_WALLET })
+          .then(async (res) => {
+            console.log({ res });
+            const response = await setRejectToggleAPI(data.key, tableName);
+            if (response.data.response_type === 'success') {
+              openNotificationWithIcon('success', 'Nft rejected successfully');
+              fetchNftByEventNameFunc();
+            }
+            setBtnLoading(false);
+            btnLoadingRef.current = false;
+          })
+          .catch((err) => {
+            console.log('error', err.message);
+            setBtnLoading(false);
+            btnLoadingRef.current = false;
+          });
+      } else {
+        openNotificationWithIcon('error', 'Admin wallet not match!');
+        setBtnLoading(false);
+        btnLoadingRef.current = false;
+      }
+    } else {
+      setBtnLoading(false);
+      btnLoadingRef.current = false;
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
+    }
+  };
 
   return (
-    <DashBoardWrapper>
+    <DashBoardWrapper
+      setAdminWallet={setAdminWallet}
+      adminWallet={adminWallet}
+      btnVisible={true}
+    >
       <Table
         className=''
         columns={columns}
