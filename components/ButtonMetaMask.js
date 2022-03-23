@@ -181,7 +181,7 @@ export default function ButtonMetaMask(props) {
                   </span>
                 </span>
                 <ul className="mobile-header-styles" style={{display: `${showDisconnect ? 'block' : 'none'}`, position: 'absolute'}}>
-                  <li onClick={() => handleWalletDisconnect()}>Disconnect Wallet</li>
+                  <li onClick={() => handleWalletDisconnect()} className={'dc-wallet-dd'}>Disconnect Wallet</li>
                 </ul>
               </div>
             ) : (

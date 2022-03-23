@@ -116,3 +116,15 @@
 .serv-prod-list-inner:last-child {
     margin-left: 50px;
 }
+
+.serv-banner-seperator {
+    position: relative;
+    min-width: 100%;
+    width: 100%;
+    margin-top: 100px;
+}
+
+.serv-banner-seperator img {
+    position: relative;
+    width: 100%;
+}

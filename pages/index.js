@@ -8,6 +8,7 @@ import VonePastEvents from '../components/VonePastEvents';
 import VonePastSold from '../components/VonePastSold';
 import VonePartners from '../components/VonePartners';
 import VoneFooter from '../components/VoneFooter';
+import InfoSlider from '../components/InfoSlider';
 
 export default function Home(props) {
   return (
@@ -37,7 +38,8 @@ export default function Home(props) {
       <div className='vOne-cont'>
         <VoneHeader {...props} />
         <VoneWelcome />
-        <VoneUpcoming />
+        {/* <VoneUpcoming /> */}
+        <InfoSlider />
         <VoneSponsors />
         <VonePastEvents />
         <VonePastSold {...props} />

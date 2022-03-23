@@ -80,6 +80,9 @@ export default function Services(props) {
                     </div>
                 </div>
             </div>
+            <div className={'serv-banner-seperator'}>
+                <img src={'../../imgs/services/productions-img-banner.png'} alt={'production-seperator'} />
+            </div>
             <div className={'serv-prod-cont'} id={'labs'}>
                 <div className={'serv-prod-head'}>
                     <img src={'../../imgs/services/labs-icon.png'} alt={'vault-labs-icon'} />
@@ -107,6 +110,9 @@ export default function Services(props) {
                         </ul>
                     </div>
                 </div>
+            </div>
+            <div className={'serv-banner-seperator'}>
+                <img src={'../../imgs/services/labs-img-banner.png'} alt={'labs-seperator'} />
             </div>
 
     </div>  
