@@ -27,7 +27,7 @@ export default function Services(props) {
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
 
-        <link rel='shortcut icon' href='../imgs/logos/721favicon.png' />
+        <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
 
     <Header {...props} />
