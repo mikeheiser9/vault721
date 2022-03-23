@@ -21,8 +21,14 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   //loader
   const [loading, setLoading] = useState(false);
   const [btnLoading, setBtnLoading] = useState(false);
+  const [currentBtnLoading, setCurrentBtnLoading] = useState({
+    type: '',
+    loading: false,
+    id: '',
+  });
 
   const btnLoadingRef = useRef(btnLoading);
+  const currentBtnLoadingRef = useRef(currentBtnLoading);
 
   //data state
   const [nftsDataState, setNftsDataState] = useState([]);
@@ -57,9 +63,13 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
       render: (text) => (
         <Space size='middle'>
           <Button
-            disabled={btnLoadingRef.current || text.is_sold}
+            disabled={btnLoadingRef.current || text.is_sold || text.rejected}
             className='nft-approve-btn'
             onClick={() => approveSellNFT(text.claim_id, text)}
+            loading={
+              currentBtnLoadingRef.current.id == text.claim_id &&
+              currentBtnLoadingRef.current.type === 'approve'
+            }
           >
             {text.is_sold ? 'Approved' : 'Approve'}
           </Button>
@@ -67,6 +77,10 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
             disabled={btnLoadingRef.current || text.is_sold || text.rejected}
             className='nft-reject-btn'
             onClick={() => rejectSellNFT(text.claim_id, text)}
+            loading={
+              currentBtnLoadingRef.current.id == text.claim_id &&
+              currentBtnLoadingRef.current.type === 'reject'
+            }
           >
             Reject
           </Button>
@@ -159,6 +173,12 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
     setBtnLoading(true);
     btnLoadingRef.current = true;
+    setCurrentBtnLoading({ type: 'approve', id: claimId });
+    currentBtnLoadingRef.current = {
+      type: 'approve',
+      id: claimId,
+    };
+
     const adminContractAddress =
       process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
 
@@ -194,20 +214,46 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
             }
             setBtnLoading(false);
             btnLoadingRef.current = false;
+            setCurrentBtnLoading({
+              type: 'approve',
+              id: '',
+            });
+            currentBtnLoadingRef.current = {
+              type: 'approve',
+              id: '',
+            };
           })
           .catch((err) => {
             console.log('error', err.message);
             setBtnLoading(false);
             btnLoadingRef.current = false;
+            setCurrentBtnLoading({
+              type: 'approve',
+              id: '',
+            });
+            currentBtnLoadingRef.current = {
+              type: 'approve',
+              id: '',
+            };
           });
       } else {
         openNotificationWithIcon('error', 'Admin wallet not match!');
         setBtnLoading(false);
         btnLoadingRef.current = false;
+        setCurrentBtnLoading({ type: 'approve', id: '' });
+        currentBtnLoadingRef.current = {
+          type: 'approve',
+          id: '',
+        };
       }
     } else {
       setBtnLoading(false);
       btnLoadingRef.current = false;
+      setCurrentBtnLoading({ type: 'approve', id: '' });
+      currentBtnLoadingRef.current = {
+        type: 'approve',
+        id: '',
+      };
       window.open(
         'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
         '_blank'
@@ -217,14 +263,21 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
   //reject NFT by owner
   const rejectSellNFT = async (claimId, data) => {
-    setBtnLoading(true);
-
     let tableName = 'nft-data';
     if (data.nft_type === 'bundle_nft') {
       tableName = 'bundles';
     }
 
+    setBtnLoading(true);
     btnLoadingRef.current = true;
+
+    setCurrentBtnLoading({ type: 'reject', id: claimId });
+    currentBtnLoadingRef.current = {
+      type: 'approve',
+
+      id: claimId,
+    };
+
     const adminContractAddress =
       process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
 
@@ -257,20 +310,48 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
             }
             setBtnLoading(false);
             btnLoadingRef.current = false;
+            setCurrentBtnLoading({
+              type: 'reject',
+              id: '',
+            });
+            currentBtnLoadingRef.current = {
+              type: 'approve',
+              id: '',
+            };
           })
           .catch((err) => {
             console.log('error', err.message);
             setBtnLoading(false);
             btnLoadingRef.current = false;
+            setCurrentBtnLoading({
+              type: 'reject',
+              id: '',
+            });
+            currentBtnLoadingRef.current = {
+              type: 'approve',
+              id: '',
+            };
           });
       } else {
         openNotificationWithIcon('error', 'Admin wallet not match!');
         setBtnLoading(false);
         btnLoadingRef.current = false;
+        setCurrentBtnLoading({ type: 'reject', id: '' });
+        currentBtnLoadingRef.current = {
+          type: 'approve',
+          loading: false,
+          id: claimId,
+        };
       }
     } else {
       setBtnLoading(false);
       btnLoadingRef.current = false;
+      setCurrentBtnLoading({ type: 'reject', id: '' });
+      currentBtnLoadingRef.current = {
+        type: 'approve',
+        loading: false,
+        id: claimId,
+      };
       window.open(
         'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
         '_blank'

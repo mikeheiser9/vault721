@@ -101,6 +101,11 @@ const NftDetail = (props) => {
           eventDetail.event_auction_end
         );
         setAuctionStage(stage);
+
+        if (stage === 'AUCTION_ON_GOING' && auctionNotStarted) {
+          setAuctionNotStarted(false);
+        }
+
         if (stage === 'AUCTION_ENDED') {
           setAuctionStage(stage);
           clearInterval(auctionInterval);
@@ -565,7 +570,6 @@ const NftDetail = (props) => {
                   </div>
                 </div>
               </div>
-
               {eventDetail && nftDataObj && (
                 <AuctionBidFeed
                   nftDataObj={nftDataObj}
