@@ -88,7 +88,7 @@ const PastEventCarousel = ({ event, index }) => {
             // }
             swipeToSlide={true}
             focusOnSelect={true}
-            className='slider_for_cs past-event-slider-bottom'
+            className='slider_for_cs past-events-slider-bottom'
           >
             {event.video_link && (
               <div>

@@ -62,7 +62,7 @@ const AddPastEvent = () => {
                 'success',
                 'PastEvent added successfully!'
               );
-              router.push('/admin/past-event');
+              router.push('/admin/past-events');
               setSubmitLoader(false);
             } else {
               openNotificationWithIcon('error', 'Server error!');

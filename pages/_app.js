@@ -2,6 +2,8 @@ import '../styles/globals.css';
 import '../styles/lp.css';
 import '../styles/vOneHomePage.css';
 import '../styles/vOneEvents.css';
+import '../styles/services.css';
+import '../styles/infoSlider.css';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
@@ -103,7 +105,7 @@ function MyApp({ Component, pageProps }) {
 
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
-        <link rel='shortcut icon' href='../imgs/logos/721favicon.png' />
+        <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
 
       <RouteGuard>

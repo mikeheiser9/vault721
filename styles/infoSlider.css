@@ -1,0 +1,174 @@
+.is-info-slider-cont {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    margin: 0;
+    padding: 0;
+    margin-top: 100px;
+    margin-bottom: 80px;
+}
+
+.is-controls {
+    padding: 10px;  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    min-height: 70px;
+  }
+  
+  .is-slides-container {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex: 1;
+  }
+  
+  .is-slide {
+    position: absolute;
+    font-size: 90px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    flex: 1;
+    
+    width: calc(50% / 3);
+    width: 50%;
+  }
+  
+  .is-slides-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;  
+    overflow: hidden;
+  }
+
+  .is-slide-inner-cont {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-flow: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      text-align: center;
+      color: #000;
+      flex: 1;
+  }
+
+  .is-slide-inner-cont img {
+      max-width: 100px;
+  }
+
+  .is-slide-inner-cont span {
+    font-size: 24px;
+  }
+
+  .is-slide-inner-cont h1, .is-slide-inner-cont h2, .is-slide-inner-cont h3, .is-slide-inner-cont h4, .is-slide-inner-cont span,
+  .is-slide-inner-cont p {
+      color: #000;
+  } 
+
+#isSlide1 {
+    position: relative;
+    background-color: rgba(255,255,255,0.9);
+}
+
+#isSlide1:after {
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../public/imgs/vone-hompage-assets/offthechainbg.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+.is-slide-side-by {
+    position: relative;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.is-slide-side-by h2 {
+    margin-bottom: 6px;
+    margin-left: 10px;
+}
+
+#isSlide2 {
+    position: relative;
+    background-color: rgba(255,255,255,0.9);
+}
+
+.is-slide-btn-primary {
+    position: relative;
+    cursor: pointer;
+    position: relative;
+    background: #000;
+    color: #fff;
+    font-size: 22px;
+    border-radius: 10px;
+    text-align: center;
+    -webkit-transition: .2s ease-in-out 0s;
+    -o-transition: .2s ease-in-out 0s;
+    transition: .2s ease-in-out 0s;
+    width: 33%;
+    border: none;
+    height: 60px;
+    margin-bottom: 15px;
+    font-family: 'Avenir';
+    margin-top: 65px;
+}
+
+.is-slide-btn-primary p {
+    position: relative;
+    min-width: 100%;
+    height: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Avenir' !important;
+    margin-top: 0;
+}
+
+#isPrevButton, #isNextButton {
+    position: relative;
+    background: none;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    margin: 0 8px;
+}
+
+#isSlide3 {
+    position: relative;
+    background-color: rgba(255,255,255,0.9);
+}
+
+@media screen and (max-width: 767px) {
+    .is-slide {
+        width: calc(100% / 3);
+        width: 100%;
+      }
+}

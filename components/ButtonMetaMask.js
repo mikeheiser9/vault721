@@ -194,7 +194,10 @@ export default function ButtonMetaMask(props) {
                     position: 'absolute',
                   }}
                 >
-                  <li onClick={() => handleWalletDisconnect()}>
+                  <li
+                    onClick={() => handleWalletDisconnect()}
+                    className={'dc-wallet-dd'}
+                  >
                     Disconnect Wallet
                   </li>
                 </ul>

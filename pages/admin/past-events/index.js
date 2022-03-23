@@ -66,7 +66,7 @@ const PastEvent = () => {
           <span
             onClick={() => {
               router.push({
-                pathname: `/admin/past-event/edit/${text.key}`,
+                pathname: `/admin/past-events/edit/${text.key}`,
               });
             }}
           >
@@ -205,7 +205,7 @@ const PastEvent = () => {
         icon={<PlusOutlined />}
         size='large'
         className='row'
-        onClick={() => router.push('/admin/past-event/add')}
+        onClick={() => router.push('/admin/past-events/add')}
       >
         Add new
       </Button>

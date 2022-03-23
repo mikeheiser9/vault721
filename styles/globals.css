@@ -166,25 +166,25 @@ span {
 }
 
 /* image_slider */
-.past-event-section .slider_container {
+.past-events-section .slider_container {
   width: 915px;
   margin: 0px auto;
 }
-.past-event-section .slick-dots li {
+.past-events-section .slick-dots li {
   margin: 0px;
   width: calc(16.66% - 11px);
   margin-right: 13px;
   height: unset;
 }
-.past-event-section .slick-dots li:last-child {
+.past-events-section .slick-dots li:last-child {
   margin-right: 0px;
 }
-.past-event-section .slick-dots li a {
+.past-events-section .slick-dots li a {
   width: 100%;
   padding-top: 100%;
   display: block;
 }
-.past-event-section .slick-dots li a img {
+.past-events-section .slick-dots li a img {
   position: absolute;
   top: 0px;
   left: 0px;
@@ -236,26 +236,26 @@ span {
   height: 100%;
   width: auto;
 }
-.past-event-section .main-title {
+.past-events-section .main-title {
   text-align: center;
   font-size: 24px;
 }
-.past-event-section .auction-section-title .title-img {
+.past-events-section .auction-section-title .title-img {
   margin: 90px 0px 27px 0px;
 }
-.past-event-section .duration {
+.past-events-section .duration {
   font-size: 24px;
   line-height: 33px;
   font-weight: 600;
   margin: 27px 0px 28px 0px;
 }
-.past-event-section .auction-section-title .desc {
+.past-events-section .auction-section-title .desc {
   margin: 27px auto 94px auto;
 }
-.past-event-section .auction-section-title .title {
+.past-events-section .auction-section-title .title {
   margin-bottom: 0;
 }
-.past-event-slider-bottom {
+.past-events-slider-bottom {
   margin-top: 75px;
 }
 

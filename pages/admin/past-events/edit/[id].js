@@ -89,7 +89,7 @@ const EditPastEvent = () => {
       const updatePastEventResponse = await updatePastEventAPI(formData, id);
       if (updatePastEventResponse.data.response_type === 'success') {
         openNotificationWithIcon('success', 'PastEvent updated successfully!');
-        router.push('/admin/past-event');
+        router.push('/admin/past-events');
         setSubmitLoader(false);
       } else {
         openNotificationWithIcon('error', 'Server error!');

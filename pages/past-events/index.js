@@ -91,7 +91,7 @@ const PastEvents = (props) => {
       ) : (
         <>
           <VoneHeader {...props} />
-          <section className='past-event-section auction-section'>
+          <section className='past-events-section auction-section'>
             <div className='container'>
               <div className='row'>
                 <div className='col-12'>

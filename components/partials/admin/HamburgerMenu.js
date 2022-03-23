@@ -58,12 +58,12 @@ function HamburgerMenu() {
           </div>
           <div className='sidebar-icon-group__wrapper'>
             <a
-              onClick={() => router.push('/admin/past-event')}
+              onClick={() => router.push('/admin/past-events')}
               className='link'
             >
               <div
                 className={
-                  path.includes('/admin/past-event')
+                  path.includes('/admin/past-events')
                     ? 'sidebar-icon__wrapper menu-item active'
                     : 'sidebar-icon__wrapper menu-item'
                 }
