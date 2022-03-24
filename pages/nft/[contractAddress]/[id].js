@@ -17,6 +17,7 @@ import { setVaultDataIntoContractAPI } from '../../../src/services/backendServic
 import {
   checkAuctionStage,
   getEthToDollarPrice,
+  openNotificationWithIcon,
 } from '../../../src/utils/helper';
 import Web3 from 'web3';
 import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
@@ -207,6 +208,10 @@ const NftDetail = (props) => {
                     )
                     .send({ from: nftDataObj.owner_wallet })
                     .then((res) => {
+                      openNotificationWithIcon(
+                        'warning',
+                        'please confirm your approval!'
+                      );
                       callApprovalForContract(vault721, adminContractAddress);
                     })
                     .catch((err) => {
