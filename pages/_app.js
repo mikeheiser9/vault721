@@ -4,6 +4,7 @@ import '../styles/vOneHomePage.css';
 import '../styles/vOneEvents.css';
 import '../styles/services.css';
 import '../styles/infoSlider.css';
+import '../styles/coachella.css';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';

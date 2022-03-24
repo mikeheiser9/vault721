@@ -1,0 +1,150 @@
+.coachella-cont {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+}
+
+.coachella-intro {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+}
+
+.coachella-intro h2 {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+.coachella-intro-vid {
+    position: relative;
+    height: 0;
+    padding-bottom: 55%;
+    overflow: hidden;
+    margin-top: 60px;
+    width: 80%;
+ }
+
+ .coachella-intro-vid iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.coachella-intro-body {
+    position: relative;
+    max-width: 65%;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.coachella-schedule-cont {
+    position: relative;
+    margin-top: 100px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.coachella-schedule-sidebyside {
+    position: relative;
+    display: flex;
+    flex-flow: row nowrap;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.coachella-schedule-inner {
+    position: relative;
+    width: 50%;
+    display: flex;
+    flex-flow: row nowrap;
+    padding: 70px 40px;
+    flex: 1;
+}
+
+.coachella-schedule-left {
+    background-color: #C4C4C4;
+}
+
+.coachella-schedule-left h5, .coachella-schedule-left h6, .coachella-schedule-left p {
+    color: #000;
+}
+
+.coachella-schedule-right {
+    background-color: #5B5B5B;
+}
+
+.csi-left {
+    position: relative;
+    max-width: 80px;
+}
+
+.csi-left img {
+    position: relative;
+    max-width: 100%;
+}
+
+.csi-inner {
+    position: relative;
+    padding-left: 20px;
+    padding-top: 5px;
+}
+
+.csi-inner h5, .coachella-sunday-cont h5 {
+    font-size: 24px;
+}
+
+.csi-inner h6, .coachella-sunday-cont h6 {
+    font-size: 40px;
+    line-height: 45px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.csi-inner p , .coachella-sunday-cont p {
+    font-size: 18px;
+}
+
+.coachella-sunday-cont {
+    position: relative;
+    width: 70%;
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.coachella-sunday-cont img {
+    max-width: 80px;
+}
+
+.coachella-sunday-cont h5, .coachella-sunday-cont h6 {
+    margin-bottom: 20px;
+}
+
+.coachella-sunday-cont p {
+    line-height: 40px;
+}
+
+ @media screen and (max-width: 540px) {
+    .coachella-intro-vid {
+        width: 100%;
+    }
+}
