@@ -121,10 +121,6 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
                 });
                 Promise.all(mintNftsPromiseArray)
                   .then((result) => {
-                    openNotificationWithIcon(
-                      'warning',
-                      'please confirm your approval!'
-                    );
                     let approveNFTPromiseArray = [];
                     filterByContract.forEach((obj) => {
                       approveNFTPromiseArray.push(

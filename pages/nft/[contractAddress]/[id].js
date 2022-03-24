@@ -208,10 +208,6 @@ const NftDetail = (props) => {
                     )
                     .send({ from: nftDataObj.owner_wallet })
                     .then((res) => {
-                      openNotificationWithIcon(
-                        'warning',
-                        'please confirm your approval!'
-                      );
                       callApprovalForContract(vault721, adminContractAddress);
                     })
                     .catch((err) => {
@@ -270,7 +266,10 @@ const NftDetail = (props) => {
               message: 'Your transaction has been completed.',
             });
           } else {
-            throw new Error();
+            setApprovalLoading({
+              loading: false,
+              message: 'Your transaction has been failed try again.',
+            });
           }
         }, 5000);
       })

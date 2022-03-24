@@ -217,7 +217,10 @@ const NftBundleDetail = (props) => {
           });
         }
       } else {
-        throw new Error();
+        setApprovalLoading({
+          loading: false,
+          message: 'Your transaction has been failed try again.',
+        });
       }
     } catch (err) {
       setApprovalLoading({
@@ -436,11 +439,10 @@ const NftBundleDetail = (props) => {
                       <label className='auction-asset-part-title'>
                         Collection(s)
                       </label>
-                      {Object.keys(nftBundleDataState.collections).map(
-                        (collection, index) => (
-                          <p key={index}>{collection}</p>
-                        )
-                      )}
+                      {nftBundleDataState.collections &&
+                        Object.keys(nftBundleDataState.collections).map(
+                          (collection, index) => <p key={index}>{collection}</p>
+                        )}
                     </div>
                     <div className='auction-asset-own-by'>
                       <label className='auction-asset-part-title'>
@@ -517,6 +519,7 @@ const NftBundleDetail = (props) => {
                               <p>{approvalLoading.message}</p>
                             </div>
                           )}
+
                         {claimBtnVisible &&
                           nftDataObj &&
                           winnerData &&
