@@ -147,7 +147,7 @@ var animateSlides = (direction) => {
                 </div>
             </div>
            </div>
-            <div class="isc-controls">
+            <div className="isc-controls">
                 <button id="iscPrevButton" onClick={()=>animateSlides(1)}>Prev</button>
                 <button id="iscNextButton" onClick={()=>animateSlides(-1)}>Next</button>
             </div>

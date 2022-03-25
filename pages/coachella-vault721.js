@@ -35,13 +35,13 @@ export default function CoachellaVault721(props) {
     <div className="coachella-cont">
         <div className="coachella-intro">
             <div>
-                <h2>Book Now</h2>
+                <h2>Vault721 Coachella NFT Takover</h2>
             </div>
             <div className='coachella-intro-vid'>
                 <iframe src="https://www.youtube.com/embed/hwykDw0OwMY?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
             </div>
             <div className="coachella-intro-body">
-                <p>Vault 721 presents the first ever Web3 resort. We are doing a full takeover of the Villa Royale Hotel and Resort in Palm Springs CA, April 15-18. Guests will be immersed in digital art auctions, dining experiences hosted by world-class chefs, ether egg hunts, immersive experiences and much much more. 
+                <p>Vault 721 presents the first ever Web3 resort. We are doing a full takeover of the <b>Villa Royale Hotel and Resort</b> in Palm Springs CA, April 15-18. Guests will be immersed in digital art auctions, dining experiences hosted by world-class chefs, ether egg hunts, immersive experiences and much much more. 
                 <br /><br />
                 All packages are all-inclusive and include food and alcohol for the entire weekend. Rooms sleep up to 3 people and every package includes 2 VIP passes to Coachella Music Festival. Shuttles will provide transportation back and forth to the hotel every hour starting at 3pm.
                 </p>
@@ -104,7 +104,7 @@ export default function CoachellaVault721(props) {
                 </div>
             </div>
             <div className="coachella-sunday-cont">
-                <img src={'../../imgs/coachella/circle-ph.png'} alt={'circle'} />
+                <img src={'../../imgs/coachella/circle-ph-white.png'} alt={'circle'} />
                 <h5>// Sunday</h5>
                 <h6>$ETHer Sunday Party<br />1pm - 5pm</h6>
                 <p>
@@ -131,13 +131,140 @@ export default function CoachellaVault721(props) {
                 Transport to Coachella and back to resort
                 </p>
             </div>
+        </div>
+        <div className="coachella-room-cont">
+            <div className="coachella-room-intro">
+                <h3>The Venue: Villa Royale, Palm Springs</h3>
+                <p>A Palm Springs fixture since 1947, Villa Royale is an endlessly hip, eclectic mix of old California architecture, stylish vintage furnishings, stunning artwork, and elevated guest service. This dreamy Provenance retreat will transport you to the golden age of the California silver screen, when Hollywood's biggest stars would escape to these villas to find peace and relaxation away from the city and the studios. Lounge by the pool, savor exquisite food and drinks, take in the mesmerizing desert mountain views, and live out your California dreams.
+                </p>
+            </div>
+            <div className="coachella-rooms-pic-cont">
+                <div className="resort-highlights">
+                    <div className="resort-highlight-card">
+                        <img src={'../../imgs/coachella/vr-sign.jpeg'} alt={'vr-lobby'} />
+                        <h4>// A Unique Boutique Hotel Experience</h4>
+                        <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>
+                    </div>
+                    <div className="resort-highlight-card">
+                        <img src={'../../imgs/coachella/vr-pool-mountain.jpeg'} alt={'vr-lobby'} />
+                        <h4>// Curated Specifically For the NFT Community</h4>
+                        <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>
+                    </div>
+                    <div className="resort-highlight-card">
+                        <img src={'../../imgs/coachella/vr-lobby.jpeg'} alt={'vr-lobby'} />
+                        <h4>// An All-Inclusive Experience</h4>
+                        <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div className="room-options-cont">
+            <div className="room-options-cont-inner">
+                <div className="room-option-inner-cont">
+                    <div className="room-option-left">
+                        <h3>Room Option 1: Deville Suite</h3>
+                        <p>
+                        <ul>
+                            <li>Available Bed Type: Queen or King</li>
+                            <li>Sleeps 2</li>
+                            <li>280 ft² to 380 ft²</li>
+                        </ul>
+                        A spirited retreat with either a King or Queen bed.
+                        Located poolside and offering picturesque mountain views.
+                        <br /><br />
+                        <b>Package Includes:</b>
+                        <ul>
+                            <li>Accomdation for 4</li>
+                            <li>Food including menus curated by world-class chefs</li>
+                            <li>All alchohol</li>
+                            <li>2 GA Coachella Passes</li>
+                            <li>Transportation to and from the festival</li>
+                        </ul>
+                        </p>
+                        <div className="price-cont">
+                            <h5>Price: $15,000</h5>
+                            <span>Buy Now</span>
+                        </div>
+                    </div>
+                    <div className="room-option-right">
+                        <img src={'../../imgs/coachella/vr-room-1.jpeg'} alt={'room-1'} />
+                        <img src={'../../imgs/coachella/vr-pool.jpeg'} alt={'pool-1'} />
+                        <img src={'../../imgs/coachella/vr-room.jpeg'} alt={'room-2'} />
+                        <img src={'../../imgs/coachella/vr-room.jpeg'} alt={'room-2'} />
+                    </div>
+                </div>
 
+                <div className="room-option-inner-cont">
+                    <div className="room-option-left">
+                        <h3>Room Option 2: Impala Suite</h3>
+                        <p>
+                        <ul>
+                            <li>Available Bed Type: Queen or King</li>
+                            <li>Sleeps 2</li>
+                            <li>455 ft² to 655 ft²</li>
+                        </ul>
+                        Bright and chic Impala suites are a perfect option for those looking for a little more space to unwind.
+                        <br /><br />
+                        <b>Package Includes:</b>
+                        <ul>
+                            <li>Accomdation for 4</li>
+                            <li>Food including menus curated by world-class chefs</li>
+                            <li>All alchohol</li>
+                            <li>2 GA Coachella Passes</li>
+                            <li>Transportation to and from the festival</li>
+                        </ul>
+                        </p>
+                        <div className="price-cont">
+                            <h5>Price: $18,500</h5>
+                            <span>Buy Now</span>
+                        </div>
+                    </div>
+                    <div className="room-option-right">
+                        <img src={'../../imgs/coachella/vr-room-1.jpeg'} alt={'room-1'} />
+                        <img src={'../../imgs/coachella/vr-pool.jpeg'} alt={'pool-1'} />
+                        <img src={'../../imgs/coachella/vr-room.jpeg'} alt={'room-2'} />
+                        <img src={'../../imgs/coachella/vr-room.jpeg'} alt={'room-2'} />
+                    </div>
+                </div>
+
+                <div className="room-option-inner-cont">
+                    <div className="room-option-left">
+                        <h3>Room Option 3: Impala 2 Bedroom Suite</h3>
+                        <p>
+                        <ul>
+                            <li>Available Bed Type: Queen or King</li>
+                            <li>Sleeps 4</li>
+                            <li>280 ft² to 380 ft²</li>
+                        </ul>
+                        Two Bedroom Impala features 1 king bed and 1 queen bed. Perfect for small groups, these accommodate up to two people with two sleeping rooms, a roomy lounge, and private patio.
+                        <br /><br />
+                        <b>Package Includes:</b>
+                        <ul>
+                            <li>Accomdation for 4</li>
+                            <li>Food including menus curated by world-class chefs</li>
+                            <li>All alchohol</li>
+                            <li>4 GA Coachella Passes</li>
+                            <li>Transportation to and from the festival</li>
+                        </ul>
+                        </p>
+                        <div className="price-cont">
+                            <h5>Price: $25,000</h5>
+                            <span>Buy Now</span>
+                        </div>
+                    </div>
+                    <div className="room-option-right">
+                        <img src={'../../imgs/coachella/vr-room-1.jpeg'} alt={'room-1'} />
+                        <img src={'../../imgs/coachella/vr-pool.jpeg'} alt={'pool-1'} />
+                        <img src={'../../imgs/coachella/vr-room.jpeg'} alt={'room-2'} />
+                        <img src={'../../imgs/coachella/vr-room.jpeg'} alt={'room-2'} />
+                    </div>
+                </div>
+            </div>
         </div>
     
 
     {/* stripe modal should launch on click here  */}
         <button>Book now</button>
-
 
     </div>
     </>

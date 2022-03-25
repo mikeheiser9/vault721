@@ -147,7 +147,7 @@ var animateSlides = (direction) => {
                 </div>
             </div>
            </div>
-            <div class="is-controls">
+            <div className="is-controls">
                 <button id="isPrevButton" onClick={()=>animateSlides(1)}>Prev</button>
                 <button id="isNextButton" onClick={()=>animateSlides(-1)}>Next</button>
             </div>
