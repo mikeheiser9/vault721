@@ -5,9 +5,7 @@ import CheckoutForm from '../components/CheckoutForm';
 import { Button, Form, Input, Modal } from 'antd';
 import { createPaymentIntentAPI } from '../src/services/payment';
 
-const stripePromise = loadStripe(
-  'pk_test_51KgKNzIXIRNaNyzq8PUyTC3YnmBcdlcz0tyoVEU6WizUNGQ15XQu8LQOGo2wxmNA7U7hiGgz98UikH2I3nBqZjof00jR2cDoVG'
-);
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY);
 
 export default function CoachellaVault721(props) {
   const [clientSecret, setClientSecret] = useState('');
