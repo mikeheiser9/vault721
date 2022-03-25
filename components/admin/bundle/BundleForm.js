@@ -9,7 +9,7 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
   const [nftObjState, setNftObjState] = useState([]);
   const [countTotalReservePrice, setCountTotalReservePrice] = useState(true);
   const [nftWithSameOwnerData, setNftWithSameOwnerData] = useState(null);
-  const [bundleData, setBundleData] = useState(false);
+  const [optionsSelected, setOptionsSelected] = useState([]);
 
   useEffect(() => {
     initialValue && getAllNftBundle();
@@ -80,7 +80,7 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
   return (
     <>
       <Form.Item
-        label='NFT bundle'
+        label='NFT bundle (max select 10 NFT)'
         name='nft_bundle'
         rules={[
           {
@@ -92,7 +92,7 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
           mode='multiple'
           allowClear
           style={{ width: '100%' }}
-          placeholder='Select NFT'
+          placeholder='Select NFT (max select 10 NFT)'
           onChange={(e) => {
             filterNFTByOwner(nftObjState, e);
             if (formRef && countTotalReservePrice) {
@@ -104,9 +104,25 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
                 bundle_reserve_price: totalReservePrice.toFixed(2),
               });
             }
+            setOptionsSelected(e);
           }}
         >
-          {nftWithSameOwnerData
+          {optionsSelected.length < 10
+            ? nftWithSameOwnerData
+              ? Object.keys(nftWithSameOwnerData).map((key, index) => (
+                  <Option
+                    key={index}
+                    value={key}
+                  >{`${nftWithSameOwnerData[key].collection_name}--${nftWithSameOwnerData[key].token_id}`}</Option>
+                ))
+              : Object.keys(nftObjState).map((key, index) => (
+                  <Option
+                    key={index}
+                    value={key}
+                  >{`${nftObjState[key].collection_name}--${nftObjState[key].token_id}`}</Option>
+                ))
+            : null}
+          {/* {nftWithSameOwnerData
             ? Object.keys(nftWithSameOwnerData).map((key, index) => (
                 <Option
                   key={index}
@@ -118,7 +134,7 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
                   key={index}
                   value={key}
                 >{`${nftObjState[key].collection_name}--${nftObjState[key].token_id}`}</Option>
-              ))}
+              ))} */}
           {/* {Object.keys(nftObjState).map((key, index) => (
             <Option
               key={index}

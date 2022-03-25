@@ -428,125 +428,146 @@ span {
   font-weight: 700;
 }
 
-.coachella-cont #payment-form {
-  width: 30vw;
-  min-width: 500px;
-  align-self: center;
-  box-shadow: 0px 0px 0px 0.5px rgba(50, 50, 93, 0.1),
-    0px 2px 5px 0px rgba(50, 50, 93, 0.1), 0px 1px 1.5px 0px rgba(0, 0, 0, 0.07);
-  border-radius: 7px;
-  padding: 40px;
-}
-
-.coachella-cont #payment-message {
-  color: rgb(105, 115, 134);
-  font-size: 16px;
-  line-height: 20px;
-  padding-top: 12px;
-  text-align: center;
-}
-
-.coachella-cont #payment-element {
-  margin-bottom: 24px;
-}
-
-/* Buttons and links */
-.coachella-cont button {
-  background: #5469d4;
-  font-family: Arial, sans-serif;
-  color: #ffffff;
-  border-radius: 4px;
-  border: 0;
-  padding: 12px 16px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  display: block;
-  transition: all 0.2s ease;
-  box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
-  width: 100%;
-}
-
-.coachella-cont button:hover {
-  filter: contrast(115%);
-}
-
-.coachella-cont button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-/* spinner/processing state, errors */
-.coachella-cont .spinner,
-.coachella-cont .spinner:before,
-.coachella-cont .spinner:after {
-  border-radius: 50%;
-}
-
-.coachella-cont .spinner {
-  color: #ffffff;
-  font-size: 22px;
-  text-indent: -99999px;
-  margin: 0px auto;
-  position: relative;
-  width: 20px;
-  height: 20px;
-  box-shadow: inset 0 0 0 2px;
-  -webkit-transform: translateZ(0);
-  -ms-transform: translateZ(0);
-  transform: translateZ(0);
-}
-
-.coachella-cont .spinner:before,
-.coachella-cont .spinner:after {
-  position: absolute;
-  content: '';
-}
-
-.coachella-cont .spinner:before {
-  width: 10.4px;
-  height: 20.4px;
-  background: #5469d4;
-  border-radius: 20.4px 0 0 20.4px;
-  top: -0.2px;
-  left: -0.2px;
-  -webkit-transform-origin: 10.4px 10.2px;
-  transform-origin: 10.4px 10.2px;
-  -webkit-animation: loading 2s infinite ease 1.5s;
-  animation: loading 2s infinite ease 1.5s;
-}
-
-.coachella-cont .spinner:after {
-  width: 10.4px;
-  height: 10.2px;
-  background: #5469d4;
-  border-radius: 0 10.2px 10.2px 0;
-  top: -0.1px;
-  left: 10.2px;
-  -webkit-transform-origin: 0px 10.2px;
-  transform-origin: 0px 10.2px;
-  -webkit-animation: loading 2s infinite ease;
-  animation: loading 2s infinite ease;
-}
-
-@keyframes loading {
-  0% {
-    -webkit-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  100% {
-    -webkit-transform: rotate(360deg);
-    transform: rotate(360deg);
-  }
-}
-
-@media only screen and (max-width: 600px) {
-  .coachella-cont #payment-form {
-    width: 80vw;
-    min-width: initial;
-  }
-}
-
 .ant-notification-notice-close-x {
   color: rgba(0, 0, 0, 0.85);
+}
+
+/* ------------------------ */
+.coachella-cont {
+  height: 100vh;
+}
+.coachella-cont form {
+  height: 100%;
+}
+.coachella-cont-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+.coachella-cont-inner .ant-row {
+  margin-bottom: 0;
+}
+.coachella-cont-inner .ant-form-item {
+  position: relative;
+}
+.coachella-cont-inner .ant-form-item .ant-form-item-explain {
+  position: absolute;
+  bottom: -30px;
+}
+
+.coachella-cont-inner .ant-input::placeholder {
+  color: #333;
+}
+.coachella-cont-inner .ant-input,
+.coachella-cont-inner .ant-input-affix-wrapper {
+  border-radius: 2px 0px 0px 2px;
+}
+
+.coachella-cont-inner .ant-btn {
+  border-radius: 0px 2px 2px 0px;
+}
+
+.payment-modal .payment-card {
+  height: 315px;
+}
+.payment-modal .FormRow {
+  position: relative;
+  margin-bottom: 10px;
+}
+.payment-modal .FormRow label {
+  position: absolute;
+  color: #333;
+  left: 10px;
+  top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.payment-modal .FormRow input {
+  width: 100%;
+  border: 1px solid #fff;
+  padding: 25px 10px 5px 10px;
+  border-radius: 3px;
+  color: #333;
+  font-size: 16px;
+}
+
+.payment-card > form .StripeElement {
+  background-color: #f0f3f5;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.payment-card > form > button {
+  width: 100%;
+  background-color: #49ca9e;
+  border: 1px solid #49ca9e !important;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 8px;
+  line-height: normal;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.2s linear;
+  height: auto;
+}
+
+.payment-card > form > button:hover {
+  opacity: 0.7;
+  background-color: transparent;
+  border-color: #49ca9e;
+}
+.payment-card > form > button:focus {
+  outline: none;
+}
+.payment-modal .ant-modal-body {
+  border-radius: 0;
+}
+.payment-modal .ant-modal-content {
+  border-radius: 5px;
+  overflow: hidden;
+}
+.payment-modal .ant-modal-header {
+  padding: 15px;
+  border-bottom: 0;
+}
+.payment-modal .ant-modal-title {
+  font-weight: 600;
+}
+
+.payment-modal .message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+}
+.payment-modal .message .anticon {
+  font-size: 60px;
+}
+.payment-modal .message .anticon-check-circle {
+  color: #49ca9e;
+}
+.payment-modal .message .anticon-close-circle {
+  color: #f74545;
+}
+.payment-modal .message label {
+  font-size: 30px;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.payment-modal .ant-modal-close .ant-modal-close-x {
+  color: #333;
+}
+
+.payment-modal .ant-btn-loading-icon {
+  color: black;
+}
+
+.payment-card .ant-btn[disabled] {
+  background-color: #49ca9e;
+  border: 1px solid #49ca9e !important;
 }
