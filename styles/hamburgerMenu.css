@@ -1,7 +1,15 @@
+/*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v8.3.6,
+* Autoprefixer: v10.3.1
+* Browsers: last 4 version
+*/
+
 .hamburgermenu-container .sidebar__container {
   background-color: #2c3a3b;
   text-align: center;
-  flex-basis: 20%;
+  -ms-flex-preferred-size: 20%;
+      flex-basis: 20%;
 }
 .hamburgermenu-container .sidebar__container .sidebar-logo__wrapper {
   padding: 50px 0 0 0;
@@ -31,10 +39,19 @@
   .sidebar-icon-group__wrapper
   .sidebar-icon__wrapper {
   height: 50px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  align-items: center;
-  flex-direction: row;
-  justify-content: flex-start;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
   border-left: 2px solid #2c3a3b;
 }
 .hamburgermenu-container
@@ -51,7 +68,8 @@
   .sidebar__icon {
   width: 10px;
   text-align: center;
-  flex-basis: 40%;
+  -ms-flex-preferred-size: 40%;
+      flex-basis: 40%;
 }
 .hamburgermenu-container
   .sidebar__container
@@ -149,7 +167,11 @@
 @media (min-width: 1200px) {
   .bm-menu-wrap {
     display: block !important;
-    transform: none !important;
+    -webkit-transform: none !important;
+        -ms-transform: none !important;
+            transform: none !important;
+    -webkit-transition: none !important;
+    -o-transition: none !important;
     transition: none !important;
   }
 }
