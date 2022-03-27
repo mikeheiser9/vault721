@@ -47,7 +47,7 @@ export default function VoneUpcoming() {
                 <h2>Vault721 Presents:<br />Off the chain Miami</h2>
                 <h4>NFT Miami x Bitcoin Week</h4>
                 <h4>April 1 - 7</h4>
-                <button className={"vOne-upcoming-btn-primary"}><Link href={'/off-the-chain-miami'}><p>Learn More</p></Link></button>
+                <button className={"vOne-upcoming-btn-primary"}><Link href={'/events/off-the-chain-miami'}><p>Learn More</p></Link></button>
             </div>
             <div className="vOne-upcoming-inner vOne-upcoming-inner-right">
                 <h2>Vault721 Presents:<br />Coachella NFT Takeover</h2>
