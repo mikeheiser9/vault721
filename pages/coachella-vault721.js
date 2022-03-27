@@ -165,7 +165,7 @@ export default function CoachellaVault721(props) {
                 </p>
             </div>
             <div className="coachella-rooms-pic-cont">
-                <div>
+                <div className='coachella-rooms-pic-cont-inner'>
                     <h3>Food Menus Curated By:</h3>
                 </div>
                 <div className="resort-highlights">
