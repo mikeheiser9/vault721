@@ -537,6 +537,7 @@ span {
 .payment-modal .ant-modal-content {
   border-radius: 5px;
   overflow: hidden;
+  height: 100%;
 }
 .payment-modal .ant-modal-header {
   padding: 15px;

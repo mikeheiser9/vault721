@@ -172,7 +172,6 @@ export default function CheckoutForm(props) {
         </div>
       ) : (
         <form onSubmit={handleSubmit}>
-          <img src={''} alt={''} />
           <Field
             label='Name'
             id='name'

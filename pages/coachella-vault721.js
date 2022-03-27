@@ -102,7 +102,7 @@ export default function CoachellaVault721(props) {
                         <img src={'../../imgs/coachella/cactus.png'} alt={'circle'} />
                     </div>
                     <div className="csi-inner">
-                        <h5>/// Friday</h5>
+                        <h5>&#x0002F;&#x0002F; Friday</h5>
                         <h6>Guest Check-in:<br />3pm</h6>
                         <ul>
                             <li>Welcome Reception with Celebrity Chef NAME</li>
@@ -121,8 +121,8 @@ export default function CoachellaVault721(props) {
                         <img src={'../../imgs/coachella/dazed.jpeg'} alt={'circle'} />
                     </div>
                     <div className="csi-inner"> 
-                        <h5>/// Saturday</h5>
-                        <h6>SaturDazed &apos; Confused<br />1pm - 5pm</h6>
+                        <h5>&#x0002F;&#x0002F; Saturday</h5>
+                        <h6>SaturDazed &amp; Confused<br />1pm - 5pm</h6>
                         <ul>
                             <li>Guests: Invite only for those not staying on property</li>
                             <li>Audience: Crypto and NFT thought leaders, influencers, celebrities, hospitality professionals, sponsor's VIP guests and art/music lovers alike</li>
@@ -138,7 +138,7 @@ export default function CoachellaVault721(props) {
             </div>
             <div className="coachella-sunday-cont">
                 <img src={'../../imgs/coachella/bunny.jpeg'} alt={'circle'} />
-                <h5>/// Sunday</h5>
+                <h5>&#x0002F;&#x0002F; Sunday</h5>
                 <h6>$ETHer Sunday Party<br />1pm - 5pm</h6>
                 <p>
                 Vault's play on Easter Sunday. All guests have the opportunity to participate in a resort wide ETHer egg hunt. Some eggs containing the simplest nostalgic treasures while others will have whitelist spots, free mints & POAPs. And the lucky few will find the golden eggs filled with ETH.
@@ -171,17 +171,17 @@ export default function CoachellaVault721(props) {
                 <div className="resort-highlights">
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/sam.png'} alt={'Samantha de Silva'} />
-                        <h4>/// Samantha de Silva</h4>
+                        <h4>&#x0002F;&#x0002F; Samantha de Silva</h4>
                         <p>Samantha de Silva is an internationally acclaimed sustainable, seasonal and sensory chef. Creating Intuitive, global cuisine for the optimal experience of the culinary connoisseur with a focus on overall health and well-being and a nod to indigenous plant medicines.</p>
                     </div>
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/justin.png'} alt={'justin sutherland'} />
-                        <h4>/// Justin Sutherland</h4>
+                        <h4>&#x0002F;&#x0002F; Justin Sutherland</h4>
                         <p>Justin is classically trained in French cuisine but returned to his southern roots when he opened his own first restaurant, Handsome Hog, in St. Paul MN. Infusing his classical training with equally-classic ingredients from the south, Justin elevates his pork-centric contemporary southern dishes to the next-level.</p>
                     </div>
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/joe.png'} alt={'vr-lobby'} />
-                        <h4>/// Joe Sasto</h4>
+                        <h4>&#x0002F;&#x0002F; Joe Sasto</h4>
                         <p>A finalist on Top Chef Season 15 in Colorado, Joe Sasto found his love for cooking as a child, spending time in the kitchen with his mother. Chef Joe is outside of the "traditional" restaurant, hosting private events, fine-dining dinner parties and pasta classes as part of his pop-up series Tanto Si.</p>
                     </div>
                 </div>
@@ -197,15 +197,15 @@ export default function CoachellaVault721(props) {
                 <div className="resort-highlights">
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/vr-sign.jpeg'} alt={'vr-lobby'} />
-                        <h4>/// A Unique Boutique Hotel Experience</h4>
+                        <h4>&#x0002F;&#x0002F; A Unique Boutique Hotel Experience</h4>
                     </div>
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/vr-pool-mountain.jpeg'} alt={'vr-lobby'} />
-                        <h4>/// Curated Specifically For the NFT Community</h4>
+                        <h4>&#x0002F;&#x0002F; Curated Specifically For the NFT Community</h4>
                     </div>
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/vr-lobby.jpeg'} alt={'vr-lobby'} />
-                        <h4>/// An All-Inclusive Experience</h4>
+                        <h4>&#x0002F;&#x0002F; An All-Inclusive Experience</h4>
                     </div>
                 </div>
             </div>

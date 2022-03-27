@@ -38,7 +38,7 @@ export default function Services(props) {
                 <p style={{color: '#fff'}}>
                     <b>Vault 721</b> (“Vault”) is a full-service <b>web3</b> agency that bridges the gap between the digital and physical worlds. 
                     <br /><br />
-                    Powered by a dev &apos; design team with 20+ years of experience and a <b>propietary</b> marketplace, Vault produces the industries' most <b>highly-curated</b> &apos; inspiring events. Our exhibitions provide attendees with an immersive blend of innovative virtual and IRL experiences that introduces them to the new reality in which we live.
+                    Powered by a dev &amp; design team with 20+ years of experience and a <b>propietary</b> marketplace, Vault produces the industries' most <b>highly-curated</b> &amp; inspiring events. Our exhibitions provide attendees with an immersive blend of innovative virtual and IRL experiences that introduces them to the new reality in which we live.
                 </p>
             </div>
             <div className={'serv-nav-cont'}>
@@ -67,7 +67,7 @@ export default function Services(props) {
                     <div className={'serv-prod-list-inner'}>
                         <ul>
                             <li>Immersive multiverse events</li>
-                            <li>NFT galleries &apos; auctions</li>
+                            <li>NFT galleries &amp; auctions</li>
                             <li>Innovative NFT utility</li>
                             <li>Networking w/ industry thought leaders</li>
                         </ul>
