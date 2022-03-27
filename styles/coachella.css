@@ -60,6 +60,7 @@
 
 .coachella-intro h4 {
     font-size: 24px;
+    font-weight: 200;
 }
 
 .coachella-intro-vid {
@@ -383,6 +384,23 @@
 .resort-highlight-card h4 {
     font-size: 22px;
     margin-bottom: 10px;
+}
+
+.insta-bio-link {
+    position: relative;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.insta-bio-link a {
+    position: relative;
+    max-width: 20px;
+    cursor: pointer;
+}
+
+.insta-bio-link a img {
+    position: relative;
+    max-width: 20px;
 }
 
 .room-options-cont {
