@@ -41,24 +41,9 @@ export default function VoneSponsors() {
             width: '140px'
         },
         {
-            url: '/imgs/vone-hompage-assets/sponsors/e11even-white.png',
-            alt: 'e11even-vodka',
-            width: '170px'
-        },
-        {
-            url: '/imgs/vone-hompage-assets/sponsors/azimut.png',
-            alt: 'azimut',
+            url: '/imgs/vone-hompage-assets/partners/eleven-residences.png',
+            alt: 'e11even-residences',
             width: '190px'
-        },
-        {
-            url: '/imgs/vone-hompage-assets/sponsors/fever-tree.png',
-            alt: 'fever-tree',
-            width: '190px'
-        },
-        {
-            url: '/imgs/vone-hompage-assets/sponsors/egt.png',
-            alt: 'elon-goat-token',
-            width: '120px'
         },
         {
             url: '/imgs/vone-hompage-assets/sponsors/xlogo.png',
@@ -66,14 +51,14 @@ export default function VoneSponsors() {
             width: '120px'
         },
         {
-            url: '/imgs/vone-hompage-assets/sponsors/blackdove.png',
-            alt: 'blackdove',
-            width: '140px'
-        },
-        {
             url: '/imgs/vone-hompage-assets/sponsors/brokeboyz.png',
             alt: 'brokeboyz',
             width: '140px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/teremana-logo.png',
+            alt: 'teremana vodka',
+            width: '250px'
         }
     ]
 

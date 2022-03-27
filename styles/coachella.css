@@ -18,17 +18,21 @@
     margin-top: 180px;
 }
 
+.coachella-intro img {
+    max-width: 80px;
+}
+
 .coachella-intro h1 {
-    font-size: 48px;
+    font-size: 40px;
     font-weight: 600;
 }
 
 .coachella-intro h3 {
-    font-size: 36px;
+    font-size: 30px;
 }
 
 .coachella-intro h4 {
-    font-size: 28px;
+    font-size: 24px;
 }
 
 .coachella-intro-vid {
@@ -211,7 +215,7 @@
 }
 
 .coachella-room-intro h3 {
-    font-size: 48px;
+    font-size: 40px;
     margin-bottom: 30px;
 }
 
@@ -230,7 +234,7 @@
 }
 
 .coachella-rooms-pic-cont h3 {
-    font-size: 48px;
+    font-size: 40px;
     margin-bottom: 30px;
 }
 

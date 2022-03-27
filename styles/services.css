@@ -41,7 +41,7 @@
     width: 100%;
     display: flex;
     flex-flow: row nowrap;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
     max-width: 1000px;
 }

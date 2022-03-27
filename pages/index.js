@@ -38,8 +38,8 @@ export default function Home(props) {
       <div className='vOne-cont'>
         <VoneHeader {...props} />
         <VoneWelcome />
-        {/* <VoneUpcoming /> */}
-        <InfoSlider />
+        <VoneUpcoming />
+        {/* <InfoSlider /> */}
         <VoneSponsors />
         <VonePastEvents />
         <VonePastSold {...props} />
