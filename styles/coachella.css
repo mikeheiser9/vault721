@@ -213,10 +213,12 @@
 }
 
 .csi-inner h6, .coachella-sunday-cont h6 {
-    font-size: 40px;
+    font-size: 2.5vw;
     line-height: 45px;
     margin-bottom: 20px;
     font-weight: 600;
+    font-family: "Havelock";
+    letter-spacing: -3px;
 }
 
 .csi-inner p , .coachella-sunday-cont p {
@@ -528,9 +530,28 @@
     padding: 0;
 }
 
+.pay-crypto {
+    position: relative;
+    margin-top: 30px;
+}
+
+.pay-crypto p {
+    font-size: 16px;
+}
+
+.pay-crypto a {
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+}
+
+.ant-collapse>.ant-collapse-item>.ant-collapse-header {
+    font-family: "Havelock";
+}
+
 @media screen and (max-width: 1260px) {
     .csi-inner h6, .coachella-sunday-cont h6 {
-        font-size: 3vw;
+        font-size: 2.2vw;
     }
 }
 

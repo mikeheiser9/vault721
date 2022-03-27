@@ -89,9 +89,9 @@ export default function CoachellaVault721(props) {
                 <iframe src="https://www.youtube.com/embed/hwykDw0OwMY?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
             </div>
             <div className="coachella-intro-body">
-                <p>Vault 721 presents the first ever Web3 resort. We are doing a full takeover of the <b>Villa Royale Hotel and Resort</b> in Palm Springs CA, April 15-18. Guests will be immersed in digital art auctions, dining experiences hosted by world-class chefs, ether egg hunts, immersive experiences and much much more. 
+                <p>Vault721 presents the first ever Web3 resort. We are doing a full takeover of the <b>Villa Royale Hotel and Resort</b> in Palm Springs CA, April 15-18. Guests will be immersed in digital art auctions, dining experiences hosted by world-class chefs, ether egg hunts, immersive experiences and much much more.
                 <br /><br />
-                All packages are all-inclusive and include food and alcohol for the entire weekend. Rooms sleep up to 3 people and every package includes 2 VIP passes to Coachella Music Festival. Shuttles will provide transportation back and forth to the hotel every hour starting at 3pm.
+                All packages are all-inclusive and include food and alcohol for the entire weekend. Rooms sleep up to 4 people and every package includes passes to Coachella Music Festival. Shuttles will provide transportation to and from the festival grounds every hour starting at 3pm.
                 </p>
             </div>
         </div>
@@ -103,16 +103,15 @@ export default function CoachellaVault721(props) {
                     </div>
                     <div className="csi-inner">
                         <h5>&#x0002F;&#x0002F; Friday</h5>
-                        <h6>Guest Check-in:<br />3pm</h6>
+                        <h6>Guest Check-in:<br />4pm</h6>
                         <ul>
-                            <li>Welcome Reception with Celebrity Chef NAME</li>
-                            <li>DJ / Electric Violinist</li>
-                            <li>Henna/Body Artist</li>
-                            <li>Flower Crown Creation</li>
-                            <li>Start of “Vault” Installation which will be a working piece of art for guests to create and collaborate on.</li>
-                            <li>NFT Gallery Curation throughout the property grounds</li>
-                            <li>Collection can rotate or be stagnant throughout the 3 night stay</li>
-                            <li>Transport To Coachella and back to resort</li>
+                            <li>Welcome reception with celebrity chef's Justin Sutherland and Joe Sasto</li>
+                            <li>DJ / electric violinist</li>
+                            <li>Henna / body artist</li>
+                            <li>Flower crown creation</li>
+                            <li>Start of “Vault” collaborative art piece that will be turned into an NFT at the end of the weekend</li>
+                            <li>NFT gallery curation throughout the property grounds</li>
+                            <li>Transport to Coachella and back to resort</li>
                         </ul>
                     </div>
                 </div>
@@ -124,13 +123,12 @@ export default function CoachellaVault721(props) {
                         <h5>&#x0002F;&#x0002F; Saturday</h5>
                         <h6>SaturDazed &amp; Confused<br />1pm - 5pm</h6>
                         <ul>
-                            <li>Guests: Invite only for those not staying on property</li>
-                            <li>Audience: Crypto and NFT thought leaders, influencers, celebrities, hospitality professionals, sponsor's VIP guests and art/music lovers alike</li>
-                            <li>Famous DJ/entertainment</li>
-                            <li>Chef inspired CBD bites</li>
-                            <li>Tattoo artists/Piercers</li>
-                            <li>Flash mob</li>
-                            <li>Drone Show</li>
+                            <li>Curated resort wide NFT auction and gallery</li>
+                            <li>Famous DJ / entertainment</li>
+                            <li>Jazz singer and other live performances</li>
+                            <li>CBD and THC infused bites by chef Samthana de Silva</li>
+                            <li>Tattoo artists / piercers</li>
+                            <li>Drone show</li>
                             <li>Transportation to Coachella and back to resort</li>
                         </ul>
                     </div>
@@ -141,23 +139,21 @@ export default function CoachellaVault721(props) {
                 <h5>&#x0002F;&#x0002F; Sunday</h5>
                 <h6>$ETHer Sunday Party<br />1pm - 5pm</h6>
                 <p>
-                Vault's play on Easter Sunday. All guests have the opportunity to participate in a resort wide ETHer egg hunt. Some eggs containing the simplest nostalgic treasures while others will have whitelist spots, free mints & POAPs. And the lucky few will find the golden eggs filled with ETH.
+                Vault's play on Easter Sunday. All guests have the opportunity to participate in a resort wide ETHer egg hunt. Some eggs containing the simplest nostalgic treasures while others will have whitelist spots, free mints and POAPs. The lucky few will find the golden eggs filled with ETH.
                 <br/><br/>
-                300 VIP Invite-only guests
+                300 VIP invite-only guests
                 <br/>
-                Famous DJ Performance (To be announced)
+                Famous DJ performance (to be announced)
                 <br/>
-                Four immersive dome activations that will show guests profound artistic, musical and psychedelic experiences.
+                Immersive dome activations that will show guests profound artistic, musical and psychedelic experiences.
                 <br/>
-                2 Celebrity Chefs (as seen on Top Chef, Top Chef Masters and Iron Chef) cooking together to create an ETHer Sunday Brunch.
+                Chefs Justin Sutherland and Joe Sasto (as seen on Top Chef, Top Chef Masters and Iron Chef) cooking together to create an ETHer Sunday brunch.
                 <br/>
-                Jazz Singer and Performances
+                Champagne secret garden
                 <br/>
-                Champagne Secret Garden
+                Aura readings and tarot card tent
                 <br/>
-                Aura Readings and Tarot card Tent
-                <br/>
-                IV Drip Tent for Hydration
+                IV drip tent for hydration
                 <br/>
                 Burlesque bunny performances
                 <br/>
@@ -197,7 +193,7 @@ export default function CoachellaVault721(props) {
                 <div className="resort-highlights">
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/vr-sign.jpeg'} alt={'vr-lobby'} />
-                        <h4>&#x0002F;&#x0002F; A Unique Boutique Hotel Experience</h4>
+                        <h4>&#x0002F;&#x0002F; A Unique Boutique Hotel</h4>
                     </div>
                     <div className="resort-highlight-card">
                         <img src={'../../imgs/coachella/vr-pool-mountain.jpeg'} alt={'vr-lobby'} />
@@ -216,7 +212,6 @@ export default function CoachellaVault721(props) {
             <Panel header="Room Option 1: Deville Suite" key="1">
             <div className="room-option-inner-cont">
             <div className="room-option-left">
-                        <h3>Room Option 1: Deville Suite</h3>
                         <ul>
                             <li>Available Bed Type: Queen or King</li>
                             <li>Sleeps 2</li>
@@ -229,16 +224,20 @@ export default function CoachellaVault721(props) {
                         <b>Package Includes:</b>
                         </p>
                         <ul>
-                            <li>Accomdation for 4</li>
+                            <li>Accommodation for 2</li>
                             <li>Food including menus curated by world-class chefs</li>
                             <li>All alchohol</li>
-                            <li>2 GA Coachella Passes</li>
+                            <li>GA or VIP coachella passes available upon request</li>
                             <li>Transportation to and from the festival</li>
                         </ul>
                         <div className="price-cont">
                             <h5>Price: $15,000</h5>
                             <span onClick={()=>{handleCheckOut(15000)}}>Buy Now</span>
                         </div>
+                        <div className='pay-crypto'>
+                            <p><b>We also accept crypto</b> for more information please contact us : <Link href={'mailto:info@vault721.io'}>info@vault721.io</Link></p>
+                        </div>
+
                     </div>
                     <div className="room-option-right">
                         <img src={'../../imgs/coachella/vr-room-1.jpeg'} alt={'room-1'} />
@@ -262,15 +261,18 @@ export default function CoachellaVault721(props) {
                         <b>Package Includes:</b>
                         </p>
                         <ul>
-                            <li>Accomdation for 4</li>
+                            <li>Accommodation for 2</li>
                             <li>Food including menus curated by world-class chefs</li>
                             <li>All alchohol</li>
-                            <li>2 GA Coachella Passes</li>
+                            <li>GA or VIP coachella passes available upon request</li>
                             <li>Transportation to and from the festival</li>
                         </ul>
                         <div className="price-cont">
                             <h5>Price: $18,500</h5>
                             <span onClick={()=>{handleCheckOut(18500)}}>Buy Now</span>
+                        </div>
+                        <div className='pay-crypto'>
+                            <p><b>We also accept crypto</b> for more information please contact us : <Link href={'mailto:info@vault721.io'}>info@vault721.io</Link></p>
                         </div>
                     </div>
                     <div className="room-option-right">
@@ -290,20 +292,23 @@ export default function CoachellaVault721(props) {
                             <li>625 ft² to  725ft²</li>
                         </ul>
                         <p>
-                        Two Bedroom Impala features 1 king bed and 1 queen bed. Perfect for small groups, these accommodate up to two people with two sleeping rooms, a roomy lounge, and private patio.
+                        Two Bedroom Impala features 1 king bed and 1 queen bed. Perfect for small groups, these accommodate up to four people with two sleeping rooms, a roomy lounge, and private patio.
                         <br /><br />
                         <b>Package Includes:</b>
                         </p>
                          <ul>
-                            <li>Accomdation for 4</li>
+                            <li>Accommodation for 4</li>
                             <li>Food including menus curated by world-class chefs</li>
                             <li>All alchohol</li>
-                            <li>4 GA Coachella Passes</li>
+                            <li>GA or VIP coachella passes available upon request</li>
                             <li>Transportation to and from the festival</li>
                         </ul>
                         <div className="price-cont">
                             <h5>Price: $25,000</h5>
                             <span onClick={()=>{handleCheckOut(25000)}}>Buy Now</span>
+                        </div>
+                        <div className='pay-crypto'>
+                            <p><b>We also accept crypto</b> for more information please contact us : <Link href={'mailto:info@vault721.io'}>info@vault721.io</Link></p>
                         </div>
                     </div>
                     <div className="room-option-right">
