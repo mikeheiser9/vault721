@@ -87,7 +87,7 @@ export default function CoachellaVault721(props) {
                 <h4>#Coachella Weekend 1<br />April 15-18</h4>
             </div>
             <div className='coachella-intro-vid'>
-                <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/s9AdaCS0iyo?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
+                <iframe src="https://www.youtube-nocookie.com/embed/s9AdaCS0iyo?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
                 {/* <iframe src="https://www.youtube.com/watch?v=s9AdaCS0iyo?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe> */}
             </div>
             <div className="coachella-intro-body">
@@ -180,7 +180,7 @@ export default function CoachellaVault721(props) {
                         <h4>&#x0002F;&#x0002F; Samantha de Silva</h4>
                         <p>Samantha de Silva is an internationally acclaimed sustainable, seasonal and sensory chef. Creating Intuitive, global cuisine for the optimal experience of the culinary connoisseur with a focus on overall health and well-being and a nod to indigenous plant medicines.</p>
                         <div className='insta-bio-link'>
-                            <a href={"https://www.instagram.com/mssamanthasays/"} target={'_blank'}>
+                            <a href={"https://www.instagram.com/mssamanthasays/"} target={'_blank'} rel="noreferrer">
                                 <Image 
                                 src={'/imgs/coachella/insta.png'} 
                                 alt={'insta'} 
@@ -195,7 +195,7 @@ export default function CoachellaVault721(props) {
                         <h4>&#x0002F;&#x0002F; Justin Sutherland</h4>
                         <p>Justin is classically trained in French cuisine but returned to his southern roots when he opened his own first restaurant, Handsome Hog, in St. Paul MN. Infusing his classical training with equally-classic ingredients from the south, Justin elevates his pork-centric contemporary southern dishes to the next-level.</p>
                         <div className='insta-bio-link'>
-                            <a href={"https://www.instagram.com/chefjustinsutherland/"} target={'_blank'}>
+                            <a href={"https://www.instagram.com/chefjustinsutherland/"} target={'_blank'} rel="noreferrer">
                                 <Image 
                                 src={'/imgs/coachella/insta.png'} 
                                 alt={'insta'} 
@@ -210,7 +210,7 @@ export default function CoachellaVault721(props) {
                         <h4>&#x0002F;&#x0002F; Joe Sasto</h4>
                         <p>A finalist on Top Chef Season 15 in Colorado, Joe Sasto found his love for cooking as a child, spending time in the kitchen with his mother. Chef Joe is outside of the "traditional" restaurant, hosting private events, fine-dining dinner parties and pasta classes as part of his pop-up series Tanto Si.</p>
                         <div className='insta-bio-link'>
-                            <a href={"https://www.instagram.com/chef.joe.sasto/"} target={'_blank'}>
+                            <a href={"https://www.instagram.com/chef.joe.sasto/"} target={'_blank'} rel="noreferrer">
                                 <Image 
                                 src={'/imgs/coachella/insta.png'} 
                                 alt={'insta'} 
