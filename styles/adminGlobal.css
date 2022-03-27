@@ -47,3 +47,76 @@
   top: 7px;
   right: -21px;
 }
+
+/* CSS For Show Per Page Item span tag 11-03-2022 */
+.ant-select-selection-item {
+  color: #000;
+}
+/* END */
+
+.admin-main-container .ant-select-multiple .ant-select-selection-item-content {
+  color: #000;
+}
+.admin-main-container .ant-modal-content {
+  background-color: transparent;
+  border-radius: 0px;
+  color: #000;
+}
+.admin-main-container .ant-modal-footer .ant-btn:nth-child(1) span {
+  color: #000;
+}
+
+.admin-modal .ant-modal-content {
+  background-color: #fff;
+  border-radius: 0px;
+}
+.admin-modal .ant-modal-footer > .ant-btn:first-child span {
+  color: #000;
+}
+.ant-picker-header span,
+.questions-card__wrapper span {
+  color: #000;
+}
+.ant-picker-header button {
+  background-color: #fff !important;
+}
+
+.view-all-nft-btn,
+.nft-approve-btn {
+  background-color: #1890ff;
+  padding: 4px 1px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.view-all-nft-btn[disabled],
+.nft-approve-btn[disabled] {
+  background-color: #54a4f0;
+}
+
+.view-all-nft-btn[disabled]:hover,
+.view-all-nft-btn:focus,
+.nft-approve-btn[disabled]:hover {
+  background-color: #73aee6;
+}
+
+.view-all-nft-btn:hover,
+.nft-approve-btn:hover {
+  background-color: #73aee6;
+}
+
+.nft-reject-btn {
+  background-color: #eb5662;
+}
+.nft-reject-btn[disabled],
+.nft-reject-btn:focus {
+  background-color: #eb5662;
+}
+
+.nft-reject-btn:hover {
+  background-color: #f07b85;
+}
+
+.nft-reject-btn[disabled]:hover {
+  background-color: #f07b85;
+}

@@ -158,7 +158,7 @@
 }
 
 .vOne-welcome-text-wrap h1 {
-    font-size: 48px;
+    font-size: 40px;
     font-weight: 700;
     letter-spacing: 5px;
     margin-bottom: 20px;
@@ -422,15 +422,31 @@
 
 .vOne-upcoming-inner-left {
     position: relative;
-    background: url('../public/imgs/vone-hompage-assets/yacht-week.png');
+    background: url('../public/imgs/vone-hompage-assets/miami-bg.png');
+    background-position: center;
+    background-size: cover;
     z-index: 1;
     padding: 0 20px;
 }
 
+.vOne-upcoming-inner-right {
+    position: relative;
+    background: url('../public/imgs/vone-hompage-assets/coachella.png');
+    background-position: center;
+    background-size: cover;
+    z-index: 1;
+    padding: 0 20px;
+    color: #fff;
+}
+
 .vOne-upcoming-inner h2 {
     color: #000;
-    font-size: 40px;
+    font-size: 30px;
     text-align: center;
+}
+
+.vOne-upcoming-inner-right h2 {
+    color:#fff;
 }
 
 .vOne-upcoming-inner p {
@@ -439,6 +455,10 @@
     text-align: center;
     margin-top: 30px;
     font-size: 16px;
+}
+
+.vOne-upcoming-inner-right h2, .vOne-upcoming-inner-right h4 {
+    color:#fff !important;
 }
 
 .vOne-upcoming-inner img {
@@ -493,9 +513,9 @@
     background-color: #fff;
 }
 
-.vOne-upcoming-inner-left h4 {
+.vOne-upcoming-inner-left h4, .vOne-upcoming-inner-right h4 {
     color: #000;
-    font-size: 24px;
+    font-size: 20px;
     margin-top: 20px;
 }
 
@@ -510,6 +530,17 @@
     z-index: -1;
 }
 
+.vOne-upcoming-inner-right:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(91,91,91, 0.9);
+    z-index: -1;
+}
+
 .vOne-upcoming-sponsors {
     position: relative;
     padding: 100px 60px;
@@ -517,7 +548,7 @@
 }
 
 .vOne-upcoming-sponsors h3 {
-    font-size: 48px;
+    font-size: 40px;
     margin-bottom: 20px;
 }
 
@@ -747,7 +778,7 @@
 }
 
 .vOne-past-text-cont h3 {
-    font-size: 48px;
+    font-size: 40px;
     margin-bottom: 20px;
 }
 
@@ -772,7 +803,6 @@
    overflow: hidden;
    margin-top: 60px;
    width: 80%;
-
 }
 
 .vOne-past-vid-cont iframe {
@@ -789,7 +819,7 @@
 }
 
 .vOne-art-sold h3 {
-    font-size: 48px;
+    font-size: 40px;
     margin-bottom: 60px;
     text-transform: uppercase;
 }
@@ -838,7 +868,7 @@
 }
 
 .vOne-partner-header h3 {
-    font-size: 48px;
+    font-size: 40px;
     text-transform: uppercase;
 }
 
@@ -876,7 +906,7 @@
 }
 
 .vOne-partner-img-cont img, .vOne-sponsor-img-cont img {
-    max-width: 190px;
+    max-width: 250px;
 }
 
 .video-responsive {
@@ -1192,9 +1222,9 @@
         margin-top: 70%;
     }
     .vOne-upcoming-inner h2 {
-        font-size: 30px;
+        font-size: 24px;
     }
-    .vOne-upcoming-inner-left h4 {
+    .vOne-upcoming-inner-left h4, .vOne-upcoming-inner-right h4  {
         font-size: 18px;
     }
     .vOne-upcoming-inner img {
@@ -1278,10 +1308,12 @@
 
 @media screen and (max-width: 450px) {
     .vOne-past-text-cont h3, .vOne-art-sold h3, .vOne-partner-header h3, .vous-head h3 {
-        font-size: 34px;
+        font-size: 28px;
+        text-align: center;
     }
     .vOne-past-text-cont p {
         font-size: 14px;
+        text-align: center;
     }
     .vOne-partner-img-cont img {
         max-width: 120px;

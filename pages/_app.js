@@ -2,6 +2,9 @@ import '../styles/globals.css';
 import '../styles/lp.css';
 import '../styles/vOneHomePage.css';
 import '../styles/vOneEvents.css';
+import '../styles/services.css';
+import '../styles/infoSlider.css';
+import '../styles/coachella.css';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
@@ -14,20 +17,31 @@ function MyApp({ Component, pageProps }) {
   const [address, setAddress] = useState('');
   const [walletAmount, setWalletAmount] = useState('');
 
+  //------------
+  const [adminWallet, setAdminWallet] = useState({ address: '', amount: '' });
+  //------------
+
   useEffect(() => {
     checkMetamaskIsConnected();
   }, []);
 
   const checkMetamaskIsConnected = async () => {
     const result = await isConnectedMetamask();
-    if (result === 'Connected') {
-      const wallet = localStorage.getItem('userWallet');
-      const useWalletAmount = localStorage.getItem('walletAmount');
-      if (wallet) {
+    if (result.msg === 'Connected') {
+      const wallet = result.account;
+      const useWalletAmount = result.balance;
+      if (wallet && useWalletAmount) {
         setAddress(wallet);
         setWalletStatus('Connected');
         setWalletAmount(useWalletAmount);
       }
+      // const wallet = localStorage.getItem('userWallet');
+      // const useWalletAmount = localStorage.getItem('walletAmount');
+      // if (wallet) {
+      //   setAddress(wallet);
+      //   setWalletStatus('Connected');
+      //   setWalletAmount(useWalletAmount);
+      // }
     }
   };
 
@@ -78,7 +92,7 @@ function MyApp({ Component, pageProps }) {
         <meta name='viewport' content='initial-scale=1.0, width=device-width' />
         <meta property='og:title' content='Vault721' />
         <meta property='og:type' content='website' />
-        <meta property='og:image' content='../imgs/logos/721lock.png' />
+        <meta property='og:image' content='../imgs/logos/vault721-new.png' />
         <meta property='og:url' content='https://vault721.io' />
         <meta name='twitter:card' content='summary_large_image' />
 
@@ -92,7 +106,7 @@ function MyApp({ Component, pageProps }) {
 
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
-        <link rel='shortcut icon' href='../imgs/logos/721favicon.png' />
+        <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
 
       <RouteGuard>
@@ -110,6 +124,8 @@ function MyApp({ Component, pageProps }) {
           eventDummy={eventDummy}
           walletAmount={walletAmount}
           setWalletAmount={setWalletAmount}
+          setAdminWallet={setAdminWallet}
+          adminWallet={adminWallet}
         />
       </RouteGuard>
     </>

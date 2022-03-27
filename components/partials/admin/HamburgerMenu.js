@@ -29,6 +29,20 @@ function HamburgerMenu() {
             </a>
           </div>
           <div className='sidebar-icon-group__wrapper'>
+            <a onClick={() => router.push('/admin/bundle')} className='link'>
+              <div
+                className={
+                  path.includes('/admin/bundle')
+                    ? 'sidebar-icon__wrapper menu-item active'
+                    : 'sidebar-icon__wrapper menu-item'
+                }
+              >
+                <ContactsOutlined className='sidebar__icon' />
+                <span className='sidebar__text'>Bundles</span>
+              </div>
+            </a>
+          </div>
+          <div className='sidebar-icon-group__wrapper'>
             <a onClick={() => router.push('/admin/event')} className='link'>
               <div
                 className={
@@ -39,6 +53,40 @@ function HamburgerMenu() {
               >
                 <ContactsOutlined className='sidebar__icon' />
                 <span className='sidebar__text'>Event</span>
+              </div>
+            </a>
+          </div>
+          <div className='sidebar-icon-group__wrapper'>
+            <a
+              onClick={() => router.push('/admin/past-events')}
+              className='link'
+            >
+              <div
+                className={
+                  path.includes('/admin/past-events')
+                    ? 'sidebar-icon__wrapper menu-item active'
+                    : 'sidebar-icon__wrapper menu-item'
+                }
+              >
+                <ContactsOutlined className='sidebar__icon' />
+                <span className='sidebar__text'>Past Event</span>
+              </div>
+            </a>
+          </div>
+          <div className='sidebar-icon-group__wrapper'>
+            <a
+              onClick={() => router.push('/admin/approve-nft')}
+              className='link'
+            >
+              <div
+                className={
+                  path.includes('/admin/approve-nft')
+                    ? 'sidebar-icon__wrapper menu-item active'
+                    : 'sidebar-icon__wrapper menu-item'
+                }
+              >
+                <ContactsOutlined className='sidebar__icon' />
+                <span className='sidebar__text'>Approve-NFT</span>
               </div>
             </a>
           </div>

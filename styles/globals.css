@@ -3,6 +3,8 @@
 @import './hamburgerMenu.css';
 @import './adminGlobal.css';
 @import './login.css';
+@import '~slick-carousel/slick/slick.css';
+@import '~slick-carousel/slick/slick-theme.css';
 @font-face {
   font-family: 'Bakerville';
   src: url('../public/fonts/Baskerville-SemiBold-05.ttf');
@@ -52,17 +54,27 @@
   font-weight: 200;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Havelock';
+  src: url('../public/fonts/HavelockRegular.otf');
+  font-style: medium;
+  font-weight: 500;
+  font-display: swap;
+}
+
+
 
 html,
 body {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   background: #000;
   color: #fafafa;
   font-family: 'Avenir';
   scroll-behavior: smooth;
+}
+body {
+  overflow-x: hidden;
 }
 body.light {
   background-color: #f6fafe;
@@ -75,7 +87,7 @@ body.light {
 h1,
 h2,
 h3 {
-  font-family: 'Bakerville';
+  font-family: 'Havelock';
   margin: 0;
   color: #fff;
 }
@@ -88,4 +100,484 @@ span {
   font-family: 'Avenir';
   margin: 0;
   color: #fff;
+}
+
+.auction-bundle-card .slick-slider {
+  position: static;
+}
+.auction-bundle-card .auction-card {
+  position: relative;
+}
+.auction-bundle-card .slick-dots {
+  margin-left: 0px !important;
+  margin-right: 0px !important;
+}
+.auction-bundle-card .slick-dots ul {
+  padding: 0;
+}
+.auction-bundle-card .slick-dots li {
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0 5px;
+}
+.auction-bundle-card .slick-dots li.slick-active {
+  background: rgba(255, 255, 255, 1);
+}
+.auction-bundle-card .slick-dots li div {
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 0px !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+.auction-bundle-card .as-loading {
+  position: relative;
+}
+.auction-bundle-card .site-spinner {
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  position: absolute;
+}
+.auction-bundle-card .auction-card .prevent-footer {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  height: 56px;
+  z-index: 99;
+  cursor: auto;
+}
+.cs-pagination .ant-pagination-item a {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.cs-pagination .ant-pagination-item-active {
+  font-weight: 700;
+  background-color: transparent;
+  border: none;
+}
+.cs-pagination .ant-pagination-item-active a {
+  color: rgba(255, 255, 255, 1);
+  position: relative;
+  top: 1px;
+}
+.cs-pagination .ant-pagination-prev .ant-pagination-item-link svg,
+.cs-pagination .ant-pagination-next .ant-pagination-item-link svg {
+  fill: #fff;
+  position: relative;
+  top: -2px;
+}
+.cs-pagination.ant-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* image_slider */
+.past-events-section .slider_container {
+  width: 915px;
+  margin: 0px auto;
+}
+.past-events-section .slick-dots li {
+  margin: 0px;
+  width: calc(16.66% - 11px);
+  margin-right: 13px;
+  height: unset;
+}
+.past-events-section .slick-dots li:last-child {
+  margin-right: 0px;
+}
+.past-events-section .slick-dots li a {
+  width: 100%;
+  padding-top: 100%;
+  display: block;
+}
+.past-events-section .slick-dots li a img {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slider_for_cs .slick-slide {
+  padding: 0px 7px;
+}
+.slider_for_cs .slick-slide > div {
+  width: 100%;
+  padding-top: 100%;
+  position: relative;
+}
+.slider_for_cs .slick-slide > div div {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.slider_for_cs .slick-slide > div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background-color: #353535;
+}
+.slider_for_cs .slick-slide.slick-current > div {
+  position: relative;
+}
+.slider_for_cs .slick-slide.slick-current > div:before {
+  content: '';
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  bottom: 0px;
+  border: 4px solid #fff;
+  z-index: 2;
+}
+.slider_nav_cs .slick-slide {
+  height: 372px;
+}
+.slider_nav_cs .slick-slide div {
+  height: 100%;
+  width: 100%;
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.slider_nav_cs img {
+  height: 100%;
+  width: auto;
+}
+.past-events-section .main-title {
+  text-align: center;
+  font-size: 24px;
+}
+.past-events-section .auction-section-title .title-img {
+  margin: 90px 0px 27px 0px;
+}
+.past-events-section .duration {
+  font-size: 24px;
+  line-height: 33px;
+  font-weight: 600;
+  margin: 27px 0px 28px 0px;
+}
+.past-events-section .auction-section-title .desc {
+  margin: 27px auto 94px auto;
+}
+.past-events-section .auction-section-title .title {
+  margin-bottom: 0;
+}
+.past-events-slider-bottom {
+  margin-top: 75px;
+}
+
+.section-seprate {
+  position: relative;
+}
+.section-seprate::before {
+  content: '';
+  background-color: #fff;
+  position: absolute;
+  top: 50px;
+  width: calc(100% - 280px);
+  height: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.no-line::before {
+  display: none;
+}
+
+/* .slider_for_cs .slick-track {
+  display: flex;
+} */
+/* image_slider_end */
+
+.nft_platform_header .title-img {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+.nft_platform_header .title {
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+  margin-top: 15px;
+  line-height: normal !important;
+}
+.nft_platform_header .user_cs_name {
+  font-size: 13px;
+  color: #969696;
+  margin-bottom: 8px;
+}
+.nft_platform_header .para_text {
+  font-size: 18px;
+  color: #969696;
+  width: 520px;
+  max-width: 100%;
+  margin: 0px auto;
+}
+.nft_platform_header .ff_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.nft_platform_header .ff_wrapper .following,
+.nft_platform_header .ff_wrapper .followers {
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-block;
+}
+.nft_platform_header .ff_wrapper .following {
+  margin-right: 10px;
+}
+.crp_box_wrapper > .inner_wrapper {
+  display: inline-flex;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 7px 0px;
+}
+.crp_box_wrapper .crp_box {
+  padding: 0px 50px;
+}
+.crp_box_wrapper .crp_box:first-child {
+  border-right: 1px solid #b1b1b1;
+}
+.crp_box_wrapper .crp_box .gs_label {
+  color: #000000;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: normal;
+}
+.crp_box_wrapper .crp_box .gs2_label {
+  color: #686868;
+  font-size: 15px;
+  font-weight: 700;
+}
+.crp_box_wrapper .crp_box .label,
+.crp_box_wrapper .crp_box .price {
+  color: #686868;
+  font-size: 12px;
+}
+.nft_platform_header .follow_btn {
+  color: #000000;
+  font-size: 16px;
+  text-transform: uppercase;
+  background-color: #fff;
+  border-radius: 10px;
+  font-weight: bold;
+  border: none;
+  padding: 9px 30px 6px 30px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+.tabbing_cs {
+  position: relative;
+  padding: 14px 0px;
+  margin-top: 15px;
+  margin-bottom: 50px;
+}
+.tabbing_cs:before {
+  content: '';
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: #d9d9d9;
+}
+.tabbing_cs:after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: #d9d9d9;
+}
+.tabbing_cs ul {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tabbing_cs ul div {
+  color: #969696;
+  font-size: 18px;
+  padding: 10px 30px;
+  border-radius: 10px;
+  display: inline-block;
+  cursor: pointer;
+}
+.tabbing_cs ul li.active div {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-weight: 700;
+}
+
+.ant-notification-notice-close-x {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+/* ------------------------ */
+.coachella-cont {
+  height: 100vh;
+}
+.coachella-cont form {
+  height: 100%;
+}
+.coachella-cont-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+.coachella-cont-inner .ant-row {
+  margin-bottom: 0;
+}
+.coachella-cont-inner .ant-form-item {
+  position: relative;
+}
+.coachella-cont-inner .ant-form-item .ant-form-item-explain {
+  position: absolute;
+  bottom: -30px;
+}
+
+.coachella-cont-inner .ant-input::placeholder {
+  color: #333;
+}
+.coachella-cont-inner .ant-input,
+.coachella-cont-inner .ant-input-affix-wrapper {
+  border-radius: 2px 0px 0px 2px;
+}
+
+.coachella-cont-inner .ant-btn {
+  border-radius: 0px 2px 2px 0px;
+}
+
+.payment-modal .payment-card {
+  height: 315px;
+}
+.payment-modal .FormRow {
+  position: relative;
+  margin-bottom: 10px;
+}
+.payment-modal .FormRow label {
+  position: absolute;
+  color: #333;
+  left: 10px;
+  top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.payment-modal .FormRow input {
+  width: 100%;
+  border: 1px solid #fff;
+  padding: 25px 10px 5px 10px;
+  border-radius: 3px;
+  color: #333;
+  font-size: 16px;
+}
+
+.payment-card > form .StripeElement {
+  background-color: #f0f3f5;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.payment-card > form > button {
+  width: 100%;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  border-radius: 3px;
+  padding: 8px;
+  line-height: normal;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.2s linear;
+  height: auto;
+}
+
+.payment-card > form > button span {
+  color: #000;
+}
+
+.payment-card > form > button:hover {
+  opacity: 0.7;
+  background-color: #ccc;
+}
+.payment-card > form > button:focus {
+  outline: none;
+}
+.payment-modal .ant-modal-body {
+  border-radius: 0;
+}
+.payment-modal .ant-modal-content {
+  border-radius: 5px;
+  overflow: hidden;
+  height: 100%;
+}
+.payment-modal .ant-modal-header {
+  padding: 15px;
+  border-bottom: 0;
+}
+.payment-modal .ant-modal-title {
+  font-weight: 600;
+}
+
+.payment-modal .message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+}
+.payment-modal .message .anticon {
+  font-size: 60px;
+}
+.payment-modal .message .anticon-check-circle {
+  color: #49ca9e;
+}
+.payment-modal .message .anticon-close-circle {
+  color: #f74545;
+}
+.payment-modal .message label {
+  font-size: 30px;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.payment-modal .ant-modal-close .ant-modal-close-x {
+  color: #333;
+}
+
+.payment-modal .ant-btn-loading-icon {
+  color: black;
+}
+
+.payment-card .ant-btn[disabled] {
+  background-color: #49ca9e;
+  border: 1px solid #49ca9e !important;
 }

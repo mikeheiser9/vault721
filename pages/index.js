@@ -8,6 +8,7 @@ import VonePastEvents from '../components/VonePastEvents';
 import VonePastSold from '../components/VonePastSold';
 import VonePartners from '../components/VonePartners';
 import VoneFooter from '../components/VoneFooter';
+import InfoSlider from '../components/InfoSlider';
 
 export default function Home(props) {
   return (
@@ -17,7 +18,7 @@ export default function Home(props) {
         <meta name='viewport' content='initial-scale=1.0, width=device-width' />
         <meta property='og:title' content='Vault721' />
         <meta property='og:type' content='website' />
-        <meta property='og:image' content='../imgs/logos/721lock.png' />
+        <meta property='og:image' content='../imgs/logos/vault721-new.png' />
         <meta property='og:url' content='https://vault721.io' />
         <meta name='twitter:card' content='summary_large_image' />
 
@@ -32,12 +33,13 @@ export default function Home(props) {
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
 
-        <link rel='shortcut icon' href='../imgs/logos/721favicon.png' />
+        <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
       <div className='vOne-cont'>
         <VoneHeader {...props} />
         <VoneWelcome />
         <VoneUpcoming />
+        {/* <InfoSlider /> */}
         <VoneSponsors />
         <VonePastEvents />
         <VonePastSold {...props} />

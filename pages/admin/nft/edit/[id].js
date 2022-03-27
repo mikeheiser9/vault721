@@ -22,6 +22,10 @@ const EditNFT = () => {
   const [nftData, setNftData] = useState(false);
 
   const handleSubmitForm = async (values) => {
+    if (!values.vault_collections || values.vault_collections?.length === 0) {
+      openNotificationWithIcon('error', 'Please enter vault collection!');
+      return;
+    }
     setSubmitLoader(true);
     let created = serverTimestamp();
 
@@ -45,6 +49,7 @@ const EditNFT = () => {
     const floor_price = nftData.floor_price;
     const updates = {};
     updates['/nft-data/' + id] = {
+      nft_type: 'single_nft',
       contract_address: contractAddress,
       token_id: tokenId,
       collection_name,
@@ -57,11 +62,10 @@ const EditNFT = () => {
       reserve_price,
       created,
       is_sold,
-      // floor_price,
       ...(active_bids && { active_bids }),
       ...(floor_price && { floor_price }),
-      type,
-      url,
+      type: type ?? '',
+      url: url ?? '',
       ...(contractType && { contractType }),
     };
     try {

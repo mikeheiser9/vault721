@@ -1,7 +1,7 @@
 import { Table, Space, Pagination, Button } from 'antd';
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/router';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useState, useEffect } from 'react';
 import { openNotificationWithIcon } from '../../../src/utils/helper';
 import Modal from 'antd/lib/modal/Modal';
 import {
@@ -30,8 +30,15 @@ const Event = () => {
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
-  const eventDataKeyRef = useRef();
-  eventDataKeyRef.current = eventsDataKeyState;
+
+  useEffect(() => {
+    if (eventsDataState.length === 0 && currentPageState > 1) {
+      setCurrentPageState(currentPageState - 1);
+      setTotalEventDataCountState(eventsDataKeyState.length);
+      getEvents(currentPageState - 1);
+    }
+  }, [eventsDataState]);
+
   const columns = [
     {
       title: 'No',
@@ -107,8 +114,9 @@ const Event = () => {
           snapshot.forEach(function (childSnapshot) {
             tempArray.push(childSnapshot.key);
           });
-          setEventsDataKeyState(tempArray.reverse());
-          tempArray.length > 0 && getEvents();
+          tempArray = tempArray.reverse();
+          setEventsDataKeyState(tempArray);
+          tempArray.length > 0 && getEvents(undefined, undefined, tempArray);
         },
         {
           onlyOnce: true,
@@ -124,12 +132,9 @@ const Event = () => {
   const getEvents = (
     currentPage = currentPageState,
     pageDataSize = pageDataSizeState,
-    eventsDataKeys
+    eventsDataKeys = eventsDataKeyState
   ) => {
     try {
-      if (!eventsDataKeys) {
-        eventsDataKeys = eventDataKeyRef.current;
-      }
       setLoading(true);
       const start = eventsDataKeys[(currentPage - 1) * pageDataSize];
       if (!start) {
@@ -193,6 +198,7 @@ const Event = () => {
           (key) => key !== eventIdToBeDeleted
         );
         setEventsDataKeyState(tempEventsDataKeys);
+        setTotalEventDataCountState(tempEventsDataKeys.length);
         getEvents(undefined, undefined, tempEventsDataKeys);
         setDeleteLoader(false);
         setDeleteConfirmModalVisible(false);
@@ -241,6 +247,7 @@ const Event = () => {
         />
       )}
       <Modal
+        className='admin-modal'
         title='Are you sure you want to delete this Event ?'
         visible={deleteConfirmModalVisible}
         onOk={handleDeleteEvent}

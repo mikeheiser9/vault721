@@ -4,11 +4,6 @@ import detectEthereumProvider from '@metamask/detect-provider';
 export const connectMetamask = () => {
   async function handleWalletConnect() {
     let testWeb3;
-    // if (window.ethereum) {
-    //   testWeb3 = new Web3(window.ethereum);
-    // } else if (window.web3) {
-    //   testWeb3 = new Web3(window.web3.currentProvider);
-    // }
     testWeb3 = await detectEthereumProvider();
     if (testWeb3) {
       testWeb3 = new Web3(window.ethereum);
@@ -29,6 +24,11 @@ export const connectMetamask = () => {
           params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
         });
       }
+    } else {
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
     }
   }
 };
