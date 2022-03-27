@@ -86,7 +86,8 @@ export default function CoachellaVault721(props) {
                 <h4>April 15-18</h4>
             </div>
             <div className='coachella-intro-vid'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
+                <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/s9AdaCS0iyo?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
+                {/* <iframe src="https://www.youtube.com/watch?v=s9AdaCS0iyo?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe> */}
             </div>
             <div className="coachella-intro-body">
                 <p>Vault721 presents the first ever Web3 resort. We are doing a full takeover of the <b>Villa Royale Hotel and Resort</b> in Palm Springs CA, April 15-18. Guests will be immersed in digital art auctions, dining experiences hosted by world-class chefs, ether egg hunts, immersive experiences and much much more.
@@ -186,7 +187,12 @@ export default function CoachellaVault721(props) {
         <div className="coachella-room-cont">
             <div className="coachella-room-intro">
                 <h3>The Venue: Villa Royale, Palm Springs</h3>
-                <p>A Palm Springs fixture since 1947, Villa Royale is an endlessly hip, eclectic mix of old California architecture, stylish vintage furnishings, stunning artwork, and elevated guest service. This dreamy Provenance retreat will transport you to the golden age of the California silver screen, when Hollywood's biggest stars would escape to these villas to find peace and relaxation away from the city and the studios. Lounge by the pool, savor exquisite food and drinks, take in the mesmerizing desert mountain views, and live out your California dreams.
+                <p>
+                Step into a transformative experience at the Villa Royale, one of Palm Spring's most coveted escapes, where old school will meet new school. We are merging the charming, eclectic ambiance of the classic Villa Royale with the cutting edge, boldness of Web3 to bridge the gap between digital and IRL.
+                <br /><br />
+                Our three-day desert getaway will immerse guests in vintage furnishings, stunning IRL &amp; digital artwork, along with unparalleled guest service. Guests will enjoy $50M+ worth of digital assets throughout our NFT Gallery, delectable eats from celebrity chefs, vibey beats from world-class DJs, engaging activations from recognized and rising contributors of the NFT / Web3 space, mesmerizing desert &amp; mountain views, an ETHer Sunday brunch and day party, and much more.
+                <br /><br />
+                This dreamy Provenance retreat will transport you to the golden age of the California silver screen while simultaneously introducing you to the new age of technology in extraordinary fashion. LFG.
                 </p>
             </div>
             <div className="coachella-rooms-pic-cont">

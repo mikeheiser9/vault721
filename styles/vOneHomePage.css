@@ -903,10 +903,12 @@
 .vOne-partner-img-cont, .vOne-sponsor-img-cont {
     position: relative;
     margin-bottom: 50px;
+    margin-left: 25px;
+    margin-right: 25px;
 }
 
 .vOne-partner-img-cont img, .vOne-sponsor-img-cont img {
-    max-width: 250px;
+    max-width: 350px;
 }
 
 .video-responsive {

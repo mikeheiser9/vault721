@@ -59,6 +59,11 @@ export default function VoneSponsors() {
             url: '/imgs/vone-hompage-assets/sponsors/teremana-logo.png',
             alt: 'teremana vodka',
             width: '250px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/luxury-business-jets.png',
+            alt: 'Luxury Business Jets',
+            width: '350px'
         }
     ]
 
