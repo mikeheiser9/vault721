@@ -17,20 +17,31 @@ function MyApp({ Component, pageProps }) {
   const [address, setAddress] = useState('');
   const [walletAmount, setWalletAmount] = useState('');
 
+  //------------
+  const [adminWallet, setAdminWallet] = useState({ address: '', amount: '' });
+  //------------
+
   useEffect(() => {
     checkMetamaskIsConnected();
   }, []);
 
   const checkMetamaskIsConnected = async () => {
     const result = await isConnectedMetamask();
-    if (result === 'Connected') {
-      const wallet = localStorage.getItem('userWallet');
-      const useWalletAmount = localStorage.getItem('walletAmount');
-      if (wallet) {
+    if (result.msg === 'Connected') {
+      const wallet = result.account;
+      const useWalletAmount = result.balance;
+      if (wallet && useWalletAmount) {
         setAddress(wallet);
         setWalletStatus('Connected');
         setWalletAmount(useWalletAmount);
       }
+      // const wallet = localStorage.getItem('userWallet');
+      // const useWalletAmount = localStorage.getItem('walletAmount');
+      // if (wallet) {
+      //   setAddress(wallet);
+      //   setWalletStatus('Connected');
+      //   setWalletAmount(useWalletAmount);
+      // }
     }
   };
 
@@ -113,6 +124,8 @@ function MyApp({ Component, pageProps }) {
           eventDummy={eventDummy}
           walletAmount={walletAmount}
           setWalletAmount={setWalletAmount}
+          setAdminWallet={setAdminWallet}
+          adminWallet={adminWallet}
         />
       </RouteGuard>
     </>

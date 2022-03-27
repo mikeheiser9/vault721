@@ -2,6 +2,7 @@ import { Modal } from 'antd';
 import { useState } from 'react';
 import { placeBidByIdAPI } from '../src/services/backendServices';
 import { openNotificationWithIcon } from '../src/utils/helper';
+
 const PlaceBidModal = ({
   placeBidModalVisible,
   setPlaceBidModalVisible,
@@ -12,11 +13,11 @@ const PlaceBidModal = ({
   loading,
   bidData,
   walletAmount,
+  tableName,
 }) => {
   const [bidValue, setBidValue] = useState();
   const [errorMessage, setErrorMessage] = useState('');
   const [bidButtonEnable, setBidButtonEnable] = useState(true);
-  // const ownerWalletETH = localStorage.getItem('walletAmount');
   const ownerWalletAddress = address;
   const placeBid = async () => {
     const result = validation(bidValue, true);
@@ -25,7 +26,8 @@ const PlaceBidModal = ({
         const response = await placeBidByIdAPI(
           nftId,
           parseFloat(bidValue),
-          ownerWalletAddress
+          ownerWalletAddress,
+          tableName
         );
         if (response.data.response_type === 'success') {
           openNotificationWithIcon('success', 'Your bid successfully created!');
@@ -80,17 +82,7 @@ const PlaceBidModal = ({
         setErrorMessage('Offer must be higher than the current highest bid');
         setBidValue();
         setBidButtonEnable(true);
-      }
-      //  else if (
-      //   bidData &&
-      //   parseFloat(bid) !=
-      //     parseFloat(currentHighestBidderPrice + 0.1).toFixed(1)
-      // ) {
-      //   setErrorMessage(`Increase bid by one decimal`);
-      //   setBidValue();
-      //   setBidButtonEnable(true);
-      // }
-      else {
+      } else {
         setBidValue(bid);
         setErrorMessage('');
         setBidButtonEnable(false);

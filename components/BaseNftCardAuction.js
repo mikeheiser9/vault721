@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { bidTrackerFunc, eventNftBidTitleByStage } from '../src/utils/helper';
 import Link from 'next/link';
 
-
 export default function BaseSoldNftCardAuction(props) {
-  const [bidState, setBidState] = useState(false);
+  const [bidState, setBidState] = useState({
+    value: props.listPrice ?? '',
+    stage: 7,
+  });
   useEffect(() => {
     if (props.nftData && props.eventDetail) {
       const bid = bidTrackerFunc(
@@ -23,7 +25,6 @@ export default function BaseSoldNftCardAuction(props) {
       }
     }
   }, [props.nftData, props.eventDetail]);
-  console.log({ props });
   return (
     <>
       <Link
@@ -35,17 +36,10 @@ export default function BaseSoldNftCardAuction(props) {
             <div className='card-header'>
               <div className='auction-card-title'>
                 <span>{eventNftBidTitleByStage[bidState.stage]}</span>
-                {/* <span>Starting Bid</span> */}
               </div>
               <div className='auction-card-price'>
                 <p>
                   <span>{bidState.value} ETH</span>
-                  {/* <span>
-                    |{' '}
-                    {props.dollars
-                      ? `$${(props.dollars * bidState.value).toFixed()}`
-                      : '(Not For Sale)'}
-                  </span> */}
                 </p>
               </div>
             </div>
@@ -65,7 +59,9 @@ export default function BaseSoldNftCardAuction(props) {
                 )}
               </div>
               <div className='auction-asset-details'>
-                <p title={props.collection}>{props.collection} #{props.tokenId}</p>
+                <p title={props.collection}>
+                  {props.collection} #{props.tokenId}
+                </p>
               </div>
               <div className='auction-asset-colletion-wrap'>
                 <p>Collection Floor </p>

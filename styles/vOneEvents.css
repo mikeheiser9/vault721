@@ -535,6 +535,8 @@
   padding: 10px;
   width: 100%;
   text-align: right;
+  margin-top: 16px;
+  background: #000;
 }
 
 .events-dropdown li {

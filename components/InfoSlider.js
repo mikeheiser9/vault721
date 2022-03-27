@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import gsap from 'gsap';
 import Draggable from 'gsap/dist/Draggable';
 import InertiaPlugin from 'gsap/dist/InertiaPlugin';
+// import { useCallback } from 'react/cjs/react.production.min';
 
 export default function InfoSlider() {
 
@@ -11,23 +12,45 @@ gsap.registerPlugin(Draggable, InertiaPlugin);
 
 // var autoPlay = useState(true)
 
-var slideDelay = 1.5;
-var slideDuration = 0.3;
+var slideDelay;
+var slideDuration;
 let snapX;
 
-var slides = document.querySelectorAll(".is-slide");
-var progressWrap = gsap.utils.wrap(0, 1);
+var slides;
+var progressWrap;
 
-var numSlides = slides.length;
+var numSlides;
 
-gsap.set(slides, {
+// gsap.set(slides, {
+//     xPercent: i => i * 100
+// });
+
+var wrap;
+var timer;
+
+var animation;
+
+var proxy;
+var slideAnimation; 
+var wrapWidth;
+var slideWidth;
+var draggable;
+var animateSlides;
+
+useEffect(() => {
+   slideDelay = 1.5;
+   slideDuration = 0.3;
+   slides = document.querySelectorAll(".is-slide");
+   progressWrap = gsap.utils.wrap(0, 1);
+   numSlides = slides.length;
+
+   gsap.set(slides, {
     xPercent: i => i * 100
-});
+  });
 
-var wrap = gsap.utils.wrap(-100, (numSlides - 1) * 100);
-var timer = gsap.delayedCall(slideDelay);
-
-var animation = gsap.to(slides, {
+   wrap = gsap.utils.wrap(-100, (numSlides - 1) * 100);
+   timer = gsap.delayedCall(slideDelay);
+   animation = gsap.to(slides, {
     xPercent: "+=" + (numSlides * 100),
     duration: 1,
     ease: "none",
@@ -37,26 +60,22 @@ var animation = gsap.to(slides, {
       xPercent: wrap
     }
   });
-
-var proxy = document.createElement("div");
-var slideAnimation = gsap.to({}, {});
-var wrapWidth = 0;
-var slideWidth = window.innerWidth - slides[0]?.getBoundingClientRect().right;
-
-var draggable = new Draggable(proxy, {
-    trigger: ".is-slides-container",
-    inertia: true,
-    onPress: updateDraggable,
-    onDrag: updateProgress,
-    onThrowUpdate: updateProgress,
-    snap: {     
-      x: snapX
-    }
-  });
-
-resize();
-
-
+   proxy = document.createElement("div");
+   slideAnimation = gsap.to({}, {});
+   wrapWidth = 0;
+   slideWidth = window.innerWidth - slides[0]?.getBoundingClientRect().right;
+    draggable = new Draggable(proxy, {
+      trigger: ".is-slides-container",
+      inertia: true,
+      onPress: updateDraggable,
+      onDrag: updateProgress,
+      onThrowUpdate: updateProgress,
+      snap: {     
+        x: snapX
+      }
+    });
+    resize();
+},[])
 
 window.addEventListener("resize", resize);
 
@@ -66,7 +85,7 @@ function updateDraggable() {
     this.update();
 }
 
-var animateSlides = (direction) => {
+function animateSlides(direction) {
     
     timer.restart(true);
     slideAnimation.kill();

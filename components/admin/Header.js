@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Menu, Dropdown, Tag } from 'antd';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
@@ -9,10 +9,40 @@ import web3 from '../../ethereum/web3';
 import { ENV } from '../../constants/index';
 import Web3 from 'web3';
 import detectEthereumProvider from '@metamask/detect-provider';
+import { isConnectedMetamask } from '../../src/utils/helper/isConnectedMetamask';
 
-function Header({ setAdminWallet }) {
+function Header({
+  setAdminWallet = false,
+  adminWallet = false,
+  btnVisible = false,
+}) {
   const user = localStorage.getItem('user');
   const router = useRouter();
+
+  useEffect(() => {
+    btnVisible && checkMetamaskIsConnected();
+    btnVisible &&
+      window.ethereum &&
+      window.ethereum.on('accountsChanged', (accounts) => {
+        if (!accounts.length > 0) {
+          setAdminWallet({ address: '', amount: '' });
+        } else {
+          checkMetamaskIsConnected();
+        }
+      });
+  }, []);
+
+  const checkMetamaskIsConnected = async () => {
+    const result = await isConnectedMetamask();
+    if (result.msg === 'Connected') {
+      const wallet = result.account;
+      const useWalletAmount = result.balance;
+      if (wallet && useWalletAmount) {
+        setAdminWallet({ address: wallet, amount: useWalletAmount });
+      }
+    }
+  };
+
   const logOut = () => {
     try {
       signOut(auth)
@@ -48,11 +78,6 @@ function Header({ setAdminWallet }) {
 
   const connectMetamask = async () => {
     let testWeb3;
-    // if (window.ethereum) {
-    //   testWeb3 = new Web3(window.ethereum);
-    // } else if (window.web3) {
-    //   testWeb3 = new Web3(window.web3.currentProvider);
-    // }
     testWeb3 = await detectEthereumProvider();
     if (testWeb3) {
       testWeb3 = new Web3(window.ethereum);
@@ -73,13 +98,22 @@ function Header({ setAdminWallet }) {
         });
         setWalletAndStatus();
       }
+    } else {
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
     }
   };
 
   const setWalletAndStatus = async () => {
     let testWeb3;
     testWeb3 = await detectEthereumProvider();
-    if (typeof window !== 'undefined' && typeof window.web3 !== 'undefined') {
+    if (
+      testWeb3 &&
+      typeof window !== 'undefined' &&
+      typeof window.web3 !== 'undefined'
+    ) {
       try {
         await window.ethereum.enable();
         testWeb3 = new Web3(window.ethereum);
@@ -89,29 +123,36 @@ function Header({ setAdminWallet }) {
             await web3.eth.getBalance(accounts[0]),
             'ether'
           );
-          setAdminWallet(accounts[0]);
-          // localStorage.setItem('userWallet', accounts[0]);
-          // localStorage.setItem('walletAmount', balance);
+          setAdminWallet({ address: accounts[0], amount: balance });
         }
         if (!accounts.length > 0) {
-          // localStorage.removeItem('userWallet');
-          // localStorage.removeItem('walletAmount');
         }
       } catch (err) {
         console.log(err);
       }
+    } else {
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
     }
   };
-
   return (
     <div className='App header__container'>
       <div className='header__user-info-group-container justify-content-end'>
-        {/* <button
-          style={{ background: 'black' }}
-          onClick={() => connectMetamask()}
-        >
-          Connect Metamask
-        </button>{' '} */}
+        {btnVisible && (
+          <button
+            style={{ background: 'black' }}
+            onClick={() => connectMetamask()}
+          >
+            {adminWallet.address
+              ? `${adminWallet.address.substring(
+                  0,
+                  6
+                )}...${adminWallet.address.substr(-4)}`
+              : 'Connect Metamask'}
+          </button>
+        )}
         <span className='user-name'>{user}</span>
         <Dropdown
           overlay={avatarMenu}
