@@ -142,6 +142,7 @@ const Events = (props) => {
                       {startCase(replace(eventTitle, '-', ' '))}
                     </h1>
                     <label className='sub-title'>About the event</label>
+                    <div className='event-page-img-cont'>
                     {eventDetail?.event_image ? (
                       <img
                         className='title-img'
@@ -155,6 +156,8 @@ const Events = (props) => {
                         alt={'profile'}
                       />
                     )}
+                    </div>
+                    
                     <p className='desc'>{eventDetail.event_description}</p>
                   </div>
                 </div>

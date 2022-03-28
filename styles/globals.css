@@ -284,6 +284,11 @@ span {
   margin-top: 75px;
 }
 
+.event-page-img-cont {
+  position: relative;
+  max-width: 80px;
+}
+
 .section-seprate {
   position: relative;
 }
