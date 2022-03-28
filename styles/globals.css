@@ -571,3 +571,15 @@ span {
   background-color: #49ca9e;
   border: 1px solid #49ca9e !important;
 }
+
+.past-event-iframe {
+  width: 900px;
+  height: 500px;
+}
+
+@media screen and (max-width: 560px) {
+  .past-event-iframe {
+    width: 300px;
+    height: 300px;
+  }
+}

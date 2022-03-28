@@ -95,14 +95,14 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
   //for fetch nft by event name
   const fetchNftByEventNameFunc = async (
-    NFTId = id,
+    EventName = id,
     currentPage = currentPageState,
     pageDataSize = pageDataSizeState
   ) => {
     try {
       setLoading(true);
-      let nftData = await fetchNftByEventName(NFTId);
-      let bundleData = await fetchNftBundleByEventName(NFTId);
+      let nftData = await fetchNftByEventName(EventName);
+      let bundleData = await fetchNftBundleByEventName(EventName);
       if (!isObject(nftData)) {
         nftData = {};
       }
@@ -366,6 +366,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
       btnVisible={true}
     >
       <Table
+        key={currentPageNftsDataState}
         className=''
         columns={columns}
         dataSource={currentPageNftsDataState}
