@@ -94,7 +94,7 @@ export default function CoachellaVault721(props) {
                 <p>
                 Vault721 presents the first ever Web3 resort. We are doing a full takeover of the <b>Villa Royale Hotel and Resort</b> in Palm Springs CA, April 15-18. Guests will be immersed in digital art auctions, dining experiences hosted by world-class chefs, $ETHer egg hunts, immersive experiences and much much more.
                 <br /><br />
-                All packages are all-inclusive and includes food, beverages, and transportation to and from festival grounds for the entire weekend. Rooms sleep up to 4 people, and GA and VIP passes to Coachella Music Festival are available upon request. Shuttles will provide transportation to and from the festival grounds every hour starting at 3pm and running until 12am.
+                All packages are all-inclusive and include food, beverages, and transportation to and from festival grounds for the entire weekend. Rooms sleep up to 4 people, and GA and VIP passes to Coachella Music Festival are available upon request. Shuttles will provide transportation to and from the festival grounds every hour starting at 3pm and running until 12am.
                 </p>
             </div>
         </div>
