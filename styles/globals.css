@@ -286,7 +286,7 @@ span {
 
 .event-page-img-cont {
   position: relative;
-  max-width: 80px;
+  width: 100%;
 }
 
 .section-seprate {
