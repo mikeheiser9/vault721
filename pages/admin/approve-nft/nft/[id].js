@@ -36,6 +36,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const [pageDataSizeState, setPageDataSizeState] = useState(10);
   const [totalNftDataCountState, setTotalNftDataCountState] = useState(1);
   const [currentPageNftsDataState, setCurrentPageNftsDataState] = useState([]);
+  const [tableRandomKey, setTableRandomKey] = useState(1);
 
   //columns
   const columns = [
@@ -97,12 +98,19 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const fetchNftByEventNameFunc = async (
     EventName = id,
     currentPage = currentPageState,
-    pageDataSize = pageDataSizeState
+    pageDataSize = pageDataSizeState,
+    key,
+    type
   ) => {
     try {
       setLoading(true);
       let nftData = await fetchNftByEventName(EventName);
       let bundleData = await fetchNftBundleByEventName(EventName);
+      if (key && type === 'single_nft') {
+        nftData[key].is_sold = true;
+      } else if (key && type === 'bundle_nft') {
+        bundleData[key].is_sold = true;
+      }
       if (!isObject(nftData)) {
         nftData = {};
       }
@@ -138,6 +146,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         currentPage * pageDataSize
       );
       setCurrentPageNftsDataState(tempCurrentPageData);
+      setTableRandomKey(Math.random());
       setNftsDataState(filterData);
       setLoading(false);
     } catch (err) {
@@ -210,7 +219,13 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
             );
             if (response.data.response_type === 'success') {
               openNotificationWithIcon('success', 'Nft Transfer successfully');
-              fetchNftByEventNameFunc();
+              fetchNftByEventNameFunc(
+                undefined,
+                undefined,
+                undefined,
+                data.key,
+                data.nft_type
+              );
             }
             setBtnLoading(false);
             btnLoadingRef.current = false;
@@ -366,7 +381,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
       btnVisible={true}
     >
       <Table
-        key={currentPageNftsDataState}
+        key={tableRandomKey}
         className=''
         columns={columns}
         dataSource={currentPageNftsDataState}

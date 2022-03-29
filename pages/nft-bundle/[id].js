@@ -99,6 +99,12 @@ const NftBundleDetail = (props) => {
           eventDetail.event_auction_end
         );
         setAuctionStage(stage);
+        if (stage === 'AUCTION_ON_GOING') {
+          setAuctionNotStarted(false);
+        }
+        // if (stage === 'AUCTION_ON_GOING' && auctionNotStarted) {
+        //   setAuctionNotStarted(false);
+        // }
         if (stage === 'AUCTION_ENDED') {
           setAuctionStage(stage);
           clearInterval(auctionInterval);
@@ -545,6 +551,7 @@ const NftBundleDetail = (props) => {
               </div>
               {eventDetail && nftDataObj && (
                 <AuctionBidFeed
+                  key={bidData}
                   nftDataObj={nftDataObj}
                   nftBundleId={nftBundleId}
                   liveEthPriceInDollar={liveEthPriceInDollar}

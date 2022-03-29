@@ -102,11 +102,12 @@ const NftDetail = (props) => {
           eventDetail.event_auction_end
         );
         setAuctionStage(stage);
-
-        if (stage === 'AUCTION_ON_GOING' && auctionNotStarted) {
+        if (stage === 'AUCTION_ON_GOING') {
           setAuctionNotStarted(false);
         }
-
+        // if (stage === 'AUCTION_ON_GOING' && auctionNotStarted) {
+        //   setAuctionNotStarted(false);
+        // }
         if (stage === 'AUCTION_ENDED') {
           setAuctionStage(stage);
           clearInterval(auctionInterval);
@@ -331,7 +332,10 @@ const NftDetail = (props) => {
                     message: 'Your transaction has been completed.',
                   });
                 } else {
-                  throw 'error';
+                  setClaimLoading({
+                    loading: false,
+                    message: 'Your transaction has been failed try again.',
+                  });
                 }
               })
               .catch((err) => {
