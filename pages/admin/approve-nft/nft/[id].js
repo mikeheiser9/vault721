@@ -111,6 +111,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
       } else if (key && type === 'bundle_nft') {
         bundleData[key].is_sold = true;
       }
+
       if (!isObject(nftData)) {
         nftData = {};
       }
@@ -145,6 +146,8 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         start,
         currentPage * pageDataSize
       );
+
+      console.log({ tempCurrentPageData });
       setCurrentPageNftsDataState(tempCurrentPageData);
       setTableRandomKey(Math.random());
       setNftsDataState(filterData);

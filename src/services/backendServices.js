@@ -50,13 +50,3 @@ export const setVaultDataIntoContractAPI = (reqBody) => {
     rej(err.message);
   }
 };
-
-// his function call by admin and sell nft
-export const approveForSellByAdminAPI = (clamId) => {
-  try {
-    const response = axios.post(`${API_URI}approveForSellByAdmin/${clamId}`);
-    return response;
-  } catch (err) {
-    rej(err.message);
-  }
-};
