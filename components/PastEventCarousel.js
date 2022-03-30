@@ -4,6 +4,9 @@ const PastEventCarousel = ({ event, index }) => {
   const [nav1, setNav1] = useState();
   const [nav2, setNav2] = useState();
 
+  const videoLinkRejax =
+    /(?:youtu\.be\/|youtube\.com(?:\/embed\/|\/v\/|\/watch\?v=|\/user\/\S+|\/ytscreeningroom\?v=))([\w\-]{10,12})\b/;
+
   //for carousel
   const settings1 = {
     infinite: true,
@@ -55,11 +58,17 @@ const PastEventCarousel = ({ event, index }) => {
           >
             {event.video_link && (
               <div>
-                <iframe
-                  src={`${event.video_link}?autoplay=1&mute=1&loop=1&color=white&controls=0`}
-                  frameBorder='0'
-                  controls='0'
-                ></iframe>
+                {event.video_link.match(videoLinkRejax)?.[1] && (
+                  <iframe
+                    src={`${event.video_link}?autoplay=1&loop=1&playlist=${
+                      event.video_link.match(videoLinkRejax)[1]
+                    }`}
+                    title='YouTube video player'
+                    frameBorder='0'
+                    allowFullScreen
+                    className='past-event-iframe'
+                  ></iframe>
+                )}
               </div>
             )}
             {event.event_images &&

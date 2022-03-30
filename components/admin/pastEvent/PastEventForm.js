@@ -89,6 +89,7 @@ const PastEventForm = ({ initialValue }) => {
     previewTitle,
     multipleFileList,
   } = state;
+
   return (
     <>
       <Form.Item label='Event Image' name='event_image'>
@@ -149,9 +150,11 @@ const PastEventForm = ({ initialValue }) => {
           accept='.png,.jpg,.jpeg'
           onPreview={(e) => handlePreview(e)}
           onChange={handleEventImagesChange}
-          multiple={false}
+          multiple={true}
+          maxCount={10}
         >
-          {multipleFileList.length >= 8 ? null : uploadButton}
+          {/* {multipleFileList.length >= 4 ? null : uploadButton} */}
+          {uploadButton}
         </Upload>
       </Form.Item>
       <Modal
