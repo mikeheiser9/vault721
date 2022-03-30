@@ -528,6 +528,34 @@
     border-radius: 5px;
 }
 
+.coachella-health-cont {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    flex-flow: column;
+    width: 70%;
+    margin-top: 100px;
+    justify-content: center;
+    align-items: center;
+}
+
+.coachella-health-cont a img {
+    position: relative;
+    width: 100%;
+}
+
+.coachella-health-cont a img {
+    position: relative;
+    max-width: 250px;
+    margin-top: 50px;
+}
+
+.coachella-health-cont h3 {
+    font-size: 30px;
+    text-align: center;
+}
+
 .ant-collapse > .ant-collapse-item > .ant-collapse-header {
     font-size: 28px;
     background-color: #000;
@@ -672,25 +700,8 @@
         font-size: 22px;
     }
 
-    .coachella-intro-body {
+    .coachella-intro-body, .coachella-health-cont, .coachella-sunday-cont, .room-options-cont-inner, .resort-highlights, .coachella-room-intro  {
         max-width: 90%;
-    }
-
-    .coachella-sunday-cont {
-        width: 90%;
-    }
-
-    .resort-highlights {
-        max-width: 90%;
-        width: 90%;
-    }
-
-    .coachella-room-intro {
-        max-width: 90%;
-        width: 90%;
-    }
-
-    .room-options-cont-inner {
         width: 90%;
     }
 }
@@ -767,4 +778,21 @@
         font-size: 7vw;
     }
 
+    .coachella-intro h3 {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .coachella-intro h4 {
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    .coachella-health-cont h3 {
+        font-size: 20px;
+    }
+
+    .coachella-health-cont a img {
+        max-width: 200px;
+    }
 }

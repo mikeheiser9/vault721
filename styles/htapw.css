@@ -1,0 +1,138 @@
+.htapw-cont {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.htapw-intro-cont {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column;
+    margin-top: 150px;
+}
+
+.htapw-intro-cont-inner {
+    position: relative;
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.htapw-intro-cont img {
+    position: relative;
+    max-width: 300px;
+}
+
+.htapw-intro-cont-inner p {
+    position: relative;
+    font-size: 18px;
+    color: #fff;
+    margin-top: 50px;
+    max-width: 600px;
+}
+
+.htapw-body {
+    position: relative;
+    max-width: 70%;
+    width: 70%;
+    margin-top: 100px;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.htapw-body h3 {
+    position: relative;
+    text-align: center;
+    font-size: 40px;
+}
+
+.htapw-body-intro {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 750px;
+}
+
+.htapw-body-inner {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+    max-width: 750px;
+}
+
+.htapw-body-inner h4 {
+    text-align: center;
+    font-size: 30px;
+}
+
+.htapw-body-inner ul {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 1.2em;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.htapw-body-inner li {
+    font-size: 18px;
+    margin: 20px 0;
+    margin-left: 20px;
+}
+
+.htapw-body-inner li a {
+    font-weight: 800;
+    color: #fff;
+}
+
+.htapw-body-inner li:before {
+    content: '';
+    position: absolute;
+    background-image: url("../public/imgs/coachella/eth-logo.png");
+    width: 1.3em;
+    left: 0;
+    height: 1.3em;
+    background-position: center;
+    background-size: cover;
+}
+
+.coachella-intro-top {
+    position: relative;
+    max-width: 90%;
+}
+
+@media screen and (max-width: 540px) {
+    .htapw-body {
+        max-width: 90%;
+        width: 90%;
+    }
+
+    .htapw-body-intro h3 {
+        font-size: 32px;
+    }
+
+    .htapw-intro-cont {
+        margin-top: 100px;
+    }
+}

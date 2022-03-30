@@ -80,7 +80,7 @@ export default function CoachellaVault721(props) {
 
     <div className="coachella-cont">
         <div className="coachella-intro">
-            <div>
+            <div className='coachella-intro-top'>
                 <img src="../../imgs/coachella/coachella-vault.png" alt="vault721 coachella" />
                 <h1>Vault721 NFT Resort Takeover</h1>
                 <h3>Villa Royale - Palm Springs, CA</h3>
@@ -127,11 +127,11 @@ export default function CoachellaVault721(props) {
                         <h6>SaturDazed &amp; Confused<br />12pm - 5pm</h6>
                         <ul>
                             <li>Retro pool party</li>
-                            <li>IV hydration station &amp; B12 shots</li>
+                            <li>IV hydration station &amp; B12 shots hosted by VEZA</li>
                             <li>Body painting artist</li>
                             <li>Retro rollerskate servers</li>
                             <li>Curated resort wide NFT silent auction and gallery</li>
-                            <li>DJ Raven Macke</li>
+                            <li>DJ VIXN / Raven Macke</li>
                             <li>Dazed and Confused Movie Screening</li>
                             <li>Live performances</li>
                             <li>Sound bowl healing</li>
@@ -161,7 +161,7 @@ export default function CoachellaVault721(props) {
                 <br/>
                 Aura readings and tarot card tent
                 <br/>
-                IV hydration station &amp; B12 shots
+                IV hydration station &amp; B12 shots hosted by VEZA
                 <br/>
                 Burlesque bunny performances
                 <br/>
@@ -169,6 +169,12 @@ export default function CoachellaVault721(props) {
                 <br />
                 And much, much more...
                 </p>
+            </div>
+            <div className='coachella-health-cont'>
+                <h3>Health Activations Presented by:</h3>
+                <a href={"https://joinveza.io/"} target={"_blank"} rel={"noreferrer"}>
+                    <img src={'../../imgs/vone-hompage-assets/partners/veza.png'} alt={'veza'} />
+                </a>
             </div>
             <div className="coachella-rooms-pic-cont">
                 <div className='coachella-rooms-pic-cont-inner'>
@@ -254,7 +260,7 @@ export default function CoachellaVault721(props) {
         <div className="room-options-cont">
         <div className="room-options-cont-inner">
         <Collapse defaultActiveKey={['1']} onChange={callback}>
-            <Panel header="Room Option 1: 1 Bedroom Suite" key="1">
+            <Panel header="The Degen Room: 1 Bedroom Suite" key="1">
             <div className="room-option-inner-cont">
             <div className="room-option-left">
                         <ul>
@@ -296,7 +302,7 @@ export default function CoachellaVault721(props) {
                     </div>
                 </div>
             </Panel>
-            <Panel header="Room Option 2: 1 Bedroom Suite" key="2">
+            <Panel header="The Wagmi Room: 1 Bedroom Suite" key="2">
             <div className="room-option-inner-cont">
                     <div className="room-option-left">
                         <ul>
@@ -338,7 +344,7 @@ export default function CoachellaVault721(props) {
                     </div>
                 </div>
             </Panel>
-            <Panel header="Room Option 3: 2 Bedroom Suite" key="3">
+            <Panel header="The Blue Chip Room: 2 Bedroom Suite" key="3">
             <div className="room-option-inner-cont">
                     <div className="room-option-left">
                         <ul>
