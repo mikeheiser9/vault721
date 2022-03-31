@@ -33,7 +33,7 @@ export default function HowTheAuctionWorks(props) {
         <div className={'htapw-intro-cont'}>
             <div className='htapw-intro-cont-inner'>
                 <img src='../../imgs/services/vault721-logo.png' alt='vault-721-logo' />
-                <p>
+                <p> 
                 Vault721's proprietary auction platform offers a turnkey solution for Web3 IRL events that are auctioning off NFTs. Our platform is mobile friendly and can handle live bids from attendees both in person, and in the metaverse.
                 </p>
             </div>
