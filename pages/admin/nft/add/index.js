@@ -262,6 +262,7 @@ const AddNFT = () => {
                 initialValues={initialValue}
                 key={initialValue}
                 onFinish={handleSubmitForm}
+                className='reportForm'
               >
                 <NftForm />
                 <Row>

@@ -185,10 +185,11 @@ export const setClaimToggleAPI = async (id, tableName) => {
 };
 
 //set Reject toggle
-export const setRejectToggleAPI = async (id, tableName) => {
+export const setRejectToggleAPI = async (id, tableName, transaction_hash) => {
   try {
     const response = await axios.post(`${API_URI}setRejectToggle/${id}`, {
       tableName,
+      transaction_hash,
     });
     return response;
   } catch (err) {
