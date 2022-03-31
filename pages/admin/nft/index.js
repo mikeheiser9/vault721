@@ -56,6 +56,11 @@ const Nft = () => {
       key: 'collection_name',
     },
     {
+      title: 'Token ID',
+      dataIndex: 'token_id',
+      key: 'token_id',
+    },
+    {
       title: 'Artist Name',
       dataIndex: 'artist_name',
       key: 'collection_name',
@@ -253,6 +258,7 @@ const Nft = () => {
         locale={{
           emptyText: 'No data found!',
         }}
+        // scroll={{ x: 1000 }}
       />
       {nftsDataState.length > 0 && (
         <Pagination

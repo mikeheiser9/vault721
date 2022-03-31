@@ -4,13 +4,17 @@ import Web3 from 'web3';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import { openNotificationWithIcon } from '../helper';
+import { ethEnabled } from './ethEnabled';
 
 export const bundleApproveHelperFunc = async (nftArrayState, address) => {
   return new Promise(async (mainResolve, mainReject) => {
     try {
+      //for enable ETH
+      const isEthEnabled = await ethEnabled();
+
       let flag = true;
       const testWeb3 = await detectEthereumProvider();
-      if (testWeb3 && typeof web3 !== 'undefined') {
+      if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
         const web3js = new Web3(web3.currentProvider);
         const accounts = await ethereum.request({
           method: 'eth_requestAccounts',

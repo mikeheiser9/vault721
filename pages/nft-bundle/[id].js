@@ -19,6 +19,7 @@ import { fetchNftBundleById } from '../../src/services/bundle';
 import { Pagination } from 'antd';
 import { bundleApproveHelperFunc } from '../../src/utils/helper/bundleApproveHelper';
 import detectEthereumProvider from '@metamask/detect-provider';
+import { ethEnabled } from '../../src/utils/helper/ethEnabled';
 
 const NftBundleDetail = (props) => {
   const { address, walletAmount } = props;
@@ -99,6 +100,12 @@ const NftBundleDetail = (props) => {
           eventDetail.event_auction_end
         );
         setAuctionStage(stage);
+        if (stage === 'AUCTION_ON_GOING') {
+          setAuctionNotStarted(false);
+        }
+        // if (stage === 'AUCTION_ON_GOING' && auctionNotStarted) {
+        //   setAuctionNotStarted(false);
+        // }
         if (stage === 'AUCTION_ENDED') {
           setAuctionStage(stage);
           clearInterval(auctionInterval);
@@ -233,6 +240,9 @@ const NftBundleDetail = (props) => {
 
   const claimNFTFunc = async () => {
     try {
+      //for enable ETH
+      const isEthEnabled = await ethEnabled();
+
       let contractKeyObj = {};
       let quantityObj = {};
       let typeObj = {};
@@ -275,7 +285,7 @@ const NftBundleDetail = (props) => {
           message: 'Transaction is in process.',
         });
         const testWeb3 = await detectEthereumProvider();
-        if (testWeb3 && typeof web3 !== 'undefined') {
+        if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
           const web3js = new Web3(web3.currentProvider);
           const accounts = await ethereum.request({
             method: 'eth_requestAccounts',
@@ -545,6 +555,7 @@ const NftBundleDetail = (props) => {
               </div>
               {eventDetail && nftDataObj && (
                 <AuctionBidFeed
+                  key={bidData}
                   nftDataObj={nftDataObj}
                   nftBundleId={nftBundleId}
                   liveEthPriceInDollar={liveEthPriceInDollar}

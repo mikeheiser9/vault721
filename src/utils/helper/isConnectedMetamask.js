@@ -3,21 +3,14 @@ import Web3 from 'web3';
 import { ENV } from '../../../constants';
 import web3 from '../../../ethereum/web3';
 
-export const isConnectedMetamaskUsingLocalStorageUsingLocalStorage = () => {
-  const userWallet = localStorage.getItem('userWallet');
-  if (userWallet) {
-    return true;
-  } else {
-    return false;
-  }
-};
-
 export const isConnectedMetamask = () => {
   return new Promise(async (res, rej) => {
     try {
+      //for enable ETH
+      const isEthEnabled = await ethEnabled();
       let testWeb3;
       testWeb3 = await detectEthereumProvider();
-      if (testWeb3) {
+      if (testWeb3 && isEthEnabled) {
         testWeb3 = new Web3(window.ethereum);
         let id = await web3.eth.getChainId();
         const accounts = await testWeb3.eth.getAccounts();

@@ -4,6 +4,7 @@ import Web3 from 'web3';
 import { ENV } from '../constants';
 import { Modal } from 'antd';
 import detectEthereumProvider from '@metamask/detect-provider';
+import { ethEnabled } from '../src/utils/helper/ethEnabled';
 
 export default function ButtonMetaMask(props) {
   const [connectWalletModalVisible, setConnectWalletModalVisible] =
@@ -13,17 +14,18 @@ export default function ButtonMetaMask(props) {
   const [showDisconnect, setShowDisconnect] = useState(false);
 
   async function handleWalletDisconnect() {
-    localStorage.removeItem('userWallet');
-    localStorage.removeItem('walletAmount');
     props.setWalletAmount('');
     props.setWalletStatus('Connect Wallet');
     props.setAddress('');
   }
 
   async function handleWalletConnect() {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
+
     let testWeb3;
     testWeb3 = await detectEthereumProvider();
-    if (testWeb3) {
+    if (isEthEnabled && testWeb3) {
       testWeb3 = new Web3(window.ethereum);
       let id = await web3.eth.getChainId();
       props.setChainId(id);
@@ -56,10 +58,13 @@ export default function ButtonMetaMask(props) {
   }
 
   const setWalletAndStatus = async () => {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
     let testWeb3;
     testWeb3 = await detectEthereumProvider();
     setWrongWalletModalVisible(false);
     if (
+      isEthEnabled &&
       testWeb3 &&
       typeof window !== 'undefined' &&
       typeof window.web3 !== 'undefined'
@@ -70,18 +75,14 @@ export default function ButtonMetaMask(props) {
         const accounts = await testWeb3.eth.getAccounts();
         if (accounts?.length > 0) {
           props.setAddress(accounts[0]);
-          localStorage.setItem('userWallet', accounts[0]);
           props.setWalletStatus('Connected');
           const balance = web3.utils.fromWei(
             await web3.eth.getBalance(accounts[0]),
             'ether'
           );
           props.setWalletAmount(balance);
-          localStorage.setItem('walletAmount', balance);
         }
         if (!accounts.length > 0) {
-          localStorage.removeItem('userWallet');
-          localStorage.removeItem('walletAmount');
           props.setWalletAmount('');
           props.setAddress('');
         }
@@ -106,10 +107,12 @@ export default function ButtonMetaMask(props) {
   useEffect(() => {
     if (props.hasProvider) {
       window.ethereum.on('chainChanged', async (chainId) => {
+        //for enable ETH
+        const isEthEnabled = await ethEnabled();
         let testWeb3;
         testWeb3 = await detectEthereumProvider();
 
-        if (testWeb3) {
+        if (testWeb3 && isEthEnabled) {
           testWeb3 = new Web3(window.ethereum);
           props.setChainId(web3.utils.hexToNumber(chainId));
           const accounts = await testWeb3.eth.getAccounts();
@@ -155,8 +158,6 @@ export default function ButtonMetaMask(props) {
     window.ethereum &&
       window.ethereum.on('accountsChanged', (accounts) => {
         if (!accounts.length > 0) {
-          localStorage.removeItem('userWallet');
-          localStorage.removeItem('walletAmount');
           props.setWalletAmount('');
           props.setWalletStatus('Connect Wallet');
           props.setAddress('');

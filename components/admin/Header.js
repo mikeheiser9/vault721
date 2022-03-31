@@ -10,6 +10,7 @@ import { ENV } from '../../constants/index';
 import Web3 from 'web3';
 import detectEthereumProvider from '@metamask/detect-provider';
 import { isConnectedMetamask } from '../../src/utils/helper/isConnectedMetamask';
+import { ethEnabled } from '../../src/utils/helper/ethEnabled';
 
 function Header({
   setAdminWallet = false,
@@ -77,9 +78,11 @@ function Header({
   );
 
   const connectMetamask = async () => {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
     let testWeb3;
     testWeb3 = await detectEthereumProvider();
-    if (testWeb3) {
+    if (isEthEnabled && testWeb3) {
       testWeb3 = new Web3(window.ethereum);
       let id = await web3.eth.getChainId();
       const accounts = await testWeb3.eth.getAccounts();
@@ -107,9 +110,12 @@ function Header({
   };
 
   const setWalletAndStatus = async () => {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
     let testWeb3;
     testWeb3 = await detectEthereumProvider();
     if (
+      isEthEnabled &&
       testWeb3 &&
       typeof window !== 'undefined' &&
       typeof window.web3 !== 'undefined'
