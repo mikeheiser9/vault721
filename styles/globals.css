@@ -588,3 +588,94 @@ span {
     height: 300px;
   }
 }
+
+/* nft-detail-modal 31-3-2022 start */
+
+.nft-detail-modal {
+  width: 100% !important;
+  max-width: 800px;
+}
+.info-bar-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -16px;
+  margin-right: -16px;
+}
+.info-bar {
+  padding-left: 16px;
+  padding-right: 16px;
+  width: 50%;
+  margin-bottom: 20px;
+}
+.info-bar label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+.info-bar span {
+  display: block;
+  opacity: 0.7;
+}
+.nft-detail-modal table {
+  background-color: rgb(48 48 48);
+}
+.nft-detail-modal table thead th {
+  background-color: #444444;
+  color: #fff;
+  border-color: #000;
+}
+.nft-detail-modal table td {
+  word-break: break-all;
+  color: #fff;
+  border-color: #000;
+}
+
+.nft-detail-modal .ant-table-tbody > tr.ant-table-row:hover > td,
+.nft-detail-modal .ant-table-tbody > tr > td.ant-table-cell-row-hover {
+  background-color: #000;
+}
+.nft-detail-modal .ant-modal-header {
+  background-color: #444444;
+  border-color: #000;
+  border-radius: 20px 20px 0 0;
+}
+.nft-detail-modal .ant-modal-footer {
+  border-color: #000;
+}
+.nft-detail-modal .ant-modal-title {
+  color: #fff;
+}
+.nft-detail-modal .approve-nft-btn span {
+  color: black;
+  background: #f5f5f5;
+}
+
+.approve-nft-inner-table .ant-table-cell {
+  word-break: break-all;
+}
+
+.approve-nft-inner-table .approved {
+  background-color: #a9d8a9;
+}
+.approve-nft-inner-table .rejected {
+  background-color: #dc8e8e;
+}
+.approve-nft-inner-table .pending {
+  background-color: #dfdf8e;
+}
+
+.approve-nft-inner-table .status {
+  color: black;
+  padding: 3px 3px;
+  border-radius: 5px;
+}
+.approve-nft-inner-table .etherscan-link {
+  color: #1890ff;
+  border: none;
+}
+.approve-nft-inner-table .nft-approve-btn {
+  padding: 2px 6px;
+}
+
+/* nft-detail-modal 31-3-2022 end */
