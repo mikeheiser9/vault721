@@ -2,6 +2,7 @@ import detectEthereumProvider from '@metamask/detect-provider';
 import Web3 from 'web3';
 import { ENV } from '../../../constants';
 import web3 from '../../../ethereum/web3';
+import { ethEnabled } from './ethEnabled';
 
 export const isConnectedMetamask = () => {
   return new Promise(async (res, rej) => {
