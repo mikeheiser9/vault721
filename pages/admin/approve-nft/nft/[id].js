@@ -77,7 +77,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         <Space size='middle'>
           <Button
             // key={}
-            disabled={btnLoadingRef.current || text.is_sold || text.rejected}
+            // disabled={btnLoadingRef.current || text.is_sold || text.rejected}
             className='nft-approve-btn'
             onClick={() => {
               setCurrentNFTData({ claimId: text.claim_id, data: text });
@@ -205,6 +205,8 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
   //approve sell NFT's by owner
   const approveSellNFT = async (claimId, data) => {
+    console.log({ claimId });
+    console.log({ data });
     //for enable ETH
     const isEthEnabled = await ethEnabled();
 
@@ -348,13 +350,15 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
           .getVaultDataByClaimId(claimId)
           .call({ from: process.env.NEXT_PUBLIC_ADMIN_WALLET })
           .then(async (response) => {
+            console.log({ response });
             setCurrentNFTvaultData(response);
             let tempTableData = [];
             for (let i = 0; i < response.nftContracts.length; i++) {
-              for (let j = 0; j < response.nftContracts.length; j++) {
+              for (let j = 0; j < response.tokenIds[i].length; j++) {
                 tempTableData.push({
                   contract_address: response.nftContracts[i],
-                  token_id: response.nftContracts[j],
+                  token_id: response.tokenIds[i][j],
+                  key: j,
                 });
               }
             }
