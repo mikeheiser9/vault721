@@ -131,7 +131,14 @@ const AddNFT = () => {
     const url = nftDataFromOpensea?.animation_original_url
       ? nftDataFromOpensea.animation_original_url
       : nftDataFromOpensea.image_thumbnail_url;
-    const newUrl = url ? url.split('=')[0] + '=s600' : '';
+
+    let newUrl;
+    if (nftDataFromOpensea?.animation_original_url) {
+      newUrl = url ? url.split('=')[0] : '';
+    } else {
+      newUrl = url ? url.split('=')[0] + '=s600' : '';
+    }
+
     const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
     try {
       const nftRef = await ref(db, 'nft-data');

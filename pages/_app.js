@@ -34,13 +34,6 @@ function MyApp({ Component, pageProps }) {
         setWalletStatus('Connected');
         setWalletAmount(useWalletAmount);
       }
-      // const wallet = localStorage.getItem('userWallet');
-      // const useWalletAmount = localStorage.getItem('walletAmount');
-      // if (wallet) {
-      //   setAddress(wallet);
-      //   setWalletStatus('Connected');
-      //   setWalletAmount(useWalletAmount);
-      // }
     }
   };
 

@@ -25,6 +25,7 @@ import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
 import detectEthereumProvider from '@metamask/detect-provider';
+import { ethEnabled } from '../../../src/utils/helper/ethEnabled';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
@@ -174,6 +175,9 @@ const NftDetail = (props) => {
   };
 
   const approveForAll = async () => {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
+
     const adminContractAddress =
       process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
     if (address) {
@@ -182,7 +186,7 @@ const NftDetail = (props) => {
         message: 'Transaction is in progress.',
       });
       const testWeb3 = await detectEthereumProvider();
-      if (testWeb3 && typeof web3 !== 'undefined') {
+      if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
         const web3js = new Web3(web3.currentProvider);
         const accounts = await ethereum.request({
           method: 'eth_requestAccounts',
@@ -285,6 +289,9 @@ const NftDetail = (props) => {
 
   const claimNFTFunc = async () => {
     try {
+      //for enable ETH
+      const isEthEnabled = await ethEnabled();
+
       const adminContractAddress =
         process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
       if (address) {
@@ -293,7 +300,7 @@ const NftDetail = (props) => {
           message: 'Transaction is in process.',
         });
         const testWeb3 = await detectEthereumProvider();
-        if (testWeb3 && typeof web3 !== 'undefined') {
+        if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
           const web3js = new Web3(web3.currentProvider);
           const accounts = await ethereum.request({
             method: 'eth_requestAccounts',

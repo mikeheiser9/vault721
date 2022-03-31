@@ -577,6 +577,11 @@ span {
   height: 500px;
 }
 
+.dashboard-content table tbody tr td:nth-child(3) {
+  width: 400px;
+  word-break: break-all;
+}
+
 @media screen and (max-width: 560px) {
   .past-event-iframe {
     width: 300px;

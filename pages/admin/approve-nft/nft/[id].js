@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Table, Space, Pagination, Button } from 'antd';
+import { Table, Space, Pagination, Button, Modal } from 'antd';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
@@ -14,6 +14,11 @@ import { vault721Abi } from '../../../../blockChainAssets/abi1/vault721';
 import { fetchNftBundleByEventName } from '../../../../src/services/bundle';
 import { isObject } from 'lodash';
 import { changeOwnerByIdsAPI } from '../../../../src/services/backendServices';
+import {
+  getCommission,
+  shouldSendETHBuyerSeller,
+} from '../../../../src/utils/helper/ethCalculator';
+import { ethEnabled } from '../../../../src/utils/helper/ethEnabled';
 
 const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const router = useRouter();
@@ -26,7 +31,6 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
     loading: false,
     id: '',
   });
-
   const btnLoadingRef = useRef(btnLoading);
   const currentBtnLoadingRef = useRef(currentBtnLoading);
 
@@ -37,6 +41,14 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const [totalNftDataCountState, setTotalNftDataCountState] = useState(1);
   const [currentPageNftsDataState, setCurrentPageNftsDataState] = useState([]);
   const [tableRandomKey, setTableRandomKey] = useState(1);
+
+  const [reviewModalVisible, setReviewModalVisible] = useState(false);
+  const [currentNFTData, setCurrentNFTData] = useState({
+    claimId: '',
+    data: '',
+  });
+  const [currentNFTvaultData, setCurrentNFTvaultData] = useState({});
+  const [currentNFTTableData, setCurrentNFTTableData] = useState([]);
 
   //columns
   const columns = [
@@ -64,15 +76,22 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
       render: (text) => (
         <Space size='middle'>
           <Button
+            // key={}
             disabled={btnLoadingRef.current || text.is_sold || text.rejected}
             className='nft-approve-btn'
-            onClick={() => approveSellNFT(text.claim_id, text)}
+            onClick={() => {
+              setCurrentNFTData({ claimId: text.claim_id, data: text });
+              //  approveSellNFT(text.claim_id, text)
+              // setReviewModalVisible(true);
+              getDataFromSmartContractByClaimID(text.claim_id);
+            }}
             loading={
               currentBtnLoadingRef.current.id == text.claim_id &&
               currentBtnLoadingRef.current.type === 'approve'
             }
           >
-            {text.is_sold ? 'Approved' : 'Approve'}
+            {text.is_sold ? 'review' : 'review'}
+            {/* {text.is_sold ? 'Approved' : 'Approve'} */}
           </Button>
           <Button
             disabled={btnLoadingRef.current || text.is_sold || text.rejected}
@@ -87,6 +106,20 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
           </Button>
         </Space>
       ),
+    },
+  ];
+
+  const vaultDataColumns = [
+    {
+      title: 'Contract Address',
+      dataIndex: 'contract_address',
+      key: 'contract_address',
+    },
+
+    {
+      title: 'TokenID',
+      dataIndex: 'token_id',
+      key: 'token_id',
     },
   ];
 
@@ -146,8 +179,6 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         start,
         currentPage * pageDataSize
       );
-
-      console.log({ tempCurrentPageData });
       setCurrentPageNftsDataState(tempCurrentPageData);
       setTableRandomKey(Math.random());
       setNftsDataState(filterData);
@@ -174,6 +205,9 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
   //approve sell NFT's by owner
   const approveSellNFT = async (claimId, data) => {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
+
     let nftKeys = [];
     let nftBundleId = false;
     if (data.nft_type === 'bundle_nft') {
@@ -195,7 +229,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
       process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
 
     const testWeb3 = await detectEthereumProvider();
-    if (testWeb3 && typeof web3 !== 'undefined') {
+    if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
       const web3js = new Web3(web3.currentProvider);
       const accounts = await ethereum.request({
         method: 'eth_requestAccounts',
@@ -279,8 +313,107 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
     }
   };
 
+  //get data from contract using cliamID
+  const getDataFromSmartContractByClaimID = async (claimId) => {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
+
+    setBtnLoading(true);
+    btnLoadingRef.current = true;
+    setCurrentBtnLoading({ type: 'approve', id: claimId });
+    currentBtnLoadingRef.current = {
+      type: 'approve',
+      id: claimId,
+    };
+    const adminContractAddress =
+      process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
+
+    const testWeb3 = await detectEthereumProvider();
+    if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
+      const web3js = new Web3(window.ethereum);
+      const accounts = await ethereum.request({
+        method: 'eth_requestAccounts',
+      });
+      let account = accounts[0];
+      if (
+        account &&
+        account.toLowerCase() ===
+          process.env.NEXT_PUBLIC_ADMIN_WALLET.toLowerCase()
+      ) {
+        const vault721 = new web3js.eth.Contract(
+          vault721Abi,
+          adminContractAddress
+        );
+        vault721.methods
+          .getVaultDataByClaimId(claimId)
+          .call({ from: process.env.NEXT_PUBLIC_ADMIN_WALLET })
+          .then(async (response) => {
+            setCurrentNFTvaultData(response);
+            let tempTableData = [];
+            for (let i = 0; i < response.nftContracts.length; i++) {
+              for (let j = 0; j < response.nftContracts.length; j++) {
+                tempTableData.push({
+                  contract_address: response.nftContracts[i],
+                  token_id: response.nftContracts[j],
+                });
+              }
+            }
+            setCurrentNFTTableData(tempTableData);
+            setReviewModalVisible(true);
+            setBtnLoading(false);
+            btnLoadingRef.current = false;
+            setCurrentBtnLoading({
+              type: 'approve',
+              id: '',
+            });
+            currentBtnLoadingRef.current = {
+              type: 'approve',
+              id: '',
+            };
+          })
+          .catch((err) => {
+            console.log('error', err.message);
+            setBtnLoading(false);
+            btnLoadingRef.current = false;
+            setCurrentBtnLoading({
+              type: 'approve',
+              id: '',
+            });
+            currentBtnLoadingRef.current = {
+              type: 'approve',
+              id: '',
+            };
+          });
+      } else {
+        openNotificationWithIcon('error', 'Admin wallet not match!');
+        setBtnLoading(false);
+        btnLoadingRef.current = false;
+        setCurrentBtnLoading({ type: 'approve', id: '' });
+        currentBtnLoadingRef.current = {
+          type: 'approve',
+          id: '',
+        };
+      }
+    } else {
+      setBtnLoading(false);
+      btnLoadingRef.current = false;
+      setCurrentBtnLoading({ type: 'approve', id: '' });
+      currentBtnLoadingRef.current = {
+        type: 'approve',
+        id: '',
+      };
+      window.open(
+        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
+        '_blank'
+      );
+    }
+  };
+
   //reject NFT by owner
   const rejectSellNFT = async (claimId, data) => {
+    //for enable ETH
+    const isEthEnabled = await ethEnabled();
+
     let tableName = 'nft-data';
     if (data.nft_type === 'bundle_nft') {
       tableName = 'bundles';
@@ -292,7 +425,6 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
     setCurrentBtnLoading({ type: 'reject', id: claimId });
     currentBtnLoadingRef.current = {
       type: 'approve',
-
       id: claimId,
     };
 
@@ -300,7 +432,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
       process.env.NEXT_PUBLIC_VAULT_721_CONTRACT_ADDRESS;
 
     const testWeb3 = await detectEthereumProvider();
-    if (testWeb3 && typeof web3 !== 'undefined') {
+    if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
       const web3js = new Web3(web3.currentProvider);
       const accounts = await ethereum.request({
         method: 'eth_requestAccounts',
@@ -407,6 +539,52 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
           }
         />
       )}
+      <Modal
+        title='Review'
+        visible={reviewModalVisible}
+        onCancel={() => setReviewModalVisible(false)}
+        okText='Approve NFT'
+        onOk={() => {
+          approveSellNFT(currentNFTData.claimId, currentNFTData.data);
+          setReviewModalVisible(false);
+        }}
+        cancelButtonProps={{ style: { display: 'none' } }}
+        closable={true}
+      >
+        {currentNFTvaultData.totalPrice && (
+          <>
+            <div>
+              <label>Owner</label>
+              <div>{currentNFTvaultData.owner}</div>
+            </div>
+            <div>
+              <label>Buyer</label>
+              <div>{currentNFTvaultData.buyer}</div>
+            </div>
+            <div>
+              <label>Total ETH to be transferred from buyer to owner </label>
+              <div>
+                {shouldSendETHBuyerSeller(currentNFTvaultData.totalPrice)}
+              </div>
+            </div>
+            <div>
+              <label>Total ETH to be transferred to VAULT wallet</label>
+              <div>
+                <div>{getCommission(currentNFTvaultData.totalPrice)}</div>
+              </div>
+            </div>
+            <Table
+              className=''
+              columns={vaultDataColumns}
+              dataSource={currentNFTTableData}
+              pagination={false}
+              locale={{
+                emptyText: 'No data found!',
+              }}
+            />
+          </>
+        )}
+      </Modal>
     </DashBoardWrapper>
   );
 };
