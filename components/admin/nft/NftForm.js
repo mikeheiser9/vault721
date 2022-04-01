@@ -90,7 +90,8 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && isNaN(parseFloat(v))) {
+              const rx_live = /^[+-]?\d*(?:[.,]\d*)?$/;
+              if (v && !rx_live.test(v)) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
                 return Promise.reject('Starting bid required!');
@@ -113,7 +114,8 @@ const NftForm = () => {
           },
           {
             validator(e, v) {
-              if (v && isNaN(parseFloat(v))) {
+              const rx_live = /^[+-]?\d*(?:[.,]\d*)?$/;
+              if (v && !rx_live.test(v)) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
                 return Promise.reject('Reverse price required!');
@@ -124,7 +126,7 @@ const NftForm = () => {
           },
         ]}
       >
-        <Input allowClear />
+        <Input allowClear pattern='[+-]?\d+(?:[.,]\d+)?' />
       </Form.Item>
     </>
   );

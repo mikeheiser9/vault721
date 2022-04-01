@@ -139,6 +139,7 @@ export default function BaseSoldNftBundleCardAuction(props) {
               <div className='auction-asset-details'>
                 <p>{bundle_name}</p>
               </div>
+              <div className='no-data'></div>
             </div>
           </div>
         </div>

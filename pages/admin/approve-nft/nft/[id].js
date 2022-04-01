@@ -365,6 +365,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   //approve sell NFT's by owner
   const approveSellNFT = async (claimId, data) => {
     //for enable ETH
+
     const isEthEnabled = await ethEnabled();
 
     let nftKeys = [];

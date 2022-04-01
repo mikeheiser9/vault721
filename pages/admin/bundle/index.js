@@ -55,6 +55,13 @@ const Bundle = () => {
       title: 'Bundle Reserve Price',
       dataIndex: 'bundle_reserve_price',
       key: 'bundle_reserve_price',
+      sorter: (a, b) => a.bundle_reserve_price - b.bundle_reserve_price,
+    },
+    {
+      title: 'Starting Bid',
+      dataIndex: 'starting_bid',
+      key: 'starting_bid',
+      sorter: (a, b) => a.starting_bid - b.starting_bid,
     },
     {
       title: 'Actions',

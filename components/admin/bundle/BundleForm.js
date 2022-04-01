@@ -93,6 +93,14 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
           allowClear
           style={{ width: '100%' }}
           placeholder='Select NFT (max select 10 NFT)'
+          filterOption={(input, option) =>
+            option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+          }
+          filterSort={(optionA, optionB) =>
+            optionA.children
+              .toLowerCase()
+              .localeCompare(optionB.children.toLowerCase())
+          }
           onChange={(e) => {
             filterNFTByOwner(nftObjState, e);
             if (formRef && countTotalReservePrice) {
@@ -164,7 +172,8 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
           },
           {
             validator(e, v) {
-              if (v && isNaN(parseFloat(v))) {
+              const rx_live = /^[+-]?\d*(?:[.,]\d*)?$/;
+              if (v && !rx_live.test(v)) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
                 return Promise.reject('Starting bid required!');
@@ -188,7 +197,8 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
           },
           {
             validator(e, v) {
-              if (v && isNaN(parseFloat(v))) {
+              const rx_live = /^[+-]?\d*(?:[.,]\d*)?$/;
+              if (v && !rx_live.test(v)) {
                 return Promise.reject('Invalid input');
               } else if (!v || v == '' || v == null) {
                 return Promise.reject('Starting bid required!');
@@ -218,6 +228,14 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
           allowClear
           style={{ width: '100%' }}
           placeholder='Select NFT'
+          filterOption={(input, option) =>
+            option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+          }
+          filterSort={(optionA, optionB) =>
+            optionA.children
+              .toLowerCase()
+              .localeCompare(optionB.children.toLowerCase())
+          }
         >
           {collectionArrayState.map((collection, index) => (
             <Option key={index} value={collection}>
