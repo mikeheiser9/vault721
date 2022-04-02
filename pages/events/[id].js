@@ -173,6 +173,14 @@ const Events = (props) => {
                     auctionStage1={auctionStage}
                   />
                 )}
+                {Object.keys(nftBundleDataObj).map((key, index) => (
+                  <BaseSoldNftBundleCardAuction
+                    nftBundleData={nftBundleDataObj[key]}
+                    id={key}
+                    key={index}
+                    eventDetail={eventDetail}
+                  />
+                ))}
                 {Object.values(nftDataObj).map((value, index) => (
                   <BaseSoldNftCardAuction
                     listPrice={value.starting_bid}
@@ -188,14 +196,7 @@ const Events = (props) => {
                     eventDetail={eventDetail}
                   />
                 ))}
-                {Object.keys(nftBundleDataObj).map((key, index) => (
-                  <BaseSoldNftBundleCardAuction
-                    nftBundleData={nftBundleDataObj[key]}
-                    id={key}
-                    key={index}
-                    eventDetail={eventDetail}
-                  />
-                ))}
+                
               </div>
             </div>
           </section>

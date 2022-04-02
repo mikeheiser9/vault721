@@ -56,14 +56,34 @@ export default function VoneSponsors() {
             width: '140px'
         },
         {
-            url: '/imgs/vone-hompage-assets/sponsors/teremana-logo.png',
-            alt: 'teremana vodka',
+            url: '/imgs/vone-hompage-assets/sponsors/abhs.png',
+            alt: 'angel baby hit squad',
             width: '250px'
         },
         {
             url: '/imgs/vone-hompage-assets/sponsors/luxury-business-jets.png',
             alt: 'Luxury Business Jets',
             width: '350px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/loveless.png',
+            alt: 'loveless',
+            width: '250px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/meta-mansions.png',
+            alt: 'meta mansions',
+            width: '250px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/suntory.png',
+            alt: 'suntory',
+            width: '250px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/lyres-logo.png',
+            alt: 'lyres',
+            width: '250px'
         }
     ]
 
