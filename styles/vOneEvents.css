@@ -705,6 +705,8 @@
   font-family: 'Gilroy';
   justify-content: space-between;
   padding: 12px 24px;
+  min-height: 56px;
+  width: 100%;
 }
 .auction-asset-colletion-wrap p:first-child {
   max-width: 70%;
