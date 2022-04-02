@@ -743,7 +743,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #fff;
+  background-color: #000;
 }
 .auction-asset-detail-about {
   margin-top: 32px;
