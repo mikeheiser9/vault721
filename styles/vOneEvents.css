@@ -878,6 +878,7 @@
   -moz-transition: all 0.3s;
   -ms-transition: all 0.3s;
   -o-transition: all 0.3s;
+  overflow: hidden;
 }
 .bidding-history-item.active {
   box-shadow: inset 0 0 0 2px;
@@ -1331,7 +1332,7 @@
   }
 
   .auction-asset-info-wrapper .asset-main-time-count label {
-    width: 33.33333%;
+    width: 25%;
   }
 
   .auction-card-column {
