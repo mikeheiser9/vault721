@@ -96,7 +96,7 @@ const PastEvents = (props) => {
               <div className='row'>
                 <div className='col-12'>
                   <div className='main-title'>
-                    <label>PREVIOUS EVENTS</label>
+                    <h3>PREVIOUS EVENTS</h3>
                   </div>
                 </div>
               </div>

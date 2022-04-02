@@ -612,11 +612,11 @@
 .auction-section-title .title-img {
   width: 175px;
   height: 175px;
-  border-radius: 100px;
+  /* border-radius: 100px;
   -webkit-border-radius: 100px;
   -moz-border-radius: 100px;
   -ms-border-radius: 100px;
-  -o-border-radius: 100px;
+  -o-border-radius: 100px; */
 }
 .auction-section-title .desc {
   font-size: 16px;
