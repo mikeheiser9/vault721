@@ -80,11 +80,11 @@ export default function VoneSponsors() {
             alt: 'suntory',
             width: '250px'
         },
-        {
-            url: '/imgs/vone-hompage-assets/sponsors/lyres-logo.png',
-            alt: 'lyres',
-            width: '250px'
-        }
+        // {
+        //     url: '/imgs/vone-hompage-assets/sponsors/lyres-logo.png',
+        //     alt: 'lyres',
+        //     width: '250px'
+        // }
     ]
 
     return (
