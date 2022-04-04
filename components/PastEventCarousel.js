@@ -16,10 +16,68 @@ const PastEventCarousel = ({ event, index }) => {
     adaptiveHeight: true,
   };
 
-  const settings2 = {
-    infinite: false,
-  };
+  // const settings2 = {
+  //   infinite: false,
+  //   responsive: [
+  //     {
+  //       breakpoint: 1024,
+  //       settings: {
+  //         slidesToShow: 2,
+  //         slidesToScroll: 2,
+  //         initialSlide: 2,
+  //       },
+  //     },
+  //     {
+  //       breakpoint: 600,
+  //       settings: {
+  //         slidesToShow: 4,
+  //       },
+  //     },
+  //     {
+  //       breakpoint: 480,
+  //       settings: {
+  //         slidesToShow: 2,
+  //       },
+  //     },
+  //   ],
+  // };
 
+  var settings2 = {
+    dots: true,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 6,
+    slidesToScroll: 6,
+    initialSlide: 6,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 6,
+          slidesToScroll: 6,
+          infinite: true,
+          dots: true,
+        },
+      },
+      {
+        breakpoint: 800,
+        settings: {
+          slidesToShow: 4,
+          slidesToScroll: 4,
+          initialSlide: 4,
+          // infinite: true,
+          // dots: true,
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+        },
+      },
+    ],
+  };
   return (
     <Fragment>
       <div className={`row section-seprate ${index === 0 && 'no-line'}`}>
@@ -85,17 +143,8 @@ const PastEventCarousel = ({ event, index }) => {
             {...settings2}
             asNavFor={nav1}
             ref={(slider2) => setNav2(slider2)}
-            slidesToShow={6}
-            // slidesToShow={
-            //   event.event_images?.length >= 6
-            //     ? 6
-            //     : event.video_link
-            //     ? event.event_images?.length
-            //       ? event.event_images?.length + 1
-            //       : 1
-            //     : event.event_images?.length ?? 0
-            // }
-            swipeToSlide={true}
+            // slidesToShow={6}
+            // swipeToSlide={true}
             focusOnSelect={true}
             className='slider_for_cs past-events-slider-bottom'
           >
