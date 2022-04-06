@@ -131,6 +131,12 @@ const Nft = () => {
     try {
       setLoading(true);
       const nftDataRef = ref(db, 'nft-data');
+
+      // const nftDataRef = query(
+      //   ref(db, 'nft-data'),
+      //   orderByChild('starting_bid')
+      // );
+
       onValue(
         nftDataRef,
         (snapshot) => {
@@ -169,6 +175,12 @@ const Nft = () => {
         setLoading(false);
         return;
       }
+      // const nftRef = query(
+      //   ref(db, 'nft-data'),
+      //   orderByChild('starting_bid'),
+      //   endAt(start),
+      //   limitToLast(pageDataSize)
+      // );
       const nftRef = query(
         ref(db, 'nft-data'),
         orderByKey(),
@@ -178,11 +190,10 @@ const Nft = () => {
       onValue(
         nftRef,
         (snapshot) => {
-          const data = snapshot.val();
-          let nftDataArray = Object.keys(data).map((key) => ({
-            ...data[key],
-            key: key,
-          }));
+          const nftDataArray = [];
+          snapshot.forEach((child) => {
+            nftDataArray.push({ ...child.val(), key: child.key });
+          });
           setNftsDataState(nftDataArray);
         },
         {

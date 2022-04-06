@@ -708,4 +708,15 @@ span {
   .past-events-slider-bottom {
     margin-top: 50px;
   }
+  .slider_nav_cs img {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 540px) {
+  .slider_nav_cs iframe {
+    height: 200px;
+    max-width: 100%;
+  }
 }

@@ -4,153 +4,159 @@ import Draggable from 'gsap/dist/Draggable';
 import InertiaPlugin from 'gsap/dist/InertiaPlugin';
 
 export default function InfoSlider() {
+  // start slider functionality
 
-// start slider functionality
+  gsap.registerPlugin(Draggable, InertiaPlugin);
 
-gsap.registerPlugin(Draggable, InertiaPlugin);
+  // var autoPlay = useState(true)
 
-// var autoPlay = useState(true)
+  var slideDelay = 1.5;
+  var slideDuration = 0.3;
+  let snapX;
 
-var slideDelay = 1.5;
-var slideDuration = 0.3;
-let snapX;
+  var slides = document.querySelectorAll('.is-slide');
+  var progressWrap = gsap.utils.wrap(0, 1);
 
-var slides = document.querySelectorAll(".is-slide");
-var progressWrap = gsap.utils.wrap(0, 1);
+  var numSlides = slides.length;
 
-var numSlides = slides.length;
+  gsap.set(slides, {
+    xPercent: (i) => i * 100,
+  });
 
-gsap.set(slides, {
-    xPercent: i => i * 100
-});
+  var wrap = gsap.utils.wrap(-100, (numSlides - 1) * 100);
+  var timer = gsap.delayedCall(slideDelay);
 
-var wrap = gsap.utils.wrap(-100, (numSlides - 1) * 100);
-var timer = gsap.delayedCall(slideDelay);
-
-var animation = gsap.to(slides, {
-    xPercent: "+=" + (numSlides * 100),
+  var animation = gsap.to(slides, {
+    xPercent: '+=' + numSlides * 100,
     duration: 1,
-    ease: "none",
+    ease: 'none',
     paused: true,
     repeat: -1,
     modifiers: {
-      xPercent: wrap
-    }
+      xPercent: wrap,
+    },
   });
 
-var proxy = document.createElement("div");
-var slideAnimation = gsap.to({}, {});
-var wrapWidth = 0;
-var slideWidth = window.innerWidth - slides[0]?.getBoundingClientRect().right;
+  var proxy = document.createElement('div');
+  var slideAnimation = gsap.to({}, {});
+  var wrapWidth = 0;
+  var slideWidth = window.innerWidth - slides[0]?.getBoundingClientRect().right;
 
-var draggable = new Draggable(proxy, {
-    trigger: ".is-slides-container",
+  var draggable = new Draggable(proxy, {
+    trigger: '.is-slides-container',
     inertia: true,
     onPress: updateDraggable,
     onDrag: updateProgress,
     onThrowUpdate: updateProgress,
-    snap: {     
-      x: snapX
-    }
+    snap: {
+      x: snapX,
+    },
   });
 
-resize();
+  resize();
 
+  window.addEventListener('resize', resize);
 
-
-window.addEventListener("resize", resize);
-
-function updateDraggable() {
+  function updateDraggable() {
     timer.restart(true);
     slideAnimation.kill();
     this.update();
-}
+  }
 
-var animateSlides = (direction) => {
-    
+  var animateSlides = (direction) => {
     timer.restart(true);
     slideAnimation.kill();
-    
-    var x = snapX(gsap.getProperty(proxy, "x") + direction * slideWidth);
+
+    var x = snapX(gsap.getProperty(proxy, 'x') + direction * slideWidth);
     slideAnimation = gsap.to(proxy, {
       x: x,
       duration: slideDuration,
-      onUpdate: updateProgress
-    });  
-}
-  
-  function autoPlay () {
+      onUpdate: updateProgress,
+    });
+  };
+
+  function autoPlay() {
     if (draggable.isPressed || draggable.isDragging || draggable.isThrowing) {
       timer.restart(true);
     } else {
       animateSlides(-1);
     }
   }
-  
-  function updateProgress() { 
-    animation.progress(progressWrap(gsap.getProperty(proxy, "x") / wrapWidth));
+
+  function updateProgress() {
+    animation.progress(progressWrap(gsap.getProperty(proxy, 'x') / wrapWidth));
   }
-  
+
   function resize() {
-    var norm = (gsap.getProperty(proxy, "x") / wrapWidth) || 0;
-    
+    var norm = gsap.getProperty(proxy, 'x') / wrapWidth || 0;
+
     wrapWidth = slideWidth * numSlides;
     snapX = gsap.utils.snap(slideWidth);
-    
+
     gsap.set(proxy, {
-      x: norm * wrapWidth
+      x: norm * wrapWidth,
     });
-    
+
     slideAnimation.progress(1);
   }
 
-// end slider functionality
+  // end slider functionality
 
-    return (
-        <div className='is-info-slider-cont'>
-           <div className="is-slides-container">
-            <div className="is-slides-inner">
-                <div className="is-slide">
-                 <div className='is-slide-inner-cont' id='isSlide1'>
-                    <h1>Vault721</h1>
-                    <h2>Live Silent NFT Auction</h2>
-                    <h3>OFF THE CHAIN</h3>
-                    <h4>NFT Miami x Bitcoin Week</h4>
-                    <h4>April 1-9</h4>
-                    <button className={"is-slide-btn-primary"}><p>Learn More</p></button>
-                 </div>
-                </div>
-                <div className="is-slide">
-                    <div className='is-slide-inner-cont' id='isSlide2'>
-                        <div className='is-slide-side-by'>
-                        <h1>Vault721</h1>
-                        <h2> Presents:</h2>
-                        </div>
-                        <h2>The First Ever NFT Hotel Takeover</h2>
-                        <h3>Villa Royale, Palm Springs</h3>
-                        <h4>Coachella Weekend 1</h4>
-                        <h4>April 15-18</h4>
-                        <button className={"is-slide-btn-primary"}><p>Learn More</p></button>
-                    </div>
-                </div>
-                <div className="is-slide">
-                    <div className='is-slide-inner-cont' id='isSlide3'>
-                        <div className='is-slide-side-by'>
-                        <h1>Vault721</h1>
-                        <h2> Presents:</h2>
-                        </div>
-                        <h2>Formula 1 Miami</h2>
-                        <h4>Were doing things</h4>
-                        <h4>May 7</h4>
-                        <button className={"is-slide-btn-primary"}><p>Learn More</p></button>
-                    </div>
-                </div>
+  return (
+    <div className='is-info-slider-cont'>
+      <div className='is-slides-container'>
+        <div className='is-slides-inner'>
+          <div className='is-slide'>
+            <div className='is-slide-inner-cont' id='isSlide1'>
+              <h1>Vault721</h1>
+              <h2>Live Silent NFT Auction</h2>
+              <h3>OFF THE CHAIN</h3>
+              <h4>NFT Miami x Bitcoin Week</h4>
+              <h4>April 1-9</h4>
+              <button className={'is-slide-btn-primary'}>
+                <p>Learn More</p>
+              </button>
             </div>
-           </div>
-            <div class="is-controls">
-                <button id="isPrevButton" onClick={()=>animateSlides(1)}>Prev</button>
-                <button id="isNextButton" onClick={()=>animateSlides(-1)}>Next</button>
+          </div>
+          <div className='is-slide'>
+            <div className='is-slide-inner-cont' id='isSlide2'>
+              <div className='is-slide-side-by'>
+                <h1>Vault721</h1>
+                <h2> Presents:</h2>
+              </div>
+              <h2>The First Ever NFT Hotel Takeover</h2>
+              <h3>Villa Royale, Palm Springs</h3>
+              <h4>Coachella Weekend 1</h4>
+              <h4>April 15-18</h4>
+              <button className={'is-slide-btn-primary'}>
+                <p>Learn More</p>
+              </button>
             </div>
+          </div>
+          <div className='is-slide'>
+            <div className='is-slide-inner-cont' id='isSlide3'>
+              <div className='is-slide-side-by'>
+                <h1>Vault721</h1>
+                <h2> Presents:</h2>
+              </div>
+              <h2>Formula 1 Miami</h2>
+              <h4>Were doing things</h4>
+              <h4>May 7</h4>
+              <button className={'is-slide-btn-primary'}>
+                <p>Learn More</p>
+              </button>
+            </div>
+          </div>
         </div>
-    )
+      </div>
+      <div className='is-controls'>
+        <button id='isPrevButton' onClick={() => animateSlides(1)}>
+          Prev
+        </button>
+        <button id='isNextButton' onClick={() => animateSlides(-1)}>
+          Next
+        </button>
+      </div>
+    </div>
+  );
 }
