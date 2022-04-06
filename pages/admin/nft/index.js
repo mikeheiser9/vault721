@@ -63,12 +63,19 @@ const Nft = () => {
     {
       title: 'Artist Name',
       dataIndex: 'artist_name',
-      key: 'collection_name',
+      key: 'artist_name',
     },
     {
       title: 'Starting Bid',
       dataIndex: 'starting_bid',
-      key: 'collection_name',
+      key: 'starting_bid',
+      sorter: (a, b) => a.starting_bid - b.starting_bid,
+    },
+    {
+      title: 'Reserve Price',
+      dataIndex: 'reserve_price',
+      key: 'reserve_price',
+      sorter: (a, b) => a.reserve_price - b.reserve_price,
     },
     {
       title: 'Actions',
@@ -168,12 +175,6 @@ const Nft = () => {
         endAt(start),
         limitToLast(pageDataSize)
       );
-      // const nftRef = query(
-      //   ref(db, 'nft-data'),
-      //   orderByKey(),
-      //   startAt(start),
-      //   limitToFirst(pageDataSize)
-      // );
       onValue(
         nftRef,
         (snapshot) => {
@@ -258,7 +259,6 @@ const Nft = () => {
         locale={{
           emptyText: 'No data found!',
         }}
-        // scroll={{ x: 1000 }}
       />
       {nftsDataState.length > 0 && (
         <Pagination

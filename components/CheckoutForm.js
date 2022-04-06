@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import { useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import { Button } from 'antd';
-import {
-  refundPaymentAPI,
-  successPaymentSaveDataAPI,
-} from '../src/services/payment';
+import { successPaymentSaveDataAPI } from '../src/services/payment';
 import { CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
 
 const Field = ({
@@ -79,7 +76,6 @@ export default function CheckoutForm(props) {
             },
           })
           .then(async function (result) {
-            setIsLoading(false);
             if (result.error) {
               props.setSuccessMsgToggle(true);
               setMessageObj({ type: 'error', msg: 'Payment Error' });
@@ -92,6 +88,7 @@ export default function CheckoutForm(props) {
                   email,
                   intentId: result.paymentIntent.id,
                 });
+
                 if (response.data.response_type === 'success') {
                   props.setSuccessMsgToggle(true);
                   setMessageObj({ type: 'success', msg: 'Payment success' });
@@ -108,6 +105,7 @@ export default function CheckoutForm(props) {
                   }
                 }
               }
+              setIsLoading(false);
             }
           });
       } else {
@@ -116,12 +114,12 @@ export default function CheckoutForm(props) {
             payment_method: attachCard.id,
           })
           .then(async function (result) {
-            setIsLoading(false);
             if (result.error) {
               props.setSuccessMsgToggle(true);
               setMessageObj({ type: 'error', msg: 'Payment Error' });
               console.log(result.error.message);
             } else {
+              console.log(result.paymentIntent);
               if (result.paymentIntent.status === 'succeeded') {
                 const response = await successPaymentSaveDataAPI({
                   name,
@@ -129,22 +127,13 @@ export default function CheckoutForm(props) {
                   email,
                   intentId: result.paymentIntent.id,
                 });
-                if (response.data.response_type === 'success') {
-                  props.setSuccessMsgToggle(true);
-                  setMessageObj({ type: 'success', msg: 'Payment success' });
-                } else {
-                  const response = await refundPaymentAPI({
-                    intentId: result.paymentIntent.id,
-                    amount: props.amount,
-                  });
-                  if (response.data.response_type === 'success') {
-                    setMessageObj({
-                      type: 'error',
-                      msg: 'Your payment has bin failed && and payment refund initiated!',
-                    });
-                  }
-                }
+                // if (response.data.response_type === 'success') {
+                props.setSuccessMsgToggle(true);
+                setMessageObj({ type: 'success', msg: 'Payment success' });
+                // } else {
+                // }
               }
+              setIsLoading(false);
             }
           });
       }

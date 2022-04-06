@@ -22,13 +22,3 @@ export const successPaymentSaveDataAPI = (reqBody) => {
     return false;
   }
 };
-// refund payment API
-export const refundPaymentAPI = (reqBody) => {
-  try {
-    const response = axios.post(`${API_URI}refundPayment`, reqBody);
-    return response;
-  } catch (err) {
-    console.log('error', err.message);
-    return false;
-  }
-};

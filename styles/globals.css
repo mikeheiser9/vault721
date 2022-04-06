@@ -150,6 +150,9 @@ span {
   z-index: 99;
   cursor: auto;
 }
+.auction-bundle-card .no-data {
+  height: 56px;
+}
 .cs-pagination .ant-pagination-item a {
   font-size: 16px;
   color: rgba(255, 255, 255, 0.6);
@@ -178,7 +181,8 @@ span {
 
 /* image_slider */
 .past-events-section .slider_container {
-  width: 915px;
+  max-width: 915px;
+  width: 100%;
   margin: 0px auto;
 }
 .past-events-section .slick-dots li {
@@ -666,6 +670,9 @@ span {
   color: black;
   background: #f5f5f5;
 }
+.nft-detail-modal .approve-nft-btn {
+  background: #f5f5f5;
+}
 
 .approve-nft-inner-table .ant-table-cell {
   word-break: break-all;
@@ -695,3 +702,26 @@ span {
 }
 
 /* nft-detail-modal 31-3-2022 end */
+.ant-table-column-sorter-inner {
+  color: #bfbfbf;
+}
+.ant-table-column-title {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+/* 04-04-2022 X */
+@media screen and (max-width: 992px) {
+  .past-events-section .slider_container {
+    max-width: calc(100% - 40px);
+    padding: 0 30px;
+  }
+  .past-event-iframe {
+    width: 100%;
+  }
+  .slider_nav_cs .slick-slide {
+    height: auto;
+  }
+  .past-events-slider-bottom {
+    margin-top: 50px;
+  }
+}
