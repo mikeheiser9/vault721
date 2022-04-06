@@ -88,11 +88,22 @@ export default function CheckoutForm(props) {
                   email,
                   intentId: result.paymentIntent.id,
                 });
-                // if (response.data.response_type === 'success') {
-                props.setSuccessMsgToggle(true);
-                setMessageObj({ type: 'success', msg: 'Payment success' });
-                // } else {
-                // }
+
+                if (response.data.response_type === 'success') {
+                  props.setSuccessMsgToggle(true);
+                  setMessageObj({ type: 'success', msg: 'Payment success' });
+                } else {
+                  const response = await refundPaymentAPI({
+                    intentId: result.paymentIntent.id,
+                    amount: props.amount,
+                  });
+                  if (response.data.response_type === 'success') {
+                    setMessageObj({
+                      type: 'error',
+                      msg: 'Your payment has failed & a refund will be issued!',
+                    });
+                  }
+                }
               }
               setIsLoading(false);
             }
@@ -235,7 +246,7 @@ export default function CheckoutForm(props) {
             disabled={isLoading}
             htmlType='submit'
           >
-            Pay
+            Pay ${props.amount.toLocaleString()}
           </Button>
         </form>
       )}

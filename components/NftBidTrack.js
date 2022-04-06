@@ -48,7 +48,7 @@ const NftBidTrack = ({
             if (!data) {
               setBidState({
                 value: 0,
-                stage: 'There is no bids yet!',
+                stage: 'There are no bids yet!',
               });
             } else {
               let bidAmount = 0;
@@ -110,7 +110,7 @@ const NftBidTrack = ({
           if (!data) {
             setBidState({
               value: 0,
-              stage: 'Auction has ended! & There is no bids yet!',
+              stage: 'Auction has ended! & There are no bids yet!',
             });
           } else {
             let bidAmount = 0;

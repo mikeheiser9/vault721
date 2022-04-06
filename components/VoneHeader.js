@@ -46,15 +46,15 @@ export default function VoneHeader(props) {
                 >
                   <ul>
                     <li>
-                      <Link href={'/past-events'}>
+                      <Link href={'/events/off-the-chain-miami'}>
                         NFT Miami x Bitcoin Week
                       </Link>
                     </li>
                     <li>
-                      <Link href={'/past-events'}>Coachella</Link>
+                      <Link href={'/coachella-vault721'}>Coachella</Link>
                     </li>
                     <li>
-                      <Link href={'/past-events'}>Past Events</Link>
+                      <Link href={'/how-the-auction-works'}>How it Works</Link>
                     </li>
                   </ul>
                 </div>

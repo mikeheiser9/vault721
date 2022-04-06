@@ -142,6 +142,7 @@ const Events = (props) => {
                       {startCase(replace(eventTitle, '-', ' '))}
                     </h1>
                     <label className='sub-title'>About the event</label>
+                    <div className='event-page-img-cont'>
                     {eventDetail?.event_image ? (
                       <img
                         className='title-img'
@@ -155,6 +156,8 @@ const Events = (props) => {
                         alt={'profile'}
                       />
                     )}
+                    </div>
+                    
                     <p className='desc'>{eventDetail.event_description}</p>
                   </div>
                 </div>
@@ -170,6 +173,14 @@ const Events = (props) => {
                     auctionStage1={auctionStage}
                   />
                 )}
+                {Object.keys(nftBundleDataObj).map((key, index) => (
+                  <BaseSoldNftBundleCardAuction
+                    nftBundleData={nftBundleDataObj[key]}
+                    id={key}
+                    key={index}
+                    eventDetail={eventDetail}
+                  />
+                ))}
                 {Object.values(nftDataObj).map((value, index) => (
                   <BaseSoldNftCardAuction
                     listPrice={value.starting_bid}
@@ -185,14 +196,7 @@ const Events = (props) => {
                     eventDetail={eventDetail}
                   />
                 ))}
-                {Object.keys(nftBundleDataObj).map((key, index) => (
-                  <BaseSoldNftBundleCardAuction
-                    nftBundleData={nftBundleDataObj[key]}
-                    id={key}
-                    key={index}
-                    eventDetail={eventDetail}
-                  />
-                ))}
+                
               </div>
             </div>
           </section>

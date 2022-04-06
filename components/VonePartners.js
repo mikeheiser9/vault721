@@ -49,6 +49,11 @@ export default function VonePartners() {
             url: '/imgs/vone-hompage-assets/partners/eleven-residences.png',
             alt: 'e11even-residences',
             width: '190px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/partners/veza.png',
+            alt: 'veza',
+            width: '190px'
         }
     ]
     

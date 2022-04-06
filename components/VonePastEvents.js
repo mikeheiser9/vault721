@@ -40,13 +40,13 @@ export default function VonePastEvents(props) {
             <div className='vOne-past-text-cont'>
                 <h3>PAST EVENTS</h3>
                 <p>
-                <b>ECHT.ART: </b>
-                 Together Vault721 and E11EVEN Hotel and Residences brought together  a one of a kind NFT gallery valued at +$25M. Guests were be immersed in art, metaverse experiences, special performances and a live auction.
+                <b>Miami Boat Week: </b>
+                 During Miami Boat Week, Vault721 hosted a private, invite only NFT art gallery at a waterfront estate located on sunset island 4. We also concurrently hosted the event on a Yacht built in the CryptoVoxels Metaverse.
                 </p>
             </div>
             <div className="vOne-vid-wrap">
                 <div className='vOne-past-vid-cont'>
-                    <iframe src="https://www.youtube.com/embed/hwykDw0OwMY?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" frameBorder="0" controls="0"></iframe>
+                    <iframe src="https://www.youtube.com/embed/2YwoMBT9Q2c?autoplay=1&mute=1&loop=1&color=white&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1" controls="0" frameBorder="0"></iframe>
                 </div>
             </div>
         </div>

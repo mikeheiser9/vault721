@@ -4,6 +4,8 @@ import '../styles/vOneHomePage.css';
 import '../styles/vOneEvents.css';
 import '../styles/services.css';
 import '../styles/infoSlider.css';
+import '../styles/coachella.css';
+import '../styles/htapw.css';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
@@ -84,7 +86,7 @@ function MyApp({ Component, pageProps }) {
         <meta name='viewport' content='initial-scale=1.0, width=device-width' />
         <meta property='og:title' content='Vault721' />
         <meta property='og:type' content='website' />
-        <meta property='og:image' content='../imgs/logos/721lock.png' />
+        <meta property='og:image' content='../imgs/logos/vault721-new.png' />
         <meta property='og:url' content='https://vault721.io' />
         <meta name='twitter:card' content='summary_large_image' />
 
