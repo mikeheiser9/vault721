@@ -53,8 +53,8 @@ const AddBundle = () => {
           } else {
             const bundleRef = await ref(db, 'bundles');
             const newBundleRef = await push(bundleRef, {
-              bundle_reserve_price,
-              starting_bid,
+              bundle_reserve_price: parseFloat(bundle_reserve_price),
+              starting_bid: parseFloat(starting_bid),
               bundle_name,
               owner_wallet,
               nft_type: 'bundle_nft',

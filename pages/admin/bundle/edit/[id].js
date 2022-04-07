@@ -43,8 +43,8 @@ const EditBundle = () => {
       const is_sold = nftBundleData.is_sold;
       updates['/bundles/' + id] = {
         owner_wallet,
-        bundle_reserve_price,
-        starting_bid,
+        bundle_reserve_price: parseFloat(bundle_reserve_price),
+        starting_bid: parseFloat(starting_bid),
         bundle_name,
         nft_type: 'bundle_nft',
         ...(bundle_description

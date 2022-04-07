@@ -44,7 +44,7 @@ const PastEventCarousel = ({ event, index }) => {
 
   var settings2 = {
     dots: true,
-    infinite: false,
+    // infinite: false,
     speed: 500,
     slidesToShow: 6,
     slidesToScroll: 6,
@@ -144,7 +144,7 @@ const PastEventCarousel = ({ event, index }) => {
             asNavFor={nav1}
             ref={(slider2) => setNav2(slider2)}
             // slidesToShow={6}
-            // swipeToSlide={true}
+            swipeToSlide={true}
             focusOnSelect={true}
             className='slider_for_cs past-events-slider-bottom'
           >

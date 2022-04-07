@@ -27,15 +27,19 @@ function MyApp({ Component, pageProps }) {
   }, []);
 
   const checkMetamaskIsConnected = async () => {
-    const result = await isConnectedMetamask();
-    if (result.msg === 'Connected') {
-      const wallet = result.account;
-      const useWalletAmount = result.balance;
-      if (wallet && useWalletAmount) {
-        setAddress(wallet);
-        setWalletStatus('Connected');
-        setWalletAmount(useWalletAmount);
+    try {
+      const result = await isConnectedMetamask();
+      if (result.msg === 'Connected') {
+        const wallet = result.account;
+        const useWalletAmount = result.balance;
+        if (wallet && useWalletAmount) {
+          setAddress(wallet);
+          setWalletStatus('Connected');
+          setWalletAmount(useWalletAmount);
+        }
       }
+    } catch (err) {
+      console.log('error', err.message);
     }
   };
 

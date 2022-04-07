@@ -174,9 +174,8 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
             });
         }
       } else {
-        window.open(
-          'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
-          '_blank'
+        window.location.assign(
+          `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
         );
       }
       //something went wrong show the notification
