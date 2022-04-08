@@ -59,7 +59,7 @@ const AuctionTimer = ({
     <>
       {countDownState &&
         (page === 'event' ? (
-          <div className='col col-10 mx-auto'>
+          <div className='col col-12'>
             {countDownState && (
               <div className='auction-status-wrapper'>
                 <h4 className='auction-status-title'>{auctionStage}</h4>
