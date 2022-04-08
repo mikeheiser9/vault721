@@ -71,7 +71,7 @@ export default function VoneSponsors() {
             width: '200px'
         },
         {
-            url: '/imgs/vone-hompage-assets/sponsors/lyres-logo.png',
+            url: '/imgs/vone-hompage-assets/sponsors/Lyres-logo.png',
             alt: 'lyres-logo',
             width: '250px'
         },
