@@ -58,8 +58,8 @@ const EditNFT = () => {
         ? { collection_description }
         : { collection_description: '' }),
       owner_wallet,
-      starting_bid,
-      reserve_price,
+      starting_bid: parseFloat(starting_bid),
+      reserve_price: parseFloat(reserve_price),
       created,
       is_sold,
       ...(active_bids && { active_bids }),

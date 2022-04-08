@@ -1,18 +1,10 @@
-import { Table, Space, Pagination, Button } from 'antd';
+import { Table, Space, Button } from 'antd';
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/router';
-import { useLayoutEffect, useRef, useState, useEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { openNotificationWithIcon } from '../../../src/utils/helper';
 import Modal from 'antd/lib/modal/Modal';
-import {
-  onValue,
-  orderByKey,
-  query,
-  ref,
-  remove,
-  endAt,
-  limitToLast,
-} from 'firebase/database';
+import { onValue, orderByKey, query, ref, remove } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
 import { fetchAllNftBundle } from '../../../src/services/bundle';
@@ -25,23 +17,13 @@ const Nft = () => {
   const [deleteLoader, setDeleteLoader] = useState(false);
   //data state
   const [nftsDataState, setNftsDataState] = useState([]);
-  const [nftsDataKeyState, setNftsDataKeyState] = useState([]);
   const [currentPageState, setCurrentPageState] = useState(1);
   const [pageDataSizeState, setPageDataSizeState] = useState(10);
-  const [totalNftDataCountState, setTotalNftDataCountState] = useState(1);
   const [nftIdToBeDeleted, setNftIdToBeDeleted] = useState(false);
   //handle modal
   const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] =
     useState(false);
   const [allBundleNFTData, setAllBundleNFTData] = useState([]);
-
-  useEffect(() => {
-    if (nftsDataState.length === 0 && currentPageState > 1) {
-      setCurrentPageState(currentPageState - 1);
-      setTotalNftDataCountState(nftsDataKeyState.length);
-      getNfts(currentPageState - 1);
-    }
-  }, [nftsDataState]);
 
   const columns = [
     {
@@ -106,7 +88,7 @@ const Nft = () => {
   ];
 
   useLayoutEffect(() => {
-    getAllNftCount();
+    getNfts();
     getAllBundles();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -126,64 +108,20 @@ const Nft = () => {
     }
   };
 
-  //get all NFT data count
-  const getAllNftCount = () => {
+  const getNfts = () => {
     try {
       setLoading(true);
-      const nftDataRef = ref(db, 'nft-data');
-      onValue(
-        nftDataRef,
-        (snapshot) => {
-          const size = snapshot.size;
-          size === 0 && setLoading(false);
-          size && setTotalNftDataCountState(size);
-          let tempArray = [];
-          snapshot.forEach(function (childSnapshot) {
-            tempArray.push(childSnapshot.key);
-          });
-          tempArray = tempArray.reverse();
-          setNftsDataKeyState(tempArray);
-          tempArray.length > 0 && getNfts(undefined, undefined, tempArray);
-        },
-        {
-          onlyOnce: true,
-        }
-      );
-    } catch (err) {
-      console.log('err', err.message);
-      setLoading(false);
-      openNotificationWithIcon('error', 'server error!');
-    }
-  };
-
-  const getNfts = (
-    currentPage = currentPageState,
-    pageDataSize = pageDataSizeState,
-    nftsDataKeys = nftsDataKeyState
-  ) => {
-    try {
-      setLoading(true);
-      const start = nftsDataKeys[(currentPage - 1) * pageDataSize];
-      if (!start) {
-        setNftsDataState([]);
-        setLoading(false);
-        return;
-      }
-      const nftRef = query(
-        ref(db, 'nft-data'),
-        orderByKey(),
-        endAt(start),
-        limitToLast(pageDataSize)
-      );
+      let nftRef;
+      nftRef = query(ref(db, 'nft-data'), orderByKey());
       onValue(
         nftRef,
         (snapshot) => {
-          const data = snapshot.val();
-          let nftDataArray = Object.keys(data).map((key) => ({
-            ...data[key],
-            key: key,
-          }));
+          const nftDataArray = [];
+          snapshot.forEach((child) => {
+            nftDataArray.push({ ...child.val(), key: child.key });
+          });
           setNftsDataState(nftDataArray);
+          setLoading(false);
         },
         {
           onlyOnce: true,
@@ -195,18 +133,6 @@ const Nft = () => {
       console.log('err', err.message);
       openNotificationWithIcon('error', 'server error!');
     }
-  };
-
-  const onChangePage = async (page, pageSize) => {
-    try {
-      await getNfts(page, pageSize);
-      setLoading(false);
-    } catch (err) {
-      setLoading(false);
-      console.log(err.message);
-    }
-    setPageDataSizeState(pageSize);
-    setCurrentPageState(page);
   };
 
   //for delete NFT
@@ -220,12 +146,10 @@ const Nft = () => {
         }
         setDeleteLoader(true);
         await remove(ref(db, `nft-data/${nftIdToBeDeleted}`));
-        let tempNftsDataKeys = nftsDataKeyState.filter(
-          (key) => key !== nftIdToBeDeleted
+        const filteredData = nftsDataState.filter(
+          (data) => data.key !== nftIdToBeDeleted
         );
-        setNftsDataKeyState(tempNftsDataKeys);
-        setTotalNftDataCountState(tempNftsDataKeys.length);
-        getNfts(undefined, undefined, tempNftsDataKeys);
+        setNftsDataState(filteredData);
         setDeleteLoader(false);
         setDeleteConfirmModalVisible(false);
         openNotificationWithIcon('success', 'Successfully deleted');
@@ -236,6 +160,10 @@ const Nft = () => {
         openNotificationWithIcon('error', 'server error!');
       }
     }
+  };
+
+  const handleChange = (page) => {
+    setCurrentPageState(page.current);
   };
 
   return (
@@ -253,26 +181,13 @@ const Nft = () => {
       <Table
         className=''
         columns={columns}
-        dataSource={nftsDataState.reverse()}
+        dataSource={nftsDataState}
         loading={loading}
-        pagination={false}
         locale={{
           emptyText: 'No data found!',
         }}
+        onChange={handleChange}
       />
-      {nftsDataState.length > 0 && (
-        <Pagination
-          showSizeChanger
-          onChange={onChangePage}
-          current={currentPageState}
-          total={totalNftDataCountState}
-          pageSizeOptions={['10', '20', '50']}
-          responsive={true}
-          showTotal={(totalNftDataCountState, range) =>
-            `${range[0]}-${range[1]} of  ${totalNftDataCountState} items`
-          }
-        />
-      )}
       <Modal
         className='admin-modal'
         title='Are you sure you want to delete this NFT ?'

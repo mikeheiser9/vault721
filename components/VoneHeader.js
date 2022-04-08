@@ -54,6 +54,9 @@ export default function VoneHeader(props) {
                       <Link href={'/coachella-vault721'}>Coachella</Link>
                     </li>
                     <li>
+                      <Link href={'/past-events'}>Past Events</Link>
+                    </li>
+                    <li>
                       <Link href={'/how-the-auction-works'}>How it Works</Link>
                     </li>
                   </ul>
@@ -69,3 +72,4 @@ export default function VoneHeader(props) {
     </>
   );
 }
+

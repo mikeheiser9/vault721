@@ -3,7 +3,12 @@ import { useEffect, useState } from 'react';
 import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
 import { isObject } from 'lodash';
 import AuctionTimer from '../../components/AuctionTimer';
-import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
+import { DownOutlined, UpOutlined } from '@ant-design/icons';
+import {
+  bidTrackerFunc,
+  checkAuctionStage,
+  getEthToDollarPrice,
+} from '../../src/utils/helper';
 import VoneHeader from '../../components/VoneHeader';
 import VoneFooter from '../../components/VoneFooter';
 import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
@@ -12,6 +17,7 @@ import { fetchNftByEventName } from '../../src/services/nft';
 import { replace, startCase } from 'lodash';
 import { fetchNftBundleByEventName } from '../../src/services/bundle';
 import BaseSoldNftBundleCardAuction from '../../components/BaseNftBundleCardAuction';
+import { Button, Select } from 'antd';
 
 //spinner
 let spinner = (
@@ -25,6 +31,13 @@ const Events = (props) => {
   const { id } = router.query;
   const [nftDataObj, setNftDataObj] = useState({});
   const [nftBundleDataObj, setNftBundleDataObj] = useState({});
+
+  // --------------
+  const [nftAndBundleDataArray, setNftAndBundleDataArray] = useState([]);
+  const [nftAndBundleFilteredDataArray, setNftAndBundleFilteredDataArray] =
+    useState([]);
+  // --------------
+
   const [eventDetail, setEventDetail] = useState(false);
   const [loading, setLoading] = useState(false);
   const [liveEthPriceInDollar, setLiveEthPriceInDollar] = useState(false);
@@ -69,10 +82,21 @@ const Events = (props) => {
     id &&
       Promise.all([
         fetchNftByEventNameFunc(id),
-        fetchEventByEventNameFunc(id),
         fetchNftBundleByEventNameFunc(id),
+        fetchEventByEventNameFunc(id),
       ])
-        .then(() => {
+        .then((result) => {
+          let tempNftAndBundleDataObj = { ...result[0], ...result[1] };
+          let tempNftAndBundleDataArray = [];
+
+          Object.keys(tempNftAndBundleDataObj).map((key) => {
+            tempNftAndBundleDataArray.push({
+              ...tempNftAndBundleDataObj[key],
+              key: key,
+            });
+          });
+          setNftAndBundleDataArray(tempNftAndBundleDataArray);
+          setNftAndBundleFilteredDataArray(tempNftAndBundleDataArray);
           setLoading(false);
         })
         .catch(() => {
@@ -85,8 +109,12 @@ const Events = (props) => {
     return new Promise(async (res, rej) => {
       try {
         const data = await fetchNftByEventName(id);
-        data && isObject(data) && setNftDataObj(data);
-        res();
+        // data && isObject(data) && setNftDataObj(data);
+        if (data && isObject(data)) {
+          res(data);
+        } else {
+          res({});
+        }
       } catch (err) {
         rej(err);
       }
@@ -97,8 +125,12 @@ const Events = (props) => {
     return new Promise(async (res, rej) => {
       try {
         const data = await fetchNftBundleByEventName(id);
-        data && isObject(data) && setNftBundleDataObj(data);
-        res();
+        // data && isObject(data) && setNftBundleDataObj(data);
+        if (data && isObject(data)) {
+          res(data);
+        } else {
+          res({});
+        }
       } catch (err) {
         rej(err);
       }
@@ -126,6 +158,45 @@ const Events = (props) => {
     });
   };
 
+  //sortData ASC & DESC
+  const sortData = (order) => {
+    let tempDataArray = [...nftAndBundleFilteredDataArray];
+    tempDataArray = tempDataArray.map((obj) => {
+      const bid = bidTrackerFunc(
+        eventDetail.event_auction_start,
+        eventDetail.event_auction_end,
+        obj
+      );
+      return { ...obj, ...(bid.value && { price: bid.value }) };
+    });
+    // console.log({ nftBundleDataObj });
+    // console.log({ nftDataObj });
+    if (order === 'ASC') {
+      tempDataArray.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+    } else {
+      tempDataArray.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+    }
+    setNftAndBundleFilteredDataArray(tempDataArray);
+  };
+
+  const handleFilter = (collection) => {
+    let tempDataArray = [...nftAndBundleDataArray];
+    if (collection) {
+      tempDataArray = tempDataArray.filter((obj) => {
+        if (obj.nft_type === 'single_nft') {
+          if (Object.keys(obj.vault_collections).includes(collection)) {
+            return true;
+          }
+        } else {
+          if (Object.keys(obj.collections).includes(collection)) {
+            return true;
+          }
+        }
+      });
+    }
+    setNftAndBundleFilteredDataArray(tempDataArray);
+  };
+
   return (
     <>
       {loading ? (
@@ -143,25 +214,26 @@ const Events = (props) => {
                     </h1>
                     <label className='sub-title'>About the event</label>
                     <div className='event-page-img-cont'>
-                    {eventDetail?.event_image ? (
-                      <img
-                        className='title-img'
-                        src={`${process.env.NEXT_PUBLIC_API_URL}${eventDetail?.event_image}`}
-                        alt={'profile'}
-                      />
-                    ) : (
-                      <img
-                        className='title-img'
-                        src={'../imgs/vone-hompage-assets/jimmy.png'}
-                        alt={'profile'}
-                      />
-                    )}
+                      {eventDetail?.event_image ? (
+                        <img
+                          className='title-img'
+                          src={`${process.env.NEXT_PUBLIC_API_URL}${eventDetail?.event_image}`}
+                          alt={'profile'}
+                        />
+                      ) : (
+                        <img
+                          className='title-img'
+                          src={'../imgs/vone-hompage-assets/jimmy.png'}
+                          alt={'profile'}
+                        />
+                      )}
                     </div>
-                    
+
                     <p className='desc'>{eventDetail.event_description}</p>
                   </div>
                 </div>
               </div>
+
               <div className='row'>
                 {eventDetail && (
                   <AuctionTimer
@@ -173,7 +245,70 @@ const Events = (props) => {
                     auctionStage1={auctionStage}
                   />
                 )}
-                {Object.keys(nftBundleDataObj).map((key, index) => (
+                <div className='filter-wrapper'>
+                  <div className='asc-des-data'>
+                    <div>Sort By Price:</div>
+                    <Button onClick={() => sortData('ASC')}>
+                      <UpOutlined />
+                    </Button>
+                    <Button onClick={() => sortData('DES')}>
+                      <DownOutlined />
+                    </Button>
+                  </div>
+                  <div className='filter-by-collection'>
+                    {eventDetail && eventDetail?.vault_collections && (
+                      <Select
+                        allowClear
+                        style={{ width: '100%' }}
+                        placeholder='Filter by Collection'
+                        filterOption={(input, option) =>
+                          option.children
+                            .toLowerCase()
+                            .indexOf(input.toLowerCase()) >= 0
+                        }
+                        filterSort={(optionA, optionB) =>
+                          optionA.children
+                            .toLowerCase()
+                            .localeCompare(optionB.children.toLowerCase())
+                        }
+                        onChange={handleFilter}
+                      >
+                        {Object.keys(eventDetail.vault_collections).map(
+                          (key, index) => (
+                            <Select.Option key={index} value={key}>
+                              {key}
+                            </Select.Option>
+                          )
+                        )}
+                      </Select>
+                    )}
+                  </div>
+                </div>
+                {nftAndBundleFilteredDataArray.map((obj, index) =>
+                  obj.nft_type === 'single_nft' ? (
+                    <BaseSoldNftCardAuction
+                      listPrice={obj.starting_bid}
+                      dollars={liveEthPriceInDollar}
+                      floor={obj.floor_price}
+                      collection={obj.collection_name}
+                      url={obj.url}
+                      extension={obj.type}
+                      key={index}
+                      tokenId={obj.token_id}
+                      contractAddress={obj.contract_address}
+                      nftData={obj}
+                      eventDetail={eventDetail}
+                    />
+                  ) : (
+                    <BaseSoldNftBundleCardAuction
+                      nftBundleData={obj}
+                      id={obj.key}
+                      key={index}
+                      eventDetail={eventDetail}
+                    />
+                  )
+                )}
+                {/* {Object.keys(nftBundleDataObj).map((key, index) => (
                   <BaseSoldNftBundleCardAuction
                     nftBundleData={nftBundleDataObj[key]}
                     id={key}
@@ -195,8 +330,7 @@ const Events = (props) => {
                     nftData={value}
                     eventDetail={eventDetail}
                   />
-                ))}
-                
+                ))} */}
               </div>
             </div>
           </section>

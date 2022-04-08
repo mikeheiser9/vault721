@@ -61,9 +61,29 @@ export default function VoneSponsors() {
             width: '250px'
         },
         {
+            url: '/imgs/vone-hompage-assets/sponsors/clay-friends.png',
+            alt: 'clay friends',
+            width: '200px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/maison-marcel.png',
+            alt: 'marcel-wine',
+            width: '200px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/lyres-logo.png',
+            alt: 'lyres-logo',
+            width: '250px'
+        },
+        {
             url: '/imgs/vone-hompage-assets/sponsors/luxury-business-jets.png',
             alt: 'Luxury Business Jets',
             width: '350px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/flex.png',
+            alt: 'flex',
+            width: '200px'
         },
         {
             url: '/imgs/vone-hompage-assets/sponsors/loveless.png',
@@ -80,11 +100,26 @@ export default function VoneSponsors() {
             alt: 'suntory',
             width: '250px'
         },
-        // {
-        //     url: '/imgs/vone-hompage-assets/sponsors/lyres-logo.png',
-        //     alt: 'lyres',
-        //     width: '250px'
-        // }
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/flow.png',
+            alt: 'flow',
+            width: '220px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/gem.png',
+            alt: 'gem',
+            width: '200px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/soto.png',
+            alt: 'soto',
+            width: '220px'
+        },
+        {
+            url: '/imgs/vone-hompage-assets/sponsors/haku-vodka.png',
+            alt: 'haku',
+            width: '220px'
+        }
     ]
 
     return (

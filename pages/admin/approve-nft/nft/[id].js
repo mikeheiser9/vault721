@@ -355,9 +355,8 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         type: 'approve',
         id: '',
       };
-      window.open(
-        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
-        '_blank'
+      window.location.assign(
+        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
       );
     }
   };
@@ -470,9 +469,8 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         type: 'approve',
         id: '',
       };
-      window.open(
-        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
-        '_blank'
+      window.location.assign(
+        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
       );
     }
   };
@@ -583,9 +581,8 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         loading: false,
         id: claimId,
       };
-      window.open(
-        'https://metamask.app.link/dapp/efc6-103-215-158-90.ngrok.io',
-        '_blank'
+      window.location.assign(
+        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
       );
     }
   };
