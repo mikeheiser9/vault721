@@ -247,6 +247,7 @@ const Events = (props) => {
                 )}
                 <div className='filter-wrapper'>
                   <div className='asc-des-data'>
+                    <div>Sort By Price:</div>
                     <Button onClick={() => sortData('ASC')}>
                       <UpOutlined />
                     </Button>
@@ -259,7 +260,7 @@ const Events = (props) => {
                       <Select
                         allowClear
                         style={{ width: '100%' }}
-                        placeholder='Select NFT'
+                        placeholder='Filter by Collection'
                         filterOption={(input, option) =>
                           option.children
                             .toLowerCase()
