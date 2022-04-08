@@ -9,6 +9,7 @@ import Head from "next/head";
 import Image from 'next/image';
 import Header from "../components/VoneHeader";
 import VoneFooter from '../components/VoneFooter';
+import VoneSponsors from '../components/VoneSponsors';
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY);
 
@@ -98,6 +99,9 @@ export default function CoachellaVault721(props) {
                 </p>
             </div>
         </div>
+        <div className='coachella-sponsor-cont'>
+            <VoneSponsors />
+        </div>
         <div className="coachella-schedule-cont">
             <div className="coachella-schedule-sidebyside">
                 <div className="coachella-schedule-inner coachella-schedule-left">
@@ -169,6 +173,23 @@ export default function CoachellaVault721(props) {
                 <br />
                 And much, much more...
                 </p>
+            </div>
+            <div className="coachella-rooms-pic-cont">
+                <h4>&#x0002F;&#x0002F; Entertainment</h4>
+                <div className="resort-highlights">
+                    <div className="resort-highlight-card">
+                        <img src={'../../imgs/coachella/vixn.jpeg'} alt={'vixn'} />
+                        <h4>&#x0002F;&#x0002F; DJ VIXN</h4>
+                    </div>
+                    <div className="resort-highlight-card">
+                        <img src={'../../imgs/coachella/floss.png'} alt={'floss'} />
+                        <h4>&#x0002F;&#x0002F; Flosstradaumus</h4>
+                    </div>
+                    <div className="resort-highlight-card">
+                        <img src={'../../imgs/coachella/grandtheft.jpeg'} alt={'grand theft'} />
+                        <h4>&#x0002F;&#x0002F; Grand Theft</h4>
+                    </div>
+                </div>
             </div>
             <div className='coachella-health-cont'>
                 <h3>Health Activations Presented by:</h3>
@@ -284,8 +305,8 @@ export default function CoachellaVault721(props) {
                             <li>GA or VIP coachella passes available upon request</li>
                         </ul>
                         <div className="price-cont">
-                            <h5>Total Price: $15,000</h5>
-                            <span onClick={()=>{handleCheckOut(15000)}}>Buy Now</span>
+                            <h5>Total Price: $7,500</h5>
+                            <span onClick={()=>{handleCheckOut(7500)}}>Buy Now</span>
                         </div>
                         <div className='pay-crypto'>
                             <p><b>We also accept crypto</b> for more information please contact us : <Link href={'mailto:hello@vault721.io'}>hello@vault721.io</Link></p>
@@ -326,8 +347,8 @@ export default function CoachellaVault721(props) {
                             <li>GA or VIP coachella passes available upon request</li>
                         </ul>
                         <div className="price-cont">
-                            <h5>Total Price: $18,500</h5>
-                            <span onClick={()=>{handleCheckOut(18500)}}>Buy Now</span>
+                            <h5>Total Price: $10,000</h5>
+                            <span onClick={()=>{handleCheckOut(10000)}}>Buy Now</span>
                         </div>
                         <div className='pay-crypto'>
                             <p><b>We also accept crypto</b> for more information please contact us : <Link href={'mailto:hello@vault721.io'}>hello@vault721.io</Link></p>
@@ -368,8 +389,8 @@ export default function CoachellaVault721(props) {
                             <li>GA or VIP coachella passes available upon request</li>
                         </ul>
                         <div className="price-cont">
-                            <h5>Total Price: $25,000</h5>
-                            <span onClick={()=>{handleCheckOut(25000)}}>Buy Now</span>
+                            <h5>Total Price: $15,000</h5>
+                            <span onClick={()=>{handleCheckOut(15000)}}>Buy Now</span>
                         </div>
                         <div className='pay-crypto'>
                             <p><b>We also accept crypto</b> for more information please contact us : <Link href={'mailto:hello@vault721.io'}>hello@vault721.io</Link></p>
@@ -430,3 +451,4 @@ export default function CoachellaVault721(props) {
    </>
   );
 }
+

@@ -54,8 +54,15 @@
     font-size: 40px;
 }
 
-.coachella-intro h3 {
+.coachella-intro h3 { 
     font-size: 30px;
+}
+
+.coachella-rooms-pic-cont h4 {
+    font-size: 40px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-family: 'Havelock';
 }
 
 .coachella-intro h4 {
@@ -593,6 +600,10 @@
 
 .ant-collapse>.ant-collapse-item>.ant-collapse-header {
     font-family: "Havelock";
+}
+
+.coachella-sponsor-cont {
+    text-align: center;
 }
 
 @media screen and (max-width: 1260px) {
