@@ -139,12 +139,14 @@ export default function CoachellaVault721(props) {
                     Welcome reception with cocktail hour &amp; food by celebrity
                     chefs Justin Sutherland and Joe Sasto
                   </li>
-                  <li>DJ / electric violinist</li>
+                  <li>DJ set by Grand Theft / Electric Violinist</li>
+                  <li>Performance by Brandyn Burnette</li>
+                  <li>Electric Violinist</li>
                   <li>Live entertainment</li>
                   <li>Henna / body artist</li>
                   <li>
                     Start of “Vault” collaborative live art piece that will be
-                    digitized, minted, and gifted to all guests
+                    digitized, minted, and gifted to all guests as a POAP
                   </li>
                   <li>
                     NFT gallery curation and silent auction throughout the
@@ -167,16 +169,16 @@ export default function CoachellaVault721(props) {
                 </h6>
                 <ul>
                   <li>Retro pool party</li>
-                  <li>IV hydration station &amp; B12 shots hosted by VEZA</li>
+                  <li>Yoga w/ Andrew Sealy</li>
+                  <li>IV hydration station &amp; B12 shots hosted by Same Day Health</li>
                   <li>Body painting artist</li>
                   <li>Retro rollerskate servers</li>
                   <li>Curated resort wide NFT silent auction and gallery</li>
-                  <li>DJ VIXN / Raven Macke</li>
                   <li>Dazed and Confused Movie Screening</li>
-                  <li>Live performances</li>
                   <li>Sound bowl healing</li>
                   <li>CBD and THC infused bites by chef Samthana de Silva</li>
-                  <li>Drone airdrops throughout the weekend</li>
+                  <li>DJ set by Grand Theft</li>
+                  <li>DJ VIXN / Raven Macke</li>
                   <li>Transportation to Coachella and back to resort</li>
                 </ul>
               </div>
@@ -200,7 +202,9 @@ export default function CoachellaVault721(props) {
               <br />
               300 VIP invite-only guests
               <br />
-              Famous DJ performance (to be announced)
+              <strong>DJ performance by Flosstradaumus</strong>
+              <br />
+              <strong>Live performance by IDK</strong>
               <br />
               Immersive dome activations that will show guests profound
               artistic, musical and psychedelic NFT experiences.

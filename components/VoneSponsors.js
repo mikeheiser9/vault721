@@ -35,11 +35,11 @@ export default function VoneSponsors() {
      }, []);
 
      const sponsors = [
-        {
-            url: '/imgs/vone-hompage-assets/sponsors/CryptoChimpzLogo.png',
-            alt: 'CryptoChimps',
-            width: '140px'
-        },
+        // {
+        //     url: '/imgs/vone-hompage-assets/sponsors/CryptoChimpzLogo.png',
+        //     alt: 'CryptoChimps',
+        //     width: '140px'
+        // },
         {
             url: '/imgs/vone-hompage-assets/partners/eleven-residences.png',
             alt: 'e11even-residences',
