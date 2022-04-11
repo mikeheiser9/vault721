@@ -86,8 +86,8 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <>
-        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-9B43BM8FFF"></Script>
-        <Script>
+        <Script id={'gaOne'} async src="https://www.googletagmanager.com/gtag/js?id=G-9B43BM8FFF"></Script>
+        <Script id={'gaTwo'}>
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
