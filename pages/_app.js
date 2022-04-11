@@ -105,14 +105,14 @@ function MyApp({ Component, pageProps }) {
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDXG3Y4CSN"></script>
+        {/* <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDXG3Y4CSN"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
 
           gtag('config', 'G-TDXG3Y4CSN');
-        </script>
+        </script> */}
       </Head>
 
       <RouteGuard>

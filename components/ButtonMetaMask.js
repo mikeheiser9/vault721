@@ -89,11 +89,12 @@ export default function ButtonMetaMask(props) {
       } catch (err) {
         console.log(err);
       }
-    } else {
-      window.location.assign(
-        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      );
-    }
+    } 
+    // else {
+    //   window.location.assign(
+    //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+    //   );
+    // }
   };
 
   const handleConnectWalletModal = () => {
@@ -128,11 +129,12 @@ export default function ButtonMetaMask(props) {
             props.setAddress('');
             props.setWalletStatus('Connect Wallet');
           }
-        } else {
-          window.location.assign(
-            `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-          );
-        }
+        } 
+        // else {
+        //   window.location.assign(
+        //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        //   );
+        // }
       });
 
       window.ethereum.on('accountsChanged', (accounts) => {
