@@ -6,6 +6,7 @@ import '../styles/services.css';
 import '../styles/infoSlider.css';
 import '../styles/coachella.css';
 import '../styles/htapw.css';
+import Script from 'next/script';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
@@ -85,6 +86,16 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <>
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-9B43BM8FFF"></Script>
+        <Script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-9B43BM8FFF');
+          `}
+        </Script>
       <Head>
         <title>Vault721</title>
         <meta name='viewport' content='initial-scale=1.0, width=device-width' />
@@ -105,14 +116,6 @@ function MyApp({ Component, pageProps }) {
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
-        {/* <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDXG3Y4CSN"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-
-          gtag('config', 'G-TDXG3Y4CSN');
-        </script> */}
       </Head>
 
       <RouteGuard>
