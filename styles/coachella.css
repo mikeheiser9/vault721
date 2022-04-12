@@ -1,17 +1,3 @@
-/*
-* Prefixed by https://autoprefixer.github.io
-* PostCSS: v8.3.6,
-* Autoprefixer: v10.3.1
-* Browsers: last 4 version
-*/
-
-/*
-* Prefixed by https://autoprefixer.github.io
-* PostCSS: v8.3.6,
-* Autoprefixer: v10.3.1
-* Browsers: last 4 version
-*/
-
 .coachella-cont {
     position: relative;
     width: 100%;
@@ -389,7 +375,7 @@
 }
 
 .resort-highlight-card h4 {
-    font-size: 22px;
+    font-size: 20px;
     margin-bottom: 10px;
 }
 
@@ -406,6 +392,24 @@
 }
 
 .insta-bio-link a img {
+    position: relative;
+    max-width: 20px;
+}
+
+.cet-insta-bio-link {
+    position: relative;
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.cet-insta-bio-link a {
+    position: relative;
+    max-width: 20px;
+    cursor: pointer;
+}
+
+.cet-insta-bio-link a img {
     position: relative;
     max-width: 20px;
 }
@@ -540,11 +544,18 @@
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    flex-flow: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
     width: 70%;
     margin-top: 100px;
-    justify-content: center;
-    align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
 }
 
 .coachella-health-cont a img {
@@ -561,6 +572,15 @@
 .coachella-health-cont h3 {
     font-size: 30px;
     text-align: center;
+}
+
+.coachella-headliner-cont {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.coachella-headliner-cont h6 {
+    font-size: 30px;
 }
 
 .ant-collapse > .ant-collapse-item > .ant-collapse-header {
@@ -605,6 +625,8 @@
 .coachella-sponsor-cont {
     text-align: center;
 }
+
+
 
 @media screen and (max-width: 1260px) {
     .csi-inner h6, .coachella-sunday-cont h6 {
@@ -675,6 +697,104 @@
     }
 }
 
+.coachella-entertainment-top {
+    position: relative;
+    width: 100%;
+    margin: 50px 0;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+
+  .coachella-entertainment-top-inner {
+    position: relative;
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row nowrap;
+            flex-flow: row nowrap;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+  
+  .cet-inner {
+    position: relative;
+    min-width: 315px;
+    width: 315px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+  
+  .cet-inner h6 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .cet-card {
+    position: relative;
+    max-width: 100%;
+  }
+
+  .cet-card img {
+      position: relative;
+      max-width: 100%;
+      margin-bottom: 15px;
+  }
+
+  .cert-inner-left {
+      margin-right: 50px;
+  }
+
+  .cert-inner-right {
+    margin-left: 50px;
+}
+
+.cet-card h3 {
+    font-size: 24px;
+    margin-bottom: 0;
+}
+
+.coachella-performances {
+    position: relative;
+    width: 100%;
+    margin: 50px 0;
+    text-align: center;
+}
+
+.coachella-performances h6 {
+    font-size: 30px;
+    color: #fff;
+}
+  
+
 @media screen and (max-width: 820px) {
     .coachella-schedule-sidebyside {
         -webkit-box-orient: vertical;
@@ -714,6 +834,24 @@
     .coachella-intro-body, .coachella-health-cont, .coachella-sunday-cont, .room-options-cont-inner, .resort-highlights, .coachella-room-intro  {
         max-width: 90%;
         width: 90%;
+    }
+
+    .coachella-entertainment-top-inner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+            -ms-flex-flow: column;
+                flex-flow: column;
+    }
+
+    .cet-card {
+        margin-bottom: 50px;
+    }
+
+    .cert-inner-left {
+        margin-right: 0px;
+    }
+    .cert-inner-right {
+        margin-left: 0px;
     }
 }
 
@@ -766,6 +904,9 @@
     .coachella-room-intro p {
         font-size: 16px;
     }
+    .coachella-rooms-pic-cont h4 {
+        font-size: 20px;
+    }
 
     .ant-collapse > .ant-collapse-item > .ant-collapse-header {
         font-size: 20px;
@@ -777,6 +918,10 @@
 
     .csi-inner li {
         text-align: left;
+    }
+
+    .cet-card h3 { 
+        font-size: 20px;
     }
 }
 
@@ -805,5 +950,13 @@
 
     .coachella-health-cont a img {
         max-width: 200px;
+    }
+
+    .coachella-entertainment-top, .coachella-performances {
+        margin: 20px 0;
+    }
+
+    .coachella-health-cont {
+        margin-top: 50px;
     }
 }

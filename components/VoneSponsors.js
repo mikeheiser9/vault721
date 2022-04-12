@@ -35,11 +35,11 @@ export default function VoneSponsors() {
      }, []);
 
      const sponsors = [
-        {
-            url: '/imgs/vone-hompage-assets/sponsors/CryptoChimpzLogo.png',
-            alt: 'CryptoChimps',
-            width: '140px'
-        },
+        // {
+        //     url: '/imgs/vone-hompage-assets/sponsors/CryptoChimpzLogo.png',
+        //     alt: 'CryptoChimps',
+        //     width: '140px'
+        // },
         {
             url: '/imgs/vone-hompage-assets/partners/eleven-residences.png',
             alt: 'e11even-residences',
@@ -71,7 +71,7 @@ export default function VoneSponsors() {
             width: '200px'
         },
         {
-            url: '/imgs/vone-hompage-assets/sponsors/lyres-logo.png',
+            url: '/imgs/vone-hompage-assets/sponsors/Lyres-logo.png',
             alt: 'lyres-logo',
             width: '250px'
         },
