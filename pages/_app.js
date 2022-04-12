@@ -24,7 +24,7 @@ function MyApp({ Component, pageProps }) {
   //------------
 
   useEffect(() => {
-    checkMetamaskIsConnected();
+    checkMetamaskIsConnected(); 
   }, []);
 
   const checkMetamaskIsConnected = async () => {
