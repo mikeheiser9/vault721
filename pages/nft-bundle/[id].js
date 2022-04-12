@@ -332,11 +332,12 @@ const NftBundleDetail = (props) => {
                 });
               });
           }
-        } else {
-          window.location.assign(
-            `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-          );
-        }
+        } 
+        // else {
+        //   window.location.assign(
+        //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        //   );
+        // }
       }
     } catch (err) {
       console.log(err.message);

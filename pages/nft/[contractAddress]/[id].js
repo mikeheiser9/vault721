@@ -241,11 +241,12 @@ const NftDetail = (props) => {
             callApprovalForContract(vault721, adminContractAddress);
           }
         }
-      } else {
-        window.location.assign(
-          `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-        );
-      }
+      } 
+      // else {
+      //   window.location.assign(
+      //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+      //   );
+      // }
     } else {
       console.log('please connect metamask');
     }
@@ -352,11 +353,12 @@ const NftDetail = (props) => {
                 });
               });
           }
-        } else {
-          window.location.assign(
-            `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-          );
-        }
+        } 
+        // else {
+        //   window.location.assign(
+        //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        //   );
+        // }
       } else {
         console.log('please connect metamask');
       }

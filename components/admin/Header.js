@@ -101,11 +101,12 @@ function Header({
         });
         setWalletAndStatus();
       }
-    } else {
-      window.location.assign(
-        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      );
-    }
+    } 
+    // else {
+    //   window.location.assign(
+    //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+    //   );
+    // }
   };
 
   const setWalletAndStatus = async () => {
@@ -135,11 +136,12 @@ function Header({
       } catch (err) {
         console.log(err);
       }
-    } else {
-      window.location.assign(
-        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      );
-    }
+    } 
+    // else {
+    //   window.location.assign(
+    //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+    //   );
+    // }
   };
   return (
     <div className='App header__container'>

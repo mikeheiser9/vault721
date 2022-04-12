@@ -173,11 +173,12 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
               console.log('error', err.message);
             });
         }
-      } else {
-        window.location.assign(
-          `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-        );
-      }
+      } 
+      // else {
+      //   window.location.assign(
+      //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+      //   );
+      // }
       //something went wrong show the notification
       if (flag) {
         openNotificationWithIcon('error', 'Something went wrong!');
