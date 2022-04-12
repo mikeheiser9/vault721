@@ -49,11 +49,12 @@ export default function ButtonMetaMask(props) {
         setWalletAndStatus();
       }
       props.setHasProvider(true);
-    } else {
-      window.location.assign(
-        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}` 
-      );
-    }
+    } 
+    // else {
+    //   window.location.assign(
+    //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}` 
+    //   );
+    // }
   }
 
   const setWalletAndStatus = async () => {
