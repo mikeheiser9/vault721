@@ -76,7 +76,7 @@ const PlaceBidButton = ({
     if (isConnected.msg === 'Connected') {
       setPlaceBidModalVisible(true);
     } else {
-      openNotificationWithIcon('error', isConnected);
+      openNotificationWithIcon('error', isConnected.msg);
     }
   };
 

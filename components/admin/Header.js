@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Menu, Dropdown, Tag } from 'antd';
+import React, { useEffect, useState } from 'react';
+import { Menu, Dropdown, Tag, Button, Modal } from 'antd';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import defaultProfile from '../../public/images/defaultProfile.jpg';
@@ -11,6 +11,7 @@ import Web3 from 'web3';
 import detectEthereumProvider from '@metamask/detect-provider';
 import { isConnectedMetamask } from '../../src/utils/helper/isConnectedMetamask';
 import { ethEnabled } from '../../src/utils/helper/ethEnabled';
+import MetamaskNoticeModal from '../MetamaskNoticeModal';
 
 function Header({
   setAdminWallet = false,
@@ -19,6 +20,7 @@ function Header({
 }) {
   const user = localStorage.getItem('user');
   const router = useRouter();
+  const [noticeModalVisible, setNoticeModalVisible] = useState(false);
 
   useEffect(() => {
     btnVisible && checkMetamaskIsConnected();
@@ -102,9 +104,10 @@ function Header({
         setWalletAndStatus();
       }
     } else {
-      window.location.assign(
-        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      );
+      setNoticeModalVisible(true);
+      // window.location.assign(
+      //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+      // );
     }
   };
 
@@ -136,9 +139,10 @@ function Header({
         console.log(err);
       }
     } else {
-      window.location.assign(
-        `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      );
+      setNoticeModalVisible(true);
+      // window.location.assign(
+      //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+      // );
     }
   };
   return (
@@ -178,6 +182,11 @@ function Header({
           </a>
         </Dropdown>
       </div>
+      {/* notice */}
+      <MetamaskNoticeModal
+        noticeModalVisible={noticeModalVisible}
+        setNoticeModalVisible={setNoticeModalVisible}
+      />
     </div>
   );
 }

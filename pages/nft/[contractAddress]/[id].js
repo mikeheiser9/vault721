@@ -17,7 +17,6 @@ import { setVaultDataIntoContractAPI } from '../../../src/services/backendServic
 import {
   checkAuctionStage,
   getEthToDollarPrice,
-  openNotificationWithIcon,
 } from '../../../src/utils/helper';
 import Web3 from 'web3';
 import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
@@ -26,6 +25,7 @@ import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
 import detectEthereumProvider from '@metamask/detect-provider';
 import { ethEnabled } from '../../../src/utils/helper/ethEnabled';
+import MetamaskNoticeModal from '../../../components/MetamaskNoticeModal';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
@@ -50,6 +50,8 @@ const NftDetail = (props) => {
     loading: false,
     message: '',
   });
+
+  const [noticeModalVisible, setNoticeModalVisible] = useState(false);
 
   const [bidData, setBidData] = useState(false);
   const [auctionNotStarted, setAuctionNotStarted] = useState(false);
@@ -242,9 +244,10 @@ const NftDetail = (props) => {
           }
         }
       } else {
-        window.location.assign(
-          `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-        );
+        setNoticeModalVisible(true);
+        // window.location.assign(
+        //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        // );
       }
     } else {
       console.log('please connect metamask');
@@ -353,9 +356,10 @@ const NftDetail = (props) => {
               });
           }
         } else {
-          window.location.assign(
-            `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-          );
+          setNoticeModalVisible(true);
+          // window.location.assign(
+          //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+          // );
         }
       } else {
         console.log('please connect metamask');
@@ -599,6 +603,11 @@ const NftDetail = (props) => {
         </>
       )}
       <VoneFooter />
+      {/* notice */}
+      <MetamaskNoticeModal
+        noticeModalVisible={noticeModalVisible}
+        setNoticeModalVisible={setNoticeModalVisible}
+      />
     </>
   );
 };
