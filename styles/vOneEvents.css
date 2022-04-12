@@ -610,7 +610,7 @@
   margin-bottom: 32px;
 }
 .auction-section-title .title-img {
-  width: 175px;
+  /* width: 175px; */
   height: 175px;
   /* border-radius: 100px;
   -webkit-border-radius: 100px;
@@ -1392,4 +1392,5 @@
     padding: 0 5%;
   }
 }
+
 

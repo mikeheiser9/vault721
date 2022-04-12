@@ -110,10 +110,10 @@ const NftBidTrack = ({
           if (!data) {
             setBidState({
               value: 0,
-              stage: 'Auction has ended! & There are no bids yet!',
+              stage: 'Auction has ended!',
             });
           } else {
-            let bidAmount = 0;
+            let bidAmount = 0; 
             if (isObject(data)) {
               bidAmount = Object.values(data)[0].bid_amount;
             }
