@@ -174,9 +174,10 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
             });
         }
       } else {
-        window.location.assign(
-          `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-        );
+        mainResolve('web3-not-support');
+        // window.location.assign(
+        //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        // );
       }
       //something went wrong show the notification
       if (flag) {

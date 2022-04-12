@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
-import { isObject } from 'lodash';
+import { isArray, isObject } from 'lodash';
 import AuctionTimer from '../../components/AuctionTimer';
 import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import {
@@ -36,6 +36,7 @@ const Events = (props) => {
   const [nftAndBundleDataArray, setNftAndBundleDataArray] = useState([]);
   const [nftAndBundleFilteredDataArray, setNftAndBundleFilteredDataArray] =
     useState([]);
+  const [collectionArray, setCollectionArray] = useState([]);
   // --------------
 
   const [eventDetail, setEventDetail] = useState(false);
@@ -95,6 +96,16 @@ const Events = (props) => {
               key: key,
             });
           });
+          const uniqueCollection = [
+            ...new Set(
+              Object.values(tempNftAndBundleDataArray)
+                .map((item) => item.collection_name)
+                .filter((item) => item && item)
+            ),
+          ];
+          uniqueCollection &&
+            isArray(uniqueCollection) &&
+            setCollectionArray(uniqueCollection);
           setNftAndBundleDataArray(tempNftAndBundleDataArray);
           setNftAndBundleFilteredDataArray(tempNftAndBundleDataArray);
           setLoading(false);
@@ -184,13 +195,13 @@ const Events = (props) => {
     if (collection) {
       tempDataArray = tempDataArray.filter((obj) => {
         if (obj.nft_type === 'single_nft') {
-          if (Object.keys(obj.vault_collections).includes(collection)) {
+          if (obj.collection_name === collection) {
             return true;
           }
         } else {
-          if (Object.keys(obj.collections).includes(collection)) {
-            return true;
-          }
+          // if (Object.keys(obj.collections).includes(collection)) {
+          return true;
+          // }
         }
       });
     }
@@ -273,13 +284,18 @@ const Events = (props) => {
                         }
                         onChange={handleFilter}
                       >
-                        {Object.keys(eventDetail.vault_collections).map(
+                        {collectionArray.map((key, index) => (
+                          <Select.Option key={index} value={key}>
+                            {key}
+                          </Select.Option>
+                        ))}
+                        {/* {Object.keys(eventDetail.vault_collections).map(
                           (key, index) => (
                             <Select.Option key={index} value={key}>
                               {key}
                             </Select.Option>
                           )
-                        )}
+                        )} */}
                       </Select>
                     )}
                   </div>
