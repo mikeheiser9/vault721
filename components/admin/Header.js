@@ -87,7 +87,10 @@ function Header({
     if (isEthEnabled && testWeb3) {
       testWeb3 = new Web3(window.ethereum);
       let id = await web3.eth.getChainId();
-      const accounts = await testWeb3.eth.getAccounts();
+      // const accounts = await testWeb3.eth.getAccounts();
+      const accounts = await ethereum.request({
+        method: 'eth_requestAccounts',
+      });
       if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
         setWalletAndStatus();
       } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
@@ -125,7 +128,10 @@ function Header({
       try {
         await window.ethereum.enable();
         testWeb3 = new Web3(window.ethereum);
-        const accounts = await testWeb3.eth.getAccounts();
+        // const accounts = await testWeb3.eth.getAccounts();
+        const accounts = await ethereum.request({
+          method: 'eth_requestAccounts',
+        });
         if (accounts?.length > 0) {
           const balance = web3.utils.fromWei(
             await web3.eth.getBalance(accounts[0]),

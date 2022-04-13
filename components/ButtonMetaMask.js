@@ -22,40 +22,45 @@ export default function ButtonMetaMask(props) {
   }
 
   async function handleWalletConnect() {
-    //for enable ETH
-    const isEthEnabled = await ethEnabled();
-    let testWeb3;
-    testWeb3 = await detectEthereumProvider();
-    if (isEthEnabled && testWeb3) {
-      testWeb3 = new Web3(window.ethereum);
-      let id = await web3.eth.getChainId();
-      props.setChainId(id);
-      const accounts = await testWeb3.eth.getAccounts();
-
-      if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
-        setWalletAndStatus();
-      } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
-        setWrongWalletModalVisible(true);
-        setConnectWalletModalVisible(false);
-        await window.ethereum.request({
-          method: 'wallet_switchEthereumChain',
-          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+    try {
+      //for enable ETH
+      const isEthEnabled = await ethEnabled();
+      let testWeb3;
+      testWeb3 = await detectEthereumProvider();
+      if (isEthEnabled && testWeb3) {
+        testWeb3 = new Web3(window.ethereum);
+        let id = await testWeb3.eth.getChainId();
+        props.setChainId(id);
+        const accounts = await ethereum.request({
+          method: 'eth_requestAccounts',
         });
-        setWalletAndStatus();
+        if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
+          setWalletAndStatus();
+        } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
+          setWrongWalletModalVisible(true);
+          setConnectWalletModalVisible(false);
+          await window.ethereum.request({
+            method: 'wallet_switchEthereumChain',
+            params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+          });
+          setWalletAndStatus();
+        } else {
+          await window.ethereum.request({
+            method: 'wallet_switchEthereumChain',
+            params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
+          });
+          setWalletAndStatus();
+        }
+        props.setHasProvider(true);
       } else {
-        await window.ethereum.request({
-          method: 'wallet_switchEthereumChain',
-          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
-        });
-        setWalletAndStatus();
+        setNoticeModalVisible(true);
+        setConnectWalletModalVisible(false);
+        // window.location.assign(
+        //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        // );
       }
-      props.setHasProvider(true);
-    } else {
-      setNoticeModalVisible(true);
-      setConnectWalletModalVisible(false);
-      // window.location.assign(
-      //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      // );
+    } catch (err) {
+      console.log('error', err.message);
     }
   }
 
@@ -74,7 +79,10 @@ export default function ButtonMetaMask(props) {
       try {
         testWeb3 = new Web3(window.ethereum);
         await window.ethereum.enable();
-        const accounts = await testWeb3.eth.getAccounts();
+        // const accounts = await testWeb3.eth.getAccounts();
+        const accounts = await ethereum.request({
+          method: 'eth_requestAccounts',
+        });
         if (accounts?.length > 0) {
           props.setAddress(accounts[0]);
           props.setWalletStatus('Connected');
@@ -117,7 +125,10 @@ export default function ButtonMetaMask(props) {
         if (testWeb3 && isEthEnabled) {
           testWeb3 = new Web3(window.ethereum);
           props.setChainId(web3.utils.hexToNumber(chainId));
-          const accounts = await testWeb3.eth.getAccounts();
+          // const accounts = await testWeb3.eth.getAccounts();
+          const accounts = await ethereum.request({
+            method: 'eth_requestAccounts',
+          });
           if (
             accounts[0] &&
             web3.utils.hexToNumber(chainId) === ENV.ETH_NETWORK_CODE
