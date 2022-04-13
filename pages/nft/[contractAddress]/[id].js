@@ -26,6 +26,7 @@ import moment from 'moment';
 import detectEthereumProvider from '@metamask/detect-provider';
 import { ethEnabled } from '../../../src/utils/helper/ethEnabled';
 import MetamaskNoticeModal from '../../../components/MetamaskNoticeModal';
+import web3 from '../../../ethereum/web3';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
@@ -189,7 +190,7 @@ const NftDetail = (props) => {
       });
       const testWeb3 = await detectEthereumProvider();
       if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-        const web3js = new Web3(web3.currentProvider);
+        const web3js = new Web3(window.ethereum);
         const accounts = await ethereum.request({
           method: 'eth_requestAccounts',
         });
@@ -303,7 +304,7 @@ const NftDetail = (props) => {
         });
         const testWeb3 = await detectEthereumProvider();
         if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-          const web3js = new Web3(web3.currentProvider);
+          const web3js = new Web3(window.ethereum);
           const accounts = await ethereum.request({
             method: 'eth_requestAccounts',
           });

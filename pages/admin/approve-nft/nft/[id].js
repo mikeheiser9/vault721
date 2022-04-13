@@ -20,6 +20,7 @@ import {
 } from '../../../../src/utils/helper/ethCalculator';
 import { ethEnabled } from '../../../../src/utils/helper/ethEnabled';
 import MetamaskNoticeModal from '../../../../components/MetamaskNoticeModal';
+import web3 from '../../../../ethereum/web3';
 
 const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const router = useRouter();
@@ -392,7 +393,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
     const testWeb3 = await detectEthereumProvider();
     if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-      const web3js = new Web3(web3.currentProvider);
+      const web3js = new Web3(window.ethereum);
       const accounts = await ethereum.request({
         method: 'eth_requestAccounts',
       });
@@ -503,7 +504,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
     const testWeb3 = await detectEthereumProvider();
     if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-      const web3js = new Web3(web3.currentProvider);
+      const web3js = new Web3(window.ethereum);
       const accounts = await ethereum.request({
         method: 'eth_requestAccounts',
       });
