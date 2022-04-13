@@ -772,3 +772,11 @@ span {
     max-width: 100%;
   }
 }
+.metamask-btn-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.modal-metamask-btn span {
+  color: black !important;
+}

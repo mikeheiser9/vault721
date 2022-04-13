@@ -17,7 +17,6 @@ import { setVaultDataIntoContractAPI } from '../../../src/services/backendServic
 import {
   checkAuctionStage,
   getEthToDollarPrice,
-  openNotificationWithIcon,
 } from '../../../src/utils/helper';
 import Web3 from 'web3';
 import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
@@ -26,6 +25,8 @@ import { erc721 } from '../../../blockChainAssets/abi1/erc721';
 import moment from 'moment';
 import detectEthereumProvider from '@metamask/detect-provider';
 import { ethEnabled } from '../../../src/utils/helper/ethEnabled';
+import MetamaskNoticeModal from '../../../components/MetamaskNoticeModal';
+import web3 from '../../../ethereum/web3';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
@@ -50,6 +51,8 @@ const NftDetail = (props) => {
     loading: false,
     message: '',
   });
+
+  const [noticeModalVisible, setNoticeModalVisible] = useState(false);
 
   const [bidData, setBidData] = useState(false);
   const [auctionNotStarted, setAuctionNotStarted] = useState(false);
@@ -187,7 +190,7 @@ const NftDetail = (props) => {
       });
       const testWeb3 = await detectEthereumProvider();
       if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-        const web3js = new Web3(web3.currentProvider);
+        const web3js = new Web3(window.ethereum);
         const accounts = await ethereum.request({
           method: 'eth_requestAccounts',
         });
@@ -241,12 +244,12 @@ const NftDetail = (props) => {
             callApprovalForContract(vault721, adminContractAddress);
           }
         }
-      } 
-      // else {
-      //   window.location.assign(
-      //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      //   );
-      // }
+      } else {
+        setNoticeModalVisible(true);
+        // window.location.assign(
+        //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        // );
+      }
     } else {
       console.log('please connect metamask');
     }
@@ -301,7 +304,7 @@ const NftDetail = (props) => {
         });
         const testWeb3 = await detectEthereumProvider();
         if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-          const web3js = new Web3(web3.currentProvider);
+          const web3js = new Web3(window.ethereum);
           const accounts = await ethereum.request({
             method: 'eth_requestAccounts',
           });
@@ -353,12 +356,12 @@ const NftDetail = (props) => {
                 });
               });
           }
-        } 
-        // else {
-        //   window.location.assign(
-        //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-        //   );
-        // }
+        } else {
+          setNoticeModalVisible(true);
+          // window.location.assign(
+          //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+          // );
+        }
       } else {
         console.log('please connect metamask');
       }
@@ -601,6 +604,11 @@ const NftDetail = (props) => {
         </>
       )}
       <VoneFooter />
+      {/* notice */}
+      <MetamaskNoticeModal
+        noticeModalVisible={noticeModalVisible}
+        setNoticeModalVisible={setNoticeModalVisible}
+      />
     </>
   );
 };

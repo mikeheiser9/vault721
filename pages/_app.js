@@ -86,16 +86,20 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <>
-        <Script id={'gaOne'} async src="https://www.googletagmanager.com/gtag/js?id=G-9B43BM8FFF"></Script>
-        <Script id={'gaTwo'}>
-          {`
+      <Script
+        id={'gaOne'}
+        async
+        src='https://www.googletagmanager.com/gtag/js?id=G-9B43BM8FFF'
+      ></Script>
+      <Script id={'gaTwo'}>
+        {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
 
             gtag('config', 'G-9B43BM8FFF');
           `}
-        </Script>
+      </Script>
       <Head>
         <title>Vault721</title>
         <meta name='viewport' content='initial-scale=1.0, width=device-width' />

@@ -19,6 +19,8 @@ import {
   shouldSendETHBuyerSeller,
 } from '../../../../src/utils/helper/ethCalculator';
 import { ethEnabled } from '../../../../src/utils/helper/ethEnabled';
+import MetamaskNoticeModal from '../../../../components/MetamaskNoticeModal';
+import web3 from '../../../../ethereum/web3';
 
 const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const router = useRouter();
@@ -43,6 +45,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
   const [tableRandomKey, setTableRandomKey] = useState(1);
 
   const [reviewModalVisible, setReviewModalVisible] = useState(false);
+  const [noticeModalVisible, setNoticeModalVisible] = useState(false);
   const [currentNFTData, setCurrentNFTData] = useState({
     claimId: '',
     data: '',
@@ -355,6 +358,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         type: 'approve',
         id: '',
       };
+      setNoticeModalVisible(true);
       // window.location.assign(
       //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
       // );
@@ -389,7 +393,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
     const testWeb3 = await detectEthereumProvider();
     if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-      const web3js = new Web3(web3.currentProvider);
+      const web3js = new Web3(window.ethereum);
       const accounts = await ethereum.request({
         method: 'eth_requestAccounts',
       });
@@ -469,6 +473,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         type: 'approve',
         id: '',
       };
+      setNoticeModalVisible(true);
       // window.location.assign(
       //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
       // );
@@ -499,7 +504,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
 
     const testWeb3 = await detectEthereumProvider();
     if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-      const web3js = new Web3(web3.currentProvider);
+      const web3js = new Web3(window.ethereum);
       const accounts = await ethereum.request({
         method: 'eth_requestAccounts',
       });
@@ -581,6 +586,7 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         loading: false,
         id: claimId,
       };
+      setNoticeModalVisible(true);
       // window.location.assign(
       //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
       // );
@@ -669,6 +675,11 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
           </>
         )}
       </Modal>
+      {/* notice */}
+      <MetamaskNoticeModal
+        noticeModalVisible={noticeModalVisible}
+        setNoticeModalVisible={setNoticeModalVisible}
+      />
     </DashBoardWrapper>
   );
 };

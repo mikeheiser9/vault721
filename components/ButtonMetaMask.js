@@ -5,11 +5,13 @@ import { ENV } from '../constants';
 import { Modal } from 'antd';
 import detectEthereumProvider from '@metamask/detect-provider';
 import { ethEnabled } from '../src/utils/helper/ethEnabled';
+import MetamaskNoticeModal from './MetamaskNoticeModal';
 
 export default function ButtonMetaMask(props) {
   const [connectWalletModalVisible, setConnectWalletModalVisible] =
     useState(false);
   const [wrongWalletModalVisible, setWrongWalletModalVisible] = useState(false);
+  const [noticeModalVisible, setNoticeModalVisible] = useState(false);
   const statusRef = useRef(null);
   const [showDisconnect, setShowDisconnect] = useState(false);
 
@@ -22,7 +24,6 @@ export default function ButtonMetaMask(props) {
   async function handleWalletConnect() {
     //for enable ETH
     const isEthEnabled = await ethEnabled();
-
     let testWeb3;
     testWeb3 = await detectEthereumProvider();
     if (isEthEnabled && testWeb3) {
@@ -49,12 +50,13 @@ export default function ButtonMetaMask(props) {
         setWalletAndStatus();
       }
       props.setHasProvider(true);
-    } 
-    // else {
-    //   window.location.assign(
-    //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}` 
-    //   );
-    // }
+    } else {
+      setNoticeModalVisible(true);
+      setConnectWalletModalVisible(false);
+      // window.location.assign(
+      //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+      // );
+    }
   }
 
   const setWalletAndStatus = async () => {
@@ -90,12 +92,12 @@ export default function ButtonMetaMask(props) {
       } catch (err) {
         console.log(err);
       }
-    } 
-    // else {
-    //   window.location.assign(
-    //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-    //   );
-    // }
+    } else {
+      setNoticeModalVisible(true);
+      // window.location.assign(
+      //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+      // );
+    }
   };
 
   const handleConnectWalletModal = () => {
@@ -130,12 +132,12 @@ export default function ButtonMetaMask(props) {
             props.setAddress('');
             props.setWalletStatus('Connect Wallet');
           }
-        } 
-        // else {
-        //   window.location.assign(
-        //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-        //   );
-        // }
+        } else {
+          setNoticeModalVisible(true);
+          // window.location.assign(
+          //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+          // );
+        }
       });
 
       window.ethereum.on('accountsChanged', (accounts) => {
@@ -257,8 +259,7 @@ export default function ButtonMetaMask(props) {
       </Modal>
 
       <Modal
-        visible={wrongWalletModalVisible} //true
-        // visible={true} //true
+        visible={wrongWalletModalVisible}
         onCancel={() => {
           setWrongWalletModalVisible(false);
         }}
@@ -301,6 +302,12 @@ export default function ButtonMetaMask(props) {
           </div>
         </div>
       </Modal>
+
+      {/* notice */}
+      <MetamaskNoticeModal
+        noticeModalVisible={noticeModalVisible}
+        setNoticeModalVisible={setNoticeModalVisible}
+      />
     </>
   );
 }

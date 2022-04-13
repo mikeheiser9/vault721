@@ -3,6 +3,7 @@ import { isArray } from 'lodash';
 import Web3 from 'web3';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
+import web3 from '../../../ethereum/web3';
 import { openNotificationWithIcon } from '../helper';
 import { ethEnabled } from './ethEnabled';
 
@@ -15,7 +16,7 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
       let flag = true;
       const testWeb3 = await detectEthereumProvider();
       if (isEthEnabled && testWeb3 && typeof web3 !== 'undefined') {
-        const web3js = new Web3(web3.currentProvider);
+        const web3js = new Web3(window.ethereum);
         const accounts = await ethereum.request({
           method: 'eth_requestAccounts',
         });
@@ -173,12 +174,12 @@ export const bundleApproveHelperFunc = async (nftArrayState, address) => {
               console.log('error', err.message);
             });
         }
-      } 
-      // else {
-      //   window.location.assign(
-      //     `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      //   );
-      // }
+      } else {
+        mainResolve('web3-not-support');
+        // window.location.assign(
+        //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
+        // );
+      }
       //something went wrong show the notification
       if (flag) {
         openNotificationWithIcon('error', 'Something went wrong!');

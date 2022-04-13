@@ -65,7 +65,7 @@ export default function BaseSoldNftCardAuction(props) {
               </div>
               <div className='auction-asset-colletion-wrap'>
                 <p>Collection Floor </p>
-                <p>{props.floor} ETH</p>
+                <p>{props.floor.toFixed(4)} ETH</p>
               </div>
             </div>
           </div>
