@@ -461,6 +461,7 @@ const NftDetail = (props) => {
                         autoPlay
                         muted
                         loop
+                        playsInline
                       />
                     ) : (
                       <img

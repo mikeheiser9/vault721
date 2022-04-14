@@ -181,7 +181,7 @@ const Nft = () => {
       <Table
         className=''
         columns={columns}
-        dataSource={nftsDataState}
+        dataSource={nftsDataState.reverse()}
         loading={loading}
         locale={{
           emptyText: 'No data found!',

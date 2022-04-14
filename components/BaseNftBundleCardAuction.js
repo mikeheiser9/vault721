@@ -128,6 +128,7 @@ export default function BaseSoldNftBundleCardAuction(props) {
                           autoPlay
                           muted
                           loop
+                          playsInline
                         />
                       ) : (
                         <img src={nft.url} alt={'nft'} />
@@ -139,9 +140,7 @@ export default function BaseSoldNftBundleCardAuction(props) {
               <div className='auction-asset-details'>
                 <p>{bundle_name}</p>
               </div>
-              <div className='auction-asset-colletion-wrap'>
-                  
-              </div>
+              <div className='auction-asset-colletion-wrap'></div>
             </div>
           </div>
         </div>
