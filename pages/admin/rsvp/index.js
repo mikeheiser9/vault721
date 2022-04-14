@@ -10,10 +10,11 @@ import {
   ref,
   endAt,
   limitToLast,
+  remove,
 } from 'firebase/database';
 import { db } from '../../../firebase';
 import DashBoardWrapper from '../../../components/partials/admin/DashBoardWrapper';
-const RSVP = ({ setAdminWallet, adminWallet }) => {
+const RSVP = () => {
   const router = useRouter();
   //loader
   const [loading, setLoading] = useState(false);
@@ -55,8 +56,8 @@ const RSVP = ({ setAdminWallet, adminWallet }) => {
     },
     {
       title: 'Actions',
-      width: '10%',
       key: 'action',
+      width: '20%',
       render: (text) => (
         <Space size='middle'>
           <span
@@ -75,6 +76,16 @@ const RSVP = ({ setAdminWallet, adminWallet }) => {
             }}
           >
             <DeleteOutlined className='delete-btn-icon' />
+          </span>
+          <span
+            className='view-all-nft-btn'
+            onClick={() => {
+              router.push({
+                pathname: `/admin/guest-user/${text.event_name}`,
+              });
+            }}
+          >
+            View-all-user
           </span>
         </Space>
       ),
@@ -159,7 +170,7 @@ const RSVP = ({ setAdminWallet, adminWallet }) => {
 
   const onChangePage = async (page, pageSize) => {
     try {
-      await getEvents(page, pageSize);
+      getEvents(page, pageSize);
       setLoading(false);
     } catch (err) {
       setLoading(false);
@@ -174,11 +185,11 @@ const RSVP = ({ setAdminWallet, adminWallet }) => {
     if (eventIdToBeDeleted) {
       try {
         setDeleteLoader(true);
-        await remove(ref(db, `event-rsvp/${eventIdToBeDeleted}`));
+        remove(ref(db, `event-rsvp/${eventIdToBeDeleted}`));
         const filteredData = eventDataState.filter(
           (data) => data.key !== eventIdToBeDeleted
         );
-        setNftsDataState(filteredData);
+        setEventDataState(filteredData);
         setDeleteLoader(false);
         setDeleteConfirmModalVisible(false);
         openNotificationWithIcon('success', 'Successfully deleted');
@@ -234,7 +245,7 @@ const RSVP = ({ setAdminWallet, adminWallet }) => {
         onOk={handleDeleteEvent}
         onCancel={() => {
           setDeleteConfirmModalVisible(false);
-          setNftIdToBeDeleted(false);
+          setEventIdToBeDeleted(false);
         }}
         closable={false}
         okButtonProps={{

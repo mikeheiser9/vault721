@@ -5,6 +5,9 @@ import { db } from '../../firebase';
 import { Button, Form, Input } from 'antd';
 import UserRsvpForm from '../../components/UserRsvpForm';
 import { openNotificationWithIcon } from '../../src/utils/helper';
+import { isObject } from 'lodash';
+import bcrypt from 'bcryptjs';
+import { addGuestUserAPI } from '../../src/services/guestUser';
 
 //spinner
 let spinner = (
@@ -20,6 +23,8 @@ const VaultRsvp = () => {
   // loader
   const [loading, setLoading] = useState(false);
   const [submitLoader, setSubmitLoader] = useState(false);
+  const [currentStep, setCurrentStep] = useState(1);
+  const [isPasswordMatch, setIsPasswordMatch] = useState();
 
   useEffect(() => {
     id && fetchEventByEventNameFunc(id);
@@ -36,6 +41,7 @@ const VaultRsvp = () => {
       );
       onValue(eventRef, (snapshot) => {
         const data = snapshot.val();
+        console.log({ data });
         data &&
           isObject(data) &&
           Object.values(data)?.[0] &&
@@ -51,64 +57,38 @@ const VaultRsvp = () => {
     }
   };
 
-  //submit event
+  //submit form
   const handleSubmitForm = async (values) => {
-    if (!values.vault_collections || values.vault_collections?.length === 0) {
-      openNotificationWithIcon('error', 'Please enter vault collection!');
-      return;
-    }
     try {
-      let event_auction_start = values.event_time_range[0].format();
-      let event_auction_end = values.event_time_range[1].format();
-      let { venue_name, event_name, event_description, venue_address } = values;
-      let event_auction_end_time_stamp = moment(
-        values.event_time_range[1]
-      ).valueOf();
-      let event_date = values.event_date.format('DD-MM-YYYY');
-      let vault_collections = values.vault_collections;
-      let event_image = values.event_image;
+      let { email, first_name, last_name, max_guests, phone, wallet_address } =
+        values;
       setSubmitLoader(true);
       const eventCheckRef = query(
-        ref(db, 'events'),
-        orderByChild('event_name'),
-        equalTo(event_name)
+        ref(db, 'guest-user'),
+        orderByChild('email'),
+        equalTo(email)
       );
       onValue(
         eventCheckRef,
         async (snapshot) => {
           const data = snapshot.exists();
           if (data) {
-            openNotificationWithIcon('error', 'This event already exist');
+            openNotificationWithIcon('error', 'This email already exist');
             setSubmitLoader(false);
             false;
             return;
           } else {
-            if (!event_description) {
-              event_description = '';
-            }
-            let formData = new FormData();
-            formData.append('event_image', event_image.file.originFileObj);
-            formData.append('event_auction_start', event_auction_start);
-            formData.append('event_auction_end', event_auction_end);
-            formData.append('event_date', event_date);
-            formData.append('venue_name', venue_name);
-            formData.append('event_name', event_name);
-            formData.append('event_description', event_description);
-            formData.append('venue_address', venue_address);
-            formData.append(
-              'event_auction_end_time_stamp',
-              event_auction_end_time_stamp
-            );
-            vault_collections &&
-              vault_collections?.length > 0 &&
-              formData.append(
-                'vault_collections',
-                JSON.stringify(vault_collections)
-              );
-            const addEventResponse = await addEventAPI(formData);
-            if (addEventResponse.data.response_type === 'success') {
-              openNotificationWithIcon('success', 'Event added successfully!');
-              router.push('/admin/event');
+            const addGuestUserResponse = await addGuestUserAPI({
+              event_name: eventDetail.event_name,
+              email,
+              first_name,
+              last_name,
+              ...(max_guests ? { max_guests } : { max_guests: 0 }),
+              ...(phone ? { phone } : { phone: '' }),
+              ...(wallet_address ? { wallet_address } : { wallet_address: '' }),
+            });
+            if (addGuestUserResponse.data.response_type === 'success') {
+              setCurrentStep(3);
               setSubmitLoader(false);
             } else {
               openNotificationWithIcon('error', 'Server error!');
@@ -126,36 +106,66 @@ const VaultRsvp = () => {
     }
   };
 
+  //handle password
+  const handlePassword = () => {
+    setCurrentStep(currentStep + 1);
+  };
+
   const renderSwitch = (param) => {
     switch (param) {
       case 1:
         return (
-          <div>
-            <Form.Item
-              className='form-control login-field'
-              name={['password']}
-              rules={[
-                {
-                  required: true,
-                  message: 'Password is required!',
-                },
-              ]}
-            >
-              <Input.Password
-                autoComplete='new-password'
-                placeholder='Password'
-              />
-            </Form.Item>
+          <div className='form-part'>
+            <div className='title'>Enter Password for RSVP:</div>
+            <Form onFinish={handlePassword} className='reportForm'>
+              <Form.Item
+                className='form-control login-field'
+                name={['password']}
+                rules={[
+                  {
+                    required: false,
+                    message: false,
+                  },
+                  {
+                    async validator(e, v) {
+                      const password = eventDetail.password;
+                      let isPasswordMatch = false;
+                      if (v) {
+                        isPasswordMatch = await bcrypt.compare(v, password);
+                        setIsPasswordMatch(isPasswordMatch);
+                      }
+                      if (v && !isPasswordMatch) {
+                        return Promise.reject('Oops wrong password');
+                      } else if (!v || v == '' || v == null) {
+                        return Promise.reject('Password required!');
+                      } else {
+                        return Promise.resolve();
+                      }
+                    },
+                  },
+                ]}
+              >
+                <Input.Password
+                  autoComplete='new-password'
+                  placeholder='Enter Password'
+                />
+              </Form.Item>
+              <Button
+                className={`rsvp-btn${!isPasswordMatch && ' disable'}`}
+                htmlType='submit'
+                disabled={!isPasswordMatch}
+              >
+                RSVP
+              </Button>
+            </Form>
           </div>
         );
       case 2:
         return (
-          <div>
+          <div className='form-part'>
             <Form onFinish={handleSubmitForm} className='reportForm'>
               <UserRsvpForm initialValue={false} />
-
               <Button
-                type='primary'
                 htmlType='submit'
                 loading={submitLoader}
                 disabled={submitLoader}
@@ -167,7 +177,7 @@ const VaultRsvp = () => {
         );
       case 3:
         return (
-          <div>
+          <div className='thank-you'>
             <h2>Thank you see you soon!</h2>
           </div>
         );
@@ -175,8 +185,29 @@ const VaultRsvp = () => {
         return 'foo';
     }
   };
-
-  return <>{loading ? spinner : renderSwitch(2)}</>;
+  return (
+    <div className='rsvp'>
+      {loading ? (
+        spinner
+      ) : (
+        <>
+          <div className='rsvp-event-wrapper'>
+            <div className='rsvp-logo'>
+              <img src={'/images/vault721-logo.png'} alt={'vault721-logo'} />
+            </div>
+            <div>
+              <h3>Coachella NFT Resort Takeover </h3>
+              <p>
+                The first ever Web3 resort for Coachella Music Festival. April
+                15-18th
+              </p>
+            </div>
+          </div>
+          {renderSwitch(currentStep)}
+        </>
+      )}
+    </div>
+  );
 };
 
 export default VaultRsvp;

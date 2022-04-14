@@ -17,7 +17,14 @@ export default function BaseSoldNftCardComponent(props) {
         {mime.getType(props.url) === 'video/mp4' ||
         mime.getType(props.url) === 'video/mov' ? (
           <div className='vOne-vid-cont'>
-            <video src={props.url} type={'video/mp4'} autoPlay muted loop playsInline />
+            <video
+              src={props.url}
+              type={'video/mp4'}
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
           </div>
         ) : (
           <div className='vOne-img-cont'>

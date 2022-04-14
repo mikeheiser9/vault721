@@ -94,7 +94,8 @@ function HamburgerMenu() {
             <a onClick={() => router.push('/admin/rsvp')} className='link'>
               <div
                 className={
-                  path.includes('/admin/rsvp')
+                  path.includes('/admin/rsvp') ||
+                  path.includes('/admin/guest-user')
                     ? 'sidebar-icon__wrapper menu-item active'
                     : 'sidebar-icon__wrapper menu-item'
                 }

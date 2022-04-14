@@ -7,6 +7,7 @@ export default function BaseSoldNftCardAuction(props) {
     value: props.listPrice ?? '',
     stage: 7,
   });
+
   useEffect(() => {
     if (props.nftData && props.eventDetail) {
       const bid = bidTrackerFunc(
@@ -53,6 +54,7 @@ export default function BaseSoldNftCardAuction(props) {
                     autoPlay
                     muted
                     loop
+                    playsInline
                   />
                 ) : (
                   <img src={props.url} alt={props.alt} />

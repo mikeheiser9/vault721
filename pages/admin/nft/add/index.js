@@ -107,7 +107,7 @@ const AddNFT = () => {
       openNotificationWithIcon('error', 'Please enter vault collection!');
       return;
     }
-    setSubmitLoader(true);
+    // setSubmitLoader(true);
     let created = serverTimestamp();
     const {
       artist_name,
@@ -123,17 +123,34 @@ const AddNFT = () => {
       asset_contract: { address: contract_address },
     } = nftDataFromOpensea;
     const floor_price = nftDataFromOpensea.floor_price;
-    const type = await getImageType(
-      nftDataFromOpensea?.animation_original_url
-        ? nftDataFromOpensea.animation_original_url
-        : nftDataFromOpensea.image_thumbnail_url
-    );
-    const url = nftDataFromOpensea?.animation_original_url
-      ? nftDataFromOpensea.animation_original_url
-      : nftDataFromOpensea.image_thumbnail_url;
+    const url = nftDataFromOpensea?.animation_url
+      ? nftDataFromOpensea.animation_url
+      : nftDataFromOpensea?.animation_original_url ??
+        nftDataFromOpensea.image_thumbnail_url;
+    let type = await getImageType(url);
+    // const type = await getImageType(
+    //   nftDataFromOpensea?.animation_original_url
+    //     ? nftDataFromOpensea.animation_original_url
+    //     : nftDataFromOpensea.image_thumbnail_url
+    // );
+    // const url = nftDataFromOpensea?.animation_original_url
+    //   ? nftDataFromOpensea.animation_original_url
+    //   : nftDataFromOpensea.image_thumbnail_url;
+
+    if (!type) {
+      let extension = url.split('.').pop();
+      if (extension === 'mp4' || extension === 'mov') {
+        type = 'video/mp4';
+      } else {
+        type = `image/${extension}`;
+      }
+    }
 
     let newUrl;
-    if (nftDataFromOpensea?.animation_original_url) {
+    if (
+      nftDataFromOpensea.animation_url ||
+      nftDataFromOpensea?.animation_original_url
+    ) {
       newUrl = url ? url.split('=')[0] : '';
     } else {
       newUrl = url ? url.split('=')[0] + '=s600' : '';
@@ -191,16 +208,22 @@ const AddNFT = () => {
     }
   }
 
-  const setFormDataFunc = (data) => {
+  const setFormDataFunc = async (data) => {
+    const url = data?.animation_url
+      ? data.animation_url
+      : data?.animation_original_url ?? data.image_thumbnail_url;
+    let type = await getImageType(url);
+
     let tempInitialValue = {};
     let username = data?.creator?.user?.username;
     let description = data?.collection?.description;
     let name = data?.collection?.name;
     let top_ownerships = data?.top_ownerships;
-
     tempInitialValue['artist_name'] = username;
     tempInitialValue['collection_name'] = name;
     tempInitialValue['collection_description'] = description;
+    tempInitialValue['url'] = url;
+    tempInitialValue['type'] = type;
     if (top_ownerships?.[0]?.owner?.address) {
       tempInitialValue['owner_wallet'] = top_ownerships?.[0]?.owner?.address;
     } else {

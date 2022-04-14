@@ -1,6 +1,6 @@
 import { Form, Input } from 'antd';
 
-const UserRsvpForm = () => {
+const UserRsvpForm = ({ isEditForm }) => {
   return (
     <>
       <Form.Item
@@ -33,7 +33,10 @@ const UserRsvpForm = () => {
           },
         ]}
       >
-        <Input placeholder='Email Address*' />
+        <Input
+          placeholder='Email Address*'
+          disabled={isEditForm ? true : false}
+        />
       </Form.Item>
       <Form.Item
         name={'phone'}
