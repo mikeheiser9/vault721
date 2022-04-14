@@ -121,7 +121,6 @@ function MyApp({ Component, pageProps }) {
         <meta name='twitter:site' content='@vault721' />
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
-
       <RouteGuard>
         <Component
           {...pageProps}

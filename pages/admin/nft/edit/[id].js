@@ -126,6 +126,8 @@ const EditNFT = () => {
       reserve_price,
       auction_start,
       auction_end,
+      url,
+      type,
     } = data;
     tempInitialValue['artist_name'] = artist_name;
     tempInitialValue['contractAddress'] = contract_address;
@@ -134,6 +136,8 @@ const EditNFT = () => {
     tempInitialValue['collection_description'] = collection_description;
     tempInitialValue['starting_bid'] = starting_bid;
     tempInitialValue['reserve_price'] = reserve_price;
+    tempInitialValue['url'] = url;
+    tempInitialValue['type'] = type;
     tempInitialValue['auction_range'] = [
       moment(auction_start, 'YYYY-MM-DD hh:mm:ss'),
       moment(auction_end, 'YYYY-MM-DD hh:mm:ss'),

@@ -41,22 +41,22 @@ const ApproveEvent = ({ setAdminWallet, adminWallet }) => {
     {
       title: 'Event Name',
       dataIndex: 'event_name',
-      key: 'collection_name',
+      key: 'event_name',
     },
     {
       title: 'Venue Name',
       dataIndex: 'venue_name',
-      key: 'collection_name',
+      key: 'venue_name',
     },
     {
       title: 'Event Auction Start',
       dataIndex: 'event_auction_start',
-      key: 'collection_name',
+      key: 'event_auction_start',
     },
     {
       title: 'Event Auction End',
       dataIndex: 'event_auction_end',
-      key: 'collection_name',
+      key: 'event_auction_end',
     },
     {
       title: 'Actions',

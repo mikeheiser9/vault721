@@ -120,3 +120,21 @@
 .nft-reject-btn[disabled]:hover {
   background-color: #f07b85;
 }
+
+/*  */
+.guest-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.btn-black {
+  background-color: #000;
+  color: #fff;
+}
+.btn-black:hover {
+  background-color: transparent;
+  border-color: #000;
+}
+.btn-black:hover span {
+  color: #000;
+}

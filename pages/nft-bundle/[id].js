@@ -422,6 +422,7 @@ const NftBundleDetail = (props) => {
                         autoPlay
                         muted
                         loop
+                        playsInline
                       />
                     ) : (
                       <img

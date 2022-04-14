@@ -39,7 +39,14 @@ const NftForm = () => {
       <Form.Item name='owner_wallet' label='Owner Wallet'>
         <Input allowClear disabled />
       </Form.Item>
-      <h2>Vault Collections</h2>
+      <Form.Item name='url' label='File url'>
+        <Input allowClear />
+      </Form.Item>
+      <span></span>
+      <Form.Item name='type' label='File Type (video/mp4,video/mov,image/jpg)'>
+        <Input allowClear />
+      </Form.Item>
+
       <Form.List name='vault_collections'>
         {(fields, { add, remove }) => (
           <>
