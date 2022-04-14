@@ -8,6 +8,7 @@ import { openNotificationWithIcon } from '../../src/utils/helper';
 import { isObject } from 'lodash';
 import bcrypt from 'bcryptjs';
 import { addGuestUserAPI } from '../../src/services/guestUser';
+import VoneHeader from '../../components/VoneHeader';
 
 //spinner
 let spinner = (
@@ -16,7 +17,7 @@ let spinner = (
   </div>
 );
 
-const VaultRsvp = () => {
+const VaultRsvp = (props) => {
   const router = useRouter();
   const { id } = router.query;
   const [eventDetail, setEventDetail] = useState({});
@@ -41,7 +42,6 @@ const VaultRsvp = () => {
       );
       onValue(eventRef, (snapshot) => {
         const data = snapshot.val();
-        console.log({ data });
         data &&
           isObject(data) &&
           Object.values(data)?.[0] &&
@@ -186,27 +186,30 @@ const VaultRsvp = () => {
     }
   };
   return (
-    <div className='rsvp'>
+    <>
       {loading ? (
         spinner
       ) : (
         <>
-          <div className='rsvp-event-wrapper'>
-            <div className='rsvp-logo'>
-              <img src={'/images/vault721-logo.png'} alt={'vault721-logo'} />
+          <VoneHeader {...props} />
+          <div className='rsvp'>
+            <div className='rsvp-event-wrapper'>
+              <div className='rsvp-logo'>
+                <img
+                  src={`${process.env.NEXT_PUBLIC_API_URL}${eventDetail.event_image}`}
+                  alt={'event-image'}
+                />
+              </div>
+              <div>
+                <h3>{eventDetail.event_name} </h3>
+                <p>{eventDetail.event_description}</p>
+              </div>
             </div>
-            <div>
-              <h3>Coachella NFT Resort Takeover </h3>
-              <p>
-                The first ever Web3 resort for Coachella Music Festival. April
-                15-18th
-              </p>
-            </div>
+            {renderSwitch(currentStep)}
           </div>
-          {renderSwitch(currentStep)}
         </>
       )}
-    </div>
+    </>
   );
 };
 
