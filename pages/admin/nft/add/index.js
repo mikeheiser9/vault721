@@ -222,11 +222,16 @@ const AddNFT = () => {
     let type = await getImageType(url);
 
     if (!type) {
-      let extension = url.split('.').pop();
-      if (extension === 'mp4' || extension === 'mov') {
-        type = 'video/mp4';
+      let extension = '';
+      if (url) {
+        extension = url.split('.').pop();
+        if (extension === 'mp4' || extension === 'mov') {
+          type = 'video/mp4';
+        } else {
+          type = `image/${extension}`;
+        }
       } else {
-        type = `image/${extension}`;
+        type = '';
       }
     }
 
