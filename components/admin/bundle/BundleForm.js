@@ -51,6 +51,7 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
   };
 
   const filterNFTByOwner = (nftData, nftKey) => {
+    console.log({ nftData });
     if (nftKey.length > 0 && !nftWithSameOwnerData) {
       let nftWithSameOwner = {};
       let singleNft;
@@ -61,8 +62,8 @@ const BundleForm = ({ formRef, initialValue, setNftDataFunc }) => {
       });
       Object.keys(nftData).forEach((key, index) => {
         if (
-          nftData[key].owner_wallet.toLowerCase() ===
-          singleNft.owner_wallet.toLowerCase()
+          nftData[key]?.owner_wallet?.toLowerCase() ===
+          singleNft?.owner_wallet?.toLowerCase()
         ) {
           nftWithSameOwner[key] = {
             ...nftWithSameOwner[key],
