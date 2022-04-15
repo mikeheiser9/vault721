@@ -164,7 +164,7 @@ const VaultRsvp = (props) => {
         return (
           <div className='form-part'>
             <Form onFinish={handleSubmitForm} className='reportForm'>
-              <UserRsvpForm initialValue={false} />
+              <UserRsvpForm initialValue={false} eventDetail={eventDetail} />
               <Button
                 htmlType='submit'
                 loading={submitLoader}
