@@ -105,7 +105,7 @@ const EditGuestUser = () => {
                   onFinish={handleSubmitForm}
                   className='reportForm'
                 >
-                  <UserRsvpForm isEditForm={true} />
+                  <UserRsvpForm isEditForm={true} eventDetail={false} />
                   <Row>
                     <Col>
                       <Button

@@ -1,6 +1,6 @@
 import { Form, Input } from 'antd';
 
-const UserRsvpForm = ({ isEditForm }) => {
+const UserRsvpForm = ({ isEditForm, eventDetail }) => {
   return (
     <>
       <Form.Item
@@ -75,7 +75,12 @@ const UserRsvpForm = ({ isEditForm }) => {
           },
           {
             validator(e, v) {
-              const rx_live = /^[+-]?\d*(?:[.,]\d*)?$/;
+              if (eventDetail) {
+                if (Number(eventDetail.max_guests) < Number(v)) {
+                  return Promise.reject(`Maximum guest limit reached`);
+                }
+              }
+              const rx_live = /^\d+$/;
               if (v && !rx_live.test(v)) {
                 return Promise.reject('Invalid input');
               } else {

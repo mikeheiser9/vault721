@@ -68,26 +68,30 @@ const AddNFT = () => {
               );
 
               setTimeout(async () => {
-                let collectionData = await axios.get(
-                  `${process.env.NEXT_PUBLIC_OPENSEA_URL}/collection/${data?.data.collection.slug}`,
-                  {
-                    headers,
+                try {
+                  let collectionData = await axios.get(
+                    `${process.env.NEXT_PUBLIC_OPENSEA_URL}/collection/${data?.data.collection.slug}`,
+                    {
+                      headers,
+                    }
+                  );
+                  setLoadingDataFromOpensea(false);
+                  if (data?.data) {
+                    setNftDataFromOpensea({
+                      ...data.data,
+                      floor_price: collectionData.data.collection.stats
+                        .floor_price
+                        ? collectionData.data.collection.stats.floor_price
+                        : 0.1,
+                    });
+                    setFormDataFunc(data.data);
                   }
-                );
-                setLoadingDataFromOpensea(false);
-                if (data?.data) {
-                  setNftDataFromOpensea({
-                    ...data.data,
-                    floor_price: collectionData.data.collection.stats
-                      .floor_price
-                      ? collectionData.data.collection.stats.floor_price
-                      : 0.1,
-                  });
-                  setFormDataFunc(data.data);
+                } catch (err) {
+                  openNotificationWithIcon('error', err.message);
                 }
               }, 1000);
             } catch (err) {
-              openNotificationWithIcon('error', err.message);
+              openNotificationWithIcon('error', `Opensea:${err.message}`);
               setLoadingDataFromOpensea(false);
             }
           }
