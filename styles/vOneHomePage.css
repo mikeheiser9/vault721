@@ -421,7 +421,7 @@
 
 .vOne-upcoming-inner-left {
   position: relative;
-  background: url('../public/imgs/vone-hompage-assets/miami-bg.png');
+  background: url('../public/imgs/vone-hompage-assets/coachella.png');
   background-position: center;
   background-size: cover;
   z-index: 1;
@@ -430,12 +430,11 @@
 
 .vOne-upcoming-inner-right {
   position: relative;
-  background: url('../public/imgs/vone-hompage-assets/coachella.png');
   background-position: center;
   background-size: cover;
   z-index: 1;
   padding: 0 20px;
-  color: #fff;
+  color: #000;
 }
 
 .vOne-upcoming-inner h2 {
@@ -449,7 +448,7 @@
 }
 
 .vOne-upcoming-inner p {
-  color: #000;
+  color: #fff;
   max-width: 70%;
   text-align: center;
   margin-top: 30px;

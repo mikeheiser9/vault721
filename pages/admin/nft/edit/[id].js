@@ -28,7 +28,6 @@ const EditNFT = () => {
     }
     setSubmitLoader(true);
     let created = serverTimestamp();
-
     const {
       artist_name,
       collection_name,
@@ -39,10 +38,12 @@ const EditNFT = () => {
       contractAddress,
       tokenId,
       reserve_price,
+      url,
+      type,
     } = values;
     const active_bids = nftData?.active_bids;
-    const type = nftData?.type;
-    const url = nftData?.url;
+    // const type = nftData?.type;
+    // const url = nftData?.url;
     const contractType = nftData?.contractType;
     const is_sold = nftData.is_sold;
 

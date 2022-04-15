@@ -9,6 +9,8 @@ import { isObject } from 'lodash';
 import bcrypt from 'bcryptjs';
 import { addGuestUserAPI } from '../../src/services/guestUser';
 import VoneHeader from '../../components/VoneHeader';
+import { replace, startCase } from 'lodash';
+
 
 //spinner
 let spinner = (
@@ -164,7 +166,7 @@ const VaultRsvp = (props) => {
         return (
           <div className='form-part'>
             <Form onFinish={handleSubmitForm} className='reportForm'>
-              <UserRsvpForm initialValue={false} />
+              <UserRsvpForm initialValue={false} eventDetail={eventDetail} />
               <Button
                 htmlType='submit'
                 loading={submitLoader}
@@ -201,7 +203,7 @@ const VaultRsvp = (props) => {
                 />
               </div>
               <div>
-                <h3>{eventDetail.event_name} </h3>
+                <h3>{startCase(replace(eventDetail.event_name, '-', ' '))} </h3>
                 <p>{eventDetail.event_description}</p>
               </div>
             </div>
