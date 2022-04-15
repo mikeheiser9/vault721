@@ -144,24 +144,24 @@ const AddNFT = () => {
     //   ? nftDataFromOpensea.animation_original_url
     //   : nftDataFromOpensea.image_thumbnail_url;
 
-    if (!type) {
-      let extension = url.split('.').pop();
-      if (extension === 'mp4' || extension === 'mov') {
-        type = 'video/mp4';
-      } else {
-        type = `image/${extension}`;
-      }
-    }
+    // if (!type) {
+    //   let extension = url.split('.').pop();
+    //   if (extension === 'mp4' || extension === 'mov') {
+    //     type = 'video/mp4';
+    //   } else {
+    //     type = `image/${extension}`;
+    //   }
+    // }
 
-    let newUrl;
-    if (
-      nftDataFromOpensea.animation_url ||
-      nftDataFromOpensea?.animation_original_url
-    ) {
-      newUrl = url ? url.split('=')[0] : '';
-    } else {
-      newUrl = url ? url.split('=')[0] + '=s600' : '';
-    }
+    // let newUrl;
+    // if (
+    //   nftDataFromOpensea.animation_url ||
+    //   nftDataFromOpensea?.animation_original_url
+    // ) {
+    //   newUrl = url ? url.split('=')[0] : '';
+    // } else {
+    //   newUrl = url ? url.split('=')[0] + '=s600' : '';
+    // }
 
     const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
     try {
@@ -178,7 +178,7 @@ const AddNFT = () => {
         reserve_price: parseFloat(reserve_price),
         created,
         type: type ?? '',
-        url: newUrl,
+        url: url,
         floor_price,
         is_sold: false,
         ...(contractType && { contractType }),
@@ -216,11 +216,26 @@ const AddNFT = () => {
   }
 
   const setFormDataFunc = async (data) => {
-    const url = data?.animation_url
+    let url = data?.animation_url
       ? data.animation_url
       : data?.animation_original_url ?? data.image_thumbnail_url;
-
     let type = await getImageType(url);
+
+    if (!type) {
+      let extension = url.split('.').pop();
+      if (extension === 'mp4' || extension === 'mov') {
+        type = 'video/mp4';
+      } else {
+        type = `image/${extension}`;
+      }
+    }
+
+    let newUrl = '';
+    if (data?.animation_url || data?.animation_original_url) {
+      newUrl = url ? url.split('=')[0] : '';
+    } else {
+      newUrl = url ? url.split('=')[0] + '=s600' : '';
+    }
 
     let tempInitialValue = {};
     let username = data?.creator?.user?.username;
@@ -230,7 +245,8 @@ const AddNFT = () => {
     tempInitialValue['artist_name'] = username;
     tempInitialValue['collection_name'] = name;
     tempInitialValue['collection_description'] = description;
-    tempInitialValue['url'] = url;
+    tempInitialValue['url'] = newUrl;
+    // tempInitialValue['url'] = url;
     tempInitialValue['type'] = type;
     if (top_ownerships?.[0]?.owner?.address) {
       tempInitialValue['owner_wallet'] = top_ownerships?.[0]?.owner?.address;
