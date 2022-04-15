@@ -121,17 +121,20 @@ const AddNFT = () => {
       starting_bid,
       reserve_price,
       vault_collections,
+      url,
+      type,
     } = values;
     const {
       token_id,
       asset_contract: { address: contract_address },
     } = nftDataFromOpensea;
     const floor_price = nftDataFromOpensea.floor_price;
-    const url = nftDataFromOpensea?.animation_url
-      ? nftDataFromOpensea.animation_url
-      : nftDataFromOpensea?.animation_original_url ??
-        nftDataFromOpensea.image_thumbnail_url;
-    let type = await getImageType(url);
+    // const url = nftDataFromOpensea?.animation_url
+    //   ? nftDataFromOpensea.animation_url
+    //   : nftDataFromOpensea?.animation_original_url ??
+    //     nftDataFromOpensea.image_thumbnail_url;
+    // let type = await getImageType(url);
+    // console.log({ type });
     // const type = await getImageType(
     //   nftDataFromOpensea?.animation_original_url
     //     ? nftDataFromOpensea.animation_original_url
@@ -216,6 +219,7 @@ const AddNFT = () => {
     const url = data?.animation_url
       ? data.animation_url
       : data?.animation_original_url ?? data.image_thumbnail_url;
+
     let type = await getImageType(url);
 
     let tempInitialValue = {};
