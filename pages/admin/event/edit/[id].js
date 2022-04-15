@@ -73,7 +73,7 @@ const EditEvent = () => {
         formData.append('vault_collections', JSON.stringify(vault_collections));
       const addEventResponse = await updateEventAPI(formData, id);
       if (addEventResponse.data.response_type === 'success') {
-        openNotificationWithIcon('success', 'Event added successfully!');
+        openNotificationWithIcon('success', 'Event updated successfully!');
         router.push('/admin/event');
         setSubmitLoader(false);
       } else {

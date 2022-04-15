@@ -359,9 +359,6 @@ const ApproveNFT = ({ setAdminWallet, adminWallet }) => {
         id: '',
       };
       setNoticeModalVisible(true);
-      // window.location.assign(
-      //   `https://metamask.app.link/dapp/${process.env.NEXT_PUBLIC_APP_DOMAIN_NAME}`
-      // );
     }
   };
 
