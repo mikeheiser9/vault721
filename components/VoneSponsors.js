@@ -91,6 +91,11 @@ export default function VoneSponsors() {
             width: '250px'
         },
         {
+            url: '/imgs/vone-hompage-assets/sponsors/decrypt.png',
+            alt: 'decrypt',
+            width: '250px'
+        },
+        {
             url: '/imgs/vone-hompage-assets/sponsors/meta-mansions.png',
             alt: 'meta mansions',
             width: '250px'

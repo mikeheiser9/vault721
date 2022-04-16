@@ -47,7 +47,7 @@ export default function VoneUpcoming() {
                 <h2>Vault721 Presents:<br />Coachella NFT Takeover</h2>
                 <h4>Coachella Weekend 1</h4>
                 <h4>April 15 - 18</h4>
-                <button className={"vOne-upcoming-btn-primary"}><Link href={'/coachella-vault721'}><p>Learn More</p></Link></button>
+                <button className={"vOne-upcoming-btn-primary"}><Link href={'/events/coachella-nft-resort-takeover'}><p>Learn More</p></Link></button>
             </div>
             <div className="vOne-upcoming-inner vOne-upcoming-inner-right">
                 <h2>Get Event Updates</h2>
