@@ -4,13 +4,15 @@ export const placeBidByIdAPI = (
   nftId,
   bidValue,
   ownerWalletAddress,
-  tableName
+  tableName,
+  email
 ) => {
   try {
     const response = axios.post(`${API_URI}placeBid/${nftId}`, {
       bid_amount: bidValue,
       bidder_wallet: ownerWalletAddress,
       tableName: tableName,
+      email,
     });
     return response;
   } catch (err) {
