@@ -47,7 +47,7 @@ export default function HowTheAuctionWorks(props) {
                 <ul>
                     <li>Load ETH into MetaMask Wallet</li>
                     <li>If you dont have ETH Sign up for a Coinbase account, deposit USD, and swap it to ETH</li>
-                    <li>Still confused? <a hrf={'https://metamask.io/faqs/'} target={'_blank'} rel="noreferrer">click here</a></li>
+                    <li>Still confused? <a href={'https://metamask.io/faqs/'} target={'_blank'} rel={"noreferrer"}>click here</a></li>
                     <li><a href={'https://apps.apple.com/us/app/metamask-blockchain-wallet/id1438144202'} target={'_blank'} rel={"noreferrer"}>Download</a> MetaMask on your phone</li>
                 </ul>
             </div>
