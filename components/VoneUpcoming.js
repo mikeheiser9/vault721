@@ -44,10 +44,10 @@ export default function VoneUpcoming() {
         <div className="vOne-upcoming-cont" id={"upcoming"}>
             <div className="vOne-upcoming-inner vOne-upcoming-inner-left">
                 {/* <img src={'../imgs/vone-hompage-assets/jimmy.png'} alt={'jimmy-logo'} /> */}
-                <h2>Vault721 Presents:<br />Coachella NFT Takeover</h2>
-                <h4>Coachella Weekend 1</h4>
-                <h4>April 15 - 18</h4>
-                <button className={"vOne-upcoming-btn-primary"}><Link href={'/events/coachella-nft-resort-takeover'}><p>Learn More</p></Link></button>
+                <h2>Organika Vodka &amp; Vault721 Present:<br />A Live NFT Installation</h2>
+                <h4>Formula 1: Miami Grand Prix</h4>
+                <h4>May 6 - 9</h4>
+                <button className={"vOne-upcoming-btn-primary"}><Link href={'/events/organika-vodka-x-miami-grand-prix'}><p>Learn More</p></Link></button>
             </div>
             <div className="vOne-upcoming-inner vOne-upcoming-inner-right">
                 <h2>Get Event Updates</h2>
