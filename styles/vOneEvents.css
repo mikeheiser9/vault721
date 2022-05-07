@@ -612,6 +612,7 @@
 .auction-section-title .title-img {
   /* width: 175px; */
   max-width: 320px;
+  max-height: 175px;
   /* border-radius: 100px;
   -webkit-border-radius: 100px;
   -moz-border-radius: 100px;
@@ -777,11 +778,6 @@
   font-size: 36px;
   line-height: normal;
   font-weight: 600;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  word-break: break-all;
 }
 .auction-asset-info-title .desc {
   font-size: 16px;
@@ -1237,7 +1233,7 @@
   .auction-asset-info-title h1,
   .auction-asset-info-wrapper .asset-main-price,
   .auction-asset-info-wrapper .asset-main-time-count {
-    font-size: 36px;
+    font-size: 30px;
   }
 
   .auction-asset-info-wrapper .btn-wrapper button {
