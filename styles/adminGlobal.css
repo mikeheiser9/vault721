@@ -23,7 +23,7 @@
   cursor: pointer;
 }
 .edit-btn-icon svg {
-  fill: green;
+  fill: green; 
 }
 .delete-btn-icon svg {
   fill: red; 
