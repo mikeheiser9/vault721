@@ -1,11 +1,9 @@
 import { useState, useLayoutEffect, Fragment } from 'react';
-
+import { Pagination } from 'antd';
 import VoneHeader from '../../components/VoneHeader';
 import VoneFooter from '../../components/VoneFooter';
-import Slider from 'react-slick';
 import { onValue, ref } from 'firebase/database';
 import { db } from '../../firebase';
-import { Pagination } from 'antd';
 import PastEventCarousel from '../../components/PastEventCarousel';
 
 //spinner

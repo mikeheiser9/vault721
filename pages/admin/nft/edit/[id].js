@@ -20,18 +20,30 @@ const EditNFT = () => {
   const [loadingData, setLoadingData] = useState(false);
   const [initialValue, setInitialValue] = useState({});
   const [nftData, setNftData] = useState(false);
+  const [collectionDescription, setCollectionDescription] = useState({
+    html: '',
+    text: '',
+  });
 
   const handleSubmitForm = async (values) => {
+    if (!collectionDescription.text || collectionDescription.text === '\n') {
+      openNotificationWithIcon(
+        'error',
+        'Please enter vault collection description!'
+      );
+      return;
+    }
+
     if (!values.vault_collections || values.vault_collections?.length === 0) {
       openNotificationWithIcon('error', 'Please enter vault collection!');
       return;
     }
     setSubmitLoader(true);
     let created = serverTimestamp();
+    let collection_description = collectionDescription.html;
     const {
       artist_name,
       collection_name,
-      collection_description,
       owner_wallet,
       starting_bid,
       vault_collections,
@@ -41,9 +53,8 @@ const EditNFT = () => {
       url,
       type,
     } = values;
+
     const active_bids = nftData?.active_bids;
-    // const type = nftData?.type;
-    // const url = nftData?.url;
     const contractType = nftData?.contractType;
     const is_sold = nftData.is_sold;
 
@@ -118,23 +129,23 @@ const EditNFT = () => {
     let tempInitialValue = {};
     let {
       artist_name,
-      collection_description,
       contract_address,
       token_id,
       collection_name,
       owner_wallet,
       starting_bid,
       reserve_price,
+      collection_description,
       auction_start,
       auction_end,
       url,
       type,
     } = data;
+    setCollectionDescription({ html: collection_description, text: '' });
     tempInitialValue['artist_name'] = artist_name;
     tempInitialValue['contractAddress'] = contract_address;
     tempInitialValue['tokenId'] = token_id;
     tempInitialValue['collection_name'] = collection_name;
-    tempInitialValue['collection_description'] = collection_description;
     tempInitialValue['starting_bid'] = starting_bid;
     tempInitialValue['reserve_price'] = reserve_price;
     tempInitialValue['url'] = url;
@@ -186,7 +197,10 @@ const EditNFT = () => {
                   <Form.Item name='tokenId' label='Token Id'>
                     <Input allowClear disabled />
                   </Form.Item>
-                  <NftForm />
+                  <NftForm
+                    setCollectionDescription={setCollectionDescription}
+                    collectionDescription={collectionDescription}
+                  />
                   <Row>
                     <Col>
                       <Button

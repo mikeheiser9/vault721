@@ -8,7 +8,7 @@ import moment from 'moment';
 import { useRouter } from 'next/router';
 import DashBoardWrapper from '../../../../components/partials/admin/DashBoardWrapper';
 import EventForm from '../../../../components/admin/event/EventForm';
-import { addEventAPI, updateEventAPI } from '../../../../src/services/event';
+import { updateEventAPI } from '../../../../src/services/event';
 
 const EditEvent = () => {
   const router = useRouter();
@@ -22,6 +22,7 @@ const EditEvent = () => {
   const [loadingData, setLoadingData] = useState(false);
   const [initialValue, setInitialValue] = useState({});
   const [eventsData, setEventsData] = useState(false);
+  const [eventDescription, setEventDescription] = useState('');
 
   const handleSubmitForm = async (values) => {
     if (!values.vault_collections || values.vault_collections?.length === 0) {
@@ -37,7 +38,8 @@ const EditEvent = () => {
     } else {
       cronField = false;
     }
-    let { venue_name, event_name, event_description, venue_address } = values;
+    let event_description = eventDescription;
+    let { venue_name, event_name, venue_address } = values;
     let event_auction_start = values.event_time_range[0].format();
     let event_auction_end = values.event_time_range[1].format();
     let event_auction_end_time_stamp = moment(
@@ -115,14 +117,13 @@ const EditEvent = () => {
       venue_address,
       venue_name,
     } = data;
-
+    setEventDescription(event_description);
     let event_image = data?.event_image;
     tempInitialValue['event_time_range'] = [
       moment(event_auction_start, 'YYYY-MM-DD HH:mm:ss'),
       moment(event_auction_end, 'YYYY-MM-DD HH:mm:ss'),
     ];
     tempInitialValue['event_date'] = moment(event_date, 'DD-MM-YYYY');
-    tempInitialValue['event_description'] = event_description;
     tempInitialValue['event_name'] = event_name;
     tempInitialValue['venue_address'] = venue_address;
     tempInitialValue['venue_name'] = venue_name;
@@ -160,7 +161,11 @@ const EditEvent = () => {
                   onFinish={handleSubmitForm}
                   className='reportForm'
                 >
-                  <EventForm initialValue={initialValue} />
+                  <EventForm
+                    initialValue={initialValue}
+                    eventDescription={eventDescription}
+                    setEventDescription={setEventDescription}
+                  />
                   <Row>
                     <Col>
                       <Button

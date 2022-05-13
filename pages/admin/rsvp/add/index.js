@@ -10,18 +10,14 @@ import { addEventRsvpAPI } from '../../../../src/services/eventRsvp';
 const AddRsvpEvent = () => {
   const router = useRouter();
   const [submitLoader, setSubmitLoader] = useState(false);
+  const [eventDescription, setEventDescription] = useState('');
 
   //submit event
   const handleSubmitForm = async (values) => {
     try {
-      const {
-        event_image,
-        event_name,
-        password,
-        max_guests,
-        event_description,
-      } = values;
-      //   setSubmitLoader(true);
+      let event_description = eventDescription;
+      const { event_image, event_name, password, max_guests } = values;
+      setSubmitLoader(true);
       const eventCheckRef = query(
         ref(db, 'event-rsvp'),
         orderByChild('event_name'),
@@ -76,7 +72,11 @@ const AddRsvpEvent = () => {
         <Row>
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={handleSubmitForm} className='reportForm'>
-              <RsvpForm initialValue={false} />
+              <RsvpForm
+                initialValue={false}
+                eventDescription={eventDescription}
+                setEventDescription={setEventDescription}
+              />
               <Row>
                 <Col>
                   <Button

@@ -1,16 +1,30 @@
+import dynamic from 'next/dynamic';
 import { useState } from 'react';
-import { PlusOutlined, CloseCircleOutlined } from '@ant-design/icons';
-import { Button, DatePicker, Form, Input, Modal, Upload } from 'antd';
-import { UploadOutlined } from '@ant-design/icons';
+import { PlusOutlined } from '@ant-design/icons';
+import { Form, Input, Modal, Upload } from 'antd';
 import { useEffect } from 'react';
+const ReactQuill = dynamic(() => import('react-quill'), {
+  ssr: false,
+});
 
-const RsvpForm = ({ initialValue }) => {
+const RsvpForm = ({ initialValue, eventDescription, setEventDescription }) => {
   const [state, setState] = useState({
     previewVisible: false,
     previewImage: '',
     previewTitle: '',
     fileList: [],
   });
+
+  const modules = {
+    toolbar: [
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ list: 'ordered' }, { list: 'bullet' }],
+      [{ indent: '-1' }, { indent: '+1' }],
+      [{ header: [1, 2, 3, 4, 5, 6, false] }],
+      [{ align: [] }],
+      ['clean'],
+    ],
+  };
 
   useEffect(() => {
     if (initialValue?.event_image) {
@@ -94,9 +108,26 @@ const RsvpForm = ({ initialValue }) => {
       >
         <Input allowClear />
       </Form.Item>
-      <Form.Item name='event_description' label='Event Description'>
-        <Input.TextArea allowClear />
-      </Form.Item>
+
+      <div
+        className='ant-row ant-form-item editorrow'
+        style={{ rowGap: '0px' }}
+      >
+        <div className='ant-col ant-form-item-label'>
+          <label className='ant-form-item-required'>Event Description</label>
+        </div>
+        <div className='ant-col ant-form-item-control'>
+          <div className='ant-form-item-control-input'>
+            <ReactQuill
+              modules={modules}
+              defaultValue={eventDescription}
+              onChange={(content, delta, source, editor) => {
+                setEventDescription(editor.getHTML());
+              }}
+            />
+          </div>
+        </div>
+      </div>
       <Form.Item
         label={`${initialValue ? 'New Password' : 'Password'}`}
         name='password'
