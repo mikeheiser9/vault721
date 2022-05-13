@@ -17,6 +17,8 @@ const PlaceBidModal = ({
 }) => {
   const [bidValue, setBidValue] = useState();
   const [errorMessage, setErrorMessage] = useState('');
+  const [errorEmailMessage, setErrorEmailMessage] = useState('');
+  const [email, setEmail] = useState('');
   const [bidButtonEnable, setBidButtonEnable] = useState(true);
   const ownerWalletAddress = address;
   const placeBid = async () => {
@@ -27,7 +29,8 @@ const PlaceBidModal = ({
           nftId,
           parseFloat(bidValue),
           ownerWalletAddress,
-          tableName
+          tableName,
+          email
         );
         if (response.data.response_type === 'success') {
           openNotificationWithIcon('success', 'Your bid successfully created!');
@@ -53,6 +56,7 @@ const PlaceBidModal = ({
     } else {
       bid = e.target.value;
     }
+    // return;
     if (!bid) {
       setBidValue();
       setErrorMessage('');
@@ -83,11 +87,33 @@ const PlaceBidModal = ({
         setBidValue();
         setBidButtonEnable(true);
       } else {
+        if (errorEmailMessage) {
+          setBidButtonEnable(true);
+          return;
+        }
         setBidValue(bid);
         setErrorMessage('');
         setBidButtonEnable(false);
         return true;
       }
+    }
+  };
+
+  const emailValidation = (e) => {
+    const email = e.target.value;
+    if (email) {
+      if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email)) {
+        setErrorEmailMessage('');
+        if (errorMessage) return;
+        bidValue && setBidButtonEnable(false);
+      } else {
+        setErrorEmailMessage('Please enter valid email');
+        setBidButtonEnable(true);
+      }
+    } else {
+      setErrorEmailMessage('');
+      if (errorMessage) return;
+      bidValue && setBidButtonEnable(false);
     }
   };
 
@@ -126,7 +152,6 @@ const PlaceBidModal = ({
                 </svg>
               </span>
             </div>
-
             <div className='modal-content'>
               <div className='note info-label'>
                 {`Bid must be at least ${currentHighestBidderPrice} ETH.`}
@@ -142,6 +167,21 @@ const PlaceBidModal = ({
                   />
                   <span>ETH</span>
                   <small>{errorMessage}</small>
+                </div>
+              </div>
+              <div className='bid-value-wrap'>
+                <label className='info-label'>Enter Email(optional)</label>
+                <div className='input-wrap'>
+                  <input
+                    type='email'
+                    placeholder='Enter email to get updates on your bid'
+                    id='email'
+                    onKeyUp={(e) => emailValidation(e)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                    }}
+                  />
+                  <small>{errorEmailMessage}</small>
                 </div>
               </div>
               <div className='bid-grand-total'>

@@ -21,9 +21,11 @@ const EditRsvpEvent = () => {
   const [loadingData, setLoadingData] = useState(false);
   const [initialValue, setInitialValue] = useState({});
   const [eventsData, setEventsData] = useState(false);
+  const [eventDescription, setEventDescription] = useState('');
 
   const handleSubmitForm = async (values) => {
-    let { event_name, event_description, max_guests, password } = values;
+    let event_description = eventDescription;
+    let { event_name, max_guests, password } = values;
     let event_image = values.event_image;
     setSubmitLoader(true);
     if (!event_description) {
@@ -76,7 +78,7 @@ const EditRsvpEvent = () => {
     let tempInitialValue = {};
     let { event_description, event_name, max_guests, password } = data;
     let event_image = data?.event_image;
-    tempInitialValue['event_description'] = event_description;
+    setEventDescription(event_description);
     tempInitialValue['event_name'] = event_name;
     tempInitialValue['max_guests'] = max_guests;
     tempInitialValue['password'] = '';
@@ -106,7 +108,11 @@ const EditRsvpEvent = () => {
                   onFinish={handleSubmitForm}
                   className='reportForm'
                 >
-                  <RsvpForm initialValue={initialValue} />
+                  <RsvpForm
+                    initialValue={initialValue}
+                    setEventDescription={setEventDescription}
+                    eventDescription={eventDescription}
+                  />
                   <Row>
                     <Col>
                       <Button

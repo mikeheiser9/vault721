@@ -1,5 +1,6 @@
 import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
 import { isObject } from 'lodash';
+import ReactHtmlParser from 'react-html-parser';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AuctionBidFeed from '../../../components/AuctionBidFeed';
@@ -473,7 +474,7 @@ const NftDetail = (props) => {
                   </div>
                   <div className='auction-asset-detail-about'>
                     <h4>About</h4>
-                    <p>{nftDataObj.collection_description}</p>
+                    <p>{ReactHtmlParser(nftDataObj.collection_description)}</p>
                   </div>
                 </div>
                 <div className='col col-6'>

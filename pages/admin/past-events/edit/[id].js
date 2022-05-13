@@ -22,10 +22,23 @@ const EditPastEvent = () => {
   const [loadingData, setLoadingData] = useState(false);
   const [initialValue, setInitialValue] = useState({});
   const [pastEventsData, setPastEventsData] = useState(false);
+  const [eventDescription, setEventDescription] = useState({
+    text: '',
+    html: '',
+  });
 
   const handleSubmitForm = async (values) => {
-    let { event_name, event_description, event_during, video_link } = values;
+    console.log({ eventDescription });
 
+    if (!eventDescription.text || eventDescription.text === '\n') {
+      openNotificationWithIcon(
+        'error',
+        'Please enter vault event description!'
+      );
+      return;
+    }
+    let event_description = eventDescription.html;
+    let { event_name, event_during, video_link } = values;
     let event_date = values.event_date.format('DD-MM-YYYY');
     let event_image = values.event_image;
     let event_images = values.event_images;
@@ -128,11 +141,10 @@ const EditPastEvent = () => {
       event_during,
       video_link,
     } = data;
-
+    setEventDescription({ html: event_description, text: '' });
     let event_image = data?.event_image;
     let event_images = data?.event_images;
     tempInitialValue['event_date'] = moment(event_date, 'DD-MM-YYYY');
-    tempInitialValue['event_description'] = event_description;
     tempInitialValue['event_name'] = event_name;
     if (event_during) tempInitialValue['event_during'] = event_during;
     if (video_link) tempInitialValue['video_link'] = video_link;
@@ -164,7 +176,11 @@ const EditPastEvent = () => {
                   onFinish={handleSubmitForm}
                   className='reportForm'
                 >
-                  <PastEventForm initialValue={initialValue} />
+                  <PastEventForm
+                    initialValue={initialValue}
+                    setEventDescription={setEventDescription}
+                    eventDescription={eventDescription}
+                  />
                   <Row>
                     <Col>
                       <Button

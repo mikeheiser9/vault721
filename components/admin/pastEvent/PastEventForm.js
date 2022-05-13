@@ -1,9 +1,17 @@
+import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { PlusOutlined } from '@ant-design/icons';
 import { Button, DatePicker, Form, Input, Modal, Upload } from 'antd';
 import { useEffect } from 'react';
+const ReactQuill = dynamic(() => import('react-quill'), {
+  ssr: false,
+});
 
-const PastEventForm = ({ initialValue }) => {
+const PastEventForm = ({
+  initialValue,
+  setEventDescription,
+  eventDescription,
+}) => {
   const [state, setState] = useState({
     previewVisible: false,
     previewImage: '',
@@ -11,6 +19,17 @@ const PastEventForm = ({ initialValue }) => {
     fileList: [],
     multipleFileList: [],
   });
+
+  const modules = {
+    toolbar: [
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ list: 'ordered' }, { list: 'bullet' }],
+      [{ indent: '-1' }, { indent: '+1' }],
+      [{ header: [1, 2, 3, 4, 5, 6, false] }],
+      [{ align: [] }],
+      ['clean'],
+    ],
+  };
 
   useEffect(() => {
     if (initialValue) {
@@ -129,17 +148,29 @@ const PastEventForm = ({ initialValue }) => {
       >
         <DatePicker allowClear={true} format='YYYY-MM-DD' />
       </Form.Item>
-      <Form.Item
-        name='event_description'
-        label='Event Description'
-        rules={[
-          {
-            required: true,
-          },
-        ]}
+
+      <div
+        className='ant-row ant-form-item editorrow'
+        style={{ rowGap: '0px' }}
       >
-        <Input.TextArea allowClear />
-      </Form.Item>
+        <div className='ant-col ant-form-item-label'>
+          <label className='ant-form-item-required'>Event Description</label>
+        </div>
+        <div className='ant-col ant-form-item-control'>
+          <div className='ant-form-item-control-input'>
+            <ReactQuill
+              modules={modules}
+              defaultValue={eventDescription.html}
+              onChange={(content, delta, source, editor) => {
+                setEventDescription({
+                  html: editor.getHTML(),
+                  text: editor.getText(),
+                });
+              }}
+            />
+          </div>
+        </div>
+      </div>
       <Form.Item label='Video Link' name='video_link'>
         <Input allowClear />
       </Form.Item>

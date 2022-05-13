@@ -105,6 +105,23 @@ function HamburgerMenu() {
               </div>
             </a>
           </div>
+          <div className='sidebar-icon-group__wrapper'>
+            <a
+              onClick={() => router.push('/admin/bidder-email')}
+              className='link'
+            >
+              <div
+                className={
+                  path.includes('/admin/bidder-email')
+                    ? 'sidebar-icon__wrapper menu-item active'
+                    : 'sidebar-icon__wrapper menu-item'
+                }
+              >
+                <ContactsOutlined className='sidebar__icon' />
+                <span className='sidebar__text'>Bidder Emails</span>
+              </div>
+            </a>
+          </div>
         </div>
       </Menu>
     </div>

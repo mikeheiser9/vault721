@@ -11,12 +11,23 @@ import moment from 'moment';
 const AddPastEvent = () => {
   const router = useRouter();
   const [submitLoader, setSubmitLoader] = useState(false);
+  const [eventDescription, setEventDescription] = useState({
+    text: '',
+    html: '',
+  });
 
   //submit pastEvent
   const handleSubmitForm = async (values) => {
     try {
-      let { event_name, event_description, event_during, video_link } = values;
-
+      if (!eventDescription.text || eventDescription.text === '\n') {
+        openNotificationWithIcon(
+          'error',
+          'Please enter vault event description!'
+        );
+        return;
+      }
+      let { event_name, event_during, video_link } = values;
+      let event_description = eventDescription.html;
       let event_date = values.event_date.format('DD-MM-YYYY');
       let event_image = values.event_image;
       let event_images = values.event_images;
@@ -86,7 +97,11 @@ const AddPastEvent = () => {
         <Row>
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={handleSubmitForm} className='reportForm'>
-              <PastEventForm initialValue={false} />
+              <PastEventForm
+                initialValue={false}
+                setEventDescription={setEventDescription}
+                eventDescription={eventDescription}
+              />
               <Row>
                 <Col>
                   <Button
