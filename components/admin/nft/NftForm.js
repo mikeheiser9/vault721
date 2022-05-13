@@ -1,6 +1,21 @@
-import { Button, DatePicker, Form, Input } from 'antd';
+import dynamic from 'next/dynamic';
+import { Button, Form, Input } from 'antd';
 import { PlusOutlined, CloseCircleOutlined } from '@ant-design/icons';
-const NftForm = () => {
+const ReactQuill = dynamic(() => import('react-quill'), {
+  ssr: false,
+});
+const NftForm = ({ setCollectionDescription, collectionDescription }) => {
+  const modules = {
+    toolbar: [
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ list: 'ordered' }, { list: 'bullet' }],
+      [{ indent: '-1' }, { indent: '+1' }],
+      [{ header: [1, 2, 3, 4, 5, 6, false] }],
+      [{ align: [] }],
+      ['clean'],
+    ],
+  };
+
   return (
     <>
       <Form.Item
@@ -25,17 +40,32 @@ const NftForm = () => {
       >
         <Input allowClear />
       </Form.Item>
-      <Form.Item
-        name='collection_description'
-        label='Collection Description'
-        rules={[
-          {
-            required: true,
-          },
-        ]}
+
+      <div
+        className='ant-row ant-form-item editorrow'
+        style={{ rowGap: '0px' }}
       >
-        <Input.TextArea allowClear />
-      </Form.Item>
+        <div className='ant-col ant-form-item-label'>
+          <label className='ant-form-item-required'>
+            Collection Description
+          </label>
+        </div>
+        <div className='ant-col ant-form-item-control'>
+          <div className='ant-form-item-control-input'>
+            <ReactQuill
+              modules={modules}
+              defaultValue={collectionDescription.html}
+              onChange={(content, delta, source, editor) => {
+                setCollectionDescription({
+                  html: editor.getHTML(),
+                  text: editor.getText(),
+                });
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
       <Form.Item name='owner_wallet' label='Owner Wallet'>
         <Input allowClear disabled />
       </Form.Item>

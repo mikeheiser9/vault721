@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
 import { useRouter } from 'next/router';
+import ReactHtmlParser from 'react-html-parser';
 import { db } from '../../firebase';
 import { Button, Form, Input } from 'antd';
 import UserRsvpForm from '../../components/UserRsvpForm';
@@ -10,7 +11,6 @@ import bcrypt from 'bcryptjs';
 import { addGuestUserAPI } from '../../src/services/guestUser';
 import VoneHeader from '../../components/VoneHeader';
 import { replace, startCase } from 'lodash';
-
 
 //spinner
 let spinner = (
@@ -204,7 +204,7 @@ const VaultRsvp = (props) => {
               </div>
               <div>
                 <h3>{startCase(replace(eventDetail.event_name, '-', ' '))} </h3>
-                <p>{eventDetail.event_description}</p>
+                <p>{ReactHtmlParser(eventDetail.event_description)}</p>
               </div>
             </div>
             {renderSwitch(currentStep)}
