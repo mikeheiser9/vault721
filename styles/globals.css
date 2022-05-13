@@ -623,7 +623,7 @@ span {
   background-color: #fff;
 }
 .filter-wrapper .asc-des-data .ant-btn:hover svg {
-  fill: #000;
+  fill: #000; 
 }
 .filter-wrapper .asc-des-data .ant-btn:hover span {
   color: #000 !important;
