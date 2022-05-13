@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { PlusOutlined, CloseCircleOutlined } from '@ant-design/icons';
 import { Button, DatePicker, Form, Input, Modal, Upload } from 'antd';
-import { UploadOutlined } from '@ant-design/icons';
 import { useEffect } from 'react';
+const ReactQuill = dynamic(() => import('react-quill'), {
+  ssr: false,
+});
 
-const EventForm = ({ initialValue }) => {
+const EventForm = ({ initialValue, setEventDescription, eventDescription }) => {
   const [state, setState] = useState({
     previewVisible: false,
     previewImage: '',
@@ -54,6 +57,17 @@ const EventForm = ({ initialValue }) => {
 
   const handleCancel = () => setState({ ...state, previewVisible: false });
 
+  const modules = {
+    toolbar: [
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ list: 'ordered' }, { list: 'bullet' }],
+      [{ indent: '-1' }, { indent: '+1' }],
+      [{ header: [1, 2, 3, 4, 5, 6, false] }],
+      [{ align: [] }],
+      ['clean'],
+    ],
+  };
+
   const uploadButton = (
     <div>
       <PlusOutlined />
@@ -72,17 +86,6 @@ const EventForm = ({ initialValue }) => {
           },
         ]}
       >
-        {/* <Upload
-          listType='picture-card'
-          beforeUpload={() => false}
-          showUploadList={false}
-          accept='.png,.jpg'
-          maxCount={1}
-          multiple={false}
-        >
-          <Button icon={<UploadOutlined />}>Upload</Button>
-          {uploadButton}
-        </Upload> */}
         <Upload
           listType='picture-card'
           fileList={fileList}
@@ -116,9 +119,25 @@ const EventForm = ({ initialValue }) => {
       >
         <DatePicker allowClear={true} />
       </Form.Item>
-      <Form.Item name='event_description' label='Event Description'>
-        <Input.TextArea allowClear />
-      </Form.Item>
+      <div
+        className='ant-row ant-form-item editorrow'
+        style={{ rowGap: '0px' }}
+      >
+        <div className='ant-col ant-form-item-label'>
+          <label>Event Description</label>
+        </div>
+        <div className='ant-col ant-form-item-control'>
+          <div className='ant-form-item-control-input'>
+            <ReactQuill
+              modules={modules}
+              defaultValue={eventDescription}
+              onChange={(content, delta, source, editor) => {
+                setEventDescription(editor.getHTML());
+              }}
+            />
+          </div>
+        </div>
+      </div>
       <Form.Item
         label='Venue Name'
         name='venue_name'
@@ -199,6 +218,7 @@ const EventForm = ({ initialValue }) => {
           </>
         )}
       </Form.List>
+
       <Modal
         visible={previewVisible}
         title={previewTitle}

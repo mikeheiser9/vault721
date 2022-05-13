@@ -1,14 +1,5 @@
 import { db } from '../../../../firebase';
-import {
-  ref,
-  push,
-  serverTimestamp,
-  update,
-  orderByChild,
-  equalTo,
-  query,
-  onValue,
-} from 'firebase/database';
+import { ref, orderByChild, equalTo, query, onValue } from 'firebase/database';
 import { Button, Card, Col, Form, Row } from 'antd';
 import { useState } from 'react';
 import { openNotificationWithIcon } from '../../../../src/utils/helper';
@@ -20,9 +11,11 @@ import { addEventAPI } from '../../../../src/services/event';
 const AddEvent = () => {
   const router = useRouter();
   const [submitLoader, setSubmitLoader] = useState(false);
+  const [eventDescription, setEventDescription] = useState('');
 
   //submit event
   const handleSubmitForm = async (values) => {
+    let event_description = eventDescription;
     if (!values.vault_collections || values.vault_collections?.length === 0) {
       openNotificationWithIcon('error', 'Please enter vault collection!');
       return;
@@ -30,7 +23,7 @@ const AddEvent = () => {
     try {
       let event_auction_start = values.event_time_range[0].format();
       let event_auction_end = values.event_time_range[1].format();
-      let { venue_name, event_name, event_description, venue_address } = values;
+      let { venue_name, event_name, venue_address } = values;
       let event_auction_end_time_stamp = moment(
         values.event_time_range[1]
       ).valueOf();
@@ -102,7 +95,11 @@ const AddEvent = () => {
         <Row>
           <Col xs={24} sm={12} md={12} lg={12} xl={12}>
             <Form onFinish={handleSubmitForm} className='reportForm'>
-              <EventForm initialValue={false} />
+              <EventForm
+                initialValue={false}
+                setEventDescription={setEventDescription}
+                eventDescription={eventDescription}
+              />
               <Row>
                 <Col>
                   <Button

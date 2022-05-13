@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react';
+import ReactHtmlParser from 'react-html-parser';
 import Slider from 'react-slick';
 const PastEventCarousel = ({ event, index }) => {
   const [nav1, setNav1] = useState();
@@ -102,7 +103,7 @@ const PastEventCarousel = ({ event, index }) => {
               <label>Miami Boat Week</label>
               <p>02.19.2022</p>
             </div>
-            <p className='desc'>{event.event_description}</p>
+            <p className='desc'>{ReactHtmlParser(event.event_description)}</p>
           </div>
         </div>
       </div>

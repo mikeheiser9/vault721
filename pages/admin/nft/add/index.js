@@ -26,6 +26,10 @@ const AddNFT = () => {
   const [loadingDataFromOpensea, setLoadingDataFromOpensea] = useState(false);
   const [nftDataFromOpensea, setNftDataFromOpensea] = useState({});
   const [initialValue, setInitialValue] = useState({});
+  const [collectionDescription, setCollectionDescription] = useState({
+    html: '',
+    text: '',
+  });
 
   const getNftDataFromOpensea = async (values) => {
     const { tokenId, contractAddress } = values;
@@ -107,16 +111,23 @@ const AddNFT = () => {
   };
 
   const handleSubmitForm = async (values) => {
+    if (!collectionDescription.text || collectionDescription.text === '\n') {
+      openNotificationWithIcon(
+        'error',
+        'Please enter vault collection description!'
+      );
+      return;
+    }
     if (!values.vault_collections || values.vault_collections?.length === 0) {
       openNotificationWithIcon('error', 'Please enter vault collection!');
       return;
     }
-    // setSubmitLoader(true);
+    setSubmitLoader(true);
     let created = serverTimestamp();
+    let collection_description = collectionDescription.html;
     const {
       artist_name,
       collection_name,
-      collection_description,
       owner_wallet,
       starting_bid,
       reserve_price,
@@ -129,43 +140,10 @@ const AddNFT = () => {
       asset_contract: { address: contract_address },
     } = nftDataFromOpensea;
     const floor_price = nftDataFromOpensea.floor_price;
-    // const url = nftDataFromOpensea?.animation_url
-    //   ? nftDataFromOpensea.animation_url
-    //   : nftDataFromOpensea?.animation_original_url ??
-    //     nftDataFromOpensea.image_thumbnail_url;
-    // let type = await getImageType(url);
-    // console.log({ type });
-    // const type = await getImageType(
-    //   nftDataFromOpensea?.animation_original_url
-    //     ? nftDataFromOpensea.animation_original_url
-    //     : nftDataFromOpensea.image_thumbnail_url
-    // );
-    // const url = nftDataFromOpensea?.animation_original_url
-    //   ? nftDataFromOpensea.animation_original_url
-    //   : nftDataFromOpensea.image_thumbnail_url;
-
-    // if (!type) {
-    //   let extension = url.split('.').pop();
-    //   if (extension === 'mp4' || extension === 'mov') {
-    //     type = 'video/mp4';
-    //   } else {
-    //     type = `image/${extension}`;
-    //   }
-    // }
-
-    // let newUrl;
-    // if (
-    //   nftDataFromOpensea.animation_url ||
-    //   nftDataFromOpensea?.animation_original_url
-    // ) {
-    //   newUrl = url ? url.split('=')[0] : '';
-    // } else {
-    //   newUrl = url ? url.split('=')[0] + '=s600' : '';
-    // }
 
     const contractType = nftDataFromOpensea?.asset_contract?.schema_name;
     try {
-      const nftRef = await ref(db, 'nft-data');
+      const nftRef = ref(db, 'nft-data');
       const newNftRef = await push(nftRef, {
         nft_type: 'single_nft',
         contract_address,
@@ -251,7 +229,6 @@ const AddNFT = () => {
     tempInitialValue['collection_name'] = name;
     tempInitialValue['collection_description'] = description;
     tempInitialValue['url'] = newUrl;
-    // tempInitialValue['url'] = url;
     tempInitialValue['type'] = type;
     if (top_ownerships?.[0]?.owner?.address) {
       tempInitialValue['owner_wallet'] = top_ownerships?.[0]?.owner?.address;
@@ -316,7 +293,10 @@ const AddNFT = () => {
                 onFinish={handleSubmitForm}
                 className='reportForm'
               >
-                <NftForm />
+                <NftForm
+                  setCollectionDescription={setCollectionDescription}
+                  collectionDescription={collectionDescription}
+                />
                 <Row>
                   <Col>
                     <Button
