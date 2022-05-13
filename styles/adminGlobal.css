@@ -26,7 +26,7 @@
   fill: green;
 }
 .delete-btn-icon svg {
-  fill: red;
+  fill: red; 
 }
 
 .reportForm .ant-picker,
