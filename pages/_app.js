@@ -6,6 +6,8 @@ import '../styles/services.css';
 import '../styles/infoSlider.css';
 import '../styles/coachella.css';
 import '../styles/htapw.css';
+import '../styles/vTwoHero.css';
+import '../styles/vTwoProuctions.css';
 import Script from 'next/script';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';

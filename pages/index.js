@@ -8,7 +8,7 @@ import VonePastEvents from '../components/VonePastEvents';
 import VonePastSold from '../components/VonePastSold';
 import VonePartners from '../components/VonePartners';
 import VoneFooter from '../components/VoneFooter';
-import InfoSlider from '../components/InfoSlider';
+// import InfoSlider from '../components/InfoSlider';
 
 export default function Home(props) {
   return (

@@ -1,0 +1,94 @@
+.vTwoHero {
+    position: relative;
+    padding: 8% 5%;
+    display: flex;
+    flex-flow: row nowrap;
+    height: 768px;
+    margin-bottom: 150px;
+}
+
+.vTwoHeroLeft {
+    position: relative;
+    width: 50%;
+}
+
+.vTwoHeroVaultAnimation {
+    position: relative;
+}
+
+.vTwoHeroVaultAnimation h1 {
+    font-size: 80px;
+    font-weight: 800;
+    top: 100px;
+}
+#white, #whiteSub {
+    color: #fff;
+    position: absolute;
+    z-index: 4;
+}
+#black, #blackSub {
+    color: #000;
+    position: absolute;
+    z-index: 3;
+}
+#purp, #purpSub {
+    color: #9D8DF1;
+    position: absolute;
+    z-index: 2;
+}
+#orange, #orangeSub {
+    color: #C06E52;
+    position: absolute;
+    z-index: 1;
+}
+
+.vTwoHeroRight {
+    position: relative;
+    width: 50%; 
+}
+
+.vTwoHeroSubhead {
+    position: relative;
+    margin-top: 225px;
+    margin-left: 25px;
+}
+
+/* #path {
+    stroke: orange;
+    stroke-width: 60px;
+} */
+
+.vTwoHeroRight svg {
+    enable-background: new;
+}
+
+.st0 {
+    fill: transparent;
+    stroke: #fff;
+    stroke-width: 5px;
+}
+
+.st1 {
+    fill: transparent;
+    stroke: #9D8DF1;
+    stroke-width: 5px;
+}
+
+.st2 {
+    fill: transparent;
+    stroke: #C06E52;
+    stroke-width: 5px;
+}
+
+.vTwoHeroRightText {
+    position: absolute;
+    z-index: 2;
+    max-width: 75%;
+    text-align: center;
+    top: 50%;
+    left: 10%;
+}
+
+.vTwoHeroRightText p {
+    font-size: 24px;
+}

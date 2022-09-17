@@ -1,0 +1,199 @@
+.vTwoProductions {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 650px;
+
+}
+
+.vTwoScrollText {
+    position: relative;
+    /* margin-top: 800px; */
+    width: 100%;
+    display: flex;
+    flex-flow: row nowrap;
+}
+
+.vTwoScrollTextCont {
+    position: relative;
+    width: max-content;
+    height: 150px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-flow: row nowrap;
+}
+
+.vTwoPrimaryTextCont {
+    width: 550px;
+}
+
+.vTwoSecondaryTextCont {
+    width: 900px;
+    margin-left: 45px;
+}
+
+.vTwoSecondaryTextContLabs {
+    width: 350px;
+    margin-left: 45px;
+}
+
+.vTwoPrimaryTextCont, .vTwoSecondaryTextCont, .vTwoSecondaryTextContLabs{
+    position: relative;
+    /* min-width: 550px; */
+    height: 100px;
+}
+
+.primaryText, .secondaryText {
+    font-size: 90px;
+}
+
+.whiteVault, .whiteSecondary {
+    color: #fff;
+    position: absolute;
+    z-index: 4;
+    top: -25px;
+}
+.blackVault, .blackSecondary {
+    color: #000;
+    position: absolute;
+    z-index: 3;
+    top: -25px;
+    margin-left: 5px;
+}
+.purpVault, .purpSecondary {
+    color: #9D8DF1;
+    position: absolute;
+    z-index: 2;
+    top: -25px;
+    margin-left: 10px;
+}
+.orangeVault, .orangeSecondary {
+    color: #C06E52;
+    position: absolute;
+    z-index: 1;
+    top: -25px;
+    margin-left: 15px;
+}
+
+.scrollImg {
+    position: relative;
+    margin-left: 25px;
+    width: 150px;
+    height: 150px;
+}
+
+.whiteVaultLogo, .blackVaultLogo, .purpVaultLogo, .orangeVaultLogo {
+    position: absolute;
+    max-width: 150px;
+}
+
+.whiteVaultLogo {
+    z-index: 4;
+}
+
+.blackVaultLogo {
+    z-index: 3;
+    margin-left: 3px;
+}
+
+.purpVaultLogo {
+    z-index: 2;
+    margin-left: 6px;
+}
+
+.orangeVaultLogo {
+    z-index: 1;
+    margin-left: 9px;
+}
+
+.vault-bg-1 {
+    fill: transparent;
+    stroke: #8f8f8f;
+    stroke-width: 1px;
+}
+
+.prodInner {
+    position: relative;
+    margin-top: 200px;
+    display: flex;
+    flex-flow: column;
+    width: 100%;
+    height: 1068px;
+}
+
+.vaOneCont {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 50%;
+    height: max-content;
+    z-index: 1;
+
+}
+
+.vaTwoCont {
+    position: absolute;
+    left: 0;
+    top: 55%;
+    width: 60%;
+    height: max-content;
+    z-index: 1;
+}
+
+.circle-1 {
+    fill:#d9d9d9;
+}
+
+.circle-2 {
+    fill:none;
+    stroke:#9D8DF1;
+    stroke-width: 13px;
+}
+
+.bubbleCont {
+    position: relative;
+    min-width: 100vw;
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+.bubbleContInner {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: max-content;
+    max-width: 80%;
+}
+
+.bubOne, .bubTwo, .bubThree, .bubFour {
+    position: relative;
+    width: 100%;
+    height: max-content;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    z-index: 2;
+}
+
+.bubOne svg, .bubTwo svg, .bubThree svg, .bubFour svg {
+    max-width: 500px;
+}
+
+.circleOneText {
+    fill: none;
+    stroke: #000;
+    stroke-width: 2px;
+}
+
