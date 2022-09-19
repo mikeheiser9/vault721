@@ -6,6 +6,7 @@ export default function BaseModalComponent(props) {
   const handleToggleBaseModal = () => {
     props.setOpenModal(false);
     props.setService(null);
+    props.setProduction(null);
   };
 
   return props.openModal ? (
@@ -15,6 +16,7 @@ export default function BaseModalComponent(props) {
       onCancel={() => {
         props.setOpenModal(false);
         props.setService(null);
+        props.setProduction(null);
       }}
       closable={false}
       footer={false}

@@ -5,14 +5,13 @@ import styles from '../styles/NewHome.module.css';
 import VtwoHero from '../components/vTwoHero';
 import VtwoProductions from '../components/VtwoProductions';
 import VtwoLabs from '../components/VtwoLabs';
-import VonePartners from '../components/VonePartners';
-import VonePastEvents from '../components/VonePastEvents';
-import BaseModalComponent from '../components/BaseModalComponent';
+import VOneFooter from '../components/VoneFooter';
 import ServiceModal from '../components/ServiceModal';
 
 export default function NewHome(props) {
   const [openServiceModal, setOpenServiceModal] = useState(false);
   const [service, setService] = useState(null);
+  const [production, setProduction] = useState(null);
 
   return (
     <div className={styles.container}>
@@ -49,17 +48,20 @@ export default function NewHome(props) {
         <VtwoProductions 
         {...props}
         setOpenServiceModal={setOpenServiceModal}
+        production={production}
+        setProduction={setProduction}
         />
-        <VonePartners />
-        <VonePastEvents />
+        <VOneFooter />
         <ServiceModal
         {...props}
         openServiceModal={openServiceModal}
         setOpenServiceModal={setOpenServiceModal}
         service={service}
         setService={setService}
+        production={production}
+        setProduction={setProduction}
         />
-      </div> 
+      </div>
     </div>
   );
 }

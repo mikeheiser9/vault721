@@ -29,7 +29,23 @@ export default function ServiceModal(props) {
                 <h1>UI/UX</h1>
             </div>
         );
+     };
+
+     switch (props.production) {
+      case 1:
+        return (
+          <div>
+            <h1>vault productions</h1>
+          </div>
+        );
+      case 2:
+        return (
+          <div>
+            <h1>past events</h1>
+          </div>
+        )
      }
+
     }
   return (
     <>
@@ -39,6 +55,8 @@ export default function ServiceModal(props) {
         openModal={props.openServiceModal}
         service={props.service}
         setService={props.setService}
+        production={props.production}
+        setProduction={props.setProduction}
       >
         {renderService()}
       </BaseModalComponent>
