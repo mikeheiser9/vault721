@@ -238,7 +238,7 @@ export default function ServiceModal(props) {
              <div className='peVidCol'>
               <div className='peVidCont'>
                <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY"></iframe>
                 </div>
               </div>
               <div className='peVidCap'>
@@ -249,7 +249,7 @@ export default function ServiceModal(props) {
              <div className='peVidCol'>
              <div className='peVidCont'>
               <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY"></iframe>
                 </div>
               </div>
               <div className='peVidCap'>
@@ -262,7 +262,7 @@ export default function ServiceModal(props) {
             <div className='peVidCol'>
               <div className='peVidCont'>
               <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY"></iframe>
                 </div>
               </div>
               <div className='peVidCap'>
@@ -273,7 +273,7 @@ export default function ServiceModal(props) {
              <div className='peVidCol'>
              <div className='peVidCont'>
               <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY"></iframe>
               </div>
               </div>
               <div className='peVidCap'>

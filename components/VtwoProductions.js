@@ -91,6 +91,28 @@ export default function VtwoProductions(props) {
       } 
      }
     )
+    .fromTo(
+      circleTwo.current,
+      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
+      scrollTrigger: {
+        trigger: ".vTwoProductions",
+          start: "center center",
+          end: "+=200",
+          scrub: "true",
+      } 
+     }
+    )
+    .fromTo(
+      circleTwoText.current,
+      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
+      scrollTrigger: {
+        trigger: ".vTwoProductions",
+          start: "center center",
+          end: "+=300",
+          scrub: "true",
+      } 
+     }
+    )
   }, []);
 
   useLayoutEffect(() => {
@@ -129,7 +151,7 @@ export default function VtwoProductions(props) {
       scrollTrigger: {
         trigger: ".vTwoProductions",
           start: "center",
-          end: "bottom",
+          end: "+=350",
           scrub: "true"
       }
      }

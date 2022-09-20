@@ -71,8 +71,8 @@ export default function VtwoLabs(props) {
       { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
       scrollTrigger: {
         trigger: ".vTwoLabs",
-          start: "center top",
-          end: "+=100",
+          start: "center center",
+          end: "+=450",
           scrub: "true",
       } 
      }
@@ -82,8 +82,8 @@ export default function VtwoLabs(props) {
       { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
       scrollTrigger: {
         trigger: ".vTwoLabs",
-          start: "center top",
-          end: "+=100",
+          start: "center center",
+          end: "+=550",
           scrub: "true",
       } 
      }
@@ -93,8 +93,8 @@ export default function VtwoLabs(props) {
       { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
       scrollTrigger: {
         trigger: ".vTwoLabs",
-          start: "center top",
-          end: "+=250",
+          start: "center center",
+          end: "+=650",
           scrub: "true",
       } 
      }
@@ -104,8 +104,8 @@ export default function VtwoLabs(props) {
       { drawSVG: "0" }, { duration: 5, drawSVG: "100%", 
       scrollTrigger: {
         trigger: ".vTwoLabs",
-          start: "center top",
-          end: "+=250",
+          start: "center ",
+          end: "+=750",
           scrub: "true",
       } 
      }
