@@ -1,0 +1,248 @@
+.sModalCont {
+    position: relative;
+    width: 100%; 
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.sModalTitle {
+    position: relative;
+}
+
+.sModalTitle h1 {
+    font-size: 40px;
+}
+
+.sModalInnerCont {
+    position: relative;
+    width: 100%;
+    padding: 0 50px;
+}
+
+.sModalServiceCont {
+    position: relative;
+    width: 100%;
+    margin-top: 80px;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+}
+
+.sModalServiceContTitle {
+    position: relative;
+    width: 100%;
+}
+
+.sModalServiceContTitle h2 {
+    font-size: 32px;
+}
+
+.sModalServiceContBody {
+    position: relative;
+    margin-top: 25px;
+}
+
+.sModalServiceContBody p {
+    font-size: 24px;
+}
+
+.sModalServiceContSub {
+    position: relative;
+    width: 100%;
+    margin-top: 50px;
+}
+
+.sModalServiceContSub h3 {
+    font-size: 28px;
+}
+
+.sModalServiceContList {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-flow: row nowrap;
+    margin-top: 25px;
+}
+
+.sModalServList {
+    position: relative;
+    width: 50%;
+    font-size: 24px;
+}
+
+.peCont {
+    position: relative;
+    width: 100%; 
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.peContInner {
+    position: relative;
+    width: 90%;
+}
+
+.peContTitle {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.peContTitle h2 {
+    font-size: 40px;
+}
+
+.peVidRow {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.peVidCol {
+    position: relative;
+    width: 48%;
+    display: flex;
+    flex-flow: column;
+}
+
+.peVidCont {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.peVidWrap {
+    position: relative;
+    padding-top: 30px;
+    padding-bottom: 56.25%;
+    height: 0;
+    min-width: 100%;
+    overflow: hidden;
+}
+
+.peVidWrap iframe, .peVidWrap object, .peVidWrap embed{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.peVidCap {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.peVidCap h4 {
+    font-size: 36px;
+    font-family: "Havelock";
+}
+
+.peVidCap h5 {
+    font-size: 28px;
+    font-weight: 200;
+}
+
+.feat-header {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.feat-header h3 {
+    font-size: 36px;
+}
+
+.feat-wrap {
+position: relative;
+display: flex;
+flex-flow: row wrap;
+justify-content: space-around;
+align-items: center;
+width: 100%;
+margin-top: 80px;
+}
+
+@media screen and (max-width: 1120px) {
+    .peVidCap h4 {
+        font-size: 3vw;
+    }
+    .peVidCap h5 {
+        font-size: 2vw;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .sModalInnerCont {
+        padding: 0;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .sModalServiceContBody p, .sModalServList {
+        font-size: 20px;
+    }
+    .sModalServiceContTitle h2 {
+        font-size: 28px;
+    }
+    .sModalServiceContSub h3 {
+        font-size: 22px;
+    }
+}
+
+@media screen and (max-width: 650px) { 
+    .peVidRow {
+        flex-flow: column;
+    }
+    .peVidCol {
+        width: 100%;
+        margin-top: 80px;
+    }
+
+    .peVidCol:first-child {
+        margin-top: 0;
+    }
+}
+
+@media screen and (max-width: 450px) { 
+    .sModalServiceContList {
+        flex-flow: column;
+    }
+    .listRight {
+       margin-top: -20px;
+    }
+    .sModalTitle h1 {
+        text-align: center;
+        font-size: 30px;
+    }
+    .sModalServiceCont {
+        margin-top: 20px;
+    }
+    .feat-header h3 {
+        font-size: 28px;
+    }
+    .peContTitle h2 {
+        font-size: 30px;
+    }
+    .peVidCap h4 {
+        font-size: 4vw;
+    }
+    .peVidCap h5 {
+        font-size: 3vw;
+    }
+}

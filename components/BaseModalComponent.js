@@ -37,10 +37,10 @@ export default function BaseModalComponent(props) {
                 marginTop: "80px"
               }}>
             </div>
-            <div style={{width: "80px"}}></div>
+          <div style={{width: "80px"}}></div>
           </div>
-          <div className=''>
-              <div className=''>{props.children}</div>
+          <div className={styles.modalBodyContainerInner}>
+              {props.children}
           </div>
       </div>
     </Modal>
