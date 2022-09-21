@@ -1,8 +1,8 @@
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
-// import styles from '../styles/Home.module.css';
+// import styles from '../../styles/Home.module.css';
 import styles from '../../styles/NewHome.module.css';
-import VtwoHero from '../../components/vTwoHero';
+import VtwoHero from '../../components/VTwoHero';
 import VtwoProductions from '../../components/VtwoProductions';
 import VtwoLabs from '../../components/VtwoLabs';
 import VOneFooter from '../../components/VoneFooter';
