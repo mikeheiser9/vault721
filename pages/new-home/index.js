@@ -1,12 +1,12 @@
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
 // import styles from '../styles/Home.module.css';
-import styles from '../styles/NewHome.module.css';
-import VtwoHero from '../components/vTwoHero';
-import VtwoProductions from '../components/VtwoProductions';
-import VtwoLabs from '../components/VtwoLabs';
-import VOneFooter from '../components/VoneFooter';
-import ServiceModal from '../components/ServiceModal';
+import styles from '../../styles/NewHome.module.css';
+import VtwoHero from '../../components/vTwoHero';
+import VtwoProductions from '../../components/VtwoProductions';
+import VtwoLabs from '../../components/VtwoLabs';
+import VOneFooter from '../../components/VoneFooter';
+import ServiceModal from '../../components/ServiceModal';
 
 export default function NewHome(props) {
   const [openServiceModal, setOpenServiceModal] = useState(false);
