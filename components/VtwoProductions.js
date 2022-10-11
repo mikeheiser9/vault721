@@ -192,7 +192,7 @@ export default function VtwoProductions(props) {
           </div>
         </div>
       </div>
-      <div className="prodInner">
+      <div className="prodInner prodInnerTwo">
         <div className="vaOneCont">
           <svg viewBox="0 0 624.36 377.29" className="vaOne">
             <path className="vault-bg-1" d="M457.76,9c-5.32,0-9.38,2.97-12.2,8.91l-147.28,345.22h21.11L457.76,39.96l136.02,323.17h21.58L469.95,17.91c-1.25-2.81-2.97-5-5.16-6.57-2.19-1.56-4.53-2.35-7.04-2.35h0Zm-131.69,7.04h-20.17L168.47,341.08,28.7,16.04H9L156.28,359.38c2.81,5.94,6.88,8.91,12.19,8.91,2.5,0,4.85-.78,7.04-2.35,2.19-1.56,3.91-3.75,5.16-6.57L326.07,16.04h0Z" ref={vaOne} />

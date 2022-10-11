@@ -362,8 +362,9 @@
     .vTwoLabs {
         margin-top: 550px;
     }
-    .bubOne svg, .bubFour svg {
-        max-width: 275px;
+    .bubOne svg, .bubFour svg, .bubThree svg, .bubTwo svg {
+        max-width: 320px;
+        width: 320px;
     }
     .vaOneCont, .vaTwoCont {
         width: 90%;
@@ -395,5 +396,16 @@
     .vTwoSecondaryTextCont {
         width: 630px;
     }
-    
+}
+
+@media screen and (max-width: 450px) {
+    .prodInner {
+        height: 1350px;
+    }
+    .vTwoProductions {
+        margin-top: 100px;
+    }
+    .prodInnerTwo {
+        height: 850px !important;
+    }
 }
