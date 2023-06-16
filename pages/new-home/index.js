@@ -7,6 +7,7 @@ import VtwoProductions from '../../components/VtwoProductions';
 import VtwoLabs from '../../components/VtwoLabs';
 import VOneFooter from '../../components/VoneFooter';
 import ServiceModal from '../../components/ServiceModal';
+import Featured from '../../components/Featured';
 
 export default function NewHome(props) {
   const [openServiceModal, setOpenServiceModal] = useState(false);
@@ -51,6 +52,7 @@ export default function NewHome(props) {
         production={production}
         setProduction={setProduction}
         />
+        <Featured />
         <VOneFooter />
         <ServiceModal
         {...props}

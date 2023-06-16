@@ -24,6 +24,11 @@ export default function Featured() {
             url: '/imgs/featured/hypebeast.png',
             alt: 'hypebeast',
             width: '190px'
+        },
+        {
+            url: '/imgs/featured/entrepenuer.png',
+            alt: 'entrepenuer magazine',
+            width: '190px'
         }
     ]
     
