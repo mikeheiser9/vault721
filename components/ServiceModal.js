@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import BaseModalComponent from './BaseModalComponent';
+import BaseModalComponent from './BaseServiceModal';
 import Featured from './Featured';
 
 export default function ServiceModal(props) {
@@ -8,62 +8,119 @@ export default function ServiceModal(props) {
      switch (props.service) {
         case 1:
             return (
-                <div className='sModalCont'>
-                  <div className='sModalTitle'>
-                   <h1>web3</h1>
+              <div className='newModal'>
+                <div className='newModalTitleCont'>
+                  <h1>Web3 Development</h1>
+                </div>
+                <div className='newModalBody'>
+                 <div className='newModalLeft'>
+                  <div className='newModalLeftText'>
+                    <h2>Innovative, dynamic, development solutions</h2>
+                    <p>Our team of talented and experienced full-stack Web3 engineers specialize in and are well-versed in Web3 product development on Ethereum, Solana, Avalance and more. Our team will work hand-in-hand your stakeholders to take your idea from concept to reality.</p>
                   </div>
-                  <div className='sModalInnerCont'>
-                   <div className='sModalServiceCont'>
-                    <div className='sModalServiceContTitle'>
-                     <h2>web3 development</h2>
-                    </div>
-                    <div className='sModalServiceContBody'>
-                     <p>Our team of talented and experienced full-stack Web3 engineers specialize in and are well-versed in Web3 product development on Ethereum, Solana, Avalance and more. Our team will work hand-in-hand your stakeholders to take your idea from concept to reality.</p>
-                    </div>
-                    <div className='sModalServiceContSub'>
-                     <h3>Our Services</h3>
-                    </div>
-                    <div className='sModalServiceContList'>
-                     <div className='sModalServList listLeft'>
-                      <ul>
-                        <li>Smart Contract Development</li>
-                        <li>Defi Products</li>
-                        <li>NFT Platforms</li>
-                        <li>NFT Games</li>
-                      </ul>
-                     </div>
-                     <div className='sModalServList listRight'>
-                      <ul>
-                        <li>Staking Pools</li>
-                        <li>Token-gated Platforms</li>
-                        <li>DAOs</li>
-                        <li>and much more</li>
-                      </ul>
-                     </div>
-                    </div>
-                    <div className='sModalServiceContSub'>
-                     <h3>Technologies Used</h3>
-                    </div>
-                    <div className='sModalServiceContList'>
-                     <div className='sModalServList listLeft'>
-                      <ul>
-                        <li>Solidity</li>
-                        <li>RUST</li>
-                        <li>Web3.js</li>
-                        <li>React.js</li>
-                      </ul>
-                     </div>
-                     <div className='sModalServList listRight'>
-                      <ul>
-                        <li>Angular</li>
-                        <li>Node.js</li>
-                        <li>and much more</li>
-                      </ul>
-                     </div>
-                    </div>
+                  <div className='newModalStats'>
+                   <div className='newModalStatsRow'>
+                    <h3>130+ Engineers</h3>
+                    <p>Fully scalable agile development teams</p>
+                   </div>
+                   <div className='newModalStatsRow'>
+                    <h3>5+ years in blockchain</h3>
+                    <p>Our experienced team will help you navigate this complex space</p>
                    </div>
                   </div>
+                  
+                 </div>
+                 <div className='newModalRight'>
+                  <div className='newModalRightImg'>
+                    <div className='newModalRightContent'>
+                      <div className='newModalRightImgInner'>
+                        <h4>services & proficiencies</h4>
+                        <h5>Solidity</h5>
+                        <h5>rust</h5>
+                        <h5>Smart contracts</h5>
+                        <h5>web3.js</h5>
+                        <h5>ethers.js</h5>
+                        <h5>ERC-20</h5>
+                        <h5>ERC-721</h5>
+                        <h5>ERC-1155</h5>
+                        <h5>Ordinals</h5>
+                        <h5>BRC-20</h5>
+                        <h5>front-end</h5>
+                        <h5>back-end</h5>
+                        <h5>full-stack</h5>
+                        <h5>consulting</h5>
+                      </div>
+                    </div>
+                  </div>
+                 </div>
                 </div>
+                <div className='newModalWorkCont'>
+                  <div className='newModalWorkTitleCont'>
+                    <h4>Web3 Work</h4>
+                  </div>
+                  <div className='newModalWorkContInner'>
+                    <div>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+              // <div className='sModalCont'>
+                //   <div className='sModalTitle'>
+                //    <h1>web3</h1>
+                //   </div>
+                //   <div className='sModalInnerCont'>
+                //    <div className='sModalServiceCont'>
+                //     <div className='sModalServiceContTitle'>
+                //      <h2>web3 development</h2>
+                //     </div>
+                //     <div className='sModalServiceContBody'>
+                //      <p>Our team of talented and experienced full-stack Web3 engineers specialize in and are well-versed in Web3 product development on Ethereum, Solana, Avalance and more. Our team will work hand-in-hand your stakeholders to take your idea from concept to reality.</p>
+                //     </div>
+                //     <div className='sModalServiceContSub'>
+                //      <h3>Our Services</h3>
+                //     </div>
+                //     <div className='sModalServiceContList'>
+                //      <div className='sModalServList listLeft'>
+                //       <ul>
+                //         <li>Smart Contract Development</li>
+                //         <li>Defi Products</li>
+                //         <li>NFT Platforms</li>
+                //         <li>NFT Games</li>
+                //       </ul>
+                //      </div>
+                //      <div className='sModalServList listRight'>
+                //       <ul>
+                //         <li>Staking Pools</li>
+                //         <li>Token-gated Platforms</li>
+                //         <li>DAOs</li>
+                //         <li>and much more</li>
+                //       </ul>
+                //      </div>
+                //     </div>
+                //     <div className='sModalServiceContSub'>
+                //      <h3>Technologies Used</h3>
+                //     </div>
+                //     <div className='sModalServiceContList'>
+                //      <div className='sModalServList listLeft'>
+                //       <ul>
+                //         <li>Solidity</li>
+                //         <li>RUST</li>
+                //         <li>Web3.js</li>
+                //         <li>React.js</li>
+                //       </ul>
+                //      </div>
+                //      <div className='sModalServList listRight'>
+                //       <ul>
+                //         <li>Angular</li>
+                //         <li>Node.js</li>
+                //         <li>and much more</li>
+                //       </ul>
+                //      </div>
+                //     </div>
+                //    </div>
+                //   </div>
+                // </div>
             );
         case 2: 
         return (

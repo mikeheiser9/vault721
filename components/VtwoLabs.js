@@ -21,30 +21,30 @@ export default function VtwoLabs(props) {
 
 
   useEffect(() => {
-    gsap.timeline()
-    .fromTo(
+    // gsap.timeline()
+    gsap.fromTo(
       circleOneLabs.current,
       { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
       scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "top top",
-          end: "200",
-          scrub: "true",
+        trigger: ".bubbleCont",
+          start: "top bottom",
+          end: "+=350",
+          scrub: 3
       } 
-     }
+     }, 0
     )
-    .fromTo(
-      circleOneTextLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "top top",
-          end: "center",
-          scrub: "true",
-      } 
-     }
-    )
-    .fromTo(
+    // gsap.fromTo(
+    //   circleOneTextLabs.current,
+    //   { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
+    //   scrollTrigger: {
+    //     trigger: ".bubbleCont",
+    //     start: "top bottom",
+    //     end: "+=550",
+    //     scrub: 3
+    //   } 
+    //  }, 0
+    // )
+    gsap.fromTo(
       circleTwoLabs.current,
       { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
       scrollTrigger: {
@@ -53,20 +53,20 @@ export default function VtwoLabs(props) {
           end: "+=350",
           scrub: "true",
       } 
-     }
+     }, 0
     )
-    .fromTo(
-      circleTwoTextLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "top top",
-          end: "+=500",
-          scrub: "true",
-      } 
-     }
-    )
-    .fromTo(
+    // gsap.fromTo(
+    //   circleTwoTextLabs.current,
+    //   { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
+    //   scrollTrigger: {
+    //     trigger: ".vTwoLabs",
+    //       start: "top top",
+    //       end: "+=500",
+    //       scrub: 3,
+    //   } 
+    //  }, 0
+    // )
+    gsap.fromTo(
       circleThreeLabs.current,
       { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
       scrollTrigger: {
@@ -75,20 +75,20 @@ export default function VtwoLabs(props) {
           end: "+=450",
           scrub: "true",
       } 
-     }
+     }, 0
     )
-    .fromTo(
-      circleThreeTextLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "center center",
-          end: "+=550",
-          scrub: "true",
-      } 
-     }
-    )
-    .fromTo(
+    // gsap.fromTo(
+    //   circleThreeTextLabs.current,
+    //   { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
+    //   scrollTrigger: {
+    //     trigger: ".vTwoLabs",
+    //       start: "center center",
+    //       end: "+=550",
+    //       scrub: 3,
+    //   } 
+    //  }, 0
+    // )
+    gsap.fromTo(
       circleFourLabs.current,
       { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
       scrollTrigger: {
@@ -97,19 +97,19 @@ export default function VtwoLabs(props) {
           end: "+=650",
           scrub: "true",
       } 
-     }
+     },0
     )
-    .fromTo(
-      circleFourTextLabs.current,
-      { drawSVG: "0" }, { duration: 5, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "center ",
-          end: "+=750",
-          scrub: "true",
-      } 
-     }
-    )
+    // gsap.fromTo(
+    //   circleFourTextLabs.current,
+    //   { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
+    //   scrollTrigger: {
+    //     trigger: ".vTwoLabs",
+    //       start: "top center",
+    //       end: "+=150",
+    //       scrub: 3,
+    //   }
+    //  },0 
+    // )
   }, []);
 
   useLayoutEffect(() => {
@@ -138,20 +138,20 @@ export default function VtwoLabs(props) {
         trigger: ".vTwoLabs",
           start: "top top",
           end: "center",
-          scrub: "true"
+          scrub: 2
       } 
-     }
+     }, 0
     )
     .fromTo(
       vaTwoLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
+      { drawSVG: "0" }, { duration: 1, drawSVG: "100%", 
       scrollTrigger: {
-        trigger: ".vTwoLabs",
+        trigger: ".bubbleRowLeft",
           start: "center",
-          end: "bottom",
-          scrub: "true"
+          end: "+=250",
+          scrub: 1
       }
-     }
+     }, 0
     )
   }, []);
 
@@ -181,21 +181,75 @@ export default function VtwoLabs(props) {
         <div className="vTwoScrollTextCont" ref={scrollTextLabs}>
           <div className="vTwoPrimaryTextCont">
             <h3 className="whiteVault primaryText">Vault721</h3>
-            <h3 className="blackVault primaryText">Vault721</h3>
+            {/* <h3 className="blackVault primaryText">Vault721</h3>
             <h3 className="purpVault primaryText">Vault721</h3>
-            <h3 className="orangeVault primaryText">Vault721</h3>
+            <h3 className="orangeVault primaryText">Vault721</h3> */}
           </div>
           <div className="scrollImg">
             <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
-            <img className="blackVaultLogo" src="../../images/scroll-imgs/vault721-logo-black.png" alt="vault721-logo-black" />
+            {/* <img className="blackVaultLogo" src="../../images/scroll-imgs/vault721-logo-black.png" alt="vault721-logo-black" />
             <img className="purpVaultLogo" src="../../images/scroll-imgs/vault721-logo-purp.png" alt="vault721-logo-purp" />
-            <img className="orangeVaultLogo" src="../../images/scroll-imgs/vault721-logo-orange.png" alt="vault721-logo-orange" />
+            <img className="orangeVaultLogo" src="../../images/scroll-imgs/vault721-logo-orange.png" alt="vault721-logo-orange" /> */}
           </div>
-          <div className="vTwoSecondaryTextContLabs">
-            <h3 className="whiteSecondary secondaryText">Labs</h3>
-            <h3 className="blackSecondary secondaryText">Labs</h3>
-            <h3 className="purpSecondary secondaryText">Labs</h3>
-            <h3 className="orangeSecondary secondaryText">Labs</h3>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+            {/* <h3 className="blackVault primaryText">Vault721</h3>
+            <h3 className="purpVault primaryText">Vault721</h3>
+            <h3 className="orangeVault primaryText">Vault721</h3> */}
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+            {/* <img className="blackVaultLogo" src="../../images/scroll-imgs/vault721-logo-black.png" alt="vault721-logo-black" />
+            <img className="purpVaultLogo" src="../../images/scroll-imgs/vault721-logo-purp.png" alt="vault721-logo-purp" />
+            <img className="orangeVaultLogo" src="../../images/scroll-imgs/vault721-logo-orange.png" alt="vault721-logo-orange" /> */}
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+            {/* <h3 className="blackVault primaryText">Vault721</h3>
+            <h3 className="purpVault primaryText">Vault721</h3>
+            <h3 className="orangeVault primaryText">Vault721</h3> */}
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+            {/* <img className="blackVaultLogo" src="../../images/scroll-imgs/vault721-logo-black.png" alt="vault721-logo-black" />
+            <img className="purpVaultLogo" src="../../images/scroll-imgs/vault721-logo-purp.png" alt="vault721-logo-purp" />
+            <img className="orangeVaultLogo" src="../../images/scroll-imgs/vault721-logo-orange.png" alt="vault721-logo-orange" /> */}
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+            {/* <h3 className="blackVault primaryText">Vault721</h3>
+            <h3 className="purpVault primaryText">Vault721</h3>
+            <h3 className="orangeVault primaryText">Vault721</h3> */}
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+            {/* <img className="blackVaultLogo" src="../../images/scroll-imgs/vault721-logo-black.png" alt="vault721-logo-black" />
+            <img className="purpVaultLogo" src="../../images/scroll-imgs/vault721-logo-purp.png" alt="vault721-logo-purp" />
+            <img className="orangeVaultLogo" src="../../images/scroll-imgs/vault721-logo-orange.png" alt="vault721-logo-orange" /> */}
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+            {/* <h3 className="blackVault primaryText">Vault721</h3>
+            <h3 className="purpVault primaryText">Vault721</h3>
+            <h3 className="orangeVault primaryText">Vault721</h3> */}
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+            {/* <img className="blackVaultLogo" src="../../images/scroll-imgs/vault721-logo-black.png" alt="vault721-logo-black" />
+            <img className="purpVaultLogo" src="../../images/scroll-imgs/vault721-logo-purp.png" alt="vault721-logo-purp" />
+            <img className="orangeVaultLogo" src="../../images/scroll-imgs/vault721-logo-orange.png" alt="vault721-logo-orange" /> */}
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+            {/* <h3 className="blackVault primaryText">Vault721</h3>
+            <h3 className="purpVault primaryText">Vault721</h3>
+            <h3 className="orangeVault primaryText">Vault721</h3> */}
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+            {/* <img className="blackVaultLogo" src="../../images/scroll-imgs/vault721-logo-black.png" alt="vault721-logo-black" />
+            <img className="purpVaultLogo" src="../../images/scroll-imgs/vault721-logo-purp.png" alt="vault721-logo-purp" />
+            <img className="orangeVaultLogo" src="../../images/scroll-imgs/vault721-logo-orange.png" alt="vault721-logo-orange" /> */}
           </div>
         </div>
       </div>
@@ -247,13 +301,22 @@ export default function VtwoLabs(props) {
             </div>
             <div className="bubFour">
              <div className="bubbleRow bubbleRowRight">
-             <svg viewBox="0 0 581 581" className="bubbleSvgTwo" onClick={handleUI}>
+              <svg viewBox="0 0 581 581" className="bubbleSvgTwo" onClick={handleUI}>
                 <circle className="circle-1" cx="290.5" cy="290.5" r="290.5"/>
                 <circle className="circle-2 circle-2-orange" cx="290.5" cy="290.5" r="284" ref={circleFourLabs} />
                 <path transform="translate(135, 260)" className="circleOneText" d="M299.07,3h0Zm0,0h-6.56l-10.24,13.92-10.24-13.92h-6.56l13.52,18.4-13.52,18.4h6.56l10.24-13.92,10.24,13.92h6.56l-13.52-18.4,13.52-18.4h0Zm-55.56,0h-5.47V24.03c0,5.87-4.77,10.59-10.64,10.59s-10.69-4.72-10.69-10.59V3h-5.47V24.03c0,8.9,7.26,16.11,16.16,16.11s16.11-7.21,16.11-16.11V3h0Zm-83.02,0h0Zm0,0h-5.47l-19.24,46.74h5.52L160.49,3h0Zm-72.45,0h-27.84v5.47h11.19v25.85h-11.19v5.47h27.84v-5.47h-11.19V8.47h11.19V3h0Zm-52.77,0h-5.47V24.03c0,5.87-4.77,10.59-10.64,10.59s-10.69-4.72-10.69-10.59V3H3V24.03c0,8.9,7.26,16.11,16.16,16.11s16.11-7.21,16.11-16.11V3h0Z" ref={circleFourTextLabs}/>
                </svg>
               </div>
             </div>
+            {/* <div className="bubFive">
+             <div className="bubbleRow bubbleRowLeft">
+              <svg viewBox="0 0 581 581" className="bubbleSvgFive" onClick={handleUI}>
+                <circle className="circle-1" cx="290.5" cy="290.5" r="290.5"/>
+                <circle className="circle-2 circle-2-orange" cx="290.5" cy="290.5" r="284" ref={circleFourLabs} />
+                <path transform="translate(135, 260)" className="circleOneText" d="M299.07,3h0Zm0,0h-6.56l-10.24,13.92-10.24-13.92h-6.56l13.52,18.4-13.52,18.4h6.56l10.24-13.92,10.24,13.92h6.56l-13.52-18.4,13.52-18.4h0Zm-55.56,0h-5.47V24.03c0,5.87-4.77,10.59-10.64,10.59s-10.69-4.72-10.69-10.59V3h-5.47V24.03c0,8.9,7.26,16.11,16.16,16.11s16.11-7.21,16.11-16.11V3h0Zm-83.02,0h0Zm0,0h-5.47l-19.24,46.74h5.52L160.49,3h0Zm-72.45,0h-27.84v5.47h11.19v25.85h-11.19v5.47h27.84v-5.47h-11.19V8.47h11.19V3h0Zm-52.77,0h-5.47V24.03c0,5.87-4.77,10.59-10.64,10.59s-10.69-4.72-10.69-10.59V3H3V24.03c0,8.9,7.26,16.11,16.16,16.11s16.11-7.21,16.11-16.11V3h0Z" ref={circleFourTextLabs}/>
+               </svg>
+              </div>
+            </div> */}
           </div>
         </div>
       </div>

@@ -884,4 +884,16 @@ span {
   font-size: 16px;
 }
 
-/* 14-4-2022 end */
+.ant-modal-body {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.ant-modal-content {
+  min-width: 100vw !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}

@@ -178,6 +178,200 @@ width: 100%;
 margin-top: 80px;
 }
 
+.newModal {
+    position: relative;
+    width: 100%;
+    height: 73vh;
+    display: flex;
+    flex-flow: column;
+}
+
+.newModalTitleCont {
+    position: absolute;
+    top: -120px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    border-bottom: 1px solid #4a4a4a;
+}
+
+.newModalTitleCont h1 {
+    font-size: 60px;
+    letter-spacing: 3px;
+    line-height: 100px;
+}
+
+.newModalBody {
+    position: relative;
+    width: 100%;
+    height: 100%; 
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.newModalLeft, .newModalRight {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
+    flex: 1 1;
+}
+
+.newModalLeft {
+    padding-right: 10px;
+    min-width: 65%;
+}
+
+.newModalRight {
+    padding-left: 10px;
+    min-width: 35%;
+    min-height: 100%;
+}
+
+.newModalLeft h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    font-family: 'Avenir';
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.newModalLeft p {
+    font-size: 24px;
+    line-height: 40px;
+}
+
+.newModalRightImg {
+    position: relative;
+    min-width: 100%;
+    min-height: 100%;
+    height: 100%;
+    background-image: url("../public/imgs/design-tt/dev-img-opacity.png");
+    background-size: cover;
+    background-position: center center;
+    border-radius: 25px;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.newModalRightContent {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding-bottom: 50px;
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.newModalRightContent::-webkit-scrollbar {
+    display: none;
+}
+
+.newModalRightImgInner {
+    position: relative;
+    width: 100%;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 50px;
+}
+
+.newModalRightImg:before {
+    background: transparent;
+    background-image: linear-gradient(180deg,hsla(0,0%,100%,0),#000);
+    content: " ";
+    height: 35%; 
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.newModalRightImg h4 {
+    font-size: 48px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 0px;
+    color: #fff;
+    z-index: 2;
+    margin-bottom: 20px;
+}
+
+.newModalRightImg h5 {
+    font-size: 36px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    color: #fff;
+    z-index: 2;
+    font-weight: 300;
+}
+
+
+.newModalStats {
+    position: relative;
+    margin-top: 25px;
+    background: rgba(0,0,0,0.7);
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+}
+
+.newModalStatsRow {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+}
+
+.newModalStatsRow h3 {
+    font-size: 40px;
+    line-height: 50px;
+    font-family: 'Avenir';
+    letter-spacing: 3px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.newModalStatsRow p {
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.newModalWorkCont {
+    position: relative;
+    margin-top: 80px;
+    border-top: 1px solid #4a4a4a;
+    display: flex;
+    flex-flow: column;
+}
+
+.newModalWorkTitleCont {
+    position: relative;
+    display: flex;
+}
+
+.newModalWorkTitleCont h4 {
+    font-size: 48px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 0px;
+    color: #fff;
+    z-index: 2;
+    margin-bottom: 20px;
+    margin-top: 50px;
+    letter-spacing: 3px;
+}
+
 @media screen and (max-width: 1120px) {
     .peVidCap h4 {
         font-size: 3vw;

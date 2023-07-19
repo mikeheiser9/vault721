@@ -52,6 +52,7 @@
     position: relative;
     /* min-width: 550px; */
     height: 100px;
+    margin-left: 35px;
 }
 
 .primaryText, .secondaryText {
@@ -59,27 +60,32 @@
 }
 
 .whiteVault, .whiteSecondary {
-    color: #fff;
+    /* color: #fff; */
+    /* color: rgba(255,255,255,0.1); */
+    color: #4a4a4a;
     position: absolute;
     z-index: 4;
     top: -25px;
 }
 .blackVault, .blackSecondary {
-    color: #000;
+    /* color: #000; */
+    color: rgba(0,0,0,0.1);
     position: absolute;
     z-index: 3;
     top: -25px;
     margin-left: 5px;
 }
 .purpVault, .purpSecondary {
-    color: #9D8DF1;
+    /* color: #9D8DF1; */
+    color: rgba(157,141,241,0.1);
     position: absolute;
     z-index: 2;
     top: -25px;
     margin-left: 10px;
 }
 .orangeVault, .orangeSecondary {
-    color: #C06E52;
+    /* color: #C06E52; */
+    color: rgba(192,110,82,0.1);
     position: absolute;
     z-index: 1;
     top: -25px;
@@ -96,6 +102,7 @@
 .whiteVaultLogo, .blackVaultLogo, .purpVaultLogo, .orangeVaultLogo {
     position: absolute;
     max-width: 150px;
+    opacity: 0.1;
 }
 
 .whiteVaultLogo {
@@ -119,7 +126,7 @@
 
 .vault-bg-1 {
     fill: transparent;
-    stroke: #8f8f8f;
+    stroke: #4a4a4a;
     stroke-width: 1px;
 }
 
@@ -152,7 +159,7 @@
 }
 
 .circle-1 {
-    fill:#d9d9d9;
+    fill:#4a4a4a;
 }
 
 .circle-2 {
@@ -189,7 +196,7 @@
     max-width: 80%;
 }
 
-.bubOne, .bubTwo, .bubThree, .bubFour {
+.bubOne, .bubTwo, .bubThree, .bubFour, .bubFive {
     position: relative;
     width: 100%;
     height: max-content;
@@ -199,7 +206,7 @@
     z-index: 2;
 }
 
-.bubOne svg, .bubFour svg {
+.bubOne svg, .bubFour svg, .bubFive svg{
     max-width: 450px;
     height: max-content;
 }
@@ -209,13 +216,13 @@
     height: max-content;
 }
 
-.bubOne svg:hover, .bubFour svg:hover, .bubTwo svg:hover, .bubThree svg:hover {
+.bubOne svg:hover, .bubFour svg:hover, .bubTwo svg:hover, .bubThree svg:hover, .bubFive svg:hover {
     cursor: pointer;
 }
 
 .circleOneText {
     fill: none;
-    stroke: #000;
+    stroke: #fff;
     stroke-width: 2px;
 }
 
@@ -243,6 +250,10 @@
 
 .bubbleSvgTwo {
     margin-top: -25%;
+}
+
+.bubbleSvgFive {
+    margin-top: 0;
 }
 
 .bubTwoProd {

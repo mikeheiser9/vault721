@@ -8,11 +8,24 @@ import VtwoLabs from '../../components/VtwoLabs';
 import VOneFooter from '../../components/VoneFooter';
 import ServiceModal from '../../components/ServiceModal';
 import Featured from '../../components/Featured';
+import WelcomeScreen from  '../../components/WelcomeScreen';
+
 
 export default function NewHome(props) {
   const [openServiceModal, setOpenServiceModal] = useState(false);
   const [service, setService] = useState(null);
   const [production, setProduction] = useState(null);
+  const [showWelcome, setShowWelcome] = useState(true);
+
+
+  const handleAnimationComplete = () => {
+    setShowWelcome(false);  // Hide welcome screen when animation is done
+  };
+
+  useEffect(() => {
+    // Disable scrolling if the welcome screen is showing
+    document.body.style.overflow = showWelcome ? 'hidden' : 'auto';
+  }, [showWelcome]);
 
   return (
     <div className={styles.container}>
@@ -38,6 +51,9 @@ export default function NewHome(props) {
         <meta name='twitter:site' content='@vault721' />
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
+      
+      {showWelcome && <WelcomeScreen onAnimationComplete={handleAnimationComplete} />}
+
       <div className={styles.vTwoCont}>
         <VtwoHero />
         <VtwoLabs
@@ -45,12 +61,6 @@ export default function NewHome(props) {
         setOpenServiceModal={setOpenServiceModal}
         service={service}
         setService={setService}
-        />
-        <VtwoProductions 
-        {...props}
-        setOpenServiceModal={setOpenServiceModal}
-        production={production}
-        setProduction={setProduction}
         />
         <Featured />
         <VOneFooter />
