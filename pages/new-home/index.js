@@ -3,29 +3,29 @@ import { useEffect, useState } from 'react';
 // import styles from '../../styles/Home.module.css';
 import styles from '../../styles/NewHome.module.css';
 import VtwoHero from '../../components/VtwoHero';
-import VtwoProductions from '../../components/VtwoProductions';
+// import VtwoProductions from '../../components/VtwoProductions';
 import VtwoLabs from '../../components/VtwoLabs';
 import VOneFooter from '../../components/VoneFooter';
 import ServiceModal from '../../components/ServiceModal';
 import Featured from '../../components/Featured';
-import WelcomeScreen from  '../../components/WelcomeScreen';
+// import WelcomeScreen from  '../../components/WelcomeScreen';
 
 
 export default function NewHome(props) {
   const [openServiceModal, setOpenServiceModal] = useState(false);
   const [service, setService] = useState(null);
   const [production, setProduction] = useState(null);
-  const [showWelcome, setShowWelcome] = useState(true);
+  // const [showWelcome, setShowWelcome] = useState(true);
 
 
-  const handleAnimationComplete = () => {
-    setShowWelcome(false);  // Hide welcome screen when animation is done
-  };
+  // const handleAnimationComplete = () => {
+  //   setShowWelcome(false);  // Hide welcome screen when animation is done
+  // };
 
-  useEffect(() => {
-    // Disable scrolling if the welcome screen is showing
-    document.body.style.overflow = showWelcome ? 'hidden' : 'auto';
-  }, [showWelcome]);
+  // useEffect(() => {
+  //   // Disable scrolling if the welcome screen is showing
+  //   document.body.style.overflow = showWelcome ? 'hidden' : 'auto';
+  // }, [showWelcome]);
 
   return (
     <div className={styles.container}>
@@ -52,7 +52,7 @@ export default function NewHome(props) {
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
       
-      {showWelcome && <WelcomeScreen onAnimationComplete={handleAnimationComplete} />}
+      {/* {showWelcome && <WelcomeScreen onAnimationComplete={handleAnimationComplete} />} */}
 
       <div className={styles.vTwoCont}>
         <VtwoHero />

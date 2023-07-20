@@ -251,12 +251,20 @@ margin-top: 80px;
     min-width: 100%;
     min-height: 100%;
     height: 100%;
-    background-image: url("../public/imgs/design-tt/dev-img-opacity.png");
+    background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;
     border-radius: 25px;
     z-index: 0;
     overflow: hidden;
+}
+
+#webThreeBg {
+    background-image: url("../public/imgs/design-tt/dev-img-opacity.png");
+}
+
+#mobileDevBg {
+    background-image: url("../public/imgs/design-tt/mobile-app.png");
 }
 
 .newModalRightContent {
@@ -320,7 +328,7 @@ margin-top: 80px;
     width: 100%;
     height: 100%;
     padding: 25px;
-    border-radius: 12px;
+    border-radius: 25px;
     display: flex;
     flex-flow: column;
     justify-content: space-between;
@@ -353,11 +361,21 @@ margin-top: 80px;
     border-top: 1px solid #4a4a4a;
     display: flex;
     flex-flow: column;
+    padding-bottom: 50px;
+}
+
+.newModalScrollSvg {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
 }
 
 .newModalWorkTitleCont {
     position: relative;
     display: flex;
+    flex-flow: column;
+    width: 100%;
+    height: 100%;
 }
 
 .newModalWorkTitleCont h4 {
@@ -370,6 +388,172 @@ margin-top: 80px;
     margin-bottom: 20px;
     margin-top: 50px;
     letter-spacing: 3px;
+}
+
+.newModalWorkContRow {
+    position: relative;
+    margin-top: 25px;
+    margin-bottom: 100px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-flow: row nowrap;
+}
+
+.newModalWorkContRow:last-child {
+    margin-bottom: 0;
+}
+
+.newModalWorkLeft {
+    position: relative;
+    width: 40%;
+    max-width: 40%;
+    min-height: 400px;
+    padding-right: 20px;
+    flex: 1 1;
+}
+
+.newModalWorkLeftWrap {
+    position: relative;
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+}
+
+#auctionBg {
+    background-image: url('../public/imgs/design-tt/auction-example.png');
+}
+
+#gemsetBg {
+    background-image: url('../public/imgs/design-tt/gemset.png');
+}
+
+#ordinalBg {
+    background-image: url('../public/imgs/design-tt/ordinals.png');
+}
+
+#brokeboyzBg {
+    background-image: url('../public/imgs/design-tt/bb.png');
+}
+
+#meditationMobileBg {
+    background-image: url('../public/imgs/design-tt/med-app.png');
+    border-radius: 25px;
+}
+
+.newModalWorkLeftWrapInner {
+    position: relative;
+    padding: 25px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    width: 100%;
+    height: 100%;
+}
+
+.newModalWorkLeftWrapInner h4 {
+    position: relative;
+    font-size: 48px;
+    font-weight: 600;
+
+}
+
+.newModalWorkRight {
+    position: relative;
+    width: 60%;
+    max-width: 60%;
+    min-height: 450px;
+    flex: 1 1;
+}
+
+.newModalWorkRightInner {
+    position: relative;
+    padding-left: 25px;
+    padding-right: 25px;
+    display: flex;
+    flex-flow: column;
+}
+
+.newModalWorkRightInner h5 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    font-family: 'Avenir';
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.newModalWorkRightInner p {
+    font-size: 20px;
+    line-height: 30px;
+}
+
+.newModalWorkRightInnerTop {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    width: 100%;
+}
+
+.newModalWorkRightInnerBtm {
+    position: relative;
+    display: flex;
+    flex-flow: row nowrap;
+    width: 100%;
+    margin-top: 25px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nmwrib-item {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 25px;
+    padding: 25px;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url('../public/imgs/design-tt/vault-logo.png');
+    background-repeat: no-repeat;
+    background-size: 80%;
+    background-position: -60px 90px;
+    z-index: 2;
+}
+
+.nmwrib-item:after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+    border-radius: 25px;
+}
+
+.nmwrib-item span {
+    font-size: 28px;
+    font-weight: 300;
+    text-align: center;
+    line-height: 80px;
+}
+
+.nmwrib-item p {
+    font-size: 16px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.mobile-dev-point span {
+    font-size: 20px;
+    font-weight: 300;
+    text-align: center;
+    line-height: 24px;
+    text-transform: uppercase;
 }
 
 @media screen and (max-width: 1120px) {
