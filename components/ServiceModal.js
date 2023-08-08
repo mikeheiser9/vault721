@@ -5,12 +5,29 @@ import Featured from './Featured';
 
 export default function ServiceModal(props) {
   const modalScrollArrow = useRef(null);
+  const modalScrollArrowMobile = useRef(null);
+  const modalScrollArrowFs = useRef(null);
+  // const modalScrollArrowUi = useRef(null);
+
+
 
 
   useEffect(() => {
     gsap.timeline()
     .fromTo (
         modalScrollArrow.current, 1,
+        { y: 0 },
+        { y: 25,
+          repeat: -1,
+          repeatDelay: 1
+        }
+      );
+  },[])
+
+  useEffect(() => {
+    gsap.timeline()
+    .fromTo (
+        modalScrollArrowMobile.current, 1,
         { y: 0 },
         { y: 25,
           repeat: -1,
@@ -35,7 +52,7 @@ export default function ServiceModal(props) {
                   </div>
                   <div className='newModalStats'>
                    <div className='newModalStatsRow'>
-                    <h3>130+ Engineers</h3>
+                    <h3>30+ Smart Contract Engineers</h3>
                     <p>Fully scalable agile development teams</p>
                    </div>
                    <div className='newModalStatsRow'>
@@ -211,62 +228,6 @@ export default function ServiceModal(props) {
 
                 </div>
               </div>
-              // <div className='sModalCont'>
-                //   <div className='sModalTitle'>
-                //    <h1>web3</h1>
-                //   </div>
-                //   <div className='sModalInnerCont'>
-                //    <div className='sModalServiceCont'>
-                //     <div className='sModalServiceContTitle'>
-                //      <h2>web3 development</h2>
-                //     </div>
-                //     <div className='sModalServiceContBody'>
-                //      <p>Our team of talented and experienced full-stack Web3 engineers specialize in and are well-versed in Web3 product development on Ethereum, Solana, Avalance and more. Our team will work hand-in-hand your stakeholders to take your idea from concept to reality.</p>
-                //     </div>
-                //     <div className='sModalServiceContSub'>
-                //      <h3>Our Services</h3>
-                //     </div>
-                //     <div className='sModalServiceContList'>
-                //      <div className='sModalServList listLeft'>
-                //       <ul>
-                //         <li>Smart Contract Development</li>
-                //         <li>Defi Products</li>
-                //         <li>NFT Platforms</li>
-                //         <li>NFT Games</li>
-                //       </ul>
-                //      </div>
-                //      <div className='sModalServList listRight'>
-                //       <ul>
-                //         <li>Staking Pools</li>
-                //         <li>Token-gated Platforms</li>
-                //         <li>DAOs</li>
-                //         <li>and much more</li>
-                //       </ul>
-                //      </div>
-                //     </div>
-                //     <div className='sModalServiceContSub'>
-                //      <h3>Technologies Used</h3>
-                //     </div>
-                //     <div className='sModalServiceContList'>
-                //      <div className='sModalServList listLeft'>
-                //       <ul>
-                //         <li>Solidity</li>
-                //         <li>RUST</li>
-                //         <li>Web3.js</li>
-                //         <li>React.js</li>
-                //       </ul>
-                //      </div>
-                //      <div className='sModalServList listRight'>
-                //       <ul>
-                //         <li>Angular</li>
-                //         <li>Node.js</li>
-                //         <li>and much more</li>
-                //       </ul>
-                //      </div>
-                //     </div>
-                //    </div>
-                //   </div>
-                // </div>
             );
         case 2: 
         return (
@@ -315,7 +276,7 @@ export default function ServiceModal(props) {
               <svg width="30pt" height="30pt" version="1.1" viewBox="0 0 100 100">
                 <g>
                   <path fill="#fff" d="m50 90c7.4258 0 14.547-2.9492 19.801-8.1992 5.25-5.2539 8.1992-12.375 8.1992-19.801v-24c0-10.004-5.3359-19.246-14-24.25-8.6641-5-19.336-5-28 0-8.6641 5.0039-14 14.246-14 24.25v24c0 7.4258 2.9492 14.547 8.1992 19.801 5.2539 5.25 12.375 8.1992 19.801 8.1992zm-24-52c0-8.5742 4.5742-16.496 12-20.785 7.4258-4.2852 16.574-4.2852 24 0 7.4258 4.2891 12 12.211 12 20.785v24c0 8.5742-4.5742 16.496-12 20.785-7.4258 4.2852-16.574 4.2852-24 0-7.4258-4.2891-12-12.211-12-20.785z"/>
-                  <path fill="#fff" ref={modalScrollArrow} d="m48 49h0.17969l0.39844 0.42188c0.37891 0.375 0.88672 0.58984 1.4219 0.58984s1.043-0.21484 1.4219-0.58984l0.39844-0.42188h0.17969v-0.17969l11.422-11.398-2.8398-2.8398-8.582 8.5977v-21.18h-4v21.18l-8.5781-8.6016-2.8398 2.8398 11.418 11.402z"/>
+                  <path fill="#fff" ref={modalScrollArrowMobile} d="m48 49h0.17969l0.39844 0.42188c0.37891 0.375 0.88672 0.58984 1.4219 0.58984s1.043-0.21484 1.4219-0.58984l0.39844-0.42188h0.17969v-0.17969l11.422-11.398-2.8398-2.8398-8.582 8.5977v-21.18h-4v21.18l-8.5781-8.6016-2.8398 2.8398 11.418 11.402z"/>
                 </g>
               </svg>
             </div>
@@ -356,226 +317,225 @@ export default function ServiceModal(props) {
 
           </div>
         </div>
-        //  <div className='sModalCont'>
-        //   <div className='sModalTitle'>
-        //    <h1>Mobile App Development</h1>
-        //   </div>
-        //   <div className='sModalInnerCont'>
-        //    <div className='sModalServiceCont'>
-        //     <div className='sModalServiceContBody'>
-        //      <p>Our team of dedicated mobile app engineers are experienced in creating highly functional hybrid iOS/Android apps. Our development process is agile, collaborative, and transparent. We keep you in the loop every step of the way and bi-weekly sprints and releases let you see your project come to life planned step by planned step.</p>
-        //     </div>
-        //     <div className='sModalServiceContSub'>
-        //      <h3>Our Services</h3>
-        //     </div>
-        //     <div className='sModalServiceContList'>
-        //      <div className='sModalServList listLeft'>
-        //       <ul>
-        //         <li>Custom iOS &amp; Android App Development</li>
-        //         <li>QA &amp; Testing</li>
-        //         <li>Rapid Prototyping</li>
-        //       </ul>
-        //      </div>
-        //      <div className='sModalServList listRight'>
-        //       <ul>
-        //         <li>Agile Project Management</li>
-        //         <li>Maintenance &amp; Ongoing Support</li>
-        //       </ul>
-        //      </div>
-        //     </div>
-        //     <div className='sModalServiceContSub'>
-        //      <h3>Technologies Used</h3>
-        //     </div>
-        //     <div className='sModalServiceContList'>
-        //      <div className='sModalServList listRight'>
-        //       <ul>
-        //         <li>React Native</li>
-        //         <li>Swift</li>
-        //         <li>Objective C</li>
-        //       </ul>
-        //      </div>
-        //      <div className='sModalServList listRight'>
-        //       <ul>
-        //         <li>Kotlin</li>
-        //         <li>and more</li>
-        //       </ul>
-        //      </div>
-        //     </div>
-        //    </div>
-        //   </div>
-        // </div>
         );
+
         case 3: 
         return (
-          <div className='sModalCont'>
-          <div className='sModalTitle'>
-           <h1>Full-Stack Development</h1>
+          <div className='newModal'>
+          <div className='newModalTitleCont'>
+            <h1>Full-Stack Dev Teams</h1>
           </div>
-          <div className='sModalInnerCont'>
-           <div className='sModalServiceCont'>
-            <div className='sModalServiceContBody'>
-             <p>Our team of full-stack engineers create beautiful, responsive solutions using the latest web technologies and web development tools</p>
+          <div className='newModalBody'>
+           <div className='newModalLeft'>
+            <div className='newModalLeftText'>
+              <h2>agile developemnt teams that meet your needs</h2>
+              <p className='fs-dev-text'>At Vault721, we're committed to propelling businesses into the future. As a trusted software development agency, we strategize, design, develop, and deploy bespoke, results-oriented tech solutions that drive tangible growth. We harmonize your existing stack with emerging technologies, AI, ML, Blockchain, and more. Engage us as your comprehensive outsourced development team, or let our developers enhance the capabilities of your in-house team.</p>
             </div>
-            <div className='sModalServiceContSub'>
-             <h3>Our Services</h3>
-            </div>
-            <div className='sModalServiceContList'>
-             <div className='sModalServList listLeft'>
-              <ul>
-                <li>Front-end Development</li>
-                <li>Back-end Development</li>
-                <li>Product Development</li>
-              </ul>
+            <div className='newModalStats'>
+             <div className='newModalStatsRow'>
+              <h3>130+ Engineers</h3>
+              <p>Fully scalable agile development teams</p>
              </div>
-             <div className='sModalServList listRight'>
-              <ul>
-                <li>E-commerce</li>
-                <li>Consulting</li>
-                <li>Code QA</li>
-              </ul>
-             </div>
-            </div>
-            <div className='sModalServiceContSub'>
-             <h3>Technologies Used</h3>
-            </div>
-            <div className='sModalServiceContList'>
-             <div className='sModalServList listLeft'>
-              <ul>
-                <li>React.js</li>
-                <li>Angular</li>
-                <li>Next.js</li>
-                <li>PHP</li>
-                <li>SQL/NoSQL</li>
-              </ul>
-             </div>
-             <div className='sModalServList listRight'>
-              <ul>
-                <li>Node.js</li>
-                <li>Express.js</li>
-                <li>MongoDB</li>
-                <li>Python</li>
-                <li>and much more</li>
-              </ul>
+             <div className='newModalStatsRow'>
+              <h3>Agile Development Process</h3>
+              <p>Stay informed at every step, a see your vision come to life</p>
              </div>
             </div>
            </div>
+           <div className='newModalRight'>
+            <div className='newModalRightImg' id='fsDevBg'>
+              <div className='newModalRightContent'>
+                <div className='newModalRightImgInner'>
+                  <h4>services & proficiencies</h4>
+                  <h5>React</h5>
+                  <h5>NextJS</h5>
+                  <h5>Gatsby</h5>
+                  <h5>Vue.js</h5>
+                  <h5>Angular</h5>
+                  <h5>Redux</h5>
+                  <h5>Tailwind</h5>
+                  <h5>Node.js</h5>
+                  <h5>Python</h5>
+                  <h5>Go</h5>
+                  <h5>Laravel</h5>
+                  <h5>Firebase</h5>
+                  <h5>MongoDB</h5>
+                  <h5>SQL</h5>
+                  <h5>GraphQL</h5>
+                  <h5>PostgreSQL</h5>
+                  <h5>Amazon RDS</h5>
+                  <h5>& much more</h5>
+                </div>
+              </div>
+            </div>
+            <div className='newModalScrollSvg'>
+              <svg width="30pt" height="30pt" version="1.1" viewBox="0 0 100 100">
+                <g>
+                  <path fill="#fff" d="m50 90c7.4258 0 14.547-2.9492 19.801-8.1992 5.25-5.2539 8.1992-12.375 8.1992-19.801v-24c0-10.004-5.3359-19.246-14-24.25-8.6641-5-19.336-5-28 0-8.6641 5.0039-14 14.246-14 24.25v24c0 7.4258 2.9492 14.547 8.1992 19.801 5.2539 5.25 12.375 8.1992 19.801 8.1992zm-24-52c0-8.5742 4.5742-16.496 12-20.785 7.4258-4.2852 16.574-4.2852 24 0 7.4258 4.2891 12 12.211 12 20.785v24c0 8.5742-4.5742 16.496-12 20.785-7.4258 4.2852-16.574 4.2852-24 0-7.4258-4.2891-12-12.211-12-20.785z"/>
+                  <path fill="#fff" ref={modalScrollArrowFs} d="m48 49h0.17969l0.39844 0.42188c0.37891 0.375 0.88672 0.58984 1.4219 0.58984s1.043-0.21484 1.4219-0.58984l0.39844-0.42188h0.17969v-0.17969l11.422-11.398-2.8398-2.8398-8.582 8.5977v-21.18h-4v21.18l-8.5781-8.6016-2.8398 2.8398 11.418 11.402z"/>
+                </g>
+              </svg>
+            </div>
+           </div>
+          </div>
+          <div className='newModalWorkCont'>
+            <div className='newModalWorkTitleCont'>
+              <h4>full-stack dev Work</h4>
+            </div>
+
+            <div className='newModalWorkContRow'>
+              <div className='newModalWorkLeft'>
+                <div className='newModalWorkLeftWrap' id='edurxBg'>
+                  <div className='newModalWorkLeftWrapInner'>
+                    <h4>Medical Professional CE Management App & Forum</h4>
+                  </div>
+                </div>
+              </div>
+              <div className='newModalWorkRight'>
+                <div className='newModalWorkRightInner'>
+                  <div className='newModalWorkRightInnerTop'>
+                    <h5>Overview</h5>
+                    <p>Vault721 proudly developed a multifaceted application tailored for medical professionals. This comprehensive platform serves as a central repository for aggregating continued education certificates and licenses. Built with precision, the app provides timely notifications on renewal deadlines and CE requirements as dictated by various licensing bodies. Beyond these core functionalities, we incorporated features to connect professionals to the latest research in their specialized fields. An integrated robust forum also fosters peer-to-peer interactions, facilitating discussions and knowledge exchange.</p>
+                  </div>
+                  <div className='newModalWorkRightInnerBtm'>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Currently in Alpha testing</span>
+                      </div>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Robust Professional Forum w/ optimized data storage</span>
+                      </div>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Helped client from concept to product actualization</span>
+                      </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className='newModalWorkContRow'>
+              <div className='newModalWorkLeft'>
+                <div className='newModalWorkLeftWrap' id='cForAllBg'>
+                  <div className='newModalWorkLeftWrapInner'>
+                    <h4>Californian's For All Volunteer Platform</h4>
+                  </div>
+                </div>
+              </div>
+              <div className='newModalWorkRight'>
+                <div className='newModalWorkRightInner'>
+                  <div className='newModalWorkRightInnerTop'>
+                    <h5>Overview</h5>
+                    <p>Vault721, in collaboration with the Governor's office, designed and developed a full-stack application for the State of California, connecting citizens to state run volunteer roles. Adhering to the specific limitations of the government website and regulations, we ensured a seamless and user-friendly experience while fulfilling all stipulated requirements. During the COVID-19 pandemic, this platform became indispensable, channeling community efforts and promoting civic participation.</p>
+                  </div>
+                  <div className='newModalWorkRightInnerBtm'>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>GraphQL queries for enhanced efficiency</span>
+                      </div>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Advanced filtered querying</span>
+                      </div>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Team worked within existing enterprise infrastructure</span>
+                      </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className='newModalWorkContRow'>
+              <div className='newModalWorkLeft'>
+                <div className='newModalWorkLeftWrap' id='edurxBg'>
+                  <div className='newModalWorkLeftWrapInner'>
+                    <h4>Medical Professional CE Management App & Forum</h4>
+                  </div>
+                </div>
+              </div>
+              <div className='newModalWorkRight'>
+                <div className='newModalWorkRightInner'>
+                  <div className='newModalWorkRightInnerTop'>
+                    <h5>Overview</h5>
+                    <p>Vault721 proudly developed a multifaceted application tailored for medical professionals. This comprehensive platform serves as a central repository for aggregating continued education certificates and licenses. Built with precision, the app provides timely notifications on renewal deadlines and CE requirements as dictated by various licensing bodies. Beyond these core functionalities, we incorporated features to connect professionals to the latest research in their specialized fields. An integrated robust forum also fosters peer-to-peer interactions, facilitating discussions and knowledge exchange.</p>
+                  </div>
+                  <div className='newModalWorkRightInnerBtm'>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Currently in Alpha testing</span>
+                      </div>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Robust Professional Forum w/ optimized data storage</span>
+                      </div>
+                      <div className='nmwrib-item mobile-dev-point'>
+                        <span>Helped client from concept to product actualization</span>
+                      </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
+
         );
         case 4: 
         return (
-          <div className='sModalCont'>
-          <div className='sModalTitle'>
-           <h1>UI/UX</h1>
+          <div className='newModal'>
+          <div className='newModalTitleCont'>
+            <h1>UI/UX Design</h1>
           </div>
-          <div className='sModalInnerCont'>
-           <div className='sModalServiceCont'>
-            <div className='sModalServiceContBody'>
-             <p>Our design team applies a full range of UI/UX services to help you build a clear, engaging, user-friendly product. 
-            <br /><br />
-            Our process begins with a discovery phase to analyze the market as well as your company, followed by wireframing and prototyping before delivering the final product. 
-            <br /><br />
-            Our appealing visual designs create memorable brand experiences that create loyal customers, improve customer acquisition, and boost your conversions.</p>
+          <div className='newModalBody'>
+           <div className='newModalLeft'>
+            <div className='newModalLeftText'>
+              <h2>agile developemnt teams that meet your needs</h2>
+              <p className='fs-dev-text'>At Vault721, our approach to UI/UX design hinges on the fusion of collaboration, aesthetics, and results-driven solutions. Our philosophy revolves around an intimate co-design process, ensuring our clients are integral contributors in shaping their vision, while we prioritize the end user's experience and the overarching objectives of the product. We aim to elevate each project beyond mere visuals. We pride ourselves on being a turnkey solution provider, transforming your ideas from mere concepts to tangible, impactful products.</p>
             </div>
-            <div className='sModalServiceContSub'>
-             <h3>Technologies Used</h3>
-            </div>
-            <div className='sModalServiceContList'>
-             <div className='sModalServList listLeft'>
-              <ul>
-                <li>Figma</li>
-                <li>Adobe Suite</li>
-              </ul>
+            <div className='newModalStats'>
+             <div className='newModalStatsRow'>
+              <h3>In-house Design Team</h3>
+              <p>We'll take your idea from vision, to wireframming, to functional protypes</p>
              </div>
-             <div className='sModalServList listLeft'>
+             <div className='newModalStatsRow'>
+              <h3>Agile Design Process</h3>
+              <p>Stay informed at every step, a see your vision come to life</p>
              </div>
             </div>
            </div>
+           <div className='newModalRight'>
+            <div className='newModalRightImg' id='uiBg'>
+              <div className='newModalRightContent'>
+                <div className='newModalRightImgInner'>
+                  <h4>services & proficiencies</h4>
+                  <h5>React</h5>
+                  <h5>NextJS</h5>
+                  <h5>Gatsby</h5>
+                  <h5>Vue.js</h5>
+                  <h5>Angular</h5>
+                  <h5>Redux</h5>
+                  <h5>Tailwind</h5>
+                  <h5>Node.js</h5>
+                  <h5>Python</h5>
+                  <h5>Go</h5>
+                  <h5>Laravel</h5>
+                  <h5>Firebase</h5>
+                  <h5>MongoDB</h5>
+                  <h5>SQL</h5>
+                  <h5>GraphQL</h5>
+                  <h5>PostgreSQL</h5>
+                  <h5>Amazon RDS</h5>
+                  <h5>& much more</h5>
+                </div>
+              </div>
+            </div>
+            <div className='newModalScrollSvg'>
+              <svg width="30pt" height="30pt" version="1.1" viewBox="0 0 100 100">
+                <g>
+                  <path fill="#fff" d="m50 90c7.4258 0 14.547-2.9492 19.801-8.1992 5.25-5.2539 8.1992-12.375 8.1992-19.801v-24c0-10.004-5.3359-19.246-14-24.25-8.6641-5-19.336-5-28 0-8.6641 5.0039-14 14.246-14 24.25v24c0 7.4258 2.9492 14.547 8.1992 19.801 5.2539 5.25 12.375 8.1992 19.801 8.1992zm-24-52c0-8.5742 4.5742-16.496 12-20.785 7.4258-4.2852 16.574-4.2852 24 0 7.4258 4.2891 12 12.211 12 20.785v24c0 8.5742-4.5742 16.496-12 20.785-7.4258 4.2852-16.574 4.2852-24 0-7.4258-4.2891-12-12.211-12-20.785z"/>
+                  <path fill="#fff" ref={modalScrollArrowFs} d="m48 49h0.17969l0.39844 0.42188c0.37891 0.375 0.88672 0.58984 1.4219 0.58984s1.043-0.21484 1.4219-0.58984l0.39844-0.42188h0.17969v-0.17969l11.422-11.398-2.8398-2.8398-8.582 8.5977v-21.18h-4v21.18l-8.5781-8.6016-2.8398 2.8398 11.418 11.402z"/>
+                </g>
+              </svg>
+            </div>
+           </div>
           </div>
-        </div>
+         </div>
         );
      };
-
-     switch (props.production) {
-      case 1:
-        return (
-          <div className='sModalCont'>
-          <div className='sModalTitle'>
-           <h1>Event Production</h1>
-          </div>
-          <div className='sModalInnerCont'>
-           <div className='sModalServiceCont'>
-            <div className='sModalServiceContBody'>
-             <p>We bring Web3 to life by creating immersive experiences that blend virtual and IRL
-            <br /><br />
-            We take a holistic approach to ensure your brand story and purpose are incorporated throughout the event
-            <br /><br />
-            We are a full-service agency that assists with every aspect of the event, from securing event locations, partners, &amp; sponsors to producing the event itself</p>
-            </div>
-           </div>
-          </div>
-        </div>
-        );
-      case 2:
-        return (
-          <div className='peCont'>
-           <div className='peContInner'>
-            <div className='peContTitle'>
-              <h2>Past Events</h2>
-            </div>
-            <div className='peVidRow'>
-             <div className='peVidCol'>
-              <div className='peVidCont'>
-               <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY"></iframe>
-                </div>
-              </div>
-              <div className='peVidCap'>
-               <h4>Art Basel 2021</h4>
-               <h5>ECHT.ART</h5>
-              </div>
-             </div>
-             <div className='peVidCol'>
-             <div className='peVidCont'>
-              <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/2YwoMBT9Q2c"></iframe>
-                </div>
-              </div>
-              <div className='peVidCap'>
-               <h4>Miami Yacht Week</h4>
-               <h5>Bored Ape&apos;s Yacht Rock Revue</h5>
-              </div>
-             </div>
-            </div>
-            <div className='peVidRow'>
-            <div className='peVidCol'>
-              <div className='peVidCont'>
-              <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY"></iframe>
-                </div>
-              </div>
-              <div className='peVidCap'>
-               <h4>NFT Week</h4>
-               <h5>Miami, FL</h5>
-              </div>
-             </div>
-             <div className='peVidCol'>
-             <div className='peVidCont'>
-              <div className='peVidWrap'>
-                <iframe src="https://www.youtube.com/embed/hwykDw0OwMY"></iframe>
-              </div>
-              </div>
-              <div className='peVidCap'>
-               <h4>Coachella 2022</h4>
-               <h5>Web3 Resort Takeover</h5>
-              </div>
-             </div>
-            </div>
-            <Featured />
-           </div>
-          </div>
-        )
-     }
 
     }
   return (
