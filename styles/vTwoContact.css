@@ -1,0 +1,114 @@
+.contactContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contactInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 60px 100px;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.contactInnerLeft {
+    position: relative;
+    display: flex;
+    flex: 1 1;
+    height: 100%;
+    width: 70%;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contactInnerLeft h3 {
+    font-size: 40px;
+}
+
+.contactInnerRight {
+    position: relative;
+    display: flex;
+    flex: 1 1;
+    height: 100%;
+    width: 30%;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+.contactInnerRight form {
+    display: flex;
+    width: 100%;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.inputCont {
+    position: relative;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.inputCont input, .inputCont textarea  {
+    position: relative;
+    padding-left: 5px;
+    padding-right: 5px;
+    background: transparent;
+    outline: none;
+    border: none;
+    border-bottom: 1px solid #4a4a4a;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    width: 100%;
+}
+
+.inputCont p {
+    margin-top: 5px;
+    margin-left: 5px;
+    color:#C06E52;
+}
+
+.formButtonCont {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.formButtonCont button {
+    width: 50%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background: #4a4a4a;
+    border: none;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.formButtonCont span {
+    margin-top: 5px;
+    color:#C06E52;
+}
+
+.contactInnerRight form button:hover {
+    cursor: pointer;
+}

@@ -8,7 +8,8 @@ import '../styles/coachella.css';
 import '../styles/htapw.css';
 import '../styles/vTwoHero.css';
 import '../styles/vTwoProuctions.css';
-import '../styles/service-modal.css'
+import '../styles/service-modal.css';
+import '../styles/vTwoContact.css';
 import Script from 'next/script';
 import Head from 'next/head';
 import { useState, useEffect } from 'react';

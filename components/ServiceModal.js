@@ -441,35 +441,6 @@ export default function ServiceModal(props) {
               </div>
             </div>
 
-            <div className='newModalWorkContRow'>
-              <div className='newModalWorkLeft'>
-                <div className='newModalWorkLeftWrap' id='edurxBg'>
-                  <div className='newModalWorkLeftWrapInner'>
-                    <h4>Medical Professional CE Management App & Forum</h4>
-                  </div>
-                </div>
-              </div>
-              <div className='newModalWorkRight'>
-                <div className='newModalWorkRightInner'>
-                  <div className='newModalWorkRightInnerTop'>
-                    <h5>Overview</h5>
-                    <p>Vault721 proudly developed a multifaceted application tailored for medical professionals. This comprehensive platform serves as a central repository for aggregating continued education certificates and licenses. Built with precision, the app provides timely notifications on renewal deadlines and CE requirements as dictated by various licensing bodies. Beyond these core functionalities, we incorporated features to connect professionals to the latest research in their specialized fields. An integrated robust forum also fosters peer-to-peer interactions, facilitating discussions and knowledge exchange.</p>
-                  </div>
-                  <div className='newModalWorkRightInnerBtm'>
-                      <div className='nmwrib-item mobile-dev-point'>
-                        <span>Currently in Alpha testing</span>
-                      </div>
-                      <div className='nmwrib-item mobile-dev-point'>
-                        <span>Robust Professional Forum w/ optimized data storage</span>
-                      </div>
-                      <div className='nmwrib-item mobile-dev-point'>
-                        <span>Helped client from concept to product actualization</span>
-                      </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
 
@@ -502,23 +473,19 @@ export default function ServiceModal(props) {
               <div className='newModalRightContent'>
                 <div className='newModalRightImgInner'>
                   <h4>services & proficiencies</h4>
-                  <h5>React</h5>
-                  <h5>NextJS</h5>
-                  <h5>Gatsby</h5>
-                  <h5>Vue.js</h5>
-                  <h5>Angular</h5>
-                  <h5>Redux</h5>
-                  <h5>Tailwind</h5>
-                  <h5>Node.js</h5>
-                  <h5>Python</h5>
-                  <h5>Go</h5>
-                  <h5>Laravel</h5>
-                  <h5>Firebase</h5>
-                  <h5>MongoDB</h5>
-                  <h5>SQL</h5>
-                  <h5>GraphQL</h5>
-                  <h5>PostgreSQL</h5>
-                  <h5>Amazon RDS</h5>
+                  <h5>UX Design</h5>
+                  <h5>UI Design</h5>
+                  <h5>Interaction Design</h5>
+                  <h5>User Testing & Research</h5>
+                  <h5>Wireframming</h5>
+                  <h5>Prototyping</h5>
+                  <h5>Responsive & Adaptive Design</h5>
+                  <h5>Journey Mapping</h5>
+                  <h5>Sketch</h5>
+                  <h5>Adobe XD</h5>
+                  <h5>Figma</h5>
+                  <h5>InVision</h5>
+                  <h5>Zeplin</h5>
                   <h5>& much more</h5>
                 </div>
               </div>
