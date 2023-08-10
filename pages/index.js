@@ -1,20 +1,36 @@
 import Head from 'next/head';
-import styles from '../styles/Home.module.css';
-import VoneHeader from '../components/VoneHeader';
-import VoneWelcome from '../components/VoneWelcome';
-import VoneUpcoming from '../components/VoneUpcoming';
-import VoneSponsors from '../components/VoneSponsors';
-import VonePastEvents from '../components/VonePastEvents';
-import VonePastSold from '../components/VonePastSold';
-import VonePartners from '../components/VonePartners';
-import VoneFooter from '../components/VoneFooter';
-// import InfoSlider from '../components/InfoSlider';
+import { useEffect, useState } from 'react';
+import styles from '../styles/NewHome.module.css';
+import VtwoHero from '../components/VtwoHero';
+import VtwoLabs from '../components/VtwoLabs';
+import VOneFooter from '../components/VoneFooter';
+import ServiceModal from '../components/ServiceModal';
+import Featured from '../components/Featured';
+// import WelcomeScreen from  '../../components/WelcomeScreen';
+import VtwoContact from '../components/VtwoContact';
 
-export default function Home(props) {
+
+export default function NewHome(props) {
+  const [openServiceModal, setOpenServiceModal] = useState(false);
+  const [service, setService] = useState(null);
+  const [production, setProduction] = useState(null);
+  // const [showWelcome, setShowWelcome] = useState(true);
+
+
+  // const handleAnimationComplete = () => {
+  //   setShowWelcome(false);  // Hide welcome screen when animation is done
+  // };
+
+  // useEffect(() => {
+  //   // Disable scrolling if the welcome screen is showing
+  //   document.body.style.overflow = showWelcome ? 'hidden' : 'auto';
+  // }, [showWelcome]);
+
   return (
     <div className={styles.container}>
       <Head>
         <title>Vault721</title>
+        <meta charset="UTF-8" />
         <meta name='viewport' content='initial-scale=1.0, width=device-width' />
         <meta property='og:title' content='Vault721' />
         <meta property='og:type' content='website' />
@@ -34,16 +50,29 @@ export default function Home(props) {
         <meta name='twitter:site' content='@vault721' />
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
-      <div className='vOne-cont'>
-        <VoneHeader {...props} />
-        <VoneWelcome />
-        <VoneUpcoming />
-        {/* <InfoSlider /> */}
-        <VoneSponsors />
-        <VonePastEvents />
-        <VonePastSold {...props} />
-        <VonePartners />
-        <VoneFooter />
+      
+      {/* {showWelcome && <WelcomeScreen onAnimationComplete={handleAnimationComplete} />} */}
+
+      <div className={styles.vTwoCont}>
+        <VtwoHero />
+        <VtwoLabs
+        {...props}
+        setOpenServiceModal={setOpenServiceModal}
+        service={service}
+        setService={setService}
+        />
+        <Featured />
+        <VtwoContact />
+        <VOneFooter />
+        <ServiceModal
+        {...props}
+        openServiceModal={openServiceModal}
+        setOpenServiceModal={setOpenServiceModal}
+        service={service}
+        setService={setService}
+        production={production}
+        setProduction={setProduction}
+        />
       </div>
     </div>
   );
