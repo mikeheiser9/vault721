@@ -1,9 +1,25 @@
+/*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v8.4.14,
+* Autoprefixer: v10.4.7
+* Browsers: last 4 version
+*/
+
 .vTwoProductions {
     position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    flex-flow: column;
-    justify-content: flex-start;
-    align-items: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
     padding: 0;
     min-height: 100vh;
     width: 100%;
@@ -20,18 +36,34 @@
     position: relative;
     /* margin-top: 800px; */
     width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    flex-flow: row nowrap;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row nowrap;
+            flex-flow: row nowrap;
 }
 
 .vTwoScrollTextCont {
     position: relative;
+    width: -webkit-max-content;
+    width: -moz-max-content;
     width: max-content;
     height: 150px;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-flow: row nowrap;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row nowrap;
+            flex-flow: row nowrap;
 }
 
 .vTwoPrimaryTextCont {
@@ -133,8 +165,13 @@
 .prodInner {
     position: relative;
     margin-top: 200px;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    flex-flow: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
     width: 100%;
     height: 1068px;
 }
@@ -144,6 +181,8 @@
     right: 0;
     top: 0;
     width: 50%;
+    height: -webkit-max-content;
+    height: -moz-max-content;
     height: max-content;
     z-index: 1;
 
@@ -154,6 +193,8 @@
     left: 0;
     top: 55%;
     width: 60%;
+    height: -webkit-max-content;
+    height: -moz-max-content;
     height: max-content;
     z-index: 1;
 }
@@ -180,18 +221,36 @@
     position: relative;
     min-width: 100vw;
     height: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    flex-flow: column;
-    align-items: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
 }
 
 .bubbleContInner {
     position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    flex-flow: column;
-    justify-content: center;
-    align-items: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
     width: 100%;
+    height: -webkit-max-content;
+    height: -moz-max-content;
     height: max-content;
     max-width: 80%;
 }
@@ -199,20 +258,32 @@
 .bubOne, .bubTwo, .bubThree, .bubFour, .bubFive {
     position: relative;
     width: 100%;
+    height: -webkit-max-content;
+    height: -moz-max-content;
     height: max-content;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
     z-index: 2;
 }
 
 .bubOne svg, .bubFour svg, .bubFive svg{
     max-width: 450px;
+    height: -webkit-max-content;
+    height: -moz-max-content;
     height: max-content;
 }
 
 .bubTwo svg, .bubThree svg {
     max-width: 350px;
+    height: -webkit-max-content;
+    height: -moz-max-content;
     height: max-content;
 }
 
@@ -228,20 +299,33 @@
 
 .bubbleRow {
     position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    flex-flow: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
     width: 100%;
     height: 100%;
 }
 
 .bubbleRowLeft {
-    justify-content: center;
-    align-items: flex-start;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
 }
 
 .bubbleRowRight {
-    justify-content: center;
-    align-items: flex-end;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: end;
+        -ms-flex-align: end;
+            align-items: flex-end;
 }
 
 .bubbleSvg {
@@ -263,152 +347,3 @@
 .bubOneProd {
     margin-top: 100px;
 }
-
-/* @media screen and (max-width: 1000px) {
-    .vTwoLabs {
-        margin-top: 200px;
-    }
-    .vTwoHeroVaultAnimation h1 {
-        font-size: 65px;
-    }
-    .vTwoHeroSubhead {
-        margin-left: 10px;
-        margin-top: 200px;
-    }
-    .vTwoHeroSubhead h2 {
-        font-size: 19px;
-    }
-    .prodInner, .vTwoProductions {
-        margin-top: 100px;
-    }
-    .bubOne svg, .bubFour svg {
-        max-width: 350px
-    }
-    .bubTwo svg, .bubThree svg {
-        max-width: 250px;
-    }
-}
-
-@media screen and (max-width: 850px) {
-    .vTwoHero {
-        flex-flow: column;
-    }
-    .vTwoHeroLeft, .vTwoHeroRight {
-        width: 100%;
-    }
-    .vTwoHeroRight {
-        margin-top: 35%;
-    }
-    .vTwoHeroVaultAnimation h1 {
-        top: 0;
-    }
-    .vTwoHeroSubhead {
-        margin-top: 90px;
-    }
-    .vTwoHeroRightText {
-        position: relative;
-        display: flex;
-        justify-content: flex-end;
-        max-width: 100%;
-        width: 100%;
-        top: 0;
-        left: 0;
-        text-align: right;
-    }
-    .vTwoHeroRightText p {
-        max-width: 65%;
-    }
-}
-
-@media screen and (max-width: 767px) {
-    .vTwoHeroRight svg {
-        top: -100%;
-        left: 15%;
-    }
-    .bubbleContInner {
-        max-width: 90%;
-    }
-    .bubbleSvg, .bubbleSvgTwo, .bubThree svg {
-        margin-top: 10px;
-    }
-    .vTwoProductions {
-        margin-top: 400px;
-    }
-}
-
-@media screen and (max-width: 550px) {
-    .vTwoHeroRight {
-        margin-top: 50%;
-    }
-    .vTwoHeroRightText p {
-        font-size: 20px;
-    }
-    .vTwoHeroLeft {
-        margin-top: 50px;
-    }
-    .vTwoHeroRight svg {
-        left: 0;
-        min-width: max-content;
-        margin-top: 30%;
-    }
-    .vTwoHeroVaultAnimation h1 {
-        width: 100%;
-        text-align: center;
-        font-size: 50px;
-    }
-    .vTwoHeroSubhead h2 {
-        width: 100%;
-        text-align: center;
-        margin-left: 0;
-        font-size: 18px;
-    }
-    .vTwoLabs {
-        margin-top: 550px;
-    }
-    .bubOne svg, .bubFour svg, .bubThree svg, .bubTwo svg {
-        max-width: 320px;
-        width: 320px;
-    }
-    .vaOneCont, .vaTwoCont {
-        width: 90%;
-    }
-    .vTwoProductions {
-        margin-top: 200px;
-    }
-    .primaryText, .secondaryText {
-        font-size: 65px;
-    }
-    .whiteVaultLogo, .blackVaultLogo, .purpVaultLogo, .orangeVaultLogo {
-        max-width: 100px;
-        height: 70px;
-    }
-    .vTwoPrimaryTextCont {
-        width: 400px;
-    }
-    .scrollImg {
-        top: -5px;
-        width: 100px;
-        height: 100px;
-    }
-    .vTwoSecondaryTextContLabs, .vTwoSecondaryTextCont {
-        margin-left: 10px;
-    }
-    .vTwoSecondaryTextContLabs {
-        width: 265px;
-    }
-    .vTwoSecondaryTextCont {
-        width: 630px;
-    }
-}
-
-@media screen and (max-width: 450px) {
-    .prodInner {
-        height: 1350px;
-    }
-    .vTwoProductions {
-        margin-top: 100px;
-    }
-    .prodInnerTwo {
-        height: 850px !important;
-    }
-} */
