@@ -116,6 +116,7 @@
       max-width: 500px;
       width: 500px;
       padding: 20px;
+      height: 100%;
   }
   .modalBodyContainerInner {
     padding: 0px;
@@ -132,11 +133,17 @@
     font-size: 30px;
     width: 30px;
   }
-  /* .modalButtonBar {
-    height: 320px;
+  .modalButtonBar {
+    height: 80px;
     display: flex;
     flex-flow: row nowrap;
     justify-content: space-between;
     align-items: center;
-  } */
+  }
+}
+
+@media screen and (max-width: 450px) {
+  .modalExitBtn {
+    top: -15px;
+  }
 }

@@ -323,15 +323,21 @@
 @media screen and (max-width: 1090px) {
     .newModalBody {
         flex-flow: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
-        margin-top: 80px;
+        padding-top: 0;
+        min-height: 1030px;
+        height: 100%;
     }
     .newModalLeft {
         width: 100%;
         min-width: 100%;
-        margin-top: 420px;
-    }  
+        margin-top: 50px;
+    }
+    .newModalLeftText {
+        position: relative;
+        height: 100%;
+    }
     .newModalTitleCont h1 {
         font-size: 24px;
     }
@@ -344,6 +350,7 @@
     .newModalRight {
         padding: 0;
         margin-top: 30px;
+        height: 100%;
     }
     .newModalLeft {
         padding: 0;
@@ -357,12 +364,6 @@
     }
     .newModalTitleCont {
         top: -95px;
-    }
-    .newModalLeft h2 {
-        margin-top: 70px;
-    }
-    .newModalWorkCont {
-        margin-top: 325px;
     }
     .newModalWorkTitleCont h4 {
         font-size: 40px;
@@ -385,10 +386,18 @@
     .nmwrib-item {
         margin-top: 20px;
     }
-    .newModalWorkLeft {
-        height: 300px;
-        max-height: 300px;
+    .newModalWorkLeft,     .newModalWorkLeftWrapInner {
+        height: 400px;
     }
+    .newModalStats {
+        height: 350px;
+    }
+    /* #mobileWork {
+        margin-top: 150px;
+    }
+    #fsWork {
+        margin-top: 150px;
+    } */
 }
 
 @media screen and (max-width: 992px) {
@@ -526,15 +535,6 @@
     .newModalWorkLeftWrapInner h4 {
         font-size: 34px;
     }
-    .newModalBody {
-        height: 850px;
-    }
-    .newModalLeft {
-        margin-top: 570px;
-    }
-    .newModalWorkCont {
-        margin-top: 285px;
-    }
     .nmwrib-item {
         width: 100%;
         background-position: -45px 30px;
@@ -551,20 +551,11 @@
     .newModalWorkTitleCont h4 {
         font-size: 30px;
     }
-    #newModalRightUi {
-        min-height: 45%;
-    }
-    #uiNml {
-        margin-top: 100px;
-    }
-    #uiText {
-        font-size: 16px !important;
-    }
-    #uiuxTitle {
-        line-height: 70px;
-    }
     .contactInner {
         padding: 2% 5%;
+    }
+    .newModalWorkLeftWrapInner {
+        padding: 20px;
     }
 }
 
@@ -619,5 +610,14 @@
     } 
     .vOne-partners {
         padding-bottom: 10px;
+    }
+    .newModalStats {
+        height: 300px;
+    }
+    .newModalTitleCont {
+        height: 80px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
     }
 }

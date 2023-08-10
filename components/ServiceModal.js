@@ -282,7 +282,7 @@ export default function ServiceModal(props) {
             </div>
            </div>
           </div>
-          <div className='newModalWorkCont'>
+          <div className='newModalWorkCont' id='mobileWork'>
             <div className='newModalWorkTitleCont'>
               <h4>Mobile App Work</h4>
             </div>
@@ -378,7 +378,7 @@ export default function ServiceModal(props) {
             </div>
            </div>
           </div>
-          <div className='newModalWorkCont'>
+          <div className='newModalWorkCont' id='fsWork'>
             <div className='newModalWorkTitleCont'>
               <h4>full-stack dev Work</h4>
             </div>
