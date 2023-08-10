@@ -431,6 +431,35 @@
     .contactInner {
         flex-flow: column;
     }
+    .contactInner {
+        height: 100%;
+    }
+    .contactInnerLeft {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+    .locationInner {
+        width: 230px;
+        justify-content: flex-start;
+    }
+    .location-cont {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-flow: column;
+    }
+    .innerLeftBtm {
+        bottom: 0;
+        top: 100px;
+        left: -30%;
+        opacity: 20%;
+    }
+    .contactInnerRight {
+        max-width: 60%;
+        width: 60%;
+        margin-top: 80px;
+    }
 }
 
 @media screen and (max-width: 767px) {
@@ -529,6 +558,9 @@
     }
     #uiuxTitle {
         line-height: 70px;
+    }
+    .contactInner {
+        padding: 2% 5%;
     }
 }
 

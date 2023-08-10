@@ -87,7 +87,7 @@ const handleSubmit = async (e) => {
                 <div>
                  <h3>Contact us</h3>
                 </div>
-                <div>
+                <div className="location-cont">
                  <h5>Locations</h5>
                  <div className="locationInner">
                     <svg width="100pt" height="100pt" version="1.1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
