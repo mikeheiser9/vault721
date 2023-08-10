@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/dist/DrawSVGPlugin";
 
@@ -28,7 +28,27 @@ const msgMsg = useRef(null);
 
 const emailRegex = /(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
 const phoneRegex = /^(?:\+?\d{1,3}?[-.\s]?)?\(?(?:\d{1,3}?)?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,4}$/;
-const textRegex = /^[a-z ,.'-]+$/;
+const textRegex = /^.+$/;
+
+const scrollTextLabsContact = useRef(null);
+
+useLayoutEffect(() => {
+    let scrollTextAniLabsContact = scrollTextLabsContact.current.cloneNode(true);
+    scrollTextLabsContact.current.parentNode.append(scrollTextAniLabsContact);
+
+    let d = scrollTextLabsContact.current.clientWidth;
+    scrollTextLabsContact.current.style.width = d;
+    let r = 150;
+    let adjustJank = 5;
+    let t = d / r;
+
+    gsap.to(scrollTextLabsContact.current.parentNode, t, {
+      x: '-' + (d + adjustJank),
+      ease: Linear.easeNone,
+      repeat: -1,
+    });
+}, [scrollTextLabsContact]);
+
 
 const [formData, setFormData] = useState({
     fullName: "",
@@ -81,6 +101,48 @@ const handleSubmit = async (e) => {
 
   return (
     <div className="contactContainer">
+
+    <div className="vTwoScrollText" id="contactScroll">
+        <div className="vTwoScrollTextCont" ref={scrollTextLabsContact}>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+          </div>
+          <div className="vTwoPrimaryTextCont">
+            <h3 className="whiteVault primaryText">Vault721</h3>
+          </div>
+          <div className="scrollImg">
+            <img className="whiteVaultLogo" src="../../images/scroll-imgs/vault721-logo-white.png" alt="vault721-logo-white" />
+          </div>
+        </div>
+      </div>
+
         <div className="contactInner">
             <div className="contactInnerLeft">
             <div className="innerLeftTop">
@@ -96,7 +158,7 @@ const handleSubmit = async (e) => {
                     <h6>Miami Beach, Florida</h6>
                  </div>
                  <div className="locationInner">
-                    <svg viewBox="0 0 100 100">
+                    <svg width="100pt" height="100pt" version="1.1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <path d="m50 23.551c-8 0-14.484 5.7227-14.484 15.113 0 3.3828 2.0312 8.5312 3.2266 11.336l11.258 26.449 11.258-26.449c1.1953-2.8047 3.2266-7.9531 3.2266-11.336 0-9.3906-6.4844-15.113-14.484-15.113zm0 8.1875c3.4766 0 6.2969 2.8203 6.2969 6.2969 0 3.4766-2.8203 6.2969-6.2969 6.2969s-6.2969-2.8203-6.2969-6.2969c0-3.4766 2.8203-6.2969 6.2969-6.2969z"/>
                     </svg>
                     <h6>Tel Aviv, Israel</h6>

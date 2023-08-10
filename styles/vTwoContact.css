@@ -169,6 +169,10 @@
     cursor: not-allowed;
 }
 
+#contactScroll {
+    margin-bottom: 100px;
+}
+
 
 /* Media queries for new deployment */
 
@@ -567,6 +571,7 @@
 @media screen and (max-width: 450px) {
     .bubOne svg, .bubTwo svg, .bubThree svg, .bubFour svg {
         max-width: 280px;
+        width: 280px;
     }
     .prodInner {
         height: 1350px;
@@ -579,5 +584,40 @@
     }
     .vTwoHeroScrollCont {
         bottom: 0;
+    }
+    .vTwoHeroRight svg {
+        left: 15px;
+    }
+    .contactInnerLeft h3 {
+        font-size: 28px;
+    }
+    .contactInnerLeft h5 {
+        font-size: 24px;
+    }
+    .vaOneCont, .vaTwoCont {
+        width: 90%;
+    }
+    .vaTwoCont {
+        top: 75%;
+    }
+    .innerLeftBtm {
+        width: 500px;
+        height: 500px;
+        top: 425px;
+        left: -40%;
+    }
+    .contactInner {
+        padding-bottom: 50px;
+    }
+    .contactInnerRight {
+        max-width: 80%;
+        width: 80%;
+    }
+    #contactScroll {
+        margin-bottom: 50px;
+        margin-top: 50px;
+    } 
+    .vOne-partners {
+        padding-bottom: 10px;
     }
 }
