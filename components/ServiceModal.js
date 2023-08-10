@@ -449,13 +449,13 @@ export default function ServiceModal(props) {
         return (
           <div className='newModal'>
           <div className='newModalTitleCont'>
-            <h1>UI/UX Design</h1>
+            <h1 id='uiuxTitle'>UI/UX Design</h1>
           </div>
-          <div className='newModalBody'>
-           <div className='newModalLeft'>
+          <div className='newModalBody' id='uiModalBody'>
+           <div className='newModalLeft' id='uiNml'>
             <div className='newModalLeftText'>
               <h2>agile developemnt teams that meet your needs</h2>
-              <p className='fs-dev-text'>At Vault721, our approach to UI/UX design hinges on the fusion of collaboration, aesthetics, and results-driven solutions. Our philosophy revolves around an intimate co-design process, ensuring our clients are integral contributors in shaping their vision, while we prioritize the end user's experience and the overarching objectives of the product. We aim to elevate each project beyond mere visuals. We pride ourselves on being a turnkey solution provider, transforming your ideas from mere concepts to tangible, impactful products.</p>
+              <p className='fs-dev-text' id='uiText'>At Vault721, our approach to UI/UX design hinges on the fusion of collaboration, aesthetics, and results-driven solutions. Our philosophy revolves around an intimate co-design process, ensuring our clients are integral contributors in shaping their vision, while we prioritize the end user's experience and the overarching objectives of the product. We aim to elevate each project beyond mere visuals. We pride ourselves on being a turnkey solution provider, transforming your ideas from mere concepts to tangible, impactful products.</p>
             </div>
             <div className='newModalStats'>
              <div className='newModalStatsRow'>
@@ -468,7 +468,7 @@ export default function ServiceModal(props) {
              </div>
             </div>
            </div>
-           <div className='newModalRight'>
+           <div className='newModalRight' id='newModalRightUi'>
             <div className='newModalRightImg' id='uiBg'>
               <div className='newModalRightContent'>
                 <div className='newModalRightImgInner'>

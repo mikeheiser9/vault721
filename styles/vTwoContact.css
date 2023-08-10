@@ -13,40 +13,81 @@
 .contactInner {
     position: relative;
     width: 100%;
-    height: 100%;
+    height: 600px;
     padding: 60px 100px;
     display: flex;
     flex-flow: row nowrap;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
 .contactInnerLeft {
     position: relative;
     display: flex;
-    flex: 1 1;
     height: 100%;
-    width: 70%;
+    max-width: 60%;
+    width: 60%;
     flex-flow: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.innerLeftTop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.innerLeftBtm {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    left: -50%;
+    bottom: -60%;
+    opacity: 40%;
 }
 
 .contactInnerLeft h3 {
-    font-size: 40px;
+    font-size: 48px;
+    margin-bottom: 50px;
+}
+
+.contactInnerLeft h5 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: rgba(255,255,255,0.6);
+
+}
+
+.locationInner {
+    position: relative;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.locationInner svg {
+    max-width: 50px;
+    height: auto;
+    fill: rgba(255,255,255,0.6);
+}
+
+.locationInner h6 {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
 }
 
 .contactInnerRight {
     position: relative;
     display: flex;
-    flex: 1 1;
     height: 100%;
-    width: 30%;
+    max-width: 40%;
+    width: 40%;
     justify-content: center;
     align-items: center;
     flex-flow: column;
-    padding-left: 50px;
-    padding-right: 50px;
 }
 
 .contactInnerRight form {
@@ -80,6 +121,8 @@
     margin-top: 5px;
     margin-left: 5px;
     color:#C06E52;
+    min-height: 25px;
+    height: 25px;
 }
 
 .formButtonCont {
@@ -95,7 +138,6 @@
     width: 50%;
     padding-top: 10px;
     padding-bottom: 10px;
-    background: #4a4a4a;
     border: none;
     text-transform: uppercase;
     font-weight: 600;
@@ -109,6 +151,401 @@
     color:#C06E52;
 }
 
-.contactInnerRight form button:hover {
+.contactBtnActive {
+    background: #C06E52;
+    color: #fff;
+}
+
+.contactBtnInactive {
+    background: rgba(192, 110, 82, 0.5);
+    color: rgba(255,255,255,0.5);
+}
+
+.contactBtnActive:hover {
     cursor: pointer;
+}
+
+.contactBtnInactive:hover {
+    cursor: not-allowed;
+}
+
+
+/* Media queries for new deployment */
+
+@media screen and (min-width: 1440px) {
+    .vTwoLabs {
+        margin-top: 500px;
+    }
+    .vTwoHeroVaultAnimation h1 {
+        font-size: 110px;
+    }
+    .prodInner {
+        max-width: 1440px;
+    }
+    .bubbleCont {
+        min-width: 100%;
+    }
+    .vTwoHeroScrollCont {
+        min-width: 100%;
+    }
+    .vTwoHeroSubhead {
+        margin-left: 0;
+        margin-top: 255px;
+    }
+}
+
+@media screen and (max-width: 1330px) {
+    .vTwoHeroScrollCont {
+        width: 100%
+    }
+    .vTwoHeroLeft {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-flow: column;
+    }
+    .vTwoHeroVaultAnimation {
+        width: 100%;
+    }
+    .vTwoHeroVaultAnimation h1 {
+        font-size: 90px;
+        width: 100%;
+        text-align: center;
+    }
+    .vTwoHeroSubhead {
+        margin-top: 200px;
+        margin-left: 0;
+        width: 80%;
+    }
+    .vTwoHeroRight {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-flow: column;
+    }
+    .vTwoHeroRightText {
+        position: relative;
+        left: 0;
+        max-width: 80%;
+        top: 0;
+        margin-top: 250px;
+    }
+    .vTwoHeroRightText p {
+        font-size: 22px;
+    }
+    .vTwoHeroRight svg {
+        position: absolute;
+    }
+    .newModalLeft h2 {
+        font-size: 24px;
+    }
+    .newModalLeft p {
+        font-size: 18px;
+    }
+    .newModalStatsRow h3 {
+        font-size: 28px;
+    }
+    .newModalRightImg h4 {
+        font-size: 34px;
+    }
+    .newModalRightImg h5 {
+        font-size: 24px;
+    }
+    .newModalTitleCont h1 {
+        font-size: 48px;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .vTwoHeroLeft {
+        align-items: flex-end;
+    }
+    .vTwoHeroVaultAnimation {
+        width: 80%;
+    }
+    .vTwoHeroVaultAnimation h1 {
+        font-size: 60px;
+    }
+    .vTwoHeroSubhead {
+        margin-top: 180px;
+    }
+    .vTwoHeroSubhead h2 {
+        font-size: 22px;
+    }
+    .vTwoHeroRightText {
+        max-width: 70%;
+    }
+    .vTwoHeroRightText p {
+        font-size: 18px;
+    } 
+    .vTwoHeroRight {
+        align-items: flex-start;
+    }
+    .bubbleCont {
+        min-width: 100%;
+    }
+    .prodInner {
+        height: 1650px;
+        max-width: 100%;
+    }
+    .bubOne svg, .bubFour svg, .bubFive svg {
+        max-width: 340px;
+    }
+    .bubbleRowLeft {
+        justify-content: center;
+        align-items: center;
+    }
+    .bubbleRowRight {
+        align-items: center;
+        justify-content: center;
+    }
+    .bubOne {
+        left: -10%;
+    }
+    .bubTwo{
+        margin-top: 250px;
+        right: -10%;
+    }
+    .bubThree {
+        left: -10%;
+        margin-top: 75px;
+    }
+    .bubFour {
+        margin-top: 250px;
+        right: -10%
+    }
+}
+
+@media screen and (max-width: 1090px) {
+    .newModalBody {
+        flex-flow: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: 80px;
+    }
+    .newModalLeft {
+        width: 100%;
+        min-width: 100%;
+        margin-top: 420px;
+    }  
+    .newModalTitleCont h1 {
+        font-size: 24px;
+    }
+    .newModal {
+        height: 100%;
+    }
+    .newModalStatsRow h3 {
+        font-size: 18px;
+    }
+    .newModalRight {
+        padding: 0;
+        margin-top: 30px;
+    }
+    .newModalLeft {
+        padding: 0;
+    }
+    .newModalRightImg {
+        min-height: 350px;
+        height: 350px;
+    }
+    .newModalScrollSvg {
+        display: none;
+    }
+    .newModalTitleCont {
+        top: -95px;
+    }
+    .newModalLeft h2 {
+        margin-top: 70px;
+    }
+    .newModalWorkCont {
+        margin-top: 325px;
+    }
+    .newModalWorkTitleCont h4 {
+        font-size: 40px;
+    }
+    .newModalWorkContRow {
+        flex-flow: column;
+    }
+    .newModalWorkLeft, .newModalWorkRight {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+    .newModalWorkRightInner {
+        padding: 0;
+        margin-top: 20px;
+    }
+    .newModalWorkRightInnerBtm {
+        flex-flow: column;
+    }
+    .nmwrib-item {
+        margin-top: 20px;
+    }
+    .newModalWorkLeft {
+        height: 300px;
+        max-height: 300px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .vTwoHero {
+        flex-flow: column;
+    }
+    .vTwoHeroLeft, .vTwoHeroRight {
+        width: 100%;
+        align-items: center;
+    }
+    .vTwoHeroVaultAnimation {
+        width: 100%;
+    }
+    .vTwoHeroVaultAnimation h1 {
+        top: 0;
+    }
+    .vTwoHeroSubhead {
+        width: 500px;
+        margin-top: 150px;
+        display: flex;
+        justify-content: center;
+    }
+    .vTwoHeroSubhead h2 {
+        font-size: 24px;
+    }
+    .vTwoHeroRight svg {
+        position: absolute;
+        width: 800px;
+        left: 350px;
+        top: -195px;
+    }
+    .vTwoLabs {
+        margin-top: 550px;
+    }
+    .vTwoHeroRightText {
+        max-width: 55%;
+        margin-top: 195px;
+    }
+    .innerLeftBtm {
+        width: 600px;
+        height: 600px;
+        bottom: -45%;
+    }
+    .contactInner {
+        flex-flow: column;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .vTwoHeroRightText {
+        max-width: 500px;
+    }
+    .vTwoHeroRight svg {
+        width: 600px;
+    }
+    .primaryText, .secondaryText {
+        font-size: 70px;
+    }
+    .whiteVaultLogo, .blackVaultLogo, .purpVaultLogo, .orangeVaultLogo {
+        width: 100px;
+    }
+    .vTwoPrimaryTextCont, .vTwoSecondaryTextCont, .vTwoSecondaryTextContLabs {
+        margin-left: 0;
+    }
+    .vTwoPrimaryTextCont {
+        width: 440px
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .vTwoHeroVaultAnimation h1 {
+        font-size: 55px;
+    }
+    .vTwoHeroSubhead, .vTwoHeroRightText {
+        width: 340px;
+    }
+    .vTwoHeroSubhead h2 {
+        font-size: 22px;
+    }
+    .newModalTitleCont h1 {
+        line-height: 38px;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    .newModalTitleCont {
+        padding-top: 10px;
+    }
+    .newModalLeft h2 {
+        font-size: 20px;
+    }
+    .vTwoHeroRight svg {
+        left: 150px;
+        top: -160px;
+    }
+    .newModalRightImg h4 {
+        font-size: 28px;
+    } 
+    .newModalStatsRow h3 {
+        line-height: 32px;
+        font-size: 16px;
+    }
+    .newModalStatsRow p {
+        font-size: 14px;
+        line-height: 28px;
+    }
+    .newModalWorkLeftWrapInner h4 {
+        font-size: 34px;
+    }
+    .newModalBody {
+        height: 850px;
+    }
+    .newModalLeft {
+        margin-top: 570px;
+    }
+    .newModalWorkCont {
+        margin-top: 285px;
+    }
+    .nmwrib-item {
+        width: 100%;
+        background-position: -45px 30px;
+    }
+    .prodInner {
+        margin-top: 80px;
+    }
+    .bubTwo {
+        margin-top: 165px;
+    }
+    .bubFour {
+        margin-top: 180px;
+    }
+    .newModalWorkTitleCont h4 {
+        font-size: 30px;
+    }
+    #newModalRightUi {
+        min-height: 45%;
+    }
+    #uiNml {
+        margin-top: 100px;
+    }
+    #uiText {
+        font-size: 16px !important;
+    }
+    #uiuxTitle {
+        line-height: 70px;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .bubOne svg, .bubTwo svg, .bubThree svg, .bubFour svg {
+        max-width: 280px;
+    }
+    .prodInner {
+        height: 1350px;
+    }
+    .fs-dev-text {
+        font-size: 16px !important;
+    }
+    .vTwoHeroLeft {
+        margin-top: 85px;
+    }
+    .vTwoHeroScrollCont {
+        bottom: 0;
+    }
 }

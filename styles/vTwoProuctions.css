@@ -264,7 +264,7 @@
     margin-top: 100px;
 }
 
-@media screen and (max-width: 1000px) {
+/* @media screen and (max-width: 1000px) {
     .vTwoLabs {
         margin-top: 200px;
     }
@@ -317,14 +317,6 @@
     }
     .vTwoHeroRightText p {
         max-width: 65%;
-    }
-    .vTwoHeroRight svg {
-        top: -155%;
-        position: absolute;
-        max-width: 450px;
-    }
-    .vTwoLabs {
-        margin-top: 400px;
     }
 }
 
@@ -419,4 +411,4 @@
     .prodInnerTwo {
         height: 850px !important;
     }
-}
+} */

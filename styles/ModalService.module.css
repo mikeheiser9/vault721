@@ -15,7 +15,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     width: 100%;
-    max-width: 1450px;
+    max-width: 1350px;
     background-color: #393939;
     z-index: 51;
     border-radius: 25px;
@@ -109,4 +109,23 @@
     width: 100vw !important;
     height: 100vh !important;
     border-radius: 0px !important;
+}
+
+@media screen and (max-width: 1090px) {
+  .modalBodyContainer {
+      max-width: 500px;
+      width: 500px;
+      padding: 20px;
+  }
+  .modalBodyContainerInner {
+    padding: 0px;
+    height: 100%;
+  }
+}
+
+@media screen and (max-width: 550px) {
+  .modalBodyContainer {
+    max-width: 340px;
+    width: 340px;
+  }
 }
