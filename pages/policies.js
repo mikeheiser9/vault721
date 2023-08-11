@@ -10,8 +10,7 @@ export default function Policies() {
       <div className="policies-home">
         <Link href={"/"}>
           <a>
-            <h1>VAULT</h1>
-            <h1 style={{ fontWeight: 100 }}>721</h1>
+            <h1>VAULT721</h1>
           </a>
         </Link>
       </div>
