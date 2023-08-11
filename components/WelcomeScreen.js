@@ -1,32 +1,75 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { DrawSVGPlugin } from "gsap/dist/DrawSVGPlugin";
+import { ScrambleTextPlugin } from 'gsap/dist/ScrambleTextPlugin';
 
 const WelcomeScreen = ({ onAnimationComplete }) => {
 
-gsap.registerPlugin(DrawSVGPlugin);
+gsap.registerPlugin(DrawSVGPlugin, ScrambleTextPlugin);
 
   const welcomeRef = useRef(null);
   const welcomeLogoRef = useRef(null);
   const welcomePathOne = useRef(null);
   const welcomePathTwo = useRef(null);
+  const welcomePathThree = useRef(null);
+  const welcomePathFour = useRef(null);
+  const welcomePathFive = useRef(null);
 
+  const welcomeHead = useRef(null);
+  const welcomeHeadTwo = useRef(null);
+
+  const loadingBarRef = useRef(null);
+  const loadingTextRef = useRef(null);
 
   useEffect(() => {
-    const tl = gsap.timeline({ onComplete: onAnimationComplete });
-        tl.fromTo(welcomePathOne.current, { drawSVG: "0%" }, { duration: 2, drawSvg: "100%" }, 'start')
-        .fromTo(welcomePathTwo.current, { drawSVG: "0%" }, { duration: 2, drawSvg: "100%" }, 'start')
-        .to(welcomeRef.current, { duration: 2, y: '-100%' }, "+=2");
+    const tl = gsap.timeline({ onComplete: onAnimationComplete, onUpdate: updateProgressBar });
+        tl.fromTo(welcomePathOne.current, { drawSVG: "0%" }, { duration: 3, drawSVG: "100%" }, 'start')
+        .fromTo(welcomePathTwo.current, { drawSVG: "0%" }, { duration: 2, drawSVG: "100%" }, 'start')
+		.fromTo(welcomePathThree.current, { drawSVG: "0%" }, { duration: 3, drawSVG: "100%" }, 'start')
+		.fromTo(welcomePathFour.current, { drawSVG: "0%" }, { duration: 2, drawSVG: "100%" }, 'start')
+		.fromTo(welcomePathFive.current, { drawSVG: "0%" }, { duration: 3, drawSVG: "100%" }, 'start')
+		gsap.to(welcomeHead.current, {
+			duration: 2,
+			scrambleText: {
+			  text: 'VAULT',
+			  chars: 'lowerCase',
+			  revealDelay: 0.5,
+			  tweenLength: false,
+			  chars: '0x7a356aDEc',
+			},
+		  });
+		  gsap.to(welcomeHeadTwo.current, {
+			duration: 3,
+			scrambleText: {
+			  text: '721',
+			  chars: 'lowerCase',
+			  revealDelay: 0.5,
+			  tweenLength: false,
+			  chars: '0123456789',
+			},
+		  })
+        gsap.to(welcomeRef.current, { duration: 1, y: '-100%' }, "+=2");
 
+		function updateProgressBar() {
+			const progressPercentage = Math.round(tl.progress() * 100);
+			
+			gsap.to(loadingBarRef.current, {
+				width: `${progressPercentage}%`,  // Set width based on timeline progress
+				ease: "none"
+			});
+	
+			loadingTextRef.current.textContent = `${progressPercentage}%`;  // Update the text content
+		}
   }, [onAnimationComplete]);
-
+ 
   return (
     <div ref={welcomeRef} className='welcome-ani-cont'>
-      <svg id="Layer_1" x="0px" y="0px" viewBox="0 0 1910 1918" ref={welcomeLogoRef}>
-        <g id="Page-1"> 
-	    <g id="Vector" transform="translate(0.000217, 0.000000)">
-		<g id="Path">
-			<path className="st1" d="M152.8,438.2c-23.4,36.1-44.3,73.8-62.6,112.7c-18.6,39.6-34.5,80.5-47.5,122.3
+		<div className='welcome-ani-inner'>
+			<svg id="Layer_1" x="0px" y="0px" viewBox="0 0 1910 1918" ref={welcomeLogoRef}>
+				<g id="Page-1"> 
+				<g id="Vector" transform="translate(0.000217, 0.000000)">
+				<g id="Path">
+			<path className="st1Welcome" d="M152.8,438.2c-23.4,36.1-44.3,73.8-62.6,112.7c-18.6,39.6-34.5,80.5-47.5,122.3
 				C28.7,718,18.2,763.9,11.2,810.3C3.9,856.9,0.2,904,0,951.1v7.9c0,56.8,4.9,113.5,14.8,169.4C34.5,1240,74,1347.2,131.4,1444.8
 				c28.6,49,61.6,95.2,98.5,138.2l13.4,15.7L8.1,1812.2l50.8,51l464.1-421.5l4.5,3.9l15,12.4c28.8,24,59.6,45.4,92,64
 				c32.5,18.6,66.4,34.3,101.6,47.1h-0.8c35,12.7,71,22.2,107.7,28.5c36.7,6.4,73.9,9.6,111.2,9.6c0.2,0,0.3,0,0.5,0
@@ -41,7 +84,7 @@ gsap.registerPlugin(DrawSVGPlugin);
 				c-22.5-161.1,0.7-325.3,66.9-473.8c15.4-34.6,33-68.1,52.8-100.3L152.8,438.2L152.8,438.2z" ref={welcomePathOne} />
 		</g>
 		<g id="Path_00000052797106286749177600000006925501567649151395_">
-			<path className="st2" d="M954.7,867.8c-11.7,0-23.3,2.2-34.3,6.7c-10.9,4.9-20.9,11.8-29.2,20.4c-8.6,8.3-15.5,18.2-20.3,29.1
+			<path className="st2Welcome" d="M954.7,867.8c-11.7,0-23.3,2.2-34.3,6.7c-10.9,4.9-20.9,11.8-29.2,20.4c-8.6,8.3-15.5,18.2-20.3,29.1
 				c-4.6,10.9-6.9,22.6-6.9,34.4c0,11.8,2.3,23.5,6.9,34.4c4.5,10.9,11.1,20.9,19.4,29.2c8.3,8.4,18.2,15,29.1,19.5
 				c4.5,1.9,9.1,3.4,13.8,4.5l6.7,1.2c4.1,0.7,8.3,1,12.5,1c0.4,0,0.9,0,1.3,0c0.1,0,0.3,0,0.4,0c11.6,0,23.1-2.3,33.9-6.7
 				c10.9-4.5,20.8-11.1,29.1-19.4c8.5-8.4,15.4-18.4,20.3-29.4c4.4-10.9,6.7-22.6,6.7-34.4c0-4.6-0.4-9.1-1-13.7v-1.2l0.8,0.8
@@ -49,7 +92,7 @@ gsap.registerPlugin(DrawSVGPlugin);
 				z" ref={welcomePathTwo}  />
 		</g>
 		<g id="Path_00000173882038196442673630000005983299081971469997_">
-			<path className="st1" d="M1805.8,59.5l-421.9,413.3l-15.4-12.8c-28.8-24-59.5-45.5-92-64.2c-32.5-18.5-66.4-34.3-101.6-47.1
+			<path className="st1Welcome" d="M1805.8,59.5l-421.9,413.3l-15.4-12.8c-28.8-24-59.5-45.5-92-64.2c-32.5-18.5-66.4-34.3-101.6-47.1
 				c-70.1-25.2-143.9-38.1-218.4-38.1c-0.3,0-0.7,0-1,0c-0.2,0-0.4,0-0.6,0c-26.3,0-52.7,1.6-78.8,4.9c-26.1,3.1-52.1,7.8-77.6,14.3
 				c-21.3,5.3-42.3,11.7-63,19.2c-19.4,7-38.5,15.1-57.1,24l66.8,67.7c15-6.1,30.1-11.6,46.1-16.5c16-4.9,32.5-9.2,49.2-12.6
 				c18.9-4.1,38-7.1,57.3-9c17.4-1.6,34.7-2.4,52.1-2.4c95,0,188.9,23.7,272.9,69.4c27,15,52.9,32.1,77.2,51.2l20.3,15.7
@@ -61,29 +104,41 @@ gsap.registerPlugin(DrawSVGPlugin);
 				c25.1,43.7,46.5,89.6,63.8,137c34.4,95,51.9,195.3,51.8,296.3c0,41.5-2.9,82.9-8.7,123.9c-5.9,40.8-14.7,81.2-26.2,120.8
 				c-21.7,73.4-52.8,143.6-92.6,208.9l65.4,66.2c23.2-36.1,44-73.6,62.2-112.5c38.7-82.5,65.4-170.1,79.2-260.2
 				c7.2-46.7,11-93.8,11.2-141v-6.5c0-56.8-4.9-113.5-14.8-169.4c-29.7-168.1-104-325.1-215.1-454.5l-13.4-15.7l200.1-198.3
-				l-40.6-40.8L1805.8,59.5L1805.8,59.5z" />
+				l-40.6-40.8L1805.8,59.5L1805.8,59.5z" ref={welcomePathThree} />
 		</g>
 		<g id="Path_00000045580955842213650910000006195763837480858778_">
-			<path className="st2" d="M1539.1,681.1l-69.1,68.3c6.1,14.9,11.6,30.2,16.2,45.9c30.2,94.1,34.4,194.7,12,291
+			<path className="st2Welcome" d="M1539.1,681.1l-69.1,68.3c6.1,14.9,11.6,30.2,16.2,45.9c30.2,94.1,34.4,194.7,12,291
 				c-18.6,80-54.5,154.9-105.2,219.3c-23.6,29.8-50.2,57.1-79.2,81.5l218.2,220.7l-18.5,15.7c-155.3,131.6-352,203.8-555.3,203.8
 				c-0.6,0-1.2,0-1.9,0c-41.5,0-83-3-124.1-9c-79.6-11.6-157.2-34.2-230.5-67.3c-35-15.7-69-33.7-101.6-54l-66.2,65.6
 				c113.8,74.8,242.4,124.1,377,144.5c47.9,7.2,96.3,10.8,144.6,10.8c56.7,0,113.4-5,169.5-14.9c111.6-20,218.7-59.9,316.3-117.8
 				c48.9-29,95.1-62.3,138.1-99.4l15.6-13.4l206.2,211.1l35.1-40.8l30.5-30.6l-426.2-424.7l12.8-15.5
 				c47.6-57.7,84.8-123.2,110.1-193.6c12.3-34.1,21.6-69.2,27.8-105c6.4-35.9,9.7-72.3,10-108.8v-5.5c0-26.6-1.6-53.2-4.7-79.7
-				c-3.2-26.2-8-52.2-14.4-77.9c-5.3-21.5-11.7-42.6-19.3-63.4C1555.9,718.7,1548,699.7,1539.1,681.1L1539.1,681.1z" />
+				c-3.2-26.2-8-52.2-14.4-77.9c-5.3-21.5-11.7-42.6-19.3-63.4C1555.9,718.7,1548,699.7,1539.1,681.1L1539.1,681.1z" ref={welcomePathFour}  />
 		</g>
 		<g id="Path_00000120517938552565122590000014820249683209731769_">
-			<path className="st2" d="M955.4,0C842,0,729.1,20,622,59.5c-53,19.8-104.2,44.3-153,73.2c-48.9,29-95.1,62.3-138.1,99.5l-15.6,13.7
+			<path className="st2Welcome" d="M955.4,0C842,0,729.1,20,622,59.5c-53,19.8-104.2,44.3-153,73.2c-48.9,29-95.1,62.3-138.1,99.5l-15.6,13.7
 				L119.8,49.3L89.4,79.9l-30.5,30.6l409.7,420.2l-12.8,15.5c-70.7,85.7-118.2,188.1-137.9,297.6c-6.2,35.5-9.5,71.4-10,107.4v7.9
 				c0,26.6,1.6,53.2,4.7,79.7c3.2,26.2,8,52.2,14.4,77.9c5.3,21.4,11.6,42.5,19.1,63.2c7.1,19.6,15,38.7,24,57.5l69.1-68.3
 				c-6.1-14.9-11.4-29.8-16.2-45.8s-9.3-33.6-12.6-49.3c-3.2-15.7-6.3-32.8-7.9-47.5c-1.6-14.7-3.5-29.8-3.5-44.8h-2.4v-22.4
 				c-0.2-85.6,19.2-170.2,56.9-247c34.4-69.6,82.8-131.2,142.2-181L378.8,310.8l18.5-15.5c38.6-32.7,80-61.9,123.7-87.4
 				c101.7-59.3,214.3-97.2,331.1-111.2c34.1-4.1,68.3-6.1,102.4-6.1c82.9,0,165.6,12,245.5,35.8c73.9,21.9,144.6,53.7,210,94.6
-				l66.2-65.4c-113.8-74.9-242.4-124.3-377-144.7C1051.5,3.6,1003.4,0,955.4,0L955.4,0z" />
-		</g>
-	</g>
-    </g>
-</svg>
+				l66.2-65.4c-113.8-74.9-242.4-124.3-377-144.7C1051.5,3.6,1003.4,0,955.4,0L955.4,0z" ref={welcomePathFive} />
+					</g>
+				</g>
+				</g>
+			</svg>
+			<div className='animate-name'>
+				<h1 ref={welcomeHead}></h1>
+				<h1 ref={welcomeHeadTwo} style={{ fontWeight: 100 }}></h1>
+				{/* <h1 id="welcomeBlack">vault721</h1>
+				<h1 id="welcomePurp">vault721</h1>
+				<h1 id="welcomeOrange">vault721</h1> */}
+			</div>
+		</div>
+		<div className='loadingBarContainer'>
+		 	<div className='loadingBar' ref={loadingBarRef}></div>
+			 <span className="loading-text" ref={loadingTextRef}>0%</span>
+		</div>
     </div>
   );
 }

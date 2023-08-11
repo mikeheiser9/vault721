@@ -6,7 +6,7 @@ import VtwoLabs from '../components/VtwoLabs';
 import VOneFooter from '../components/VoneFooter';
 import ServiceModal from '../components/ServiceModal';
 import Featured from '../components/Featured';
-// import WelcomeScreen from  '../../components/WelcomeScreen';
+import WelcomeScreen from  '../components/WelcomeScreen';
 import VtwoContact from '../components/VtwoContact';
 
 
@@ -14,44 +14,49 @@ export default function NewHome(props) {
   const [openServiceModal, setOpenServiceModal] = useState(false);
   const [service, setService] = useState(null);
   const [production, setProduction] = useState(null);
-  // const [showWelcome, setShowWelcome] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(true); 
 
 
-  // const handleAnimationComplete = () => {
-  //   setShowWelcome(false);  // Hide welcome screen when animation is done
-  // };
+  const handleAnimationComplete = () => {
+    setShowWelcome(false);  // Hide welcome screen when animation is done
+  };
 
-  // useEffect(() => {
-  //   // Disable scrolling if the welcome screen is showing
-  //   document.body.style.overflow = showWelcome ? 'hidden' : 'auto';
-  // }, [showWelcome]);
+  useEffect(() => {
+    // Disable scrolling if the welcome screen is showing
+    document.body.style.overflow = showWelcome ? 'hidden' : 'auto';
+  }, [showWelcome]);
 
   return (
     <div className={styles.container}>
       <Head>
-        <title>Vault721</title>
-        <meta charset="UTF-8" />
-        <meta name='viewport' content='initial-scale=1.0, width=device-width' />
-        <meta property='og:title' content='Vault721' />
-        <meta property='og:type' content='website' />
-        <meta property='og:image' content='../imgs/logos/vault721-new.png' />
-        <meta property='og:url' content='https://vault721.io' />
-        <meta name='twitter:card' content='summary_large_image' />
+        {/* <!-- Title Tag --> */}
+        <title>Vault721: Full-Stack Development Agency</title>
 
-        {/* <!--  Non-Essential, But Recommended --> */}
-        <meta
-          property='og:description'
-          content='Vault721 delivers a new type of accessibility to the NFT space. With unrivaled experiences and careful curation we be bring together industry elites.'
-        />
-        <meta property='og:site_name' content='Vault721' />
-        <meta name='twitter:image:alt' content='Vault721' />
+        {/* <!-- Meta Description --> */}
+        <meta name="description" content="Vault721 provides full-stack development solutions. We meticulously craft each product to bring your ideas to life. Our approach aligns emerging tech with strategy, setting the stage for your success" />
 
-        {/* <!--  Non-Essential, But Required for Analytics --> */}
-        <meta name='twitter:site' content='@vault721' />
+        {/* <!-- Open Graph (OG) Tags --> */}
+        <meta property="og:title" content="Vault721: Full-Stack Development Agency" />
+        <meta property="og:description" content="Vault721 provides full-stack development solutions. We meticulously craft each product to bring your ideas to life. Our approach aligns emerging tech with strategy, setting the stage for your success" />
+        <meta property="og:image" content="../imgs/logos/vault-preview.png" />
+        <meta property="og:url" content="https://vault721.io/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Vault721" />
+        <meta property="og:locale" content="en_US" />
+
+        {/* <!-- Twitter Cards --> */}
+        <meta name="twitter:card" content="../imgs/logos/vault-preview.png" />
+        <meta name="twitter:site" content="@vault721" />
+        <meta name="twitter:title" content="Vault721: Full-Stack Development Agency" />
+        <meta name="twitter:description" content="Vault721 provides full-stack development solutions. We meticulously craft each product to bring your ideas to life. Our approach aligns emerging tech with strategy, setting the stage for your success" />
+        <meta name="twitter:image" content="../imgs/logos/vault-preview.png" />
+
+        {/* <!-- Favicon --> */}
+        <link rel="icon" href="'../imgs/logos/vault721-new.png" type="image/vaultLogo" />
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
       </Head>
       
-      {/* {showWelcome && <WelcomeScreen onAnimationComplete={handleAnimationComplete} />} */}
+      {showWelcome && <WelcomeScreen onAnimationComplete={handleAnimationComplete} />}
 
       <div className={styles.vTwoCont}>
         <VtwoHero />
@@ -73,6 +78,7 @@ export default function NewHome(props) {
         production={production}
         setProduction={setProduction}
         />
+        <WelcomeScreen />
       </div>
     </div>
   );

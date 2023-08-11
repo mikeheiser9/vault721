@@ -35,7 +35,7 @@ export default function VoneWelcome() {
         text: 'VAULT',
         chars: 'lowerCase',
         revealDelay: 0.5,
-        tweenLength: false,
+        tweenLength: false, 
         chars: '0x7a356aDEc',
       },
     });

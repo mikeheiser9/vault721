@@ -144,13 +144,145 @@
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-
+    top: 0;
+    left: 0;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: column;
+            flex-flow: column;
 }
 
 .welcome-ani-cont svg {
     position: relative;
-    width: 350px;
+    width: 90px;
     height: -webkit-max-content;
     height: -moz-max-content;
     height: max-content;
+    margin-left: 30px;
+}
+
+.animate-name {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row nowrap;
+            flex-flow: row nowrap;
+    -webkit-box-pack: start;
+        -ms-flex-pack: start;
+            justify-content: flex-start;
+    margin-left: 20px;
+    min-width: 440px;
+}
+
+.animate-name h1 {
+    font-size: 70px;
+    color: #707070;
+}
+
+.st1Welcome, .st2Welcome {
+    stroke-width: 10px;
+}
+
+.st1Welcome {
+    stroke: #C06E52;
+    fill: transparent;
+}
+.st2Welcome {
+    stroke: #9D8DF1;
+    fill: transparent;
+}
+
+.welcome-ani-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row nowrap;
+            flex-flow: row nowrap;
+}
+
+.loadingBarContainer {
+    position: absolute;
+    margin-top: 190px;
+    width: 500px;
+    height: 3px;
+    border-radius: 5px;
+    background-color: transparent;
+    border: 1px solid #707070;
+}
+
+.loadingBar {
+    height: 100%;
+    width: 0;
+    border-radius: 5px;
+    background: rgb(112,112,112);
+    background: -webkit-gradient(linear, left top, right top, color-stop(33%, rgba(112,112,112,1)), color-stop(66%, rgba(192,110,82,1)), to(rgba(157,141,241,1)));
+    background: -o-linear-gradient(left, rgba(112,112,112,1) 33%, rgba(192,110,82,1) 66%, rgba(157,141,241,1) 100%);
+    background: linear-gradient(90deg, rgba(112,112,112,1) 33%, rgba(192,110,82,1) 66%, rgba(157,141,241,1) 100%);
+}
+
+.loading-text {
+    position: absolute;
+    margin-top: 10px;
+    right: 0;
+    color: #707070;
+}
+
+@media screen and (max-width: 600px) {
+    .welcome-ani-inner {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+            -ms-flex-flow: column;
+                flex-flow: column;
+    }
+    .welcome-ani-cont svg {
+        margin-left: 0;
+        width: 250px;
+    }
+    .animate-name {
+        margin-left: 0;
+    }
+    .animate-name {
+        min-width: 100%;
+        text-align: center;
+        margin-top: 20px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+            -ms-flex-pack: center;
+                justify-content: center;
+    }
+    .loadingBarContainer {
+        width: 320px;
+        margin-top: 400px;
+    }
+    .animate-name h1 {
+        font-size: 60px; 
+    }
+} 
+
+@media screen and (max-width: 400px) {
+    .welcome-ani-cont svg {
+        width: 220px;
+    }
+    .animate-name h1 {
+        font-size: 48px;
+    }
+    .loadingBarContainer {
+        width: 275px;
+    }
 }
