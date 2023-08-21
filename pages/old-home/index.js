@@ -33,6 +33,8 @@ export default function Home(props) {
         {/* <!--  Non-Essential, But Required for Analytics --> */}
         <meta name='twitter:site' content='@vault721' />
         <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
+
+        
       </Head>
       <div className='vOne-cont'>
         <VoneHeader {...props} />
