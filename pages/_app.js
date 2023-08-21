@@ -12,7 +12,7 @@ import '../styles/service-modal.css';
 import '../styles/vTwoContact.css';
 import Script from 'next/script';
 import Head from 'next/head';
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'; 
 import RouteGuard from '../src/utils/routeGuard';
 import { isConnectedMetamask } from '../src/utils/helper/isConnectedMetamask';
 
