@@ -15,58 +15,6 @@ export default function VtwoProductions(props) {
   const circleTwo = useRef(null);
   const circleTwoText = useRef(null);
 
-
-  // useEffect(() => {
-  //   gsap.fromTo(
-  //     ".blackVault", 2,
-  //     { x: 0 },
-  //     { x: 5, repeat: -1, yoyo: true }
-  //   );
-  //   gsap.fromTo(
-  //     ".purpVault", 2,
-  //     { x: 0 },
-  //     { x: 10, repeat: -1, yoyo: true }
-  //   );
-  //   gsap.fromTo(
-  //     ".orangeVault", 2,
-  //     { x: 0 },
-  //     { x: 15, repeat: -1, yoyo: true }
-  //   );
-
-
-  //   gsap.fromTo(
-  //     ".blackVaultLogo", 2,
-  //     { x: 0 },
-  //     { x: 3, repeat: -1, yoyo: true }
-  //   );
-  //   gsap.fromTo(
-  //     ".purpVaultLogo", 2,
-  //     { x: 0 },
-  //     { x: 6, repeat: -1, yoyo: true }
-  //   );
-  //   gsap.fromTo(
-  //     ".orangeVaultLogo", 2,
-  //     { x: 0 },
-  //     { x: 9, repeat: -1, yoyo: true }
-  //   );
-
-  //   gsap.fromTo(
-  //     ".blackSecondary", 2,
-  //     { x: 0 },
-  //     { x: 5, repeat: -1, yoyo: true }
-  //   );
-  //   gsap.fromTo(
-  //     ".purpSecondary", 2,
-  //     { x: 0 },
-  //     { x: 10, repeat: -1, yoyo: true }
-  //   );
-  //   gsap.fromTo(
-  //     ".orangeSecondary", 2,
-  //     { x: 0 },
-  //     { x: 15, repeat: -1, yoyo: true }
-  //   );
-  // }, []);
-
   useEffect(() => {
     gsap.timeline()
     .fromTo(

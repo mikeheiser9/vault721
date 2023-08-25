@@ -243,6 +243,44 @@
     margin-bottom: 100px;
 }
 
+.clickInfoCont {
+    position: absolute;
+    width: 300px;
+    height: 20px;
+    display: -moz-box;
+    display: flex;
+    -moz-box-pack: center;
+    justify-content: center;
+    -moz-box-align: center;
+    align-items: center;
+}
+
+.clickInfoContOne {
+    margin-top: 110px;
+    left: 73px;
+}
+
+.clickInfoContTwo {
+    margin-bottom: 80px;
+    right: 25px;
+}
+
+.clickInfoContThree {
+    margin-top: 180px;
+    left: 25px;
+}
+
+.clickInfoContFour {
+    margin-bottom: 150px;
+    right: 75px;
+}
+
+.clickInfo {
+    position: relative;
+    z-index: 100;
+    color: #b2b2b2;
+}
+
 
 /* Media queries for new deployment */
 
@@ -374,8 +412,8 @@
     } 
     .vTwoHeroRight {
         -webkit-box-align: start;
-            -ms-flex-align: start;
-                align-items: flex-start;
+        -ms-flex-align: start;
+        align-items: flex-start;
     }
     .bubbleCont {
         min-width: 100%;
@@ -389,19 +427,19 @@
     }
     .bubbleRowLeft {
         -webkit-box-pack: center;
-            -ms-flex-pack: center;
-                justify-content: center;
+        -ms-flex-pack: center;
+        justify-content: center;
         -webkit-box-align: center;
-            -ms-flex-align: center;
-                align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
     }
     .bubbleRowRight {
         -webkit-box-align: center;
-            -ms-flex-align: center;
-                align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
         -webkit-box-pack: center;
-            -ms-flex-pack: center;
-                justify-content: center;
+        -ms-flex-pack: center;
+        justify-content: center;
     }
     .bubOne {
         left: -10%;
@@ -417,6 +455,24 @@
     .bubFour {
         margin-top: 250px;
         right: -10%
+    }
+    .bubbleContInner {
+        max-width: 750px;
+    }
+    .clickInfoContOne {
+        left: 225px;
+    }
+    .clickInfoContTwo {
+        margin-bottom: 5px;
+        right: 225px;
+    }
+    .clickInfoContThree {
+        margin-top: 200px;
+        left: 227px;
+    }
+    .clickInfoContFour {
+        margin-bottom: 100px;
+        right: 228px;
     }
 }
 
@@ -505,12 +561,6 @@
     .newModalStats {
         height: 350px;
     }
-    /* #mobileWork {
-        margin-top: 150px;
-    }
-    #fsWork {
-        margin-top: 150px;
-    } */
 }
 
 @media screen and (max-width: 992px) {
@@ -630,6 +680,31 @@
     .vTwoPrimaryTextCont {
         width: 440px
     }
+    .bubbleContInner {
+        max-width: 550px;
+    }
+    .clickInfoContOne {
+        left: 125px;
+    }
+    .clickInfoContTwo {
+        margin-bottom: 0px;
+        margin-top: 30px;
+        right: 125px;
+    }
+    .clickInfoContThree {
+        margin-top: 170px;
+        left: 127px;
+    }
+    .clickInfoContFour {
+        margin-bottom: 50px;
+        right: 128px;
+    }
+}
+
+@media screen and (max-width: 680px) {
+    /* .clickInfoOne {
+        left: 32vw;
+    } */
 }
 
 @media screen and (max-width: 550px) {
@@ -692,6 +767,25 @@
     }
     .newModalWorkLeftWrapInner {
         padding: 20px;
+    }
+    .bubbleContInner {
+        max-width: 450px;
+    }
+    .clickInfoContOne {
+        left: 75px;
+    }
+    .clickInfoContTwo {
+        margin-bottom: 0px;
+        margin-top: 40px;
+        right: 75px;
+    }
+    .clickInfoContThree {
+        margin-top: 170px;
+        left: 77px;
+    }
+    .clickInfoContFour {
+        margin-bottom: 20px;
+        right: 75px;
     }
 }
 
@@ -761,5 +855,26 @@
         -webkit-box-align: center;
             -ms-flex-align: center;
                 align-items: center;
+    }
+    .bubbleContInner {
+        max-width: 360px;
+    }
+    .clickInfoCont {
+        width: 170px;
+    }
+    .clickInfoContOne {
+        margin-top: 75px;
+        left: 95px;
+    }
+    .clickInfoContTwo {
+        right: 95px;
+    }
+    .clickInfoContThree {
+        margin-top: 145px;
+        left: 100px;
+    }
+    .clickInfoContFour {
+        margin-bottom: 5px;
+        right: 95px;
     }
 }
