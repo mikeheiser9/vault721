@@ -108,7 +108,7 @@ const PastEventCarousel = ({ event, index }) => {
         </div>
       </div>
       <div className='slider_container'>
-        {(event.event_images || event.video_link) && (
+        {/* {(event.event_images || event.video_link) && (
           <Slider
             asNavFor={nav2}
             ref={(slider1) => setNav1(slider1)}
@@ -161,7 +161,7 @@ const PastEventCarousel = ({ event, index }) => {
                 </div>
               ))}
           </Slider>
-        )}
+        )} */}
       </div>
     </Fragment>
   );

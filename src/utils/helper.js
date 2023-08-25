@@ -51,7 +51,7 @@ export const bidTrackerFunc = (startTime, endTime, nftDataObj) => {
   const eventStartTime = startTime;
   const eventEndTime = endTime;
   const auctionStage = checkAuctionStage(eventStartTime, eventEndTime);
-  const highestBidder = false;
+  // const highestBidder = false;
   if (isObject(nftDataObj?.active_bids)) {
     highestBidder = findHighestBidder(nftDataObj?.active_bids);
   }
