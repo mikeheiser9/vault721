@@ -1,13 +1,13 @@
 import Head from 'next/head';
 import styles from '../../styles/Home.module.css';
-import VoneHeader from '../../components/VoneHeader';
-import VoneWelcome from '../../components/VoneWelcome';
-import VoneUpcoming from '../../components/VoneUpcoming';
-import VoneSponsors from '../../components/VoneSponsors';
-import VonePastEvents from '../../components/VonePastEvents';
-import VonePastSold from '../../components/VonePastSold';
-import VonePartners from '../../components/VonePartners';
-import VoneFooter from '../../components/VoneFooter';
+// import VoneHeader from '../../components/VoneHeader';
+// import VoneWelcome from '../../components/VoneWelcome';
+// import VoneUpcoming from '../../components/VoneUpcoming';
+// import VoneSponsors from '../../components/VoneSponsors';
+// import VonePastEvents from '../../components/VonePastEvents';
+// import VonePastSold from '../../components/VonePastSold';
+// import VonePartners from '../../components/VonePartners';
+// import VoneFooter from '../../components/VoneFooter';
 // import InfoSlider from '../components/InfoSlider';
 
 export default function Home(props) {
@@ -37,15 +37,15 @@ export default function Home(props) {
         
       </Head>
       <div className='vOne-cont'>
-        <VoneHeader {...props} />
+        {/* <VoneHeader {...props} />
         <VoneWelcome />
         <VoneUpcoming />
-        {/* <InfoSlider /> */}
+        <InfoSlider />
         <VoneSponsors />
         <VonePastEvents />
         <VonePastSold {...props} />
         <VonePartners />
-        <VoneFooter />
+        <VoneFooter /> */}
       </div>
     </div>
   );

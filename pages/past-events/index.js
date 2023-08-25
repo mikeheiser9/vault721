@@ -1,10 +1,10 @@
 import { useState, useLayoutEffect, Fragment } from 'react';
-import { Pagination } from 'antd';
-import VoneHeader from '../../components/VoneHeader';
-import VoneFooter from '../../components/VoneFooter';
+// import { Pagination } from 'antd';
+// import VoneHeader from '../../components/VoneHeader';
+// import VoneFooter from '../../components/VoneFooter';
 import { onValue, ref } from 'firebase/database';
 import { db } from '../../firebase';
-import PastEventCarousel from '../../components/PastEventCarousel';
+// import PastEventCarousel from '../../components/PastEventCarousel';
 
 //spinner
 let spinner = (
@@ -88,7 +88,7 @@ const PastEvents = (props) => {
         spinner
       ) : (
         <>
-          <VoneHeader {...props} />
+          {/* <VoneHeader {...props} />
           <section className='past-events-section auction-section'>
             <div className='container'>
               <div className='row'>
@@ -115,7 +115,7 @@ const PastEvents = (props) => {
               />
             </div>
           </section>
-          <VoneFooter />
+          <VoneFooter /> */}
         </>
       )}
     </>
