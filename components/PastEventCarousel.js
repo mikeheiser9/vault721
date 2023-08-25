@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
-import ReactHtmlParser from 'react-html-parser';
-import Slider from 'react-slick';
+// import ReactHtmlParser from 'react-html-parser';
+// import Slider from 'react-slick';
 const PastEventCarousel = ({ event, index }) => {
   const [nav1, setNav1] = useState();
   const [nav2, setNav2] = useState();

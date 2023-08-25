@@ -10,9 +10,9 @@
 @import './hamburgerMenu.css';
 @import './adminGlobal.css';
 @import './login.css';
-@import '~slick-carousel/slick/slick.css';
+/* @import '~slick-carousel/slick/slick.css';
 @import '~slick-carousel/slick/slick-theme.css';
-@import '~quill/dist/quill.snow.css';
+@import '~quill/dist/quill.snow.css'; */
 
 @font-face {
   font-family: 'Bakerville';

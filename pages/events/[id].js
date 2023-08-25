@@ -2,7 +2,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { isArray, isObject } from 'lodash';
 import { DownOutlined, UpOutlined } from '@ant-design/icons';
-import ReactHtmlParser from 'react-html-parser';
+// import ReactHtmlParser from 'react-html-parser';
 import AuctionTimer from '../../components/AuctionTimer';
 import BaseSoldNftCardAuction from '../../components/BaseNftCardAuction';
 import {

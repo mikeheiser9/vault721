@@ -1,6 +1,6 @@
 import { equalTo, onValue, orderByChild, query, ref } from 'firebase/database';
 import { isObject } from 'lodash';
-import ReactHtmlParser from 'react-html-parser';
+// import ReactHtmlParser from 'react-html-parser';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import AuctionBidFeed from '../../../components/AuctionBidFeed';
