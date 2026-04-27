@@ -1,7 +1,7 @@
 import { notification } from 'antd';
 import axios from 'axios';
 import { isObject } from 'lodash';
-import moment from 'moment';
+import dayjs from './dayjsSetup';
 //Helper functions
 
 notification.config({
@@ -15,17 +15,16 @@ export const openNotificationWithIcon = (type, message) => {
 };
 
 export const checkAuctionStage = (startTime, endTime) => {
-  const eventStartTime = startTime;
-  const eventEndTime = endTime;
-  let currentTime = moment(moment(new Date()).format());
-  const auctionOnGoing = currentTime.isBetween(eventStartTime, eventEndTime);
-  if (auctionOnGoing) {
+  const start = dayjs(startTime);
+  const end = dayjs(endTime);
+  const now = dayjs();
+  if ((now.isAfter(start) || now.isSame(start)) && now.isBefore(end)) {
     return 'AUCTION_ON_GOING';
-  } else if (moment(eventEndTime).isBefore(moment(new Date()).format())) {
-    return 'AUCTION_ENDED';
-  } else if (moment(eventStartTime).isAfter(moment(new Date()).format())) {
-    return 'AUCTION_NOT_STARTED';
   }
+  if (now.isAfter(end) || now.isSame(end)) {
+    return 'AUCTION_ENDED';
+  }
+  return 'AUCTION_NOT_STARTED';
 };
 
 export const checkIsWinningBidder = (nftDataObj, value) => {

@@ -1,11 +1,8 @@
 import { useEffect, useRef, useLayoutEffect } from "react";
 import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { DrawSVGPlugin } from "gsap/dist/DrawSVGPlugin";
-
 export default function VtwoLabs(props) {
-
-  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+  gsap.registerPlugin(ScrollTrigger);
 
   const scrollTextLabs = useRef(null);
   const vaOneLabs = useRef(null);
@@ -27,48 +24,64 @@ export default function VtwoLabs(props) {
   useEffect(() => {
     gsap.fromTo(
       circleOneLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".bubbleCont",
-          start: "top bottom",
-          end: "+=350",
-          scrub: 3
-      } 
-     }, 0
-    )
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 1,
+        scrollTrigger: {
+          trigger: '.bubbleCont',
+          start: 'top bottom',
+          end: '+=350',
+          scrub: 3,
+        },
+      },
+      0
+    );
     gsap.fromTo(
       circleTwoLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "top top",
-          end: "+=350",
-          scrub: "true",
-      } 
-     }, 0
-    )
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 1,
+        scrollTrigger: {
+          trigger: '.vTwoLabs',
+          start: 'top top',
+          end: '+=350',
+          scrub: true,
+        },
+      },
+      0
+    );
     gsap.fromTo(
       circleThreeLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "center center",
-          end: "+=450",
-          scrub: "true",
-      } 
-     }, 0
-    )
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 1,
+        scrollTrigger: {
+          trigger: '.vTwoLabs',
+          start: 'center center',
+          end: '+=450',
+          scrub: true,
+        },
+      },
+      0
+    );
     gsap.fromTo(
       circleFourLabs.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "center center",
-          end: "+=650",
-          scrub: "true",
-      } 
-     },0
-    )
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 1,
+        scrollTrigger: {
+          trigger: '.vTwoLabs',
+          start: 'center center',
+          end: '+=650',
+          scrub: true,
+        },
+      },
+      0
+    );
   }, []);
 
   useEffect(()=>{
@@ -153,29 +166,38 @@ export default function VtwoLabs(props) {
   }, [scrollTextLabs]);
 
   useEffect(() => {
-    gsap.timeline()
-    .fromTo(
-      vaOneLabs.current,
-      { drawSVG: "0" }, { duration: 1, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoLabs",
-          start: "top top",
-          end: "center",
-          scrub: 2
-      } 
-     }, 0
-    )
-    .fromTo(
-      vaTwoLabs.current,
-      { drawSVG: "0" }, { duration: 1, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".bubbleRowLeft",
-          start: "center",
-          end: "+=250",
-          scrub: 1
-      }
-     }, 0
-    )
+    gsap
+      .timeline()
+      .fromTo(
+        vaOneLabs.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.vTwoLabs',
+            start: 'top top',
+            end: 'center',
+            scrub: 2,
+          },
+        },
+        0
+      )
+      .fromTo(
+        vaTwoLabs.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.bubbleRowLeft',
+            start: 'center',
+            end: '+=250',
+            scrub: 1,
+          },
+        },
+        0
+      );
   }, []);
 
   const handleWebThree = () => {

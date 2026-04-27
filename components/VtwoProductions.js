@@ -1,11 +1,8 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { DrawSVGPlugin } from "gsap/dist/DrawSVGPlugin";
-
 export default function VtwoProductions(props) {
-
-  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+  gsap.registerPlugin(ScrollTrigger);
 
   const scrollText = useRef(null);
   const vaOne = useRef(null);
@@ -16,51 +13,64 @@ export default function VtwoProductions(props) {
   const circleTwoText = useRef(null);
 
   useEffect(() => {
-    gsap.timeline()
-    .fromTo(
-      circleOne.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoProductions",
-          start: "top top",
-          end: "200",
-          scrub: "true",
-      } 
-     }
-    )
-    .fromTo(
-      circleOneText.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoProductions",
-          start: "top top",
-          end: "center",
-          scrub: "true",
-      } 
-     }
-    )
-    .fromTo(
-      circleTwo.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoProductions",
-          start: "center center",
-          end: "+=200",
-          scrub: "true",
-      } 
-     }
-    )
-    .fromTo(
-      circleTwoText.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoProductions",
-          start: "center center",
-          end: "+=300",
-          scrub: "true",
-      }
-     }
-    )
+    gsap
+      .timeline()
+      .fromTo(
+        circleOne.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.vTwoProductions',
+            start: 'top top',
+            end: '200',
+            scrub: true,
+          },
+        }
+      )
+      .fromTo(
+        circleOneText.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.vTwoProductions',
+            start: 'top top',
+            end: 'center',
+            scrub: true,
+          },
+        }
+      )
+      .fromTo(
+        circleTwo.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.vTwoProductions',
+            start: 'center center',
+            end: '+=200',
+            scrub: true,
+          },
+        }
+      )
+      .fromTo(
+        circleTwoText.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.vTwoProductions',
+            start: 'center center',
+            end: '+=300',
+            scrub: true,
+          },
+        }
+      );
   }, []);
 
   useLayoutEffect(() => {
@@ -81,29 +91,36 @@ export default function VtwoProductions(props) {
   }, [scrollText]);
 
   useEffect(() => {
-    gsap.timeline()
-    .fromTo(
-      vaOne.current,
-      { drawSVG: "0" }, { duration: 1, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoProductions",
-          start: "top top",
-          end: "center",
-          scrub: "true"
-      } 
-     }
-    )
-    .fromTo(
-      vaTwo.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoProductions",
-          start: "center",
-          end: "+=350",
-          scrub: "true"
-      }
-     }
-    )
+    gsap
+      .timeline()
+      .fromTo(
+        vaOne.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.vTwoProductions',
+            start: 'top top',
+            end: 'center',
+            scrub: true,
+          },
+        }
+      )
+      .fromTo(
+        vaTwo.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 1,
+          scrollTrigger: {
+            trigger: '.vTwoProductions',
+            start: 'center',
+            end: '+=350',
+            scrub: true,
+          },
+        }
+      );
   }, []);
 
   const handleProd = () => {

@@ -1,8 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrambleTextPlugin } from "gsap/dist/ScrambleTextPlugin";
-
-gsap.registerPlugin(ScrambleTextPlugin);
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 
 export default function LpWelcome() {
     const lpHead = useRef(null)
@@ -17,8 +14,13 @@ export default function LpWelcome() {
         gsap.from(lpSubHead.current, {color: '#000', duration: 10});
         gsap.from(lpArrow.current, {background: '#000', duration: 10});
         gsap.from(lpArrowTwo.current, {background: '#000', duration: 10});
-        gsap.to(lpHead.current, {duration: 5, scrambleText:{text:"VAULT", chars:"lowerCase", revealDelay:0.5, tweenLength:false, chars:"0x7a356aDEc"}})
-        gsap.to(lpHeadTwo.current, {duration: 5, scrambleText:{text:"721", chars:"lowerCase", revealDelay:0.5, tweenLength:false, chars:"0123456789"}})
+        if (lpHead.current) lpHead.current.textContent = 'VAULT';
+        if (lpHeadTwo.current) lpHeadTwo.current.textContent = '721';
+        gsap.fromTo(
+          [lpHead.current, lpHeadTwo.current],
+          { opacity: 0 },
+          { opacity: 1, duration: 1.2, stagger: 0.15 }
+        );
     },[]);
 
     return (

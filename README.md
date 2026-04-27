@@ -1,34 +1,50 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Vault721
 
-## Getting Started
+Next.js (Pages Router) app for NFT auction experiences: Firebase Realtime Database and Auth, Ant Design admin, web3.js on Ethereum networks, Stripe on the Coachella landing page, and SendGrid for the contact form API route.
 
-First, run the development server:
+## Revival notes
+
+- Audit and migration plans: [docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md), [docs/MIGRATION_PLAN.md](docs/MIGRATION_PLAN.md), [docs/AUDIT_BRIEFING.md](docs/AUDIT_BRIEFING.md).
+- Default demo network in code is **Sepolia** (chain id `11155111`). Configure RPC and contract via `.env.local` (see [.env.example](.env.example)).
+
+## Requirements
+
+- Node.js 18 or newer
+- npm
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill Firebase, Infura or `NEXT_PUBLIC_SEPOLIA_RPC_URL`, contract address, API base URL, and other values from `.env.example`. For SendGrid in production, set **`SENDGRID_API_KEY`** (server only). `NEXT_PUBLIC_SENDGRID_API` is still read as a fallback but should not be used for new deployments.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+Open [http://localhost:3000](http://localhost:3000).
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Build
 
-## Learn More
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+The production build completes without a `.env.local` file: Firebase and web3 use documented placeholders until you supply real project values.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| Command        | Description        |
+| -------------- | ------------------ |
+| `npm run dev`  | Development server |
+| `npm run build`| Production build   |
+| `npm run start`| Production server  |
+| `npm run lint` | ESLint (Next 13)   |
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Private project; see repository owner for terms.

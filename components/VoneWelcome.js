@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import gsap, { Linear } from 'gsap';
-import { ScrambleTextPlugin } from 'gsap/dist/ScrambleTextPlugin';
-
-gsap.registerPlugin(ScrambleTextPlugin);
 
 export default function VoneWelcome() {
   const [statusText, setStatusText] = useState('');
@@ -28,27 +25,13 @@ export default function VoneWelcome() {
   const iconOne = useRef(null);
 
   useEffect(() => {
-    // header scramble
-    gsap.to(vOneHead.current, {
-      duration: 5,
-      scrambleText: {
-        text: 'VAULT',
-        chars: 'lowerCase',
-        revealDelay: 0.5,
-        tweenLength: false, 
-        chars: '0x7a356aDEc',
-      },
-    });
-    gsap.to(vOneHeadTwo.current, {
-      duration: 5,
-      scrambleText: {
-        text: '721',
-        chars: 'lowerCase',
-        revealDelay: 0.5,
-        tweenLength: false,
-        chars: '0123456789',
-      },
-    });
+    if (vOneHead.current) vOneHead.current.textContent = 'VAULT';
+    if (vOneHeadTwo.current) vOneHeadTwo.current.textContent = '721';
+    gsap.fromTo(
+      [vOneHead.current, vOneHeadTwo.current],
+      { opacity: 0 },
+      { opacity: 1, duration: 1.2, stagger: 0.15 }
+    );
   }, []);
 
   useLayoutEffect(() => {

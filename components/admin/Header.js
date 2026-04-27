@@ -9,6 +9,7 @@ import web3 from '../../ethereum/web3';
 import { ENV } from '../../constants/index';
 import Web3 from 'web3';
 import detectEthereumProvider from '@metamask/detect-provider';
+import { ensureEthereumChain } from '../../ethereum/ensureEthereumChain';
 import { isConnectedMetamask } from '../../src/utils/helper/isConnectedMetamask';
 import { ethEnabled } from '../../src/utils/helper/ethEnabled';
 import MetamaskNoticeModal from '../MetamaskNoticeModal';
@@ -27,7 +28,7 @@ function Header({
     btnVisible &&
       window.ethereum &&
       window.ethereum.on('accountsChanged', (accounts) => {
-        if (!accounts.length > 0) {
+        if (accounts.length === 0) {
           setAdminWallet({ address: '', amount: '' });
         } else {
           checkMetamaskIsConnected();
@@ -88,22 +89,13 @@ function Header({
       testWeb3 = new Web3(window.ethereum);
       let id = await web3.eth.getChainId();
       // const accounts = await testWeb3.eth.getAccounts();
-      const accounts = await ethereum.request({
+      const accounts = await window.ethereum.request({
         method: 'eth_requestAccounts',
       });
       if (accounts[0] && id === ENV.ETH_NETWORK_CODE) {
         setWalletAndStatus();
-      } else if (accounts[0] && id !== ENV.ETH_NETWORK_CODE) {
-        await window.ethereum.request({
-          method: 'wallet_switchEthereumChain',
-          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
-        });
-        setWalletAndStatus();
       } else {
-        await window.ethereum.request({
-          method: 'wallet_switchEthereumChain',
-          params: [{ chainId: web3.utils.numberToHex(ENV.ETH_NETWORK_CODE) }], // chainId must be in hexadecimal numbers
-        });
+        await ensureEthereumChain();
         setWalletAndStatus();
       }
     } else {
@@ -129,7 +121,7 @@ function Header({
         await window.ethereum.enable();
         testWeb3 = new Web3(window.ethereum);
         // const accounts = await testWeb3.eth.getAccounts();
-        const accounts = await ethereum.request({
+        const accounts = await window.ethereum.request({
           method: 'eth_requestAccounts',
         });
         if (accounts?.length > 0) {
@@ -138,8 +130,6 @@ function Header({
             'ether'
           );
           setAdminWallet({ address: accounts[0], amount: balance });
-        }
-        if (!accounts.length > 0) {
         }
       } catch (err) {
         console.log(err);

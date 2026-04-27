@@ -13,7 +13,7 @@ import {
 import { isObject } from 'lodash';
 import { db } from '../firebase';
 import { isConnectedMetamask } from '../src/utils/helper/isConnectedMetamask';
-import PlaceBidModal from './PlaceBidModal ';
+import PlaceBidModal from './PlaceBidModal';
 
 const PlaceBidButton = ({
   eventAuctionStart,

@@ -8,12 +8,21 @@ export const URL_LINKS = {
   BUSINESS: 'https://www.vault721.io/',
   TWITTER: 'https://twitter.com/vault721',
   ETHERSCAN: (function () {
-    if (ENV.ETH_NETWORK_CODE === 1) {
-      return `https://etherscan.io`;
-    } else if (ENV.ETH_NETWORK_CODE === 4) {
-      return `https://rinkeby.etherscan.io`;
-    } else {
-      new Error('Cannot Determine Etherscan Config');
+    const code = ENV.ETH_NETWORK_CODE;
+    if (!Number.isFinite(code)) {
+      return 'https://sepolia.etherscan.io';
     }
+    if (code === 1) {
+      return `https://etherscan.io`;
+    }
+    if (code === 4) {
+      return `https://rinkeby.etherscan.io`;
+    }
+    if (code === 11155111) {
+      return `https://sepolia.etherscan.io`;
+    }
+    throw new Error(
+      'Cannot determine Etherscan base URL from NEXT_PUBLIC_ETH_NETWORK_CODE.'
+    );
   })(),
 };

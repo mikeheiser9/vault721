@@ -14,7 +14,7 @@ import { setVaultDataIntoContractAPI } from '../../src/services/backendServices'
 import { checkAuctionStage, getEthToDollarPrice } from '../../src/utils/helper';
 import Web3 from 'web3';
 import { vault721Abi } from '../../blockChainAssets/abi1/vault721';
-import moment from 'moment';
+import dayjs from '../../src/utils/dayjsSetup';
 import { fetchNftBundleById } from '../../src/services/bundle';
 import { Button, Modal, Pagination } from 'antd';
 import { bundleApproveHelperFunc } from '../../src/utils/helper/bundleApproveHelper';
@@ -63,9 +63,7 @@ const NftBundleDetail = (props) => {
   useEffect(() => {
     if (eventDetail && nftBundleId) {
       setAuctionNotStarted(
-        moment(eventDetail.event_auction_start).isAfter(
-          moment(new Date()).format()
-        )
+        dayjs(eventDetail.event_auction_start).isAfter(dayjs())
       );
       nftBundleId && fetchActiveBidsByNftBundleIdFunc(nftBundleId);
     }

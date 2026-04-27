@@ -1,8 +1,15 @@
 import sgMail from '@sendgrid/mail';
 
-sgMail.setApiKey(process.env.NEXT_PUBLIC_SENDGRID_API);
+const apiKey =
+  process.env.SENDGRID_API_KEY || process.env.NEXT_PUBLIC_SENDGRID_API;
+if (apiKey) {
+  sgMail.setApiKey(apiKey);
+}
 
 export default async function handler(req, res) {
+  if (!apiKey) {
+    return res.status(500).send('SendGrid is not configured.');
+  }
   if (req.method === 'POST') {
     const { fullName, email, phone, message } = req.body;
 
@@ -11,7 +18,7 @@ export default async function handler(req, res) {
       from: 'mike@vault721.io',
       subject: 'New Contact Form Submission',
       text: `Name: ${fullName}\nEmail: ${email}\nPhone: ${phone}\nMessage: ${message}`,
-      html: `<p>Name: ${fullName}</p><p>Email: ${email}</p><p>Phone: ${phone}</p><p>Message: ${message}</p>`
+      html: `<p>Name: ${fullName}</p><p>Email: ${email}</p><p>Phone: ${phone}</p><p>Message: ${message}</p>`,
     };
 
     try {
@@ -22,6 +29,6 @@ export default async function handler(req, res) {
       res.status(500).send('Error sending email.');
     }
   } else {
-    res.status(405).end(); // Method Not Allowed
+    res.status(405).end();
   }
 }

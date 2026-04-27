@@ -1,11 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { DrawSVGPlugin } from "gsap/dist/DrawSVGPlugin";
-import { ScrambleTextPlugin } from 'gsap/dist/ScrambleTextPlugin';
 
 const WelcomeScreen = ({ onAnimationComplete }) => {
-
-gsap.registerPlugin(DrawSVGPlugin, ScrambleTextPlugin);
 
   const welcomeRef = useRef(null);
   const welcomeLogoRef = useRef(null);
@@ -22,44 +18,46 @@ gsap.registerPlugin(DrawSVGPlugin, ScrambleTextPlugin);
   const loadingTextRef = useRef(null);
 
   useEffect(() => {
-    const tl = gsap.timeline({ onComplete: onAnimationComplete, onUpdate: updateProgressBar });
-        tl.fromTo(welcomePathOne.current, { drawSVG: "0%" }, { duration: 3, drawSVG: "100%" }, 'start')
-        .fromTo(welcomePathTwo.current, { drawSVG: "0%" }, { duration: 2, drawSVG: "100%" }, 'start')
-		.fromTo(welcomePathThree.current, { drawSVG: "0%" }, { duration: 3, drawSVG: "100%" }, 'start')
-		.fromTo(welcomePathFour.current, { drawSVG: "0%" }, { duration: 2, drawSVG: "100%" }, 'start')
-		.fromTo(welcomePathFive.current, { drawSVG: "0%" }, { duration: 3, drawSVG: "100%" }, 'start')
-		gsap.to(welcomeHead.current, {
-			duration: 2,
-			scrambleText: {
-			  text: 'VAULT',
-			  chars: 'lowerCase',
-			  revealDelay: 0.5,
-			  tweenLength: false,
-			  chars: '0x7a356aDEc',
-			},
-		  });
-		  gsap.to(welcomeHeadTwo.current, {
-			duration: 3,
-			scrambleText: {
-			  text: '721',
-			  chars: 'lowerCase',
-			  revealDelay: 0.5,
-			  tweenLength: false,
-			  chars: '0123456789',
-			},
-		  })
-        gsap.to(welcomeRef.current, { duration: 1, y: '-100%' }, "+=2");
+    const paths = [
+      welcomePathOne,
+      welcomePathTwo,
+      welcomePathThree,
+      welcomePathFour,
+      welcomePathFive,
+    ];
+    const tl = gsap.timeline({
+      onComplete: onAnimationComplete,
+      onUpdate: updateProgressBar,
+    });
+    tl.set([welcomeHead.current, welcomeHeadTwo.current], { opacity: 0 }, 'start');
+    paths.forEach((ref) => {
+      tl.fromTo(
+        ref.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.9 },
+        'start'
+      );
+    });
+    tl.add(() => {
+      if (welcomeHead.current) welcomeHead.current.textContent = 'VAULT';
+      if (welcomeHeadTwo.current) welcomeHeadTwo.current.textContent = '721';
+    }).to(
+      [welcomeHead.current, welcomeHeadTwo.current],
+      { opacity: 1, duration: 0.4 },
+      '+=0.2'
+    );
+    tl.to(welcomeRef.current, { duration: 1, y: '-100%' }, '+=1.2');
 
-		function updateProgressBar() {
-			const progressPercentage = Math.round(tl.progress() * 100);
-			
-			gsap.to(loadingBarRef.current, {
-				width: `${progressPercentage}%`,  // Set width based on timeline progress
-				ease: "none"
-			});
-	
-			loadingTextRef.current.textContent = `${progressPercentage}%`;  // Update the text content
-		}
+    function updateProgressBar() {
+      const progressPercentage = Math.round(tl.progress() * 100);
+      gsap.to(loadingBarRef.current, {
+        width: `${progressPercentage}%`,
+        ease: 'none',
+      });
+      if (loadingTextRef.current) {
+        loadingTextRef.current.textContent = `${progressPercentage}%`;
+      }
+    }
   }, [onAnimationComplete]);
  
   return (

@@ -1,4 +1,5 @@
 import '../styles/globals.css';
+import 'react-quill/dist/quill.snow.css';
 import '../styles/lp.css';
 import '../styles/vOneHomePage.css';
 import '../styles/vOneEvents.css';
@@ -16,10 +17,17 @@ import { useState, useEffect } from 'react';
 import RouteGuard from '../src/utils/routeGuard';
 import { isConnectedMetamask } from '../src/utils/helper/isConnectedMetamask';
 
+const siteUrl =
+  (typeof process !== 'undefined' &&
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '')) ||
+  'https://www.vault721.io';
+
 function MyApp({ Component, pageProps }) {
   const [walletStatus, setWalletStatus] = useState('Connect Wallet');
   const [hasProvider, setHasProvider] = useState(false);
-  const [chainId, setChainId] = useState(1);
+  const [chainId, setChainId] = useState(() =>
+    parseInt(process.env.NEXT_PUBLIC_ETH_NETWORK_CODE || '11155111', 10)
+  );
   const [address, setAddress] = useState('');
   const [walletAmount, setWalletAmount] = useState('');
 
@@ -114,22 +122,28 @@ function MyApp({ Component, pageProps }) {
         {/* <!-- Open Graph (OG) Tags --> */}
         <meta property="og:title" content="Vault721: Full-Stack Development Agency" />
         <meta property="og:description" content="Vault721 provides full-stack development solutions. We meticulously craft each product to bring your ideas to life. Our approach aligns emerging tech with strategy, setting the stage for your success" />
-        <meta property="og:image" content="../imgs/logos/vault-preview.png" />
-        <meta property="og:url" content="https://vault721.io/" />
+        <meta
+          property="og:image"
+          content={`${siteUrl}/images/ithe_icon.svg`}
+        />
+        <meta property="og:url" content={`${siteUrl}/`} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Vault721" />
         <meta property="og:locale" content="en_US" />
 
         {/* <!-- Twitter Cards --> */}
-        <meta name="twitter:card" content="../imgs/logos/vault-preview.png" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@vault721" />
         <meta name="twitter:title" content="Vault721: Full-Stack Development Agency" />
         <meta name="twitter:description" content="Vault721 provides full-stack development solutions. We meticulously craft each product to bring your ideas to life. Our approach aligns emerging tech with strategy, setting the stage for your success" />
-        <meta name="twitter:image" content="../imgs/logos/vault-preview.png" />
+        <meta
+          name="twitter:image"
+          content={`${siteUrl}/images/ithe_icon.svg`}
+        />
 
         {/* <!-- Favicon --> */}
-        <link rel="icon" href="'../imgs/logos/vault721-new.png" type="image/vaultLogo" />
-        <link rel='shortcut icon' href='../imgs/logos/vault721-new.png' />
+        <link rel="icon" href="/images/ithe_icon.svg" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/images/ithe_icon.svg" />
       </Head>
       <RouteGuard>
         <Component

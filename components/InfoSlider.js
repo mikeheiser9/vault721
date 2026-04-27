@@ -1,125 +1,54 @@
-import { useState, useEffect, useCallback } from 'react';
-import gsap from 'gsap';
-import Draggable from 'gsap/dist/Draggable';
-import InertiaPlugin from 'gsap/dist/InertiaPlugin';
-// import { useCallback } from 'react/cjs/react.production.min';
+import { useState, useRef, useEffect } from 'react';
+
+const SLIDE_COUNT = 3;
 
 export default function InfoSlider() {
-  // start slider functionality
+  const [index, setIndex] = useState(0);
+  const innerRef = useRef(null);
 
-  gsap.registerPlugin(Draggable, InertiaPlugin);
-
-  // var autoPlay = useState(true)
-
-  var slideDelay = 1.5;
-  var slideDuration = 0.3;
-  let snapX;
-
-  var slides = document.querySelectorAll('.is-slide');
-  var progressWrap = gsap.utils.wrap(0, 1);
-
-  var numSlides = slides.length;
-
-  gsap.set(slides, {
-    xPercent: (i) => i * 100,
-  });
-
-  var wrap = gsap.utils.wrap(-100, (numSlides - 1) * 100);
-  var timer = gsap.delayedCall(slideDelay);
-
-  var animation = gsap.to(slides, {
-    xPercent: '+=' + numSlides * 100,
-    duration: 1,
-    ease: 'none',
-    paused: true,
-    repeat: -1,
-    modifiers: {
-      xPercent: wrap,
-    },
-  });
-
-  var proxy = document.createElement('div');
-  var slideAnimation = gsap.to({}, {});
-  var wrapWidth = 0;
-  var slideWidth = window.innerWidth - slides[0]?.getBoundingClientRect().right;
-
-  var draggable = new Draggable(proxy, {
-    trigger: '.is-slides-container',
-    inertia: true,
-    onPress: updateDraggable,
-    onDrag: updateProgress,
-    onThrowUpdate: updateProgress,
-    snap: {
-      x: snapX,
-    },
-  });
-
-  resize();
-
-  window.addEventListener('resize', resize);
-
-  function updateDraggable() {
-    timer.restart(true);
-    slideAnimation.kill();
-    this.update();
-  }
-
-  var animateSlides = (direction) => {
-    timer.restart(true);
-    slideAnimation.kill();
-
-    var x = snapX(gsap.getProperty(proxy, 'x') + direction * slideWidth);
-    slideAnimation = gsap.to(proxy, {
-      x: x,
-      duration: slideDuration,
-      onUpdate: updateProgress,
+  const go = (delta) => {
+    setIndex((i) => {
+      const next = i + delta;
+      if (next < 0) return SLIDE_COUNT - 1;
+      if (next >= SLIDE_COUNT) return 0;
+      return next;
     });
   };
 
-  function autoPlay() {
-    if (draggable.isPressed || draggable.isDragging || draggable.isThrowing) {
-      timer.restart(true);
-    } else {
-      animateSlides(-1);
-    }
-  }
-
-  function updateProgress() {
-    animation.progress(progressWrap(gsap.getProperty(proxy, 'x') / wrapWidth));
-  }
-
-  function resize() {
-    var norm = gsap.getProperty(proxy, 'x') / wrapWidth || 0;
-
-    wrapWidth = slideWidth * numSlides;
-    snapX = gsap.utils.snap(slideWidth);
-
-    gsap.set(proxy, {
-      x: norm * wrapWidth,
-    });
-
-    slideAnimation.progress(1);
-  }
-
-  // end slider functionality
+  useEffect(() => {
+    const el = innerRef.current;
+    if (!el) return;
+    el.style.transform = `translateX(-${(index * 100) / SLIDE_COUNT}%)`;
+  }, [index]);
 
   return (
     <div className='is-info-slider-cont'>
-      <div className='is-slides-container'>
-        <div className='is-slides-inner'>
-          <div className='is-slide'>
+      <div
+        className='is-slides-container'
+        style={{ overflow: 'hidden', width: '100%' }}
+      >
+        <div
+          ref={innerRef}
+          className='is-slides-inner'
+          style={{
+            display: 'flex',
+            width: `${SLIDE_COUNT * 100}%`,
+            transition: 'transform 0.35s ease-out',
+          }}
+        >
+          <div className='is-slide' style={{ flex: `0 0 ${100 / SLIDE_COUNT}%` }}>
             <div className='is-slide-inner-cont' id='isSlide1'>
               <h1>Vault721</h1>
               <h2>Live Silent NFT Auction</h2>
               <h3>OFF THE CHAIN</h3>
               <h4>NFT Miami x Bitcoin Week</h4>
               <h4>April 1-9</h4>
-              <button className={'is-slide-btn-primary'}>
+              <button className={'is-slide-btn-primary'} type='button'>
                 <p>Learn More</p>
               </button>
             </div>
           </div>
-          <div className='is-slide'>
+          <div className='is-slide' style={{ flex: `0 0 ${100 / SLIDE_COUNT}%` }}>
             <div className='is-slide-inner-cont' id='isSlide2'>
               <div className='is-slide-side-by'>
                 <h1>Vault721</h1>
@@ -129,12 +58,12 @@ export default function InfoSlider() {
               <h3>Villa Royale, Palm Springs</h3>
               <h4>Coachella Weekend 1</h4>
               <h4>April 15-18</h4>
-              <button className={'is-slide-btn-primary'}>
+              <button className={'is-slide-btn-primary'} type='button'>
                 <p>Learn More</p>
               </button>
             </div>
           </div>
-          <div className='is-slide'>
+          <div className='is-slide' style={{ flex: `0 0 ${100 / SLIDE_COUNT}%` }}>
             <div className='is-slide-inner-cont' id='isSlide3'>
               <div className='is-slide-side-by'>
                 <h1>Vault721</h1>
@@ -143,7 +72,7 @@ export default function InfoSlider() {
               <h2>Formula 1 Miami</h2>
               <h4>Were doing things</h4>
               <h4>May 7</h4>
-              <button className={'is-slide-btn-primary'}>
+              <button className={'is-slide-btn-primary'} type='button'>
                 <p>Learn More</p>
               </button>
             </div>
@@ -151,10 +80,10 @@ export default function InfoSlider() {
         </div>
       </div>
       <div className='is-controls'>
-        <button id='isPrevButton' onClick={() => animateSlides(1)}>
+        <button id='isPrevButton' type='button' onClick={() => go(1)}>
           Prev
         </button>
-        <button id='isNextButton' onClick={() => animateSlides(-1)}>
+        <button id='isNextButton' type='button' onClick={() => go(-1)}>
           Next
         </button>
       </div>

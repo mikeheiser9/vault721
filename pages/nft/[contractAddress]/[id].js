@@ -23,11 +23,12 @@ import Web3 from 'web3';
 import { vault721Abi } from '../../../blockChainAssets/abi1/vault721';
 import { erc1155 } from '../../../blockChainAssets/abi1/erc1155';
 import { erc721 } from '../../../blockChainAssets/abi1/erc721';
-import moment from 'moment';
+import dayjs from '../../../src/utils/dayjsSetup';
 import detectEthereumProvider from '@metamask/detect-provider';
 import { ethEnabled } from '../../../src/utils/helper/ethEnabled';
 import MetamaskNoticeModal from '../../../components/MetamaskNoticeModal';
 import web3 from '../../../ethereum/web3';
+import { URL_LINKS } from '../../../constants';
 
 const NftDetail = (props) => {
   const { address, walletAmount } = props;
@@ -68,9 +69,7 @@ const NftDetail = (props) => {
   useEffect(() => {
     if (eventDetail && nftId) {
       setAuctionNotStarted(
-        moment(eventDetail.event_auction_start).isAfter(
-          moment(new Date()).format()
-        )
+        dayjs(eventDetail.event_auction_start).isAfter(dayjs())
       );
       nftId && fetchActiveBidsByNftIdFunc(nftId);
     }
@@ -484,7 +483,7 @@ const NftDetail = (props) => {
                         title={`${nftDataObj.collection_name}#${nftDataObj.token_id}`}
                       >{`${nftDataObj.collection_name}#${nftDataObj.token_id}`}</h1>
                       <a
-                        href={` https://etherscan.io/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
+                        href={`${URL_LINKS.ETHERSCAN}/token/${nftDataObj.contract_address}?a=${nftDataObj.token_id}`}
                         target={'_blank'}
                         rel='noreferrer'
                         className='desc nft-page-link'

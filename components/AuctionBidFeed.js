@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { isObject } from 'lodash';
 import { onValue, ref } from 'firebase/database';
 import { db } from '../firebase';
-import moment from 'moment';
+import dayjs from '../src/utils/dayjsSetup';
 import { checkIsWinningBidder } from '../src/utils/helper';
 
 const AuctionBidFeed = ({
@@ -52,7 +52,7 @@ const AuctionBidFeed = ({
                           }`}</p>
                           <p className='crypto-ex'>{value.bid_amount} ETH</p>
                           <p className='date'>
-                            {moment(value.timestamp).format(
+                            {dayjs(value.timestamp).format(
                               'MMMM Do, YYYY [at] h:mma'
                             )}
                           </p>

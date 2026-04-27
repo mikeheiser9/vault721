@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { DrawSVGPlugin } from "gsap/dist/DrawSVGPlugin";
-
 export default function VtwoHero() {
   const pathOne = useRef(null);
   const pathTwo = useRef(null);
@@ -15,7 +13,7 @@ export default function VtwoHero() {
   const scrollTxt = useRef(null);
 
 
-  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+  gsap.registerPlugin(ScrollTrigger);
 
   useEffect(() => {
     gsap.fromTo(
@@ -106,112 +104,44 @@ export default function VtwoHero() {
   }, []);
 
   useEffect(() => {
-    gsap.timeline()
-    .fromTo(
-      pathOne.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoHero",
-          start: "top top",
-          end: "center",
-          scrub: "true",
-          pin: true
-      } 
-     }
-    )
-    .fromTo(
-      pathTwo.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoHero",
-          start: "top top",
-          end: "center",
-          scrub: "true",
-          pin: true
-      } 
-     }
-    )
-    .fromTo(
-      pathThree.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoHero",
-          start: "top top",
-          end: "center",
-          scrub: "true",
-          pin: true
-      } 
-     }
-    )
-    .fromTo(
-      pathFour.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoHero",
-          start: "top top",
-          end: "center",
-          scrub: "true",
-          pin: true
-      } 
-     }
-    )
-    .fromTo(
-      pathFive.current,
-      { drawSVG: "0" }, { duration: 3, drawSVG: "100%", 
-      scrollTrigger: {
-        trigger: ".vTwoHero",
-          start: "top top",
-          end: "center",
-          scrub: "true",
-          pin: true
-      } 
-     }
-    )
-    .fromTo(
-      heroText.current,
-      {opacity: 1}, {duration: 1, opacity: 0,
-        scrollTrigger: {
-          trigger: ".vTwoHero",
-            start: "top top",
-            end: "center",
-            scrub: "true",
-            pin: true,
-        } 
-      }
-    )
-    .fromTo (
-      scrollSvg.current,
-      {opacity: 1}, {duration: 1, opacity: 0,
-        scrollTrigger: {
-          trigger: ".vTwoHero",
-            start: "top top",
-            end: "center",
-            scrub: "true",
-            pin: true,
-        } 
-      }
-    )
-    .fromTo (
-      scrollTxt.current,
-      {opacity: 1}, {duration: 1, opacity: 0,
-        scrollTrigger: {
-          trigger: ".vTwoHero",
-            start: "top top",
-            end: "center",
-            scrub: "true",
-            pin: true,
-        } 
-      }
-    )
-    .fromTo (
-        scrollArrow.current, 1,
-        { y: 0 },
-        { y: 25,
-          repeat: -1,
-          repeatDelay: 1
-        }
+    const st = {
+      trigger: '.vTwoHero',
+      start: 'top top',
+      end: 'center',
+      scrub: true,
+      pin: true,
+    };
+    const paths = [pathOne, pathTwo, pathThree, pathFour, pathFive];
+    paths.forEach((ref) => {
+      gsap.fromTo(
+        ref.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 1, scrollTrigger: st }
       );
-  },[])
+    });
+    gsap.fromTo(
+      heroText.current,
+      { opacity: 1 },
+      { duration: 1, opacity: 0, scrollTrigger: st }
+    );
+    gsap.fromTo(
+      scrollSvg.current,
+      { opacity: 1 },
+      { duration: 1, opacity: 0, scrollTrigger: st }
+    );
+    gsap.fromTo(
+      scrollTxt.current,
+      { opacity: 1 },
+      { duration: 1, opacity: 0, scrollTrigger: st }
+    );
+    gsap.to(scrollArrow.current, {
+      y: 25,
+      repeat: -1,
+      yoyo: true,
+      duration: 0.8,
+      ease: 'power1.inOut',
+    });
+  }, []);
 
   return (
     <div className="vTwoHero">

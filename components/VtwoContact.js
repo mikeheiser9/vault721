@@ -1,11 +1,8 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { DrawSVGPlugin } from "gsap/dist/DrawSVGPlugin";
-
 export default function VtwoContact() {
-
-gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+  gsap.registerPlugin(ScrollTrigger);
 
 const [submitStatus, setSubmitStatus] = useState(null);
 

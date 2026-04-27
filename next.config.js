@@ -1,8 +1,7 @@
-const withImages = require('next-images');
-module.exports = withImages();
-module.exports = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   reactStrictMode: false,
-  build: {
-    transpile: ['gsap'],
-  },
+  transpilePackages: ['gsap'],
 };
+
+module.exports = nextConfig;
