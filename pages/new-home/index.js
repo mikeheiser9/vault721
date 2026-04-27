@@ -9,7 +9,7 @@ import VOneFooter from '../../components/VoneFooter';
 import ServiceModal from '../../components/ServiceModal';
 import Featured from '../../components/Featured';
 // import WelcomeScreen from  '../../components/WelcomeScreen';
-import VtwoContact from '../../components/VtwoContact';
+import VtwoContact from '../../components/VtwoContact'; 
 
 
 export default function NewHome(props) {
